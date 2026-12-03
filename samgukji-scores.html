@@ -126,7 +126,7 @@
   .ring-bg{fill:none; stroke:rgba(168,54,38,.14); stroke-width:11;}
   .ring-fg{
     fill:none; stroke:url(#ringGrad); stroke-width:11; stroke-linecap:round;
-    stroke-dasharray:0 326.7; transition:stroke-dasharray .7s cubic-bezier(.2,.8,.2,1);
+    stroke-dasharray:0 326.7; transition:stroke-dasharray .7s cubic-bezier(.2,.8,.2,1), opacity .3s ease;
   }
   .ring-text{
     position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
@@ -542,6 +542,7 @@
     if (els.ringFg) {
       var shown = clamp(s.pct, 0, 100) / 100;
       els.ringFg.style.strokeDasharray = (CIRC * shown).toFixed(1) + " " + CIRC.toFixed(1);
+      els.ringFg.style.opacity = s.pct > 0 ? "1" : "0";
     }
 
     els.partList.textContent = "";
