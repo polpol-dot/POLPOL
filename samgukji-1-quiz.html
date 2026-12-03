@@ -79,6 +79,14 @@
   .hero-sub{margin:9px 0 0; font-size:12.5px; font-weight:700; color:#e6d0a7; letter-spacing:.03em;}
   .hero-rule{display:block; width:74px; height:1px; margin:14px auto 0;
     background:linear-gradient(90deg, transparent, rgba(200,160,90,.95), transparent);}
+  .hero-links{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:14px 0 0;}
+  .hero-links a{
+    display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:99px;
+    font-size:12px; font-weight:800; text-decoration:none; color:#f9ead0;
+    background:rgba(20,13,12,.52); border:1px solid rgba(200,160,90,.52);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .hero-links a:hover{background:rgba(200,160,90,.24);}
 
   /* ---------- 진행 바 ---------- */
   .sticky{
@@ -132,6 +140,17 @@
   .chip.ok{color:#c9f2d9; background:rgba(56,150,110,.22); border-color:rgba(80,190,140,.32);}
   .chip.no{color:#f8cfc2; background:rgba(180,70,50,.26); border-color:rgba(210,110,80,.32);}
   .score-note{margin:12px 0 0; font-size:12.5px; line-height:1.6; color:rgba(240,220,180,.66);}
+  .score-saved{margin:11px 0 0; font-size:12.5px; font-weight:700; color:#cdeed9;}
+  .score-saved.is-err{color:#f6c3b2;}
+  .score-table{
+    display:inline-flex; align-items:center; gap:6px; margin:13px 0 0; padding:7px 15px;
+    border-radius:99px; text-decoration:none; font-size:12.5px; font-weight:800; color:#33240c;
+    background:linear-gradient(145deg,#f7e0b1,#e0a84f); border:1px solid rgba(255,240,205,.55);
+    box-shadow:0 6px 16px rgba(0,0,0,.22);
+  }
+  .score-table:hover{background:linear-gradient(145deg,#fbe9c4,#e6b063);}
+  .last-board{margin:0 2px 13px; font-size:11.5px; font-weight:700; color:#bfa87f;}
+  .last-board.is-off{display:none;}
 
   /* ---------- 문제 카드 ---------- */
   .card{
@@ -289,6 +308,9 @@
     <h1><span class="h1-main">삼국지</span><span class="h1-sub">일어서는 영웅들</span></h1>
     <p class="hero-sub">1장 ~ 7장 · 150쪽까지 · 15문제</p>
     <span class="hero-rule" aria-hidden="true"></span>
+    <nav class="hero-links" aria-label="삼국지 성적표 바로가기">
+      <a href="./samgukji-scores.html">🏆 삼국지 누적 성적표</a>
+    </nav>
   </div>
 </header>
 
@@ -308,6 +330,8 @@
     <span>1장부터 7장(150쪽)까지 읽은 이야기에서 냈어요. 정답과 해설은 <b>채점하기</b>를 누른 뒤에 보여요.</span>
   </p>
 
+  <p class="last-board is-off" id="lastBoard"></p>
+
   <section class="result" id="result" aria-live="polite">
     <div class="score-line"><span class="score-num" id="scoreNum">0</span><span class="score-den" id="scoreDen">/ 15</span></div>
     <div><span class="score-pct" id="scorePct">정답률 0%</span></div>
@@ -317,6 +341,8 @@
       <span class="chip no" id="chipNo">오답 0</span>
     </div>
     <p class="score-note" id="scoreNote"></p>
+    <p class="score-saved" id="scoreSaved"></p>
+    <a class="score-table" href="./samgukji-scores.html">🏆 삼국지 누적 성적표 보기</a>
   </section>
 
   <div id="quiz"></div>
@@ -533,6 +559,82 @@
     } catch (e) { return []; }
   }
 
+  /* ================= 삼국지 누적 성적 (localStorage · samgukji_quiz_scores_v1) =================
+     1권 전반(samgukji-1-quiz.html)과 후반(samgukji-1-part2-quiz.html)이 같은 키를 쓰고,
+     samgukji-scores.html 이 두 기록을 모아 보여 준다. */
+  var SCORES_KEY = "samgukji_quiz_scores_v1";
+  var PART = {
+    id: "samgukji-1-part1",
+    title: "고정욱 삼국지 1권 (전반 · 1~150쪽)",
+    label: "1권 전반",
+    range: "1~150쪽 · 1~7장"
+  };
+  var storage = { checked: false, ok: false };
+
+  function storageOk() {
+    if (storage.checked) { return storage.ok; }
+    storage.checked = true;
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return false; }
+      window.localStorage.setItem("__samgukji_probe__", "1");
+      window.localStorage.removeItem("__samgukji_probe__");
+      storage.ok = true;
+    } catch (e) { storage.ok = false; }
+    return storage.ok;
+  }
+
+  function readScores() {
+    var empty = { parts: {} };
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return empty; }
+      var raw = window.localStorage.getItem(SCORES_KEY);
+      if (!raw) { return empty; }
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object") { return empty; }
+      if (!data.parts || typeof data.parts !== "object") { data.parts = {}; }
+      return data;
+    } catch (e) { return empty; }
+  }
+
+  function writeScores(data) {
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return false; }
+      window.localStorage.setItem(SCORES_KEY, JSON.stringify(data));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function saveScore(correct) {
+    var data = readScores();
+    data.parts[PART.id] = {
+      id: PART.id, title: PART.title, label: PART.label, range: PART.range,
+      correct: correct, total: TOTAL, updatedAt: new Date().toISOString()
+    };
+    return writeScores(data);
+  }
+
+  function formatDate(iso) {
+    if (!iso) { return ""; }
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) { return ""; }
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+  }
+
+  function renderLastBoard() {
+    if (!els.lastBoard) { return; }
+    var rec = readScores().parts[PART.id] || null;
+    var t = rec ? Number(rec.total) : 0;
+    var c = rec ? Number(rec.correct) : NaN;
+    if (!rec || !isFinite(c) || !isFinite(t) || t <= 0) {
+      els.lastBoard.textContent = "";
+      els.lastBoard.classList.add("is-off");
+      return;
+    }
+    var when = formatDate(rec.updatedAt);
+    els.lastBoard.textContent = "지난번 " + PART.label + " 점수 · " + c + " / " + t + (when ? " (" + when + ")" : "");
+    els.lastBoard.classList.remove("is-off");
+  }
+
   /* ================= 화면 만들기 ================= */
   function makeEl(tag, className, text) {
     var el = document.createElement(tag);
@@ -650,7 +752,7 @@
     return LETTERS[optIndex] + ") " + QUESTIONS[qIndex].opts[optIndex];
   }
 
-  function showResult(correct, answered) {
+  function showResult(correct, answered, saved) {
     var pct = Math.round(correct / TOTAL * 100);
     if (!els.result) { return; }
     els.scoreNum.textContent = String(correct);
@@ -670,6 +772,16 @@
     }
 
     els.result.classList.add("show");
+    if (els.scoreSaved) {
+      if (saved) {
+        els.scoreSaved.textContent = "🏆 삼국지 누적 성적표에 저장했어요 · " + PART.label + " " + correct + " / " + TOTAL;
+        els.scoreSaved.classList.remove("is-err");
+      } else {
+        els.scoreSaved.textContent = "이 브라우저에서는 기록을 저장할 수 없어요(사파리 비공개 모드일 수 있어요).";
+        els.scoreSaved.classList.add("is-err");
+      }
+    }
+    renderLastBoard();
     els.checkBtn.disabled = true;
     els.checkBtn.textContent = "채점 완료";
     updateProgress();
@@ -727,7 +839,8 @@
     }
 
     lastScore = correct;
-    showResult(correct, answered);
+    var saved = saveScore(correct);
+    showResult(correct, answered, saved);
   }
 
   function resetQuiz() {
@@ -748,6 +861,11 @@
       }
     }
     els.result.classList.remove("show");
+    if (els.scoreSaved) {
+      els.scoreSaved.textContent = "";
+      els.scoreSaved.classList.remove("is-err");
+    }
+    renderLastBoard();
     els.checkBtn.disabled = false;
     els.checkBtn.textContent = "채점하기 · Check";
     updateProgress();
@@ -786,9 +904,12 @@
     els.resetBtn = document.getElementById("resetBtn");
     els.toast = document.getElementById("toast");
     els.top = document.getElementById("top");
+    els.scoreSaved = document.getElementById("scoreSaved");
+    els.lastBoard = document.getElementById("lastBoard");
 
     render();
     updateProgress();
+    renderLastBoard();
 
     els.checkBtn.addEventListener("click", grade);
     els.resetBtn.addEventListener("click", resetQuiz);
