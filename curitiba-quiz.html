@@ -25,6 +25,7 @@
   body{
     margin:0; font-family:var(--sans); color:var(--ink);
     font-size:16px; line-height:1.55; background:var(--bg);
+    word-break:keep-all; overflow-wrap:break-word;
     padding-bottom:calc(96px + env(safe-area-inset-bottom));
     -webkit-tap-highlight-color:transparent; overflow-x:hidden;
   }
@@ -98,7 +99,7 @@
 
   /* ---------------- 결과 ---------------- */
   .result{
-    position:relative; overflow:hidden; scroll-margin-top:70px;
+    position:relative; overflow:hidden; scroll-margin-top:48px;
     margin:0 0 16px; padding:22px 18px 18px; border-radius:20px; text-align:center;
     color:#f7fbe9;
     background:
@@ -153,7 +154,7 @@
     font-size:12px; font-weight:800; color:#4d7057; background:#edf3e6;
     border:1px solid #dde7d2; transition:background .16s ease, color .16s ease;
   }
-  .opt-text{flex:1 1 auto;}
+  .opt-text{flex:1 1 auto; overflow-wrap:break-word;}
   .mark{flex:0 0 auto; width:18px; font-size:15px; text-align:center; line-height:1;}
 
   /* 고른 보기 */
@@ -276,7 +277,7 @@
     <p class="result-pct" id="resultPct">0%</p>
     <div class="result-bar"><div class="result-fill" id="resultFill"></div></div>
     <p class="result-msg" id="resultMsg"></p>
-    <p class="result-hint">틀린 문제는 아래 카드에서 초록색 정답과 해설을 확인해요.</p>
+    <p class="result-hint" id="resultHint">틀린 문제는 아래 카드에서 초록색 정답과 해설을 확인해요.</p>
   </section>
 
   <div id="quiz">
@@ -495,6 +496,7 @@
     resultPct: document.getElementById("resultPct"),
     resultFill: document.getElementById("resultFill"),
     resultMsg: document.getElementById("resultMsg"),
+    resultHint: document.getElementById("resultHint"),
     progText: document.getElementById("progText"),
     progNote: document.getElementById("progNote"),
     fill: document.getElementById("fill"),
@@ -612,6 +614,9 @@
     els.resultPct.textContent = pct + "%";
     els.resultFill.style.width = pct + "%";
     els.resultMsg.textContent = message(score);
+    els.resultHint.textContent = (score === TOTAL)
+      ? "아래 카드에서 해설을 다시 읽으며 한 번 더 되새겨 봐요."
+      : "틀린 문제는 아래 카드에서 초록색 정답과 해설을 확인해요.";
     els.result.hidden = false;
     els.toast.classList.remove("show");
 
