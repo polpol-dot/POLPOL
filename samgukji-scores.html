@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#140d0c">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="고정욱 삼국지 1·2권 누적 성적표 — 1권 전반(1~150쪽)·후반(151~244쪽)과 2권 전반(1~100쪽)·후반(101~244쪽) 점수, 50문제 전체 정답률을 한눈에">
-<title>삼국지 누적 성적표 · 고정욱 삼국지 1·2</title>
+<meta name="description" content="고정욱 삼국지 1·2·3권 누적 성적표 — 1권 전반(1~150쪽)·후반(151~244쪽), 2권 전반(1~100쪽)·후반(101~244쪽), 3권(1~248쪽) 점수, 75문제 전체 정답률을 한눈에">
+<title>삼국지 누적 성적표 · 고정욱 삼국지 1·2·3</title>
 <style>
   :root{
     --lacquer:#140d0c; --lacquer-2:#1c1210; --lacquer-3:#251814;
@@ -312,12 +312,13 @@
   <div class="hero-copy">
     <p class="kicker">고정욱 삼국지 · 누적</p>
     <h1>삼국지 누적 성적표</h1>
-    <p class="hero-sub">1권 25문제 · 2권 25문제 · 모두 50문제</p>
+    <p class="hero-sub">1·2권 50문제 · 3권 25문제 · 모두 75문제</p>
     <nav class="hero-links" aria-label="퀴즈 바로가기">
       <a href="./samgukji-1-quiz.html">1권 전반 · 15문제</a>
       <a href="./samgukji-1-part2-quiz.html">1권 후반 · 10문제</a>
       <a href="./samgukji-2-part1-quiz.html">2권 1~100쪽 · 10문제</a>
       <a href="./samgukji-2-part2-quiz.html">2권 후반 · 15문제</a>
+      <a href="./samgukji-3-quiz.html">3권 · 25문제</a>
     </nav>
   </div>
 </header>
@@ -325,8 +326,8 @@
 <main>
   <section class="summary is-empty" id="summary" aria-live="polite">
     <div class="summary-head">
-      <p class="summary-label">🏆 삼국지 1·2권 누적</p>
-      <span class="summary-parts" id="doneChip">0 / 4편</span>
+      <p class="summary-label">🏆 삼국지 1·2·3권 누적</p>
+      <span class="summary-parts" id="doneChip">0 / 5편</span>
     </div>
     <div class="summary-body">
       <div>
@@ -352,8 +353,8 @@
     </div>
     <div class="stats">
       <div class="stat"><span class="stat-k">전체 정답률</span><span class="stat-v" id="totalPct">0%</span></div>
-      <div class="stat"><span class="stat-k">기록한 문제</span><span class="stat-v" id="doneQ">0 / 50</span></div>
-      <div class="stat"><span class="stat-k">완료한 편</span><span class="stat-v" id="doneCount">0 / 4편</span></div>
+      <div class="stat"><span class="stat-k">기록한 문제</span><span class="stat-v" id="doneQ">0 / 75</span></div>
+      <div class="stat"><span class="stat-k">완료한 편</span><span class="stat-v" id="doneCount">0 / 5편</span></div>
     </div>
     <p class="summary-note" id="summaryNote">아직 기록이 없어요. 아래 편에서 퀴즈를 풀거나, 예전에 푼 점수를 직접 넣어 보세요.</p>
   </section>
@@ -375,7 +376,8 @@
 <footer>
   <b>고정욱 삼국지 1 · 일어서는 영웅들</b> · 전반 1~150쪽(1~7장) · 후반 151~244쪽(8~11장)<br>
   <b>고정욱 삼국지 2 · 난세의 간웅</b> · 전반 1~100쪽(1~4장) · 후반 101~244쪽(5~11장)<br>
-  네 편을 모두 채우면 50문제 전체 정답률이 돼요.
+  <b>고정욱 삼국지 3 · 원소의 참담한 몰락</b> · 1~248쪽(1~8장)<br>
+  다섯 편을 모두 채우면 75문제 전체 정답률이 돼요.
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -384,9 +386,9 @@
 (function () {
   "use strict";
 
-  /* ================= 공유 기록 키 (세 퀴즈 페이지와 같은 키) ================= */
+  /* ================= 공유 기록 키 (다섯 퀴즈 페이지와 같은 키) ================= */
   var SCORES_KEY = "samgukji_quiz_scores_v1";
-  var ALL_TOTAL = 50;
+  var ALL_TOTAL = 75;
 
   /* 기본 목록: 아직 풀지 않았어도 성적표에 자리를 잡고 있는 편들 */
   var DEFAULTS = [
@@ -413,6 +415,12 @@
       title: "2권 후반 · 101~244쪽", range: "5~11장 · 15문제",
       href: "./samgukji-2-part2-quiz.html", questions: 15,
       series: "고정욱 삼국지 2 · 난세의 간웅"
+    },
+    {
+      id: "samgukji-3", mark: "3", label: "3권",
+      title: "3권 · 1~248쪽", range: "1~8장 · 25문제",
+      href: "./samgukji-3-quiz.html", questions: 25,
+      series: "고정욱 삼국지 3 · 원소의 참담한 몰락"
     }
   ];
 
@@ -548,7 +556,7 @@
       } else {
         els.summary.classList.remove("is-empty");
         if (s.count === DEFAULTS.length) {
-          els.summaryNote.textContent = "1·2권 " + ALL_TOTAL + "문제 중 " + s.correct + "문제를 맞혔어요. 전체 정답률은 " + s.pct + "%예요.";
+          els.summaryNote.textContent = "1·2·3권 " + ALL_TOTAL + "문제 중 " + s.correct + "문제를 맞혔어요. 전체 정답률은 " + s.pct + "%예요.";
         } else {
           els.summaryNote.textContent = "지금까지 " + s.total + "문제 중 " + s.correct + "문제를 맞혔어요(" + s.pct + "%). " +
             (DEFAULTS.length - s.count) + "편을 더 채우면 " + ALL_TOTAL + "문제 전체 정답률이 돼요.";
