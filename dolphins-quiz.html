@@ -268,6 +268,52 @@
   }
   .score-table:hover{background:linear-gradient(145deg,#fbe9c4,#e6b063);}
 </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="mth-vocab-style">
+  #mth-vocab{max-width:720px;margin:0 auto;padding:0 16px 2px;position:relative;z-index:2;}
+  #mth-vocab .mv-card{background:#fff;border:1px solid #e6eaea;border-radius:18px;padding:16px 15px 12px;
+    box-shadow:0 10px 24px rgba(10,25,35,.10);color:#152232;}
+  #mth-vocab .mv-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+  #mth-vocab .mv-link{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-size:10.5px;font-weight:800;
+    color:#33475a;background:#f2f6f7;border:1px solid #e2e9ea;border-radius:99px;padding:5px 10px;white-space:nowrap;}
+  #mth-vocab .mv-link.gold{color:#5b4413;background:linear-gradient(145deg,#f6e2b6,#e0b366);border-color:rgba(160,120,40,.35);}
+  #mth-vocab .mv-title{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3;}
+  #mth-vocab .mv-title span{color:#0a6285;font-size:12px;font-weight:800;}
+  #mth-vocab .mv-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;}
+  #mth-vocab .mv-title{margin:0;min-width:0;}
+  #mth-vocab .mv-chip{margin-left:auto;font-size:10px;font-weight:800;color:#0a6285;background:#f1f6f7;
+    border:1px solid #e2eaea;border-radius:99px;padding:3px 8px;margin-top:4px;}
+  #mth-vocab .mv-sub{margin:3px 0 10px;font-size:11.5px;color:#5c6b7a;}
+  #mth-vocab .word{display:grid;grid-template-columns:36px 1fr;gap:1px 10px;align-items:start;
+    padding:10px 0;border-top:1px dashed #e3e8ee;}
+  #mth-vocab .word:first-of-type{border-top:0;}
+  #mth-vocab .mv-play{grid-row:span 3;align-self:start;margin-top:2px;width:36px;height:36px;border-radius:50%;cursor:pointer;padding:0;
+    border:1px solid color-mix(in srgb, #0a6285 32%, #fff);background:color-mix(in srgb, #0a6285 10%, #fff);color:#0a6285;font-size:15px;
+    display:flex;align-items:center;justify-content:center;}
+  #mth-vocab .mv-play.speaking{background:#0a6285;color:#fff;}
+  #mth-vocab .mv-top2,.mv-top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;}
+  #mth-vocab .mv-word{font-size:16px;font-weight:800;color:#152232;}
+  #mth-vocab .mv-pos{font-size:10px;font-weight:800;color:#0a6285;background:color-mix(in srgb, #0a6285 10%, #fff);border-radius:5px;padding:1px 5px;}
+  #mth-vocab .mv-ko{margin:2px 0 0;font-size:13px;font-weight:700;color:#152232;line-height:1.4;}
+  #mth-vocab .mv-ex{margin:3px 0 0;font-size:12.5px;color:#31465a;line-height:1.45;}
+  #mth-vocab .mv-ex .ko{display:block;font-size:11.5px;color:#5c6b7a;margin-top:1px;}
+  #mth-vocab .mv-note{margin:9px 0 0;font-size:10.5px;color:#93a29a;text-align:right;}
+  @media (prefers-color-scheme:dark){ #mth-vocab .mv-card{background:#fff;} }
+</style>
+
+
 </head>
 <body>
   <header class="hero" id="top">
@@ -298,6 +344,85 @@
       <path d="M0 60 C 200 34 380 40 560 58 C 760 78 920 74 1100 56 C 1240 42 1360 46 1440 54 L1440 80 L0 80 Z" fill="rgba(255,255,255,.10)"/>
     </svg>
   </header>
+<section id="mth-vocab" aria-labelledby="mthVocabTitle">
+  <div class="mv-card">
+    <div class="mv-top">
+      <a class="mv-link" href="./mth-workbook.html">🌲 워크북 홈</a>
+      <a class="mv-link gold" href="./mth-scores.html">🏆 누적 성적표</a>
+    </div>
+    <div class="mv-head">
+      <h2 class="mv-title" id="mthVocabTitle">🔤 핵심 단어장 <span>Key Vocabulary</span></h2>
+      <span class="mv-chip">10 words</span>
+    </div>
+    <p class="mv-sub">문제를 풀기 전에 이 단어부터 소리 내어 읽어 보세요. 🔊 를 누르면 발음을 들려줘요.</p>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="dolphin" aria-label="dolphin 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">dolphin</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">돌고래</p>
+      <p class="mv-ex"><span lang="en">A dolphin leaped out of the blue water.</span><span class="ko">돌고래가 파란 물 밖으로 뛰어올랐다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="reef" aria-label="reef 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">reef</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">산호초, 암초</p>
+      <p class="mv-ex"><span lang="en">Colorful fish swam around the coral reef.</span><span class="ko">알록달록한 물고기들이 산호초 주변을 헤엄쳤다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="submarine" aria-label="submarine 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">submarine</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">잠수함</p>
+      <p class="mv-ex"><span lang="en">They found a small submarine on the ocean floor.</span><span class="ko">그들은 바다 밑에서 작은 잠수함을 발견했다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="coral" aria-label="coral 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">coral</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">산호</p>
+      <p class="mv-ex"><span lang="en">The coral looked like a tiny forest.</span><span class="ko">산호는 작은 숲처럼 보였다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="shark" aria-label="shark 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">shark</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">상어</p>
+      <p class="mv-ex"><span lang="en">A shark glided past the window.</span><span class="ko">상어 한 마리가 창 밖으로 미끄러지듯 지나갔다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="tide" aria-label="tide 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">tide</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">조수, 밀물과 썰물</p>
+      <p class="mv-ex"><span lang="en">The tide was going out at daybreak.</span><span class="ko">새벽에 썰물이 빠지고 있었다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="splash" aria-label="splash 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">splash</span><span class="mv-pos">동사</span></div>
+      <p class="mv-ko">(물을) 튀기다, 첨벙이다</p>
+      <p class="mv-ex"><span lang="en">The dolphin splashed them with its tail.</span><span class="ko">돌고래가 꼬리로 물을 튀겼다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="depth" aria-label="depth 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">depth</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">깊이</p>
+      <p class="mv-ex"><span lang="en">The submarine sank to a great depth.</span><span class="ko">잠수함이 아주 깊은 곳까지 내려갔다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="rescue" aria-label="rescue 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">rescue</span><span class="mv-pos">동사</span></div>
+      <p class="mv-ko">구하다, 구조하다</p>
+      <p class="mv-ex"><span lang="en">The dolphins helped rescue a trapped fish.</span><span class="ko">돌고래들이 갇힌 물고기를 구하는 것을 도왔다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="shore" aria-label="shore 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">shore</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">해안, 물가</p>
+      <p class="mv-ex"><span lang="en">They swam back to the shore together.</span><span class="ko">그들은 함께 해안으로 헤엄쳐 돌아왔다.</span></p>
+    </div>
+    <p class="mv-note">예문은 이 책의 장면을 살려 쓴 문장이에요.</p>
+  </div>
+</section>
+
+
+
+
+
 
   <div class="progress" id="progress">
     <div class="progress-inner">
@@ -963,5 +1088,71 @@
   }
 })();
 </script>
+
+
+
+
+
+
+
+
+
+<script id="mth-vocab-script">
+(function () {
+  "use strict";
+  var synth = (typeof window !== "undefined" && window.speechSynthesis) ? window.speechSynthesis : null;
+  var Utter = (typeof window !== "undefined" && window.SpeechSynthesisUtterance) ? window.SpeechSynthesisUtterance : null;
+  var NOVELTY = /bad news|bells|boing|bubbles|cellos|trinoids|whisper|wobble|zarvox|bahh|jester|organ|superstar|good news|deranged|hysterical|princess|ralph/i;
+  var PREFERRED = ["samantha","ava","allison","google us english","microsoft aria","microsoft jenny","siri","alex","nicky","kathy","aaron"];
+  var voice = null, last = null;
+  function pick() {
+    if (!synth || typeof synth.getVoices !== "function") { return null; }
+    var list = []; try { list = synth.getVoices() || []; } catch (e) { return null; }
+    var best = null, bestScore = -1e9;
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i] || {}, name = String(v.name || "").toLowerCase(), lang = String(v.lang || "").toLowerCase();
+      if (lang.indexOf("en") !== 0) { continue; }
+      var score = (lang.indexOf("en-us") === 0) ? 60 : 20;
+      if (NOVELTY.test(name)) { score -= 500; }
+      for (var p = 0; p < PREFERRED.length; p++) { if (name.indexOf(PREFERRED[p]) >= 0) { score += 300 - p * 10; break; } }
+      if (/natural|premium|enhanced|neural/.test(name)) { score += 40; }
+      if (score > bestScore) { bestScore = score; best = v; }
+    }
+    return best;
+  }
+  function speak(text, btn) {
+    if (!text || !synth || !Utter) { return; }
+    try { synth.cancel(); } catch (e) {}
+    if (last && last !== btn) { last.classList.remove("speaking"); }
+    last = btn;
+    if (!voice) { voice = pick(); }
+    var u = new Utter(text);
+    u.lang = "en-US"; u.rate = 1; u.pitch = 1; u.volume = 1;
+    if (voice) { u.voice = voice; }
+    u.onstart = function () { if (btn) { btn.classList.add("speaking"); } };
+    u.onend = function () { if (btn) { btn.classList.remove("speaking"); } };
+    u.onerror = function () { if (btn) { btn.classList.remove("speaking"); } };
+    try { synth.speak(u); } catch (e) {}
+  }
+  if (synth) {
+    voice = pick();
+    if (typeof synth.addEventListener === "function") { synth.addEventListener("voiceschanged", function () { voice = pick(); }); }
+  }
+  var buttons = document.querySelectorAll("#mth-vocab .mv-play");
+  for (var i = 0; i < buttons.length; i++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        speak(btn.getAttribute("data-say") || "", btn);
+        var row = btn.parentNode;
+        var ex = row ? row.querySelector(".mv-ex [lang='en']") : null;
+        if (ex) {
+          setTimeout(function () { if (last === btn) { speak(ex.textContent, null); } }, 1100);
+        }
+      });
+    })(buttons[i]);
+  }
+})();
+</script>
+
 </body>
 </html>
