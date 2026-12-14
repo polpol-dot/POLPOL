@@ -273,6 +273,29 @@
   }
   .btn-danger:hover{background:rgba(180,74,48,.26);}
   .tools-note{margin:11px 2px 0; font-size:11px; line-height:1.55; color:#a9987a;}
+  .tr-area{
+    width:100%; min-height:104px; margin-top:9px; padding:10px; border-radius:11px; resize:vertical;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; line-height:1.45;
+    color:#2b2318; background:#fffdf7; border:1px solid rgba(230,176,99,.42);
+    -webkit-appearance:none; appearance:none;
+  }
+  .tr-area:focus{outline:3px solid rgba(230,176,99,.28); outline-offset:1px; border-color:#d8a75c;}
+  .tr-row{display:flex; gap:7px; margin-top:8px; flex-wrap:wrap;}
+  .tr-btn{
+    flex:1 1 auto; min-height:44px; padding:0 12px; border-radius:11px; cursor:pointer;
+    font:inherit; font-size:12.5px; font-weight:800; color:#f2e2bf;
+    background:rgba(230,176,99,.14); border:1px solid rgba(230,176,99,.34);
+    -webkit-appearance:none; appearance:none;
+  }
+  .tr-btn.primary{color:#33240c; background:linear-gradient(145deg,#f6dda6,#e0a84f); border-color:#e0a84f;}
+  .tr-file{display:block; width:100%; margin-top:9px; font-size:11px; color:#c9b795;}
+  .tr-msg{margin:9px 0 0; min-height:15px; font-size:11.5px; font-weight:800; color:#f0d9a8;}
+  .tr-msg.is-err{color:#f3b6a4;}
+  .bc-legacy{
+    font-size:9.5px; font-weight:800; color:#8a7350; background:rgba(168,114,31,.12);
+    border:1px solid rgba(168,114,31,.22); border-radius:99px; padding:2px 6px;
+  }
+  .book-card.is-todo .bc-legacy{color:#c3b28d; border-color:rgba(230,176,99,.34); background:transparent;}
 
   footer{
     position:relative; z-index:1; max-width:720px; margin:0 auto; padding:22px 20px 18px;
@@ -390,6 +413,29 @@
         <p class="form-msg" id="formMsg" role="status"></p>
       </form>
     </details>
+    <details class="tool" id="transferTool">
+      <summary>🔁 다른 브라우저 기록 옮기기 (내보내기 · 가져오기)</summary>
+      <div class="add-form">
+        <p class="form-hint">사파리와 앱 안 브라우저는 기록을 따로 저장해요. 기록이 있는 쪽에서 <b>내보내기</b>한 코드를 복사해, 기록이 비어 있는 쪽 <b>가져오기</b>에 그대로 붙여넣으면 한 번에 합쳐져요.</p>
+        <label class="field"><span>📤 내보내기 — 이 브라우저 기록</span>
+          <textarea class="tr-area" id="exportArea" readonly aria-label="내보낼 기록 (백업 코드)"></textarea>
+        </label>
+        <div class="tr-row">
+          <button type="button" class="tr-btn primary" id="copyBtn">📋 복사</button>
+          <button type="button" class="tr-btn" id="downloadBtn">💾 파일로 저장</button>
+        </div>
+        <p class="tr-msg" id="exportMsg" role="status"></p>
+        <label class="field"><span>📥 가져오기 — 다른 브라우저 기록</span>
+          <textarea class="tr-area" id="importArea" placeholder="여기에 백업 코드를 붙여넣으세요." aria-label="가져올 기록 (백업 코드)"></textarea>
+        </label>
+        <input class="tr-file" type="file" id="importFile" accept=".json,.txt,application/json,text/plain" aria-label="백업 파일 고르기">
+        <div class="tr-row">
+          <button type="button" class="tr-btn primary" id="mergeBtn">가져와서 합치기</button>
+        </div>
+        <p class="tr-msg" id="importMsg" role="status"></p>
+        <p class="form-hint">같은 책은 정답률이 더 높은 기록이 남아요. 지금 이 브라우저에만 있던 기록은 지워지지 않아요.</p>
+      </div>
+    </details>
     <button type="button" class="btn-danger" id="resetAll">전체 기록 초기화</button>
     <p class="tools-note" id="storageNote">성적은 이 브라우저에만 저장돼요. 같은 폰·같은 사파리에서 열면 그대로 이어져요.</p>
   </section>
@@ -414,7 +460,7 @@
     { id: "ninjas-5", bookNum: 5, series: "Magic Tree House", title: "Night of the Ninjas", ko: "닌자들의 밤", href: "./ninjas-quiz.html", questions: 15 },
     { id: "alien-next-door-7", bookNum: 7, series: "The Alien Next Door", title: "Up, Up, and Away!", ko: "에일리언 넥스트 도어 7권", href: "./alien-next-door-7-quiz.html", questions: 15 },
     { id: "alien-next-door-8", bookNum: 8, series: "The Alien Next Door", title: "A New Planet", ko: "에일리언 넥스트 도어 8권", href: "./alien-next-door-8-quiz.html", questions: 15 },
-    { id: "dolphins-9", bookNum: 9, series: "Magic Tree House", title: "Dolphins at Daybreak", ko: "새벽의 돌고래", href: "./dolphins-quiz.html", questions: 20 },
+    { id: "dolphins-9", bookNum: 9, series: "Magic Tree House", title: "Dolphins at Daybreak", ko: "새벽의 돌고래", href: "./dolphins-quiz.html", questions: 15 },
     { id: "mth-12-polar-bears", bookNum: 12, series: "Magic Tree House", title: "Polar Bears Past Bedtime", ko: "매직트리하우스 12권", href: "./polar-bears-quiz.html", questions: 15 },
     { id: "mth-13-volcano", bookNum: 13, series: "Magic Tree House", title: "Vacation Under the Volcano", ko: "매직트리하우스 13권", href: "./volcano-quiz.html", questions: 15 },
     { id: "mth-14-dragon-king", bookNum: 14, series: "Magic Tree House", title: "Day of the Dragon King", ko: "매직트리하우스 14권", href: "./dragon-king-quiz.html", questions: 15 },
@@ -543,8 +589,16 @@
       c = clamp(c, 0, t);
       var base = byId[id] || null;
       if (base) {
-        base.correct = c;
-        base.total = t;
+        var want = num(base.questions);
+        if (isFinite(want) && want > 0 && t !== want) {
+          /* 예전 문제 수로 저장된 기록(#9 20문제 등)은 지금 문제 수로 비율만 맞춰 보여 준다. */
+          base.legacy = { from: t, rawCorrect: c };
+          base.correct = clamp(Math.round(c * want / t), 0, want);
+          base.total = want;
+        } else {
+          base.correct = c;
+          base.total = t;
+        }
         base.at = typeof b.updatedAt === "string" ? b.updatedAt : "";
       } else {
         list.push({
@@ -638,6 +692,8 @@
     for (var i = 0; i < sorted.length; i++) {
       els.bookList.appendChild(bookCard(sorted[i]));
     }
+
+    if (typeof refreshExport === "function") { refreshExport(); }
   }
 
   function make(tag, cls, text) {
@@ -679,6 +735,9 @@
     var foot = make("div", "bc-foot");
     if (done) {
       foot.appendChild(make("span", "bc-score", correct + " / " + total + " 문제"));
+      if (b.legacy) {
+        foot.appendChild(make("span", "bc-legacy", "예전 " + b.legacy.from + "문제 " + b.legacy.rawCorrect + "개 → 환산"));
+      }
       var when = formatDate(b.at);
       foot.appendChild(make("span", "bc-date", when ? when + " 푼 날" : ""));
     } else {
@@ -784,6 +843,206 @@
     render();
     toast("성적표에 저장했어요");
   });
+
+
+  /* ================= 다른 브라우저 기록 옮기기 (내보내기 · 가져오기) ================= */
+  var CODE_PREFIX = "MTH1.";
+
+  function encodeB64(text) {
+    try { return window.btoa(unescape(encodeURIComponent(text))); } catch (e) { return ""; }
+  }
+  function decodeB64(code) {
+    try { return decodeURIComponent(escape(window.atob(code))); } catch (e) { return ""; }
+  }
+
+  function exportCode() {
+    var data = readScores();
+    var payload = { format: "MTH-SCORES-1", exportedAt: new Date().toISOString(), books: data.books || {} };
+    var b64 = encodeB64(JSON.stringify(payload, null, 2));
+    return b64 ? CODE_PREFIX + b64 : JSON.stringify(payload);
+  }
+
+  function refreshExport() {
+    var area = document.getElementById("exportArea");
+    if (!area) { return; }
+    var books = readScores().books || {};
+    var n = 0;
+    for (var id in books) { if (Object.prototype.hasOwnProperty.call(books, id)) { n++; } }
+    if (!n) {
+      area.value = "";
+      area.setAttribute("placeholder", "이 브라우저에는 아직 기록이 없어요. 퀴즈를 채점하면 여기에 백업 코드가 만들어져요.");
+      return;
+    }
+    area.value = exportCode();
+  }
+
+  function pctOf(rec) {
+    var c = Number(rec && rec.correct), t = Number(rec && rec.total);
+    if (!isFinite(c) || !isFinite(t) || t <= 0) { return -1; }
+    return c / t;
+  }
+
+  function parseImport(text) {
+    var raw = String(text || "").trim();
+    if (!raw) { return null; }
+    if (raw.indexOf(CODE_PREFIX) === 0) {
+      var decoded = decodeB64(raw.slice(CODE_PREFIX.length));
+      if (!decoded) { return null; }
+      raw = decoded;
+    }
+    var obj;
+    try { obj = JSON.parse(raw); } catch (e) { return null; }
+    if (!obj || typeof obj !== "object") { return null; }
+    var books = obj.books;
+    if (!books || typeof books !== "object") {
+      var guess = {}, any = false;
+      for (var k in obj) {
+        if (!Object.prototype.hasOwnProperty.call(obj, k)) { continue; }
+        var v = obj[k];
+        if (v && typeof v === "object" && isFinite(Number(v.correct)) && isFinite(Number(v.total))) {
+          guess[k] = v; any = true;
+        }
+      }
+      if (!any) { return null; }
+      books = guess;
+    }
+    return books;
+  }
+
+  function mergeBooks(incoming) {
+    var data = readScores();
+    if (!data.books) { data.books = {}; }
+    var local = data.books;
+    var added = 0, improved = 0, kept = 0;
+    for (var id in incoming) {
+      if (!Object.prototype.hasOwnProperty.call(incoming, id)) { continue; }
+      var inc = incoming[id] || {};
+      var c = Number(inc.correct), t = Number(inc.total);
+      if (!isFinite(c) || !isFinite(t) || t <= 0 || c < 0) { continue; }
+      var rec = {
+        bookNum: Number(inc.bookNum) || undefined,
+        title: typeof inc.title === "string" ? inc.title : "",
+        correct: Math.max(0, Math.min(Math.round(t), Math.round(c))),
+        total: Math.round(t),
+        updatedAt: typeof inc.updatedAt === "string" ? inc.updatedAt : ""
+      };
+      if (inc.manual) { rec.manual = true; }
+      var cur = local[id];
+      if (!cur) { local[id] = rec; added++; continue; }
+      var a = pctOf(rec), b2 = pctOf(cur);
+      if (a > b2 + 1e-9) { local[id] = rec; improved++; }
+      else if (Math.abs(a - b2) <= 1e-9) {
+        var ta = rec.updatedAt ? new Date(rec.updatedAt).getTime() : 0;
+        var tb = cur.updatedAt ? new Date(cur.updatedAt).getTime() : 0;
+        if (ta > tb) { local[id] = rec; improved++; } else { kept++; }
+      } else { kept++; }
+    }
+    if (!writeScores(data)) { return null; }
+    return { added: added, improved: improved, kept: kept };
+  }
+
+  function trMsg(id, text, isError) {
+    var box = document.getElementById(id);
+    if (!box) { return; }
+    box.textContent = text;
+    box.classList.toggle("is-err", !!isError);
+  }
+
+  function fallbackCopy(area) {
+    if (!area) { return; }
+    try {
+      area.removeAttribute("readonly");
+      area.focus();
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+      var done = document.execCommand && document.execCommand("copy");
+      area.setAttribute("readonly", "readonly");
+      trMsg("exportMsg", done ? "복사했어요. 다른 브라우저의 가져오기에 붙여넣으세요." : "복사가 안 되면 글을 길게 눌러 직접 복사해 주세요.", !done);
+    } catch (e) {
+      trMsg("exportMsg", "복사가 안 되면 글을 길게 눌러 직접 복사해 주세요.", true);
+    }
+  }
+
+  function doImport(text) {
+    var books = parseImport(text);
+    if (!books) {
+      trMsg("importMsg", "붙여넣은 내용을 알아볼 수 없어요. 백업 코드 전체를 다시 복사해 주세요.", true);
+      return;
+    }
+    var res = mergeBooks(books);
+    if (!res) {
+      trMsg("importMsg", "저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.", true);
+      return;
+    }
+    trMsg("importMsg", "합쳤어요 · 새로 " + res.added + "권, 더 높은 점수로 바뀐 책 " + res.improved + "권, 그대로 둔 책 " + res.kept + "권", false);
+    render();
+    toast("기록을 합쳤어요");
+  }
+
+  (function initTransfer() {
+    var exportArea = document.getElementById("exportArea");
+    var copyBtn = document.getElementById("copyBtn");
+    var downloadBtn = document.getElementById("downloadBtn");
+    var mergeBtn = document.getElementById("mergeBtn");
+    var importArea = document.getElementById("importArea");
+    var importFile = document.getElementById("importFile");
+    if (!exportArea) { return; }
+    exportArea.addEventListener("focus", function () { try { exportArea.select(); } catch (e) {} });
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var text = exportCode();
+        var books = readScores().books || {};
+        var n = 0;
+        for (var id in books) { if (Object.prototype.hasOwnProperty.call(books, id)) { n++; } }
+        if (!n) { trMsg("exportMsg", "내보낼 기록이 아직 없어요.", true); return; }
+        try { exportArea.value = text; } catch (e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            trMsg("exportMsg", "복사했어요. 다른 브라우저의 가져오기에 붙여넣으세요.", false);
+          }, function () { fallbackCopy(exportArea); });
+        } else {
+          fallbackCopy(exportArea);
+        }
+      });
+    }
+    if (downloadBtn) {
+      downloadBtn.addEventListener("click", function () {
+        var text = exportCode();
+        try {
+          var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "reading-scores.txt";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+          trMsg("exportMsg", "파일로 저장했어요.", false);
+        } catch (e) {
+          trMsg("exportMsg", "파일 저장이 안 되면 복사해서 옮겨 주세요.", true);
+        }
+      });
+    }
+    if (mergeBtn) {
+      mergeBtn.addEventListener("click", function () { doImport(importArea ? importArea.value : ""); });
+    }
+    if (importFile) {
+      importFile.addEventListener("change", function () {
+        var file = importFile.files && importFile.files[0];
+        if (!file) { return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+          var text = String(reader.result || "");
+          if (importArea) { importArea.value = text; }
+          doImport(text);
+        };
+        reader.onerror = function () { trMsg("importMsg", "파일을 읽지 못했어요.", true); };
+        reader.readAsText(file);
+      });
+    }
+    refreshExport();
+  })();
 
   /* ================= 전체 초기화 ================= */
   els.resetAll.addEventListener("click", function () {
