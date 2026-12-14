@@ -124,6 +124,7 @@
   .badge-state.todo{color:#8a5b12; background:#fdf3de; border:1px solid #f2ddb2;}
   .badge-state.retry{color:#1d5f9c; background:#eaf3fd; border:1px solid #cbe1f8;}
   .badge-state.done{color:#176c46; background:#e6f7ee; border:1px solid #bfe6d2;}
+  .badge-state.master{color:#5b4413; background:linear-gradient(145deg,#fbeecb,#f0d699); border:1px solid #e6c98a;}
   .state .go{margin-left:auto; color:var(--bk-acc,#1f6b4b); font-weight:900; white-space:nowrap;}
   .state .score{color:var(--muted); font-weight:800;}
 
@@ -167,7 +168,7 @@
       <span>푼 책 <b id="triedCount">0</b>권</span>
       <span>맞힌 문제 <b id="totalCorrect">0</b>개</span>
     </p>
-    <p class="legend">한 책에서 80% 이상 맞히면 '완료'로 표시돼요.</p>
+    <p class="legend">퀴즈를 채점하면 '완료'로 표시돼요. 100%면 '완료 · 만점'!</p>
   </section>
 
   <div class="tabs" id="tabs" role="tablist" aria-label="아크 선택"></div>
@@ -586,9 +587,11 @@
     var c = Number(rec.correct), t = Number(rec.total);
     if (!isFinite(c) || !isFinite(t) || t <= 0) { return { kind: "todo", label: "도전!", correct: null, total: null, pct: 0 }; }
     var pct = Math.round(c / t * 100);
-    if (pct >= 80) { return { kind: "done", label: "완료 ✓", correct: c, total: t, pct: pct }; }
-    return { kind: "retry", label: "다시 도전", correct: c, total: t, pct: pct };
+    if (pct === 100) { return { kind: "master", label: "완료 · 만점", correct: c, total: t, pct: pct }; }
+    return { kind: "done", label: "완료 ✓", correct: c, total: t, pct: pct };
   }
+
+  function isDone(st) { return st.kind === "done" || st.kind === "master"; }
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -600,7 +603,7 @@
   function buildCard(book, rec) {
     var st = stateOf(rec);
     var a = document.createElement("a");
-    a.className = "bk" + (st.kind === "done" ? " done" : "");
+    a.className = "bk" + (isDone(st) ? " done" : "");
     a.href = "./" + book.page;
     a.style.setProperty("--bk-acc", book.accent);
     a.style.setProperty("--bk-soft", book.accent2);
@@ -657,7 +660,7 @@
       head.appendChild(el("h2", null, meta.name));
       var done = 0;
       for (var j = 0; j < groups[arcNo].length; j++) {
-        if (stateOf(findRecord(books, groups[arcNo][j])).kind === "done") { done++; }
+        if (isDone(stateOf(findRecord(books, groups[arcNo][j])))) { done++; }
       }
       head.appendChild(el("span", "arc-sub", done + " / " + groups[arcNo].length + " 완료"));
       list.appendChild(head);
@@ -683,7 +686,7 @@
         correct += st.correct;
         total += st.total;
         tried++;
-        if (st.kind === "done") { doneInScope++; }
+        if (isDone(st)) { doneInScope++; }
       }
     }
 
