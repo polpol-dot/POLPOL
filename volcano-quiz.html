@@ -383,6 +383,9 @@
 
 
 
+
+
+
 <style id="mth-vocab-style">
   #mth-vocab{max-width:720px;margin:0 auto;padding:0 16px 2px;position:relative;z-index:2;}
   #mth-vocab .mv-card{background:#fff;border:1px solid #e6eaea;border-radius:18px;padding:16px 15px 12px;
@@ -390,7 +393,10 @@
   #mth-vocab .mv-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
   #mth-vocab .mv-link{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-size:10.5px;font-weight:800;
     color:#33475a;background:#f2f6f7;border:1px solid #e2e9ea;border-radius:99px;padding:5px 10px;white-space:nowrap;}
-  #mth-vocab .mv-link.gold{color:#5b4413;background:linear-gradient(145deg,#f6e2b6,#e0b366);border-color:rgba(160,120,40,.35);}
+  #mth-vocab .mv-rate{margin-left:auto;display:inline-flex;border:1px solid #e2e9ea;border-radius:99px;overflow:hidden;background:#fff;}
+  #mth-vocab .mv-rate-btn{border:0;background:transparent;font:inherit;font-size:10px;font-weight:800;color:#5c6b7a;padding:4px 8px;cursor:pointer;}
+  #mth-vocab .mv-rate-btn[aria-pressed="true"]{background:#c1440e;color:#fff;}
+  #mth-vocab .mv-link.gold{white-space:nowrap;}color:#5b4413;background:linear-gradient(145deg,#f6e2b6,#e0b366);border-color:rgba(160,120,40,.35);}
   #mth-vocab .mv-title{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3;}
   #mth-vocab .mv-title span{color:#c1440e;font-size:12px;font-weight:800;}
   #mth-vocab .mv-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;}
@@ -434,6 +440,10 @@
     <div class="mv-top">
       <a class="mv-link" href="./mth-workbook.html">🌲 워크북 홈</a>
       <a class="mv-link gold" href="./mth-scores.html">🏆 누적 성적표</a>
+      <span class="mv-rate" role="group" aria-label="단어 발음 속도">
+        <button type="button" class="mv-rate-btn" data-rate="1" aria-pressed="true">1.0x</button>
+        <button type="button" class="mv-rate-btn" data-rate="0.78" aria-pressed="false">0.8x</button>
+      </span>
     </div>
     <div class="mv-head">
       <h2 class="mv-title" id="mthVocabTitle">🔤 핵심 단어장 <span>Key Vocabulary</span></h2>
@@ -503,6 +513,7 @@
     <p class="mv-note">예문은 이 책의 장면을 살려 쓴 문장이에요.</p>
   </div>
 </section>
+
 
 
 
@@ -1399,6 +1410,8 @@
 
 
 
+
+
 <script id="mth-vocab-script">
 (function () {
   "use strict";
@@ -1406,7 +1419,7 @@
   var Utter = (typeof window !== "undefined" && window.SpeechSynthesisUtterance) ? window.SpeechSynthesisUtterance : null;
   var NOVELTY = /bad news|bells|boing|bubbles|cellos|trinoids|whisper|wobble|zarvox|bahh|jester|organ|superstar|good news|deranged|hysterical|princess|ralph/i;
   var PREFERRED = ["samantha","ava","allison","google us english","microsoft aria","microsoft jenny","siri","alex","nicky","kathy","aaron"];
-  var voice = null, last = null;
+  var voice = null, last = null, rate = 1;
   function pick() {
     if (!synth || typeof synth.getVoices !== "function") { return null; }
     var list = []; try { list = synth.getVoices() || []; } catch (e) { return null; }
@@ -1429,7 +1442,7 @@
     last = btn;
     if (!voice) { voice = pick(); }
     var u = new Utter(text);
-    u.lang = "en-US"; u.rate = 1; u.pitch = 1; u.volume = 1;
+    u.lang = "en-US"; u.rate = rate; u.pitch = 1; u.volume = 1;
     if (voice) { u.voice = voice; }
     u.onstart = function () { if (btn) { btn.classList.add("speaking"); } };
     u.onend = function () { if (btn) { btn.classList.remove("speaking"); } };
@@ -1439,6 +1452,17 @@
   if (synth) {
     voice = pick();
     if (typeof synth.addEventListener === "function") { synth.addEventListener("voiceschanged", function () { voice = pick(); }); }
+  }
+  var rateBtns = document.querySelectorAll("#mth-vocab .mv-rate-btn");
+  for (var r = 0; r < rateBtns.length; r++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        rate = parseFloat(btn.getAttribute("data-rate")) || 1;
+        for (var q = 0; q < rateBtns.length; q++) {
+          rateBtns[q].setAttribute("aria-pressed", rateBtns[q] === btn ? "true" : "false");
+        }
+      });
+    })(rateBtns[r]);
   }
   var buttons = document.querySelectorAll("#mth-vocab .mv-play");
   for (var i = 0; i < buttons.length; i++) {
