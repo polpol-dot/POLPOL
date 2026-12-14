@@ -690,7 +690,7 @@
       }
     }
 
-    document.getElementById("arcDone").innerHTML = doneInScope + "<small> / " + inScope.length + "</small>";
+    document.getElementById("arcDone").innerHTML = doneInScope + "<small>&nbsp;/ " + inScope.length + "</small>";
     document.getElementById("arcLabel").textContent = currentArc === 0 ? "전권 완료" : "이 아크 완료";
     document.getElementById("totalPct").textContent = (total > 0 ? Math.round(correct / total * 100) : 0) + "%";
     var donePct = inScope.length > 0 ? Math.round(doneInScope / inScope.length * 100) : 0;
