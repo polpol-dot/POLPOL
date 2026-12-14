@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24143a">
+<meta name="description" content="Magic Tree House #25 Stage Fright on a Summer Night — 핵심 단어장과 15문제 영어 퀴즈">
+<title>Stage Fright on a Summer Night — 핵심 단어·영어 퀴즈 (15문제) · Magic Tree House #25</title>
+<style>
+  :root{
+    --acc:#6b3fa0; --acc2:#c9aee8; --deep:#24143a;
+    --ink:#152232; --muted:#5c6b7a; --line:#e3e8ee; --paper:#ffffff; --bg:#f4f7f8;
+    --ok:#1a9e6c; --ok-bg:#e8f8f0; --no:#d94f3d; --no-bg:#fdece9; --gold:#c99a3f;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    word-break:keep-all; overflow-wrap:break-word;
+    margin:0; color:var(--ink); background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.5; padding-bottom:calc(96px + env(safe-area-inset-bottom));
+    -webkit-tap-highlight-color:transparent;
+  }
+  a{color:inherit;}
+  .hero{
+    position:relative; overflow:hidden; color:#fff; text-align:center;
+    background:linear-gradient(165deg, var(--deep) 0%, var(--acc) 62%, var(--acc2) 128%);
+    padding:calc(18px + env(safe-area-inset-top)) 20px 44px;
+  }
+  .hero::after{content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(420px 240px at 82% 6%, rgba(255,255,255,.22), transparent 72%),
+               radial-gradient(320px 220px at 10% 96%, rgba(255,255,255,.16), transparent 70%);}
+  .hero-inner{position:relative; z-index:2; max-width:720px; margin:0 auto;}
+  .nav-row{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;}
+  .nav-links{display:flex; gap:6px; flex-wrap:wrap;}
+  .nav-links a{
+    display:inline-flex; align-items:center; gap:4px; text-decoration:none; white-space:nowrap;
+    font-size:11px; font-weight:800; color:#fff; padding:6px 11px; border-radius:99px;
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.26);
+  }
+  .kicker{
+    margin:0; display:inline-block; padding:5px 12px; border-radius:99px;
+    font-size:10.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:rgba(255,255,255,.92); background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.24);
+  }
+  .hero-emoji{display:block; font-size:50px; line-height:1; margin:12px 0 6px; filter:drop-shadow(0 10px 18px rgba(0,0,0,.28));}
+  h1{margin:6px 0 4px; font-size:clamp(26px,7.4vw,42px); line-height:1.08; font-weight:800; letter-spacing:-.02em;}
+  .hero-ko{margin:0; font-size:14px; font-weight:700; color:rgba(255,255,255,.9);}
+  .hero-sub{margin:4px 0 0; font-size:12.5px; font-weight:600; color:rgba(255,255,255,.72);}
+  .hero-chips{display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:12px;}
+  .hero-chips span{
+    font-size:11px; font-weight:800; padding:5px 10px; border-radius:99px;
+    background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.22); color:#fff;
+  }
+  .sticky{
+    position:sticky; top:0; z-index:30; background:rgba(244,247,248,.92);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .sticky-inner{max-width:760px; margin:0 auto; padding:9px 16px 8px;}
+  .prog-row{display:flex; align-items:center; gap:10px;}
+  .prog-text{font-size:11.5px; font-weight:800; color:var(--acc); white-space:nowrap;}
+  .track{flex:1; height:8px; border-radius:99px; background:#dfe7ea; overflow:hidden;}
+  .fill{height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--acc),var(--acc2)); transition:width .25s ease;}
+  .sound-row{display:flex; align-items:center; gap:7px; margin-top:7px; flex-wrap:wrap;}
+  .sound-label{display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:800; color:var(--muted);}
+  .speed{display:inline-flex; border:1px solid var(--line); border-radius:99px; overflow:hidden; background:#fff;}
+  .speed-btn{border:0; background:transparent; font:inherit; font-size:10.5px; font-weight:800; color:var(--muted); padding:5px 9px; cursor:pointer;}
+  .speed-btn[aria-pressed="true"]{background:var(--acc); color:#fff;}
+  .sound-state{font-size:10.5px; font-weight:700; color:var(--muted);}
+  main{max-width:760px; margin:0 auto; padding:16px 16px 6px;}
+  .jump{display:flex; gap:8px; margin:0 0 14px;}
+  .jump a{
+    flex:1; text-align:center; text-decoration:none; font-size:12.5px; font-weight:800;
+    padding:11px 8px; border-radius:13px; background:#fff; border:1px solid var(--line); color:var(--acc);
+    box-shadow:0 2px 8px rgba(20,40,60,.05);
+  }
+  .jump a b{display:block; font-size:10px; font-weight:700; color:var(--muted); margin-top:1px;}
+  .intro{
+    display:flex; gap:8px; align-items:flex-start; margin:0 0 14px; padding:11px 13px;
+    border-radius:14px; background:#fff; border:1px solid var(--line); font-size:12.5px; color:var(--muted);
+  }
+  .intro b{color:var(--ink);}
+  .panel{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 15px 12px; margin-bottom:16px; box-shadow:0 6px 18px rgba(20,40,60,.06);
+    scroll-margin-top:70px;
+  }
+  .panel-head{display:flex; align-items:center; gap:8px; margin-bottom:4px;}
+  .panel-title{font-size:16px; font-weight:800; letter-spacing:-.01em;}
+  .panel-title span{color:var(--acc);}
+  .count-chip{margin-left:auto; align-self:center; font-size:10.5px; font-weight:800; color:var(--acc); background:color-mix(in srgb, var(--acc) 12%, #fff); border:1px solid color-mix(in srgb, var(--acc) 24%, #fff); padding:4px 9px; border-radius:99px; white-space:nowrap;}
+  .panel-sub{margin:2px 0 12px; font-size:11.5px; color:var(--muted);}
+  .word{
+    display:grid; grid-template-columns:36px 1fr; gap:1px 10px; align-items:start;
+    padding:11px 0; border-top:1px dashed var(--line);
+  }
+  .word:first-of-type{border-top:0;}
+  .w-play{
+    grid-row:span 3; align-self:start; margin-top:2px; width:36px; height:36px; border-radius:50%; border:1px solid color-mix(in srgb, var(--acc) 30%, #fff);
+    background:color-mix(in srgb, var(--acc) 8%, #fff); color:var(--acc); font-size:15px;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
+  }
+  .w-play.speaking{background:var(--acc); color:#fff;}
+  .w-top{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;}
+  .w-word{font-size:16px; font-weight:800; letter-spacing:-.01em;}
+  .w-pos{font-size:10px; font-weight:800; color:var(--acc); background:color-mix(in srgb, var(--acc) 10%, #fff); border-radius:5px; padding:1px 5px;}
+  .w-ko{margin:2px 0 0; font-size:13px; font-weight:700; color:var(--ink); line-height:1.4;}
+  .w-ex{margin:3px 0 0; font-size:12.5px; color:#31465a; line-height:1.45;}
+  .w-ex .ko{display:block; font-size:11.5px; color:var(--muted); margin-top:1px;}
+  .vocab-note{margin:10px 0 0; font-size:10.5px; color:#8b98a4; text-align:right;}
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    padding:15px 14px 13px; margin-bottom:12px; box-shadow:0 4px 14px rgba(20,40,60,.05);
+    scroll-margin-top:70px;
+  }
+  .card.correct{border-color:#bfe6d2; background:#fbfffd;}
+  .card.wrong{border-color:#f3c9c2; background:#fffbfa;}
+  .q-head{display:flex; gap:10px; align-items:flex-start; cursor:pointer;}
+  .q-num{
+    flex:0 0 auto; width:30px; height:30px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-size:12.5px; font-weight:800; color:var(--acc);
+    background:color-mix(in srgb, var(--acc) 10%, #fff); border:1px solid color-mix(in srgb, var(--acc) 20%, #fff);
+  }
+  .q-body{flex:1; min-width:0;}
+  .q-text{margin:2px 0 0; font-size:15.5px; line-height:1.42; font-weight:700; letter-spacing:-.01em;}
+  .spk{flex:0 0 auto; margin-top:3px; color:var(--acc); opacity:.75;}
+  .q-head.speaking .spk{opacity:1; animation:ping 1s ease-in-out infinite;}
+  .options{margin-top:11px; display:flex; flex-direction:column; gap:8px;}
+  .opt{
+    display:flex; align-items:center; gap:9px; width:100%; text-align:left; font:inherit;
+    min-height:48px; padding:9px 11px; border-radius:13px; cursor:pointer;
+    background:#f8fafb; border:1px solid var(--line); color:var(--ink);
+  }
+  .opt[aria-pressed="true"]{background:color-mix(in srgb, var(--acc) 10%, #fff); border-color:color-mix(in srgb, var(--acc) 45%, #fff);}
+  .letter{
+    flex:0 0 auto; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:11.5px; font-weight:800; color:var(--muted); background:#eef2f4;
+  }
+  .opt[aria-pressed="true"] .letter{background:var(--acc); color:#fff;}
+  .opt-label{flex:1; font-size:13.5px; line-height:1.38;}
+  .opt .spk{margin:0;}
+  .mark{flex:0 0 auto; font-size:14px; font-weight:800; color:var(--ok);}
+  .opt.correct{background:var(--ok-bg); border-color:#a9e0c6;}
+  .opt.correct .letter{background:var(--ok); color:#fff;}
+  .opt.wrong{background:var(--no-bg); border-color:#f0bdb4;}
+  .opt.wrong .letter{background:var(--no); color:#fff;}
+  .opt.wrong .mark{color:var(--no);}
+  .feedback{
+    display:none; margin:9px 0 0; padding:9px 11px; border-radius:11px;
+    font-size:12px; line-height:1.5; background:#f7f9fa; color:#33475a;
+  }
+  .feedback.show{display:block;}
+  .card.correct .feedback{background:var(--ok-bg); color:#17694a;}
+  .card.wrong .feedback{background:var(--no-bg); color:#8f3023;}
+  .board,.result{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    padding:14px 15px; margin-bottom:14px; box-shadow:0 4px 14px rgba(20,40,60,.05);
+  }
+  .board-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .board-title{font-size:13.5px; font-weight:800;}
+  .board-link{
+    margin-left:auto; text-decoration:none; font-size:10.5px; font-weight:800; color:#5b4413;
+    background:linear-gradient(145deg,#f3dca9,#e0b366); border:1px solid rgba(160,120,40,.4);
+    padding:5px 10px; border-radius:99px;
+  }
+  .board-reset{border:1px solid var(--line); background:#fff; color:var(--muted); font:inherit; font-size:10.5px; font-weight:700; padding:5px 9px; border-radius:99px; cursor:pointer;}
+  .board-total{margin:9px 0 0; font-size:12.5px; font-weight:800; color:var(--acc);}
+  .board-empty{margin:9px 0 0; font-size:12px; color:var(--muted);}
+  .board-badges{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;}
+  .badge{
+    font-size:10.5px; font-weight:700; color:var(--muted); background:#f4f7f8;
+    border:1px solid var(--line); border-radius:99px; padding:4px 9px;
+  }
+  .badge.current{background:color-mix(in srgb, var(--acc) 12%, #fff); color:var(--acc); border-color:color-mix(in srgb, var(--acc) 30%, #fff); font-weight:800;}
+  .board-note{margin:8px 0 0; font-size:10.5px; color:var(--muted);}
+  .is-off{display:none;}
+  .result{display:none;}
+  .result.show{display:block;}
+  .score-line{display:flex; align-items:baseline; gap:4px;}
+  .score-num{font-size:38px; font-weight:900; color:var(--acc); line-height:1;}
+  .score-den{font-size:16px; font-weight:800; color:var(--muted);}
+  .score-pct{font-size:12.5px; font-weight:800; color:var(--ink);}
+  .score-msg{margin:6px 0 0; font-size:12.5px; font-weight:700; color:#33475a;}
+  .chips{display:flex; gap:6px; margin-top:9px;}
+  .chip{font-size:11px; font-weight:800; padding:4px 10px; border-radius:99px;}
+  .chip.ok{background:var(--ok-bg); color:#17694a;}
+  .chip.no{background:var(--no-bg); color:#8f3023;}
+  .score-note{margin:8px 0 0; font-size:11.5px; color:var(--muted);}
+  .score-total{margin:7px 0 0; font-size:12px; font-weight:800; color:var(--acc);}
+  .score-table{
+    display:inline-flex; margin-top:10px; text-decoration:none; font-size:12px; font-weight:800; color:#5b4413;
+    background:linear-gradient(145deg,#f7e3b8,#e0b366); border:1px solid rgba(160,120,40,.4);
+    padding:8px 13px; border-radius:99px;
+  }
+  .actionbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--line); padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+  }
+  .actionbar-inner{max-width:760px; margin:0 auto; display:flex; gap:8px;}
+  .btn{font:inherit; border-radius:14px; border:1px solid transparent; font-weight:800; cursor:pointer; padding:13px 10px;}
+  .btn-primary{flex:1; color:#fff; background:linear-gradient(150deg,var(--acc),var(--deep)); box-shadow:0 8px 18px color-mix(in srgb, var(--acc) 35%, transparent);}
+  .btn-primary:disabled{background:#cfd8dd; box-shadow:none; color:#fff;}
+  .btn-ghost{flex:0 0 32%; color:var(--acc); background:#fff; border-color:color-mix(in srgb, var(--acc) 30%, #fff);}
+  .toast{
+    position:fixed; left:50%; bottom:calc(86px + env(safe-area-inset-bottom)); z-index:50;
+    transform:translate(-50%,10px); opacity:0; pointer-events:none;
+    padding:10px 16px; border-radius:99px; white-space:nowrap; max-width:calc(100vw - 32px); overflow:hidden; text-overflow:ellipsis;
+    font-size:12.5px; font-weight:700; color:#fff; background:rgba(21,34,50,.92);
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+  footer{max-width:760px; margin:0 auto; padding:4px 20px 26px; text-align:center; font-size:11px; line-height:1.7; color:#8b98a4;}
+  footer b{color:#5c6b7a;}
+  .arc-nav{display:flex; gap:7px; margin:0 0 12px; overflow-x:auto; padding-bottom:2px; -webkit-overflow-scrolling:touch;}
+  .arc-nav a{
+    flex:0 0 auto; text-decoration:none; font-size:11px; font-weight:800; color:var(--muted);
+    background:#fff; border:1px solid var(--line); border-radius:99px; padding:7px 11px;
+  }
+  .arc-nav a.on{background:var(--acc); color:#fff; border-color:var(--acc);}
+  @keyframes ping{0%,100%{opacity:.5; transform:scale(.94);}50%{opacity:1; transform:scale(1.08);}}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important;}}
+  @media (min-width:600px){
+    .q-text{font-size:17px;}
+    .opt-label{font-size:14.5px;}
+    .word{grid-template-columns:40px 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="nav-row">
+      <div class="nav-links">
+        <a href="./mth-workbook.html">🌲 워크북 홈</a>
+        <a href="./mth-scores.html">🏆 누적 성적표</a>
+      </div>
+    </div>
+    <p class="kicker">Magic Tree House · Book #25</p>
+    <span class="hero-emoji" aria-hidden="true">🎭</span>
+    <h1>Stage Fright on a Summer Night</h1>
+    <p class="hero-ko">여름밤의 무대 공포</p>
+    <p class="hero-sub">by Mary Pope Osborne · 원서 워크북</p>
+    <div class="hero-chips">
+      <span>핵심 단어 10개</span>
+      <span>영어 퀴즈 15문제</span>
+      <span>Arc 7</span>
+    </div>
+  </div>
+</header>
+
+<div class="sticky">
+  <div class="sticky-inner">
+    <div class="prog-row">
+      <span class="prog-text" id="progressText">0 / 15 답함</span>
+      <div class="track" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-label="푼 문제 수">
+        <div class="fill" id="progressFill"></div>
+      </div>
+    </div>
+    <div class="sound-row">
+      <span class="sound-label">
+        <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.4h3.3L12 5.4v13.2L7.3 14.6H4z" fill="currentColor"/><path d="M15.4 8.7a4.7 4.7 0 0 1 0 6.6M18 6.1a8.3 8.3 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        듣기 속도
+      </span>
+      <div class="speed" id="speedGroup" role="group" aria-label="읽기 속도">
+        <button type="button" class="speed-btn" id="speedNormal" data-rate="1" aria-pressed="true">보통 1.0x</button>
+        <button type="button" class="speed-btn" id="speedSlow" data-rate="0.78" aria-pressed="false">천천히 0.78x</button>
+      </div>
+      <span class="sound-state" id="speechStatus" aria-live="polite">단어나 문제를 누르면 영어로 읽어요</span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="jump">
+    <a href="#vocab">🔤 핵심 단어장<b>먼저 단어부터</b></a>
+    <a href="#quiz">📝 독서 퀴즈<b>15문제</b></a>
+  </div>
+
+  <p class="intro">
+    <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.8 8.8 0 1 0 10.9 10.9z" fill="#6b3fa0" opacity=".9"/></svg>
+    <span>단어와 문제를 <b>누르면 원어민 발음</b>으로 읽어 줍니다. 정답은 <b>채점하기</b>를 누른 뒤에 보여요.</span>
+  </p>
+
+  <section class="panel" id="vocab" aria-labelledby="vocabTitle">
+    <div class="panel-head">
+      <h2 class="panel-title" id="vocabTitle">🔤 핵심 단어장 <span>Key Vocabulary</span></h2>
+      <span class="count-chip">10 words</span>
+    </div>
+    <p class="panel-sub">이 책을 읽기 전에 소리 내어 읽어 보세요. 🔊 를 누르면 발음을 들려줘요.</p>
+        <div class="word">
+      <button type="button" class="w-play" data-say="stage" aria-label="stage 발음 듣기">🔊</button>
+      <div class="w-top"><span class="w-word" lang="en">stage</span><span class="w-pos">명사</span></div>
+      <p class="w-ko">무대</p>
+      <p class="w-ex"><span lang="en">Jack stepped onto the stage for the first time.</span><span class="ko">잭은 처음으로 무대에 올랐다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="w-play" data-say="actor" aria-label="actor 발음 듣기">🔊</button>
+      <div class="w-top"><span class="w-word" lang="en">actor</span><span class="w-pos">명사</span></div>
+      <p class="w-ko">배우</p>
+      <p class="w-ex"><span lang="en">The actors had not come, so the play was in danger.</span><span class="ko">배우들이 오지 않아 연극이 위태로웠다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="w-play" data-say="audience" aria-label="audience 발음 듣기">🔊</button>
+      <div class="w-top"><span class="w-word" lang="en">audience</span><span class="w-pos">명사</span></div>
+      <p class="w-ko">관객</p>
+      <p class="w-ex"><span lang="en">The audience clapped and cheered.</span><span class="ko">관객들이 박수를 치고 환호했다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="w-play" data-say="play" aria-label="play 발음 듣기">🔊</button>
+      <div class="w-top"><span class="w-word" lang="en">play</span><span class="w-pos">명사</span></div>
+      <p class="w-ko">연극</p>
+      <p class="w-ex"><span lang="en">They watched a play about a summer night.</span><span class="ko">그들은 여름밤에 관한 연극을 보았다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="w-play" data-say="fairy" aria-label="fairy 발음 듣기">🔊</button>
+      <div class="w-top"><span class="w-word" lang="en">fairy</span><span class="w-pos">명사</span></div>
+      <p class="w-ko">요정</p>
+      <p class="w-ex"><span lang="en">Jack and Annie played two fairies.</span><span class="ko">잭과 애니는 요정 두 명을 연기했다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="w-play" data-say="stage fright" aria-label="stage fright 발음 듣기">🔊</button>
+      <div class="w-top"><span class="w-word" lang="en">stage fright</span><span class="w-pos">명사</span></div>
+      <p class="w-ko">무대 공포증</p>
+      <p class="w-ex"><span lang="en">Jack had stage fright and could not move.</span><span class="ko">잭은 무대 공포증 때문에 몸이 움직이지 않았다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="w-play" data-say="bow" aria-label="bow 발음 듣기">🔊</button>
+      <div class="w-top"><span class="w-word" lang="en">bow</span><span class="w-pos">동사</span></div>
+      <p class="w-ko">허리를 굽혀 인사하다</p>
+      <p class="w-ex"><span lang="en">All the actors bowed at the end.</span><span class="ko">연극이 끝나자 배우들이 모두 인사를 했다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="w-play" data-say="bear" aria-label="bear 발음 듣기">🔊</button>
+      <div class="w-top"><span class="w-word" lang="en">bear</span><span class="w-pos">명사</span></div>
+      <p class="w-ko">곰</p>
+      <p class="w-ex"><span lang="en">A dancing bear waited behind the curtain.</span><span class="ko">춤추는 곰이 막 뒤에서 기다리고 있었다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="w-play" data-say="scroll" aria-label="scroll 발음 듣기">🔊</button>
+      <div class="w-top"><span class="w-word" lang="en">scroll</span><span class="w-pos">명사</span></div>
+      <p class="w-ko">두루마리</p>
+      <p class="w-ex"><span lang="en">Jack's scroll was full of lines to learn.</span><span class="ko">잭의 두루마리에는 외울 대사가 가득했다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="w-play" data-say="theater" aria-label="theater 발음 듣기">🔊</button>
+      <div class="w-top"><span class="w-word" lang="en">theater</span><span class="w-pos">명사</span></div>
+      <p class="w-ko">극장</p>
+      <p class="w-ex"><span lang="en">The theater was round and open to the sky.</span><span class="ko">극장은 둥글고 하늘로 열려 있었다.</span></p>
+    </div>
+    <p class="vocab-note">예문은 이 책의 장면을 살려 쓴 문장이에요.</p>
+  </section>
+
+  <div class="arc-nav" aria-label="같은 이야기 묶음">
+    <a href="./stage-fright-quiz.html" class="on">#25 여름밤의 무대 공포</a>
+    <a href="./gorillas-quiz.html">#26 좋은 아침, 고릴라</a>
+    <a href="./thanksgiving-quiz.html">#27 목요일의 추수감사절</a>
+    <a href="./hawaii-quiz.html">#28 하와이의 만조</a>
+  </div>
+
+  <h2 class="panel-title" style="margin:4px 2px 10px;">📝 독서 퀴즈 <span style="color:var(--acc)">15 Questions</span></h2>
+
+  <div id="quiz"></div>
+
+  <section class="result" id="result" aria-live="polite">
+    <div class="score-line"><span class="score-num" id="scoreNum">0</span><span class="score-den" id="scoreDen">/ 15</span></div>
+    <div><span class="score-pct" id="scorePct">정답률 0%</span></div>
+    <p class="score-msg" id="scoreMsg"></p>
+    <div class="chips">
+      <span class="chip ok" id="chipOk">정답 0</span>
+      <span class="chip no" id="chipNo">오답 0</span>
+    </div>
+    <p class="score-note" id="scoreNote"></p>
+    <p class="score-total is-off" id="scoreTotal"></p>
+    <a class="score-table" href="./mth-scores.html">🏆 전체 성적표 보기</a>
+  </section>
+
+  <section class="board" id="board" aria-live="polite">
+    <div class="board-head">
+      <span class="board-title">🏆 원서 누적 성적</span>
+      <a class="board-link" href="./mth-scores.html">전체 성적표</a>
+      <button type="button" class="board-reset is-off" id="boardReset">누적 기록 초기화</button>
+    </div>
+    <p class="board-total is-off" id="boardTotal"></p>
+    <p class="board-empty" id="boardEmpty">아직 기록이 없어요. 이 책의 첫 점수를 남겨 보세요!</p>
+    <div class="board-badges" id="boardBadges"></div>
+    <p class="board-note is-off" id="boardNote"></p>
+  </section>
+</main>
+
+<footer>
+  <b>Stage Fright on a Summer Night</b> · Magic Tree House #25 · Mary Pope Osborne<br>
+  틀린 문제는 채점 후 카드에서 정답과 해설을 확인할 수 있어요.
+</footer>
+
+<div class="actionbar">
+  <div class="actionbar-inner">
+    <button type="button" class="btn btn-primary" id="checkBtn">채점하기 · Check</button>
+    <button type="button" class="btn btn-ghost" id="resetBtn">다시 풀기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var BOOK = { id: "mth-25-stage-fright", bookNum: 25, title: "Magic Tree House #25: Stage Fright on a Summer Night" };
+
+  var QUESTIONS = [
+    {
+      q: "What kind of magic does Morgan want them to learn this time?",
+      opts: [
+        "Special magic they can find for themselves",
+        "Magic to fly the tree house",
+        "Magic to become invisible"
+      ]
+    },
+    {
+      q: "What does Morgan's rhyme ask them to do?",
+      opts: [
+        "Step into the light and turn daytime into night",
+        "Find a golden flower at sunrise",
+        "Follow a dog across the sea"
+      ]
+    },
+    {
+      q: "Where does the tree house land?",
+      opts: [
+        "In London, long ago",
+        "In Paris, long ago",
+        "In a Greek theater"
+      ]
+    },
+    {
+      q: "What river runs through the city?",
+      opts: [
+        "The Thames",
+        "The Nile",
+        "The Delaware"
+      ]
+    },
+    {
+      q: "What is happening at the Bear Garden?",
+      opts: [
+        "Bears are made to fight dogs for a crowd",
+        "A bear is being sold at a market",
+        "Children are feeding bears"
+      ]
+    },
+    {
+      q: "What worries Jack about Annie at the Bear Garden?",
+      opts: [
+        "She wants to set the dancing bear free",
+        "She wants to go inside the ring",
+        "She is afraid of the crowd"
+      ]
+    },
+    {
+      q: "What play is being performed at the theater?",
+      opts: [
+        "A Midsummer Night's Dream",
+        "Romeo and Juliet",
+        "The Tempest"
+      ]
+    },
+    {
+      q: "Why does the man named Will ask them to act?",
+      opts: [
+        "Two of his actors have not come",
+        "He needs someone to sell tickets",
+        "He wants them to clean the stage"
+      ]
+    },
+    {
+      q: "Why must Annie pretend to be a boy on stage?",
+      opts: [
+        "In that time, women were not allowed to act",
+        "She is playing a prince",
+        "The costume only comes in boy sizes"
+      ]
+    },
+    {
+      q: "What does Jack worry about when he sees his scroll?",
+      opts: [
+        "He has too many lines to remember",
+        "The scroll is written in Latin",
+        "The scroll belongs to someone else"
+      ]
+    },
+    {
+      q: "Who warns Jack about the people standing in front of the stage?",
+      opts: [
+        "Puck, who tells him they may throw fruit",
+        "Will, who says they are kind",
+        "Annie, who heard them shouting"
+      ]
+    },
+    {
+      q: "What does Will tell Jack to do about his fear?",
+      opts: [
+        "Believe that he is really inside the play",
+        "Think about something funny",
+        "Look only at Annie"
+      ]
+    },
+    {
+      q: "How does the performance end?",
+      opts: [
+        "The audience cheers and the actors bow",
+        "The play is stopped by guards",
+        "The stage catches fire"
+      ]
+    },
+    {
+      q: "What does the queen call the magic of the evening?",
+      opts: [
+        "The magic of theater",
+        "The magic of friendship",
+        "The magic of animals"
+      ]
+    },
+    {
+      q: "Who does the man named Will turn out to be?",
+      opts: [
+        "William Shakespeare",
+        "A famous actor of the queen",
+        "The owner of the theater"
+      ]
+    }
+  ];
+
+  /* 정답 키와 해설은 화면에 그대로 두지 않고, 채점할 때만 풀어서 쓴다. */
+  var KEY_B64 = "YWFhYWFhYWFhYWFhYWFh";
+  var EXPL_B64 = "WyJcdWJhYThcdWFjNzRcdWM3NDAgXHVjZTkwXHViYTQwXHViODZmXHVjNzQ0IFx1YjNkNVx1YjI5MFx1Yjc3YyBcdWM1NjBcdWM0ZjQgXHViNDUwIFx1YzBhY1x1Yjc4Y1x1YzVkMFx1YWM4YyBcdWM3NzRcdWM4MWMgXHVjNzkwXHVhZTMwIFx1Yzc5MFx1YzJlMFx1Yzc0NCBcdWM3MDRcdWQ1NWMgXHVkMmI5XHViY2M0XHVkNTVjIFx1YjljOFx1YmM5NVx1Yzc0NCBcdWJjMzBcdWM2YjBcdWI3N2NcdWFjZTAgXHVkNTVjXHViMmU0LiIsICJcdWJlNWIgXHVjMThkXHVjNzNjXHViODVjIFx1YjRlNFx1YzViNFx1YWMwMCBcdWI5YzhcdWJjOTUgXHVjOWMwXHVkMzIxXHVjNzc0IFx1YzVjNlx1Yzc3NCBcdWIwYWVcdWM3NDQgXHViYzI0XHVjNzNjXHViODVjIFx1YmMxNFx1YWZiOFx1Yjc3Y1x1YjI5NCBcdWMyMThcdWMyMThcdWFlZDhcdWIwN2NcdWI5N2MgXHVjOTAwXHViMmU0LiIsICJcdWM1ZDhcdWI5YWNcdWM3OTBcdWJjYTBcdWMyYTQgXHVjNWVjXHVjNjU1XHVjNzc0IFx1YjJlNFx1YzJhNFx1YjlhY1x1YjM1OCBcdWMyZGNcdWIzMDBcdWM3NTggXHViN2YwXHViMzU4XHVjNWQwIFx1YjNjNFx1Y2MyOVx1ZDU1Y1x1YjJlNC4iLCAiXHVkMTVjXHVjMmE0IFx1YWMxNSBcdWM3MDRcdWI4NWMgXHViYzMwXHViNGU0XHVjNzc0IFx1YzYyNFx1YWMwMFx1YWNlMCwgXHViMmU0XHViOWFjIFx1YzcwNFx1YzVkMFx1YjI5NCBcdWI5YzhcdWM3NDRcdWNjOThcdWI3ZmMgXHVjOWQxXHViNGU0XHVjNzc0IFx1YjI5OFx1YzViNFx1YzExYyBcdWM3ODhcdWIyZTQuIiwgIlx1YzBhY1x1Yjc4Y1x1YjRlNFx1Yzc3NCBcdWFkNmNcdWFjYmRcdWQ1NThcdWIyOTQgXHVhYzAwXHVjNmI0XHViMzcwIFx1YWNmMFx1YWNmYyBcdWFjMWNcdWFjMDAgXHVjMmY4XHVjNmIwXHVhYzhjIFx1ZDU1OFx1YjI5NCBcdWFjZjNcdWM3NzRcdWM1YzhcdWIyZTQuIiwgIlx1YzU2MFx1YjJjOFx1YWMwMCBcdWJkODhcdWMzMGRcdWQ1NWMgXHVhY2YwXHVjNzQ0IFx1ZDQ4MFx1YzViNCBcdWM4ZmNcdWFjZTAgXHVjMmY2XHVjNWI0IFx1ZDU3NFx1YzExYyBcdWM3YWRcdWM3NzQgXHViOWQwXHViOWIwXHViMmU0LiIsICJcdWM1ZWNcdWI5ODRcdWJjMjRcdWM3NTggXHVhZmM4XHVjNzc0XHViNzdjXHViMjk0IFx1YzVmMFx1YWRmOVx1Yzc3NCBcdWFjZjVcdWM1ZjBcdWI0MThcdWFjZTAgXHVjNzg4XHVjNWM4XHViMmU0LiIsICJcdWJjMzBcdWM2YjAgXHViNDUwIFx1YmE4NVx1Yzc3NCBcdWM2MjRcdWM5YzAgXHVjNTRhXHVjNTQ0IFx1YzVmMFx1YWRmOVx1Yzc3NCBcdWM3MDRcdWQwZGNcdWI4NWNcdWM2Y2NcdWM5YzBcdWM3OTAgXHVjNTQ0XHVjNzc0XHViNGU0XHVjNWQwXHVhYzhjIFx1YzY5NFx1YzgxNSBcdWM1ZWRcdWQ1NjBcdWM3NDQgXHViOWUxXHVhZTM0XHViMmU0LiIsICJcdWFkZjggXHVjMmRjXHViMzAwXHVjNWQwXHViMjk0IFx1YzVlY1x1Yzc5MFx1YWMwMCBcdWJiMzRcdWIzMDBcdWM1ZDAgXHVjMTI0IFx1YzIxOCBcdWM1YzZcdWM1YjQgXHViMGE4XHVjNzkwXHVjNTQ0XHVjNzc0XHViNGU0XHVjNzc0IFx1YzVlY1x1Yzc5MCBcdWM1ZWRcdWQ1NjBcdWM3NDQgXHVkNTg4XHViMmU0LiIsICJcdWM3YWRcdWM3NTggXHViNDUwXHViOGU4XHViOWM4XHViOWFjXHVjNWQwXHViMjk0IFx1YzY3OFx1YzZjY1x1YzU3YyBcdWQ1NjAgXHViMzAwXHVjMGFjXHVhYzAwIFx1Yzc5NFx1YjcyOSBcdWM4MDFcdWQ2MDAgXHVjNzg4XHVjNWM4XHViMmU0LiIsICJcdWQzN2RcdWM3NDAgXHVhYzEyXHVjMmZjIFx1Yzc5MFx1YjlhY1x1YzVkMCBcdWMxMWNcdWMxMWMgXHVhZDZjXHVhY2JkXHVkNTU4XHViMjk0IFx1YzBhY1x1Yjc4Y1x1YjRlNFx1Yzc3NCBcdWFjZmNcdWM3N2NcdWM3NDQgXHViMzU4XHVjOWM4IFx1YzIxOFx1YjNjNCBcdWM3ODhcdWIyZTRcdWFjZTAgXHVhYzgxXHVjNzQ0IFx1YzkwMFx1YjJlNC4iLCAiXHVjNzBjXHVjNzQwIFx1YzVmMFx1YWRmOSBcdWMxOGRcdWM1ZDAgXHVjODE1XHViOWQwIFx1YjRlNFx1YzViNFx1YWMwMCBcdWM3ODhcdWIyZTRcdWFjZTAgXHViYmZmXHVjNzNjXHViNzdjXHVhY2UwIFx1YzU0Y1x1YjgyNCBcdWM5MDBcdWIyZTQuIiwgIlx1YzVlY1x1YzY1NVx1YjNjNCBcdWI5Y2NcdWM4NzFcdWQ1NzRcdWQ1NThcdWJhNzAgXHVhZDAwXHVhYzFkXHVjNzc0IFx1ZDA2Y1x1YWM4YyBcdWQ2NThcdWQ2MzhcdWQ1NThcdWFjZTAgXHViYzMwXHVjNmIwXHViNGU0XHVjNzc0IFx1ZDU2OFx1YWVkOCBcdWM3NzhcdWMwYWNcdWQ1NWNcdWIyZTQuIiwgIlx1YzVlY1x1YzY1NVx1Yzc0MCBcdWFkZjhcdWIwYTBcdWM3NTggXHViMTgwXHViNzdjXHVjNmI0IFx1ZDc5OFx1Yzc0NCBcdWM1ZjBcdWFkZjlcdWM3NTggXHViOWM4XHViYzk1XHVjNzc0XHViNzdjXHVhY2UwIFx1YmQ4MFx1Yjk3OFx1YjJlNC4iLCAiXHViNDUwXHViOGU4XHViOWM4XHViOWFjIFx1YjA1ZFx1YzVkMCBcdWM4MDFcdWQ3OGMgXHVjMTFjXHViYTg1XHVjNzQ0IFx1YmNmNFx1YWNlMCBcdWFkZjhcdWFjMDAgXHVjNzBjXHViOWFjXHVjNWM0IFx1YzE3MFx1Yzc3NVx1YzJhNFx1ZDUzY1x1YzViNFx1Yzc4NFx1Yzc0NCBcdWM1NGNcdWFjOGMgXHViNDFjXHViMmU0LiJd";
+
+  var TOTAL = QUESTIONS.length;
+  var LETTERS = ["a", "b", "c"];
+  var HINT_IDLE = "단어나 문제를 누르면 영어로 읽어요";
+
+  var SPK_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path d="M4 9.4h3.3L12 5.4v13.2L7.3 14.6H4z" fill="currentColor"/>' +
+    '<path d="M15.4 8.7a4.7 4.7 0 0 1 0 6.6M18 6.1a8.3 8.3 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' +
+    '</svg>';
+
+  /* 아기자기한 애플 보조 음성은 원어민 낭독에 쓰지 않는다. */
+  var NOVELTY = /bad news|bells|boing|bubbles|cellos|trinoids|whisper|wobble|zarvox|bahh|jester|organ|superstar|good news|deranged|hysterical|princess|ralph/i;
+  var PREFERRED = ["samantha", "ava", "allison", "google us english", "microsoft aria",
+                   "microsoft jenny", "microsoft zira", "microsoft michelle", "siri",
+                   "alex", "nicky", "kathy", "aaron"];
+
+  var answers = new Array(TOTAL);
+  for (var ai = 0; ai < TOTAL; ai++) { answers[ai] = null; }
+  var graded = false;
+  var lastScore = 0;
+
+  var cards = [];
+  var optionEls = [];
+  var feedbackEls = [];
+  var els = {};
+
+  /* ================= 읽어주기 (Web Speech API) ================= */
+  var SYNTH = (typeof window !== "undefined" && window.speechSynthesis) ? window.speechSynthesis : null;
+  var UTTER = (typeof window !== "undefined" && window.SpeechSynthesisUtterance) ? window.SpeechSynthesisUtterance : null;
+  var speech = { supported: !!(SYNTH && UTTER), synth: SYNTH, voice: null, rate: 1, token: 0, lastEl: null };
+
+  function pickVoice() {
+    var s = speech.synth;
+    if (!speech.supported || !s || typeof s.getVoices !== "function") { return null; }
+    var list = [];
+    try { list = s.getVoices() || []; } catch (e) { list = []; }
+    var best = null, bestScore = -1000000;
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i] || {};
+      var name = String(v.name || "").toLowerCase();
+      var lang = String(v.lang || "").toLowerCase().replace(/_/g, "-");
+      if (lang.indexOf("en") !== 0) { continue; }
+      var score = (lang === "en-us" || lang.indexOf("en-us-") === 0) ? 60 : 20;
+      if (NOVELTY.test(name)) { score -= 500; }
+      for (var p = 0; p < PREFERRED.length; p++) {
+        if (name.indexOf(PREFERRED[p]) >= 0) { score += 300 - p * 12; break; }
+      }
+      if (/natural|premium|enhanced|neural/.test(name)) { score += 40; }
+      if (v.localService) { score += 5; }
+      if (score > bestScore) { bestScore = score; best = v; }
+    }
+    return best;
+  }
+
+  function refreshVoice() {
+    var v = pickVoice();
+    if (v) { speech.voice = v; }
+  }
+
+  function setStatus(msg) {
+    if (els.speechStatus) { els.speechStatus.textContent = msg; }
+  }
+
+  function rateLabel() { return speech.rate < 0.9 ? "천천히 0.78x" : "보통 1.0x"; }
+
+  function speakText(text, el) {
+    if (!text) { return false; }
+    if (!speech.supported) { setStatus("이 브라우저는 읽어주기를 지원하지 않아요"); return false; }
+    var s = speech.synth;
+    var token = ++speech.token;
+    try { s.cancel(); } catch (e) {}
+    if (speech.lastEl && speech.lastEl !== el) { speech.lastEl.classList.remove("speaking"); }
+    speech.lastEl = el;
+    try { if (s.paused && typeof s.resume === "function") { s.resume(); } } catch (e) {}
+    if (!speech.voice) { refreshVoice(); }
+
+    var started = false;
+    function markOff() {
+      if (el) { el.classList.remove("speaking"); }
+      if (token === speech.token) { setStatus(""); }
+    }
+    function fire() {
+      var u;
+      try { u = new UTTER(text); } catch (e) { return false; }
+      u.lang = "en-US";
+      u.rate = speech.rate;
+      u.pitch = 1;
+      u.volume = 1;
+      if (speech.voice) { u.voice = speech.voice; }
+      u.onstart = function () {
+        if (token !== speech.token) { return; }
+        started = true;
+        if (el) { el.classList.add("speaking"); }
+        setStatus("읽는 중…");
+      };
+      u.onend = function () { if (token === speech.token) { markOff(); } };
+      u.onerror = function () { if (token === speech.token) { markOff(); } };
+      try { s.speak(u); } catch (e) { return false; }
+      return true;
+    }
+
+    var ok = fire();
+    /* iOS 사파리: cancel() 직후 첫 발화가 묵음이 되는 경우가 있어 한 번만 다시 시도한다. */
+    if (ok && typeof setTimeout === "function") {
+      setTimeout(function () {
+        if (token !== speech.token || started) { return; }
+        var busy = false;
+        try { busy = !!s.speaking || !!s.pending; } catch (e) { busy = false; }
+        if (!busy) { fire(); }
+      }, 400);
+    }
+    return ok;
+  }
+
+  function setRate(rate) {
+    speech.rate = rate;
+    if (els.speedNormal && els.speedSlow) {
+      els.speedNormal.setAttribute("aria-pressed", rate === 1 ? "true" : "false");
+      els.speedSlow.setAttribute("aria-pressed", rate === 1 ? "false" : "true");
+    }
+    setStatus("");
+  }
+
+  /* ================= 누적 성적 (localStorage · mth_quiz_scores_v1) ================= */
+  var SCORES_KEY = "mth_quiz_scores_v1";
+  var storage = { ok: true, checked: false };
+
+  function checkStorage() {
+    if (storage.checked) { return storage.ok; }
+    storage.checked = true;
+    storage.ok = false;
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return false; }
+      var probe = "__mth_wb_probe__";
+      window.localStorage.setItem(probe, "1");
+      window.localStorage.removeItem(probe);
+      storage.ok = true;
+    } catch (e) { storage.ok = false; }
+    return storage.ok;
+  }
+
+  function readScores() {
+    var empty = { books: {} };
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return empty; }
+      var raw = window.localStorage.getItem(SCORES_KEY);
+      if (!raw) { return empty; }
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || !data.books || typeof data.books !== "object") { return empty; }
+      return data;
+    } catch (e) { return empty; }
+  }
+
+  function writeScores(data) {
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return false; }
+      window.localStorage.setItem(SCORES_KEY, JSON.stringify(data));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function saveScore(correct) {
+    var data = readScores();
+    if (!data.books) { data.books = {}; }
+    data.books[BOOK.id] = {
+      bookNum: BOOK.bookNum,
+      title: BOOK.title,
+      correct: correct,
+      total: TOTAL,
+      updatedAt: new Date().toISOString()
+    };
+    return writeScores(data);
+  }
+
+  function totalsOf(data) {
+    var books = (data && data.books) || {};
+    var ids = [], correct = 0, total = 0, count = 0;
+    for (var id in books) {
+      if (Object.prototype.hasOwnProperty.call(books, id)) { ids.push(id); }
+    }
+    ids.sort(function (a, b) {
+      var A = books[a] || {}, B = books[b] || {};
+      return (Number(A.bookNum) || 999) - (Number(B.bookNum) || 999);
+    });
+    for (var i = 0; i < ids.length; i++) {
+      var b = books[ids[i]] || {};
+      var c = Number(b.correct), t = Number(b.total);
+      if (!isFinite(c) || !isFinite(t) || t <= 0 || c < 0) { continue; }
+      correct += c; total += t; count++;
+    }
+    return { ids: ids, correct: correct, total: total, count: count,
+             pct: total > 0 ? Math.round(correct / total * 100) : 0 };
+  }
+
+  function bookLabel(b) {
+    var t = String((b && b.title) || "");
+    var n = Number((b && b.bookNum) || 0) || 0;
+    if (t.indexOf("The Alien Next Door #") === 0) {
+      return t.replace(/^The Alien Next Door #\d+:?\s*/, "Alien #" + n + " · ");
+    }
+    if (t.indexOf("Magic Tree House #") === 0) {
+      return t.replace(/^Magic Tree House #\d+:?\s*/, "MTH #" + n + " · ");
+    }
+    return "#" + n + " " + t;
+  }
+
+  function renderBoard() {
+    if (!els.boardTotal || !els.boardBadges) { return; }
+    var data = readScores();
+    var books = (data && data.books) || {};
+    var t = totalsOf(data);
+    if (t.count === 0) {
+      els.boardTotal.textContent = "";
+      els.boardTotal.classList.add("is-off");
+      els.boardEmpty.classList.remove("is-off");
+      els.boardReset.classList.add("is-off");
+    } else {
+      els.boardTotal.textContent = "총 " + t.correct + " / " + t.total + "문제 · " + t.pct + "%";
+      els.boardTotal.classList.remove("is-off");
+      els.boardEmpty.classList.add("is-off");
+      els.boardReset.classList.remove("is-off");
+    }
+    els.boardBadges.textContent = "";
+    for (var i = 0; i < t.ids.length; i++) {
+      var b = books[t.ids[i]] || {};
+      var bt = Number(b.total) || 0;
+      var pct = bt > 0 ? Math.round(Number(b.correct) / bt * 100) : 0;
+      var chip = makeEl("span", "badge", bookLabel(b) + " " + b.correct + "/" + b.total + " (" + pct + "%)");
+      if (t.ids[i] === BOOK.id) { chip.classList.add("current"); }
+      els.boardBadges.appendChild(chip);
+    }
+  }
+
+  function resetScores() {
+    var ok = true;
+    if (typeof window !== "undefined" && typeof window.confirm === "function") {
+      ok = window.confirm("누적 성적 기록을 모두 지울까요? 지운 기록은 되돌릴 수 없어요.");
+    }
+    if (!ok) { return; }
+    try { if (window.localStorage) { window.localStorage.removeItem(SCORES_KEY); } } catch (e) {}
+    renderBoard();
+    if (els.scoreTotal) { els.scoreTotal.textContent = ""; els.scoreTotal.classList.add("is-off"); }
+    toast("누적 기록을 지웠어요");
+  }
+
+  /* ================= 채점용 데이터 풀기 ================= */
+  function decodeB64Text(src) {
+    var table = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    var s = String(src).replace(/=+$/, "");
+    var bits = 0, buf = 0, out = "";
+    for (var i = 0; i < s.length; i++) {
+      var v = table.indexOf(s.charAt(i));
+      if (v < 0) { continue; }
+      buf = (buf << 6) | v;
+      bits += 6;
+      if (bits >= 8) { bits -= 8; out += String.fromCharCode((buf >> bits) & 255); }
+    }
+    return out;
+  }
+
+  function decodeKey() {
+    var out = decodeB64Text(KEY_B64);
+    var key = [];
+    for (var j = 0; j < out.length; j++) { key.push(LETTERS.indexOf(out.charAt(j))); }
+    return key;
+  }
+
+  var EXPLANATIONS = null;
+  function explanations() {
+    if (EXPLANATIONS) { return EXPLANATIONS; }
+    EXPLANATIONS = [];
+    try {
+      var parsed = JSON.parse(decodeB64Text(EXPL_B64));
+      if (parsed && parsed.length === TOTAL) { EXPLANATIONS = parsed; }
+    } catch (e) { EXPLANATIONS = []; }
+    return EXPLANATIONS;
+  }
+
+  function makeEl(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) { el.className = className; }
+    if (text !== undefined && text !== null) { el.textContent = text; }
+    return el;
+  }
+
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+  /* ================= 화면 만들기 ================= */
+  function buildCard(item, index) {
+    var card = makeEl("section", "card");
+    card.setAttribute("data-q", String(index));
+
+    var head = makeEl("div", "q-head");
+    head.setAttribute("role", "button");
+    head.setAttribute("tabindex", "0");
+    head.setAttribute("aria-label", "문제 " + (index + 1) + " 영어로 듣기");
+
+    var num = makeEl("span", "q-num", pad2(index + 1));
+    num.setAttribute("aria-hidden", "true");
+
+    var body = makeEl("div", "q-body");
+    var text = makeEl("h3", "q-text", item.q);
+    text.setAttribute("lang", "en");
+    body.appendChild(text);
+
+    var qSpk = makeEl("span", "spk");
+    qSpk.setAttribute("aria-hidden", "true");
+    qSpk.innerHTML = SPK_SVG;
+
+    head.appendChild(num);
+    head.appendChild(body);
+    head.appendChild(qSpk);
+
+    head.addEventListener("click", function () { speakText(item.q, head); });
+    head.addEventListener("keydown", function (ev) {
+      var k = ev && (ev.key || ev.code);
+      if (k === "Enter" || k === " " || k === "Spacebar") {
+        if (typeof ev.preventDefault === "function") { ev.preventDefault(); }
+        speakText(item.q, head);
+      }
+    });
+
+    var list = makeEl("div", "options");
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", "Question " + (index + 1) + " options");
+
+    var buttons = [];
+    for (var oi = 0; oi < item.opts.length; oi++) {
+      (function (qIndex, optIndex) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt";
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("data-opt", String(optIndex));
+        btn.appendChild(makeEl("span", "letter", LETTERS[optIndex]));
+
+        var label = makeEl("span", "opt-label", item.opts[optIndex]);
+        label.setAttribute("lang", "en");
+        btn.appendChild(label);
+
+        var spk = makeEl("span", "spk");
+        spk.setAttribute("aria-hidden", "true");
+        spk.innerHTML = SPK_SVG;
+        btn.appendChild(spk);
+        btn.appendChild(makeEl("span", "mark", ""));
+
+        btn.addEventListener("click", function () { chooseOption(qIndex, optIndex); });
+        list.appendChild(btn);
+        buttons.push(btn);
+      })(index, oi);
+    }
+
+    var fb = makeEl("p", "feedback", "");
+    fb.setAttribute("aria-live", "polite");
+
+    card.appendChild(head);
+    card.appendChild(list);
+    card.appendChild(fb);
+
+    cards[index] = card;
+    optionEls[index] = buttons;
+    feedbackEls[index] = fb;
+    return card;
+  }
+
+  function render() {
+    var quiz = document.getElementById("quiz");
+    for (var i = 0; i < TOTAL; i++) { quiz.appendChild(buildCard(QUESTIONS[i], i)); }
+  }
+
+  function answeredCount() {
+    var n = 0;
+    for (var i = 0; i < TOTAL; i++) { if (answers[i] !== null) { n++; } }
+    return n;
+  }
+
+  function updateProgress() {
+    var n = answeredCount();
+    if (graded) {
+      els.progressText.textContent = "채점 완료 · " + lastScore + " / " + TOTAL;
+    } else {
+      els.progressText.textContent = n + " / " + TOTAL + " 답함";
+    }
+    els.progressFill.style.width = (n / TOTAL * 100) + "%";
+    if (els.progressBar && els.progressBar.setAttribute) {
+      els.progressBar.setAttribute("aria-valuenow", String(n));
+    }
+  }
+
+  function chooseOption(qIndex, optIndex) {
+    var btn = optionEls[qIndex][optIndex];
+    speakText(QUESTIONS[qIndex].opts[optIndex], btn);
+    if (graded) { return; }
+    answers[qIndex] = optIndex;
+    var buttons = optionEls[qIndex];
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", i === optIndex ? "true" : "false");
+    }
+    updateProgress();
+  }
+
+  function messageFor(pct, correct) {
+    if (correct === TOTAL) { return "완벽해요! 이 책을 정말 잘 읽었네요 🌟"; }
+    if (pct >= 90) { return "정말 잘했어요! 거의 다 맞혔어요 ✨"; }
+    if (pct >= 75) { return "좋아요! 조금만 더 하면 완벽해요 📖"; }
+    if (pct >= 50) { return "괜찮아요! 책을 한 번 더 펼쳐 볼까요? 🌱"; }
+    return "다시 읽으면서 천천히 풀어 봐요 🌙";
+  }
+
+  function showResult(correct, answered) {
+    var pct = Math.round(correct / TOTAL * 100);
+    if (!els.result) { return; }
+    els.scoreNum.textContent = String(correct);
+    els.scoreDen.textContent = "/ " + TOTAL;
+    els.scorePct.textContent = "정답률 " + pct + "%";
+    els.scoreMsg.textContent = messageFor(pct, correct);
+    els.chipOk.textContent = "정답 " + correct;
+    els.chipNo.textContent = "오답 " + (TOTAL - correct);
+
+    var blank = TOTAL - answered;
+    if (correct === TOTAL) {
+      els.scoreNote.textContent = TOTAL + "문제를 모두 맞혔어요! Wonderful!";
+    } else if (blank > 0) {
+      els.scoreNote.textContent = "선택하지 않은 " + blank + "문제는 오답으로 처리했어요. 다시 풀기로 새로 시작할 수 있어요.";
+    } else {
+      els.scoreNote.textContent = "틀린 문제는 카드에서 내 답과 정답을 함께 확인해 보세요. 보기를 누르면 발음을 다시 들을 수 있어요.";
+    }
+
+    els.result.classList.add("show");
+    els.checkBtn.disabled = true;
+    els.checkBtn.textContent = "채점 완료";
+    updateProgress();
+
+    if (els.scoreTotal) {
+      var tt = totalsOf(readScores());
+      if (tt.count > 0) {
+        els.scoreTotal.textContent = "🏆 누적 " + tt.correct + " / " + tt.total + "문제 · " + tt.pct + "%";
+        els.scoreTotal.classList.remove("is-off");
+      } else {
+        els.scoreTotal.textContent = "";
+        els.scoreTotal.classList.add("is-off");
+      }
+    }
+    if (els.result.scrollIntoView) {
+      els.result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function grade() {
+    if (graded) { return; }
+    var answered = answeredCount();
+    if (answered === 0) { toast("먼저 보기를 하나 골라 주세요"); return; }
+
+    graded = true;
+    var key = decodeKey();
+    var expls = explanations();
+    var correct = 0;
+
+    for (var i = 0; i < TOTAL; i++) {
+      var isRight = answers[i] === key[i];
+      var card = cards[i];
+      if (isRight) { correct++; }
+      card.className = "card " + (isRight ? "correct" : "wrong");
+      card.classList.remove("speaking");
+
+      var buttons = optionEls[i];
+      for (var j = 0; j < buttons.length; j++) {
+        var btn = buttons[j];
+        btn.setAttribute("aria-disabled", "true");
+        if (j === key[i]) {
+          btn.className = "opt correct";
+          btn.setAttribute("aria-pressed", answers[i] === j ? "true" : "false");
+          btn.lastChild.textContent = "✓";
+        } else if (j === answers[i]) {
+          btn.className = "opt wrong";
+          btn.setAttribute("aria-pressed", "true");
+          btn.lastChild.textContent = "✕";
+        } else {
+          btn.className = "opt";
+          btn.setAttribute("aria-pressed", "false");
+          btn.lastChild.textContent = "";
+        }
+      }
+
+      var fb = feedbackEls[i];
+      if (isRight) {
+        fb.textContent = "Correct! 정답이에요." + (expls[i] ? " " + expls[i] : "");
+      } else {
+        var mine = answers[i] === null
+          ? "선택 안 함"
+          : LETTERS[answers[i]] + ") " + QUESTIONS[i].opts[answers[i]];
+        fb.textContent = "내 답: " + mine + "  ·  정답: " + LETTERS[key[i]] + ") " + QUESTIONS[i].opts[key[i]]
+          + (expls[i] ? " — " + expls[i] : "");
+      }
+      fb.classList.add("show");
+    }
+
+    if (speech.supported) { try { speech.synth.cancel(); } catch (e) {} }
+    if (speech.lastEl) { speech.lastEl.classList.remove("speaking"); speech.lastEl = null; }
+    lastScore = correct;
+    var saved = saveScore(correct);
+    renderBoard();
+    showResult(correct, answered);
+    if (!saved) { toast("누적 기록을 저장하지 못했어요"); }
+  }
+
+  function resetQuiz() {
+    graded = false;
+    lastScore = 0;
+    for (var i = 0; i < TOTAL; i++) {
+      answers[i] = null;
+      cards[i].className = "card";
+      var fb = feedbackEls[i];
+      fb.textContent = "";
+      fb.classList.remove("show");
+      var buttons = optionEls[i];
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].className = "opt";
+        buttons[j].setAttribute("aria-pressed", "false");
+        buttons[j].setAttribute("aria-disabled", "false");
+        buttons[j].lastChild.textContent = "";
+      }
+    }
+    els.result.classList.remove("show");
+    if (els.scoreTotal) { els.scoreTotal.textContent = ""; els.scoreTotal.classList.add("is-off"); }
+    els.checkBtn.disabled = false;
+    els.checkBtn.textContent = "채점하기 · Check";
+    updateProgress();
+    if (els.top && els.top.scrollIntoView) {
+      els.top.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  var toastTimer = null;
+  function toast(message) {
+    if (!els.toast) { return; }
+    els.toast.textContent = message;
+    els.toast.classList.add("show");
+    if (typeof setTimeout === "function") {
+      if (toastTimer) { clearTimeout(toastTimer); }
+      toastTimer = setTimeout(function () { els.toast.classList.remove("show"); }, 2200);
+    }
+  }
+
+  /* ================= 단어장 발음 버튼 ================= */
+  function initWords() {
+    var buttons = document.querySelectorAll(".w-play");
+    for (var i = 0; i < buttons.length; i++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var word = btn.getAttribute("data-say") || "";
+          var row = btn.parentNode;
+          var ex = row ? row.querySelector(".w-ex [lang='en']") : null;
+          speakText(word, btn);
+          if (ex) {
+            setTimeout(function () {
+              if (speech.lastEl === btn) { speakText(ex.textContent, null); }
+            }, 1100);
+          }
+        });
+      })(buttons[i]);
+    }
+  }
+
+  function init() {
+    els.progressText = document.getElementById("progressText");
+    els.progressFill = document.getElementById("progressFill");
+    els.progressBar = document.getElementById("progressBar");
+    els.result = document.getElementById("result");
+    els.scoreNum = document.getElementById("scoreNum");
+    els.scoreDen = document.getElementById("scoreDen");
+    els.scorePct = document.getElementById("scorePct");
+    els.scoreMsg = document.getElementById("scoreMsg");
+    els.chipOk = document.getElementById("chipOk");
+    els.chipNo = document.getElementById("chipNo");
+    els.scoreNote = document.getElementById("scoreNote");
+    els.checkBtn = document.getElementById("checkBtn");
+    els.resetBtn = document.getElementById("resetBtn");
+    els.toast = document.getElementById("toast");
+    els.top = document.getElementById("top");
+    els.speedNormal = document.getElementById("speedNormal");
+    els.speedSlow = document.getElementById("speedSlow");
+    els.speechStatus = document.getElementById("speechStatus");
+    els.boardTotal = document.getElementById("boardTotal");
+    els.boardEmpty = document.getElementById("boardEmpty");
+    els.boardBadges = document.getElementById("boardBadges");
+    els.boardReset = document.getElementById("boardReset");
+    els.boardNote = document.getElementById("boardNote");
+    els.scoreTotal = document.getElementById("scoreTotal");
+
+    render();
+    updateProgress();
+    initWords();
+
+    els.checkBtn.addEventListener("click", grade);
+    els.resetBtn.addEventListener("click", resetQuiz);
+    if (els.boardReset) { els.boardReset.addEventListener("click", resetScores); }
+    if (els.speedNormal) { els.speedNormal.addEventListener("click", function () { setRate(1); }); }
+    if (els.speedSlow) { els.speedSlow.addEventListener("click", function () { setRate(0.78); }); }
+
+    if (speech.supported) {
+      refreshVoice();
+      if (typeof speech.synth.addEventListener === "function") {
+        speech.synth.addEventListener("voiceschanged", refreshVoice);
+      } else {
+        speech.synth.onvoiceschanged = refreshVoice;
+      }
+      setStatus(HINT_IDLE);
+    } else {
+      setStatus("읽어주기를 지원하지 않아요");
+    }
+
+    if (!checkStorage() && els.boardNote) {
+      els.boardNote.textContent = "이 브라우저에서는 누적 기록을 저장할 수 없어요. (시크릿 모드에서는 저장이 제한될 수 있어요)";
+      els.boardNote.classList.remove("is-off");
+    }
+    renderBoard();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
