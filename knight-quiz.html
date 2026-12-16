@@ -415,72 +415,72 @@
     {
       q: "Why does Annie come into Jack's room so early in the morning?",
       opts: [
+        "She heard a strange noise outside",
         "She wants him to make breakfast",
-        "She wants to go to the tree house and find its owner",
-        "She heard a strange noise outside"
+        "She wants to go to the tree house and find its owner"
       ]
     },
     {
       q: "What is the tree house full of when they climb up?",
       opts: [
-        "Books about many places and times",
+        "Boxes of gold coins",
         "Old clothes and boots",
-        "Boxes of gold coins"
+        "Books about many places and times"
       ]
     },
     {
       q: "Which book opens first for them?",
       opts: [
         "A book about knights and castles",
-        "A book about pirates",
-        "A book about the moon"
+        "A book about the moon",
+        "A book about pirates"
       ]
     },
     {
       q: "What do they see beyond the bridge when they arrive?",
       opts: [
         "A small village market",
-        "A great stone castle with a moat",
-        "A ship on the sea"
+        "A ship on the sea",
+        "A great stone castle with a moat"
       ]
     },
     {
       q: "Why do Jack and Annie sneak into the castle?",
       opts: [
+        "A soldier asks them to come inside",
         "They are curious about the noises of a feast",
-        "They are looking for a place to sleep",
-        "A soldier asks them to come inside"
+        "They are looking for a place to sleep"
       ]
     },
     {
       q: "What are the people in the great hall doing?",
       opts: [
-        "Cleaning the stone floors",
         "Eating and drinking at a feast",
-        "Training with swords"
+        "Training with swords",
+        "Cleaning the stone floors"
       ]
     },
     {
       q: "What brings the guards to the children?",
       opts: [
-        "Jack bumps into a suit of armor and it crashes down",
         "Annie shouts for help",
+        "Jack bumps into a suit of armor and it crashes down",
         "A dog barks at them"
       ]
     },
     {
       q: "Where do the guards take Jack and Annie?",
       opts: [
-        "To the kitchen to work",
         "To the tower to meet the king",
+        "To the kitchen to work",
         "Down to a dark dungeon"
       ]
     },
     {
       q: "How do the children get away from the guards?",
       opts: [
-        "Annie shines her flashlight and pretends it is a magic wand",
         "Jack throws a torch at them",
+        "Annie shines her flashlight and pretends it is a magic wand",
         "A knight fights the guards for them"
       ]
     },
@@ -496,31 +496,31 @@
       q: "Who helps them find their way back to the tree house?",
       opts: [
         "A knight on a horse",
-        "The castle cook",
-        "A boy with a lantern"
+        "A boy with a lantern",
+        "The castle cook"
       ]
     },
     {
       q: "What clue do they find inside the tree house?",
       opts: [
-        "A gold ring with a dragon on it",
         "A silk bookmark with the letter M",
+        "A gold ring with a dragon on it",
         "A letter signed by King Arthur"
       ]
     },
     {
       q: "What does the M in both clues tell Jack?",
       opts: [
-        "That a magic person has been watching them",
+        "That they are dreaming",
         "That the tree house was built by a monk",
-        "That they are dreaming"
+        "That a magic person has been watching them"
       ]
     },
     {
       q: "How do Jack and Annie return home?",
       opts: [
-        "They point at a picture of their own town and wish",
         "The knight rides them home",
+        "They point at a picture of their own town and wish",
         "They wait for the tree house to spin by itself"
       ]
     },
@@ -528,14 +528,14 @@
       q: "What do Jack and Annie decide to do about the mysterious M?",
       opts: [
         "To find out who the M is",
-        "To tell their parents everything",
-        "To stop visiting the tree house"
+        "To stop visiting the tree house",
+        "To tell their parents everything"
       ]
     }
   ];
 
   /* 정답 키와 해설은 화면에 그대로 두지 않고, 채점할 때만 풀어서 쓴다. */
-  var KEY_B64 = "YmFhYmFiYWNhYmFiYWFh";
+  var KEY_B64 = "Y2NhY2JhYmNiYmFhY2Jh";
   var EXPL_B64 = "WyJcdWMwYzhcdWJjYmQgNVx1YzJkYywgXHVjNTYwXHViMmM4XHViMjk0IFx1YjA5OFx1YmIzNFx1YzlkMSBcdWM4ZmNcdWM3NzhcdWM3NzQgXHVjNzkwXHVhY2UwIFx1Yzc4OFx1Yzc0NFx1YzljMCBcdWJhYThcdWI5NzhcdWIyZTRcdWJhNzAgXHVjN2FkXHVjNzQ0IFx1YWU2OFx1YzZjYyBcdWQ1NjhcdWFlZDggXHVhYzAwXHVjNzkwXHVhY2UwIFx1ZDU1Y1x1YjJlNC4iLCAiXHViMDk4XHViYjM0XHVjOWQxXHVjNWQwXHViMjk0IFx1YzVlY1x1YjdlYyBcdWMyZGNcdWIzMDBcdWM2NDAgXHVjN2E1XHVjMThjXHViOTdjIFx1YjJmNFx1Yzc0MCBcdWNjNDVcdWI0ZTRcdWM3NzQgXHVhYzAwXHViNGRkIFx1YWY0Mlx1ZDYwMCBcdWM3ODhcdWIyZTQuIiwgIlx1YzU2MFx1YjJjOFx1YWMwMCBcdWFlMzBcdWMwYWNcdWM2NDAgXHVjMTMxXHVjNzc0IFx1YWRmOFx1YjgyNFx1YzljNCBcdWNjNDVcdWM3NDQgXHVkM2JjXHVjZTU4XHVhY2UwLCBcdWFkZjggXHVjMjFjXHVhYzA0IFx1YjA5OFx1YmIzNFx1YzlkMVx1Yzc3NCBcdWM5MTFcdWMxMzhcdWI4NWMgXHViMzcwXHViODI0XHVhYzA0XHViMmU0LiIsICJcdWIyZTRcdWI5YWMgXHVhYzc0XHViMTA4XHVkM2I4XHVjNWQwIFx1ZDU3NFx1Yzc5MFx1YWMwMCBcdWI0NThcdWI3ZWNcdWMyZmMgXHVjZWU0XHViMmU0XHViNzgwIFx1YjNjY1x1YzEzMVx1Yzc3NCBcdWJjZjRcdWM3NzhcdWIyZTQuIiwgIlx1Yzc5NFx1Y2U1OCBcdWMxOGNcdWI5YWNcdWFjMDAgXHViMDk4XHViMjk0IFx1Y2FiZFx1YzczY1x1Yjg1YyBcdWFjMDAgXHViY2Y0XHVhY2UwIFx1YzJmNlx1YzViNFx1YzExYyBcdWJhYjBcdWI3OTggXHVjMTMxIFx1YzU0OFx1YzczY1x1Yjg1YyBcdWI0ZTRcdWM1YjRcdWFjMDRcdWIyZTQuIiwgIlx1YWUzMFx1YzBhY1x1YzY0MCBcdWM2MDFcdWM4ZmNcdWI0ZTRcdWM3NzQgXHVhZTM0IFx1ZDBjMVx1Yzc5MFx1YzVkMCBcdWI0NThcdWI3ZWNcdWM1NDlcdWM1NDQgXHVjNzk0XHVjZTU4XHViOTdjIFx1Yzk5MFx1YWUzMFx1YWNlMCBcdWM3ODhcdWIyZTQuIiwgIlx1YzdhZFx1Yzc3NCBcdWM1YjRcdWI0NTBcdWM2YjQgXHViY2Y1XHViM2M0XHVjNWQwXHVjMTFjIFx1YWMxMVx1YzYzN1x1YzVkMCBcdWJkODBcdWI1MmFcdWQ2MDAgXHVjNjk0XHViNzgwXHVkNTVjIFx1YzE4Y1x1YjlhY1x1YWMwMCBcdWIwOThcdWFjZTAsIFx1YWRmOCBcdWMxOGNcdWI5YWNcdWM1ZDAgXHVhY2JkXHViZTQ0XHViY2QxXHViNGU0XHVjNzc0IFx1YjJlY1x1YjgyNFx1YzYyOFx1YjJlNC4iLCAiXHVhY2JkXHViZTQ0XHViY2QxXHViNGU0XHVjNzQwIFx1YzU0NFx1Yzc3NFx1YjRlNFx1Yzc0NCBcdWMxMzEgXHVjNTQ0XHViNzk4IFx1YzljMFx1ZDU1OCBcdWFjMTBcdWM2MjVcdWM3M2NcdWI4NWMgXHViMDRjXHVhY2UwIFx1YWMwNFx1YjJlNC4iLCAiXHVjNTYwXHViMmM4XHVhYzAwIFx1YzE5MFx1YzgwNFx1YjRmMVx1Yzc0NCBcdWNmMWNcdWJhNzAgJ1x1YjljOFx1YmM5NSBcdWM5YzBcdWQzMjFcdWM3NzQnXHViNzdjXHVhY2UwIFx1ZDU1OFx1Yzc5MCBcdWFjYmRcdWJlNDRcdWJjZDFcdWI0ZTRcdWM3NzQgXHViMTgwXHViNzdjIFx1YjNjNFx1YjlkZFx1YWMwNFx1YjJlNC4iLCAiXHViY2JkIFx1YzE4ZCBcdWJlNDRcdWJjMDAgXHVkMWI1XHViODVjXHViOTdjIFx1YzljMFx1YjA5OCBcdWJjMTZcdWM3M2NcdWI4NWMgXHViMDk4XHVjNjI0XHVhY2UwLCBcdWM3YWRcdWM3NDAgXHVhZGY4XHViOWNjIFx1ZDU3NFx1Yzc5MCBcdWJiM2NcdWM1ZDAgXHViZTYwXHVjOWM0XHViMmU0LiIsICJcdWJiM2NcdWM1ZDBcdWMxMWMgXHViOWM5IFx1YjA5OFx1YzYyOCBcdWM3YWRcdWFjZmMgXHVjNTYwXHViMmM4IFx1YzU1ZVx1YzVkMCBcdWFlMzBcdWMwYWNcdWFjMDAgXHViMDk4XHVkMGMwXHViMDk4IFx1YjA5OFx1YmIzNFx1YzlkMVx1YWU0Y1x1YzljMCBcdWIzNzBcdWI4MjRcdWIyZTRcdWM5MDBcdWIyZTQuIiwgIlx1YmMxNFx1YjJlNVx1YzVkMCBcdWI1YThcdWM1YjRcdWM5YzQgXHViZTQ0XHViMmU4IFx1Y2M0NVx1YWMwOFx1ZDUzY1x1YzVkMFx1YjNjNCBcdWNjYWIgXHViYWE4XHVkNWQ4XHVjNWQwXHVjMTFjIFx1YmNmOCBcdWFjODMgXHVhYzE5XHVjNzQwICdNJ1x1Yzc3NCBcdWM3ODhcdWIyZTQuIiwgIlx1YmE1NFx1YjJlY1x1YWNmYyBcdWNjNDVcdWFjMDhcdWQ1M2NcdWM1ZDAgXHVhYzE5XHVjNzQwIFx1YWUwMFx1Yzc5MFx1YWMwMCBcdWM3ODhcdWIyZTRcdWIyOTQgXHVhYzgzXHVjNzc0IFx1YjA5OFx1YmIzNFx1YzlkMSBcdWM4ZmNcdWM3NzhcdWM3NTggXHVjMjE4XHVjMjE4XHVhZWQ4XHViMDdjXHViOTdjIFx1YjM1NCBcdWFlNGFcdWFjOGMgXHViOWNjXHViNGUwXHViMmU0LiIsICJcdWM3OTBcdWFlMzAgXHViM2Q5XHViMTI0XHVhYzAwIFx1YjA5OFx1YzYyOCBcdWNjNDVcdWM3NDQgXHVhYzAwXHViOWFjXHVkMGE0XHViYTcwIFx1YjNjY1x1YzU0NFx1YWMwMFx1YWNlMCBcdWMyZjZcdWIyZTRcdWFjZTAgXHViZTQ0XHViYTc0IFx1YjA5OFx1YmIzNFx1YzlkMVx1Yzc3NCBcdWM5ZDFcdWM3M2NcdWI4NWMgXHViMzcwXHViODI0XHViMmU0XHVjOTAwXHViMmU0LiIsICJcdWJhNTRcdWIyZWNcdWFjZmMgXHVjYzQ1XHVhYzA4XHVkNTNjXHVjNWQwIFx1YjBhOFx1Yzc0MCBcdWFjMTlcdWM3NDAgXHVhZTAwXHVjNzkwXHViOTdjIFx1YmNmNFx1YmE3MCBcdWI0NTAgXHVjMGFjXHViNzhjXHVjNzQwIFx1YWRmOCBcdWM4ZmNcdWM3NzhcdWM3NzQgXHViMjA0XHVhZDZjXHVjNzc4XHVjOWMwIFx1YWNjNFx1YzE4ZCBcdWM1NGNcdWM1NDRcdWJjZjRcdWFlMzBcdWI4NWMgXHVkNTVjXHViMmU0LiJd";
 
   var TOTAL = QUESTIONS.length;

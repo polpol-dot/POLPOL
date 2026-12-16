@@ -424,23 +424,23 @@
       q: "Which book do they open to travel?",
       opts: [
         "A book about the moon",
-        "A book about the ocean",
-        "A book about stars in the desert"
+        "A book about stars in the desert",
+        "A book about the ocean"
       ]
     },
     {
       q: "Where does the tree house land?",
       opts: [
         "On a sandy beach",
-        "Inside a building on the moon",
-        "In a deep crater"
+        "In a deep crater",
+        "Inside a building on the moon"
       ]
     },
     {
       q: "What do they have to wear outside?",
       opts: [
-        "Warm coats and boots",
         "Space suits with helmets",
+        "Warm coats and boots",
         "Nothing special"
       ]
     },
@@ -464,64 +464,64 @@
       q: "Why do they bounce like rabbits on the moon?",
       opts: [
         "Their boots are springy",
-        "There is very little gravity",
-        "The ground is soft dust"
+        "The ground is soft dust",
+        "There is very little gravity"
       ]
     },
     {
       q: "What do they find and ride across the surface?",
       opts: [
         "A moon buggy",
-        "A small rocket",
-        "A bicycle"
+        "A bicycle",
+        "A small rocket"
       ]
     },
     {
       q: "What did astronauts leave where the flag stands?",
       opts: [
-        "A sign of their peaceful visit",
         "A box of tools",
-        "A letter to the moon"
+        "A letter to the moon",
+        "A sign of their peaceful visit"
       ]
     },
     {
       q: "What do Jack and Annie leave beside the old flag?",
       opts: [
-        "A drawing of their house",
+        "Their space gloves",
         "A sign saying children came in peace",
-        "Their space gloves"
+        "A drawing of their house"
       ]
     },
     {
       q: "Who appears while they are out on the surface?",
       opts: [
-        "Another child in a space suit",
+        "A scientist in a rover",
         "A figure in a space suit who never speaks",
-        "A scientist in a rover"
+        "Another child in a space suit"
       ]
     },
     {
       q: "What almost blocks their way back?",
       opts: [
-        "A huge rock wall",
         "A meteorite crashing down",
+        "A huge rock wall",
         "A deep crater suddenly opening"
       ]
     },
     {
       q: "What does the silent stranger give them?",
       opts: [
-        "A star map drawn on paper",
+        "A key to the base",
         "A small rock from the moon",
-        "A key to the base"
+        "A star map drawn on paper"
       ]
     },
     {
       q: "What is the fourth thing they need for the spell?",
       opts: [
-        "The star map",
         "A moon rock",
-        "The flag"
+        "The flag",
+        "The star map"
       ]
     },
     {
@@ -535,7 +535,7 @@
   ];
 
   /* 정답 키와 해설은 화면에 그대로 두지 않고, 채점할 때만 풀어서 쓴다. */
-  var KEY_B64 = "YmFiYmFiYmFhYmJiYWFi";
+  var KEY_B64 = "YmFjYWFiY2FjYmJhY2Ni";
   var EXPL_B64 = "WyJcdWQ1NWNcdWJjMjRcdWM5MTFcdWM1ZDAgXHVjNTYwXHViMmM4XHVhYzAwIFx1YzdhZFx1Yzc0NCBcdWFlNjhcdWM2YjBcdWFjZTAsIFx1YmNmNFx1Yjk4NFx1YjJlY1x1Yzc3NCBcdWJjMWRcdWM1NDQgXHViMDk4XHViYjM0XHVjOWQxXHVjNzQ0IFx1Y2MzZVx1YzU0NFx1YWMwOCBcdWMyMTggXHVjNzg4XHViMmU0XHVhY2UwIFx1YjlkMFx1ZDU1Y1x1YjJlNC4iLCAiXHVkNTNjXHViMTFiXHVjNzc0IFx1YzYyY1x1Yjc3Y1x1YWMwMCBcdWM3ODhcdWIzNTggXHViMmVjXHVjNWQwIFx1YWQwMFx1ZDU1YyBcdWNjNDVcdWM3NDQgXHVkM2JjXHVjZTVjXHViMmU0LiIsICJcdWIyZWNcdWM1ZDAgXHVjMTM4XHVjNmNjXHVjOWM0IFx1YWUzMFx1YzljMCBcdWFjNzRcdWJiM2MgXHVjNTQ4XHVjNWQwIFx1YjA5OFx1YmIzNFx1YzlkMVx1Yzc3NCBcdWI0ZTRcdWM1YjRcdWMxMjBcdWIyZTQuIiwgIlx1YjJlY1x1YzVkMFx1YjI5NCBcdWFjZjVcdWFlMzBcdWIzYzQgXHVjNWM2XHVhY2UwIFx1YzYyOFx1YjNjNFx1YWMwMCBcdWI5ZTRcdWM2YjAgXHViMGFlXHVjNTQ0IFx1YzZiMFx1YzhmY1x1YmNmNVx1Yzc0NCBcdWM3ODVcdWM1YjRcdWM1N2MgXHVkNTVjXHViMmU0LiIsICJcdWM3YWRcdWM3NDAgXHVjNmIwXHVjOGZjXHViY2Y1XHVjNzU4IFx1YWNmNVx1YWUzMFx1YWMwMCBcdWI0NTAgXHVjMmRjXHVhYzA0XHVjNzc0XHViYTc0IFx1YjJlNCBcdWI1YThcdWM1YjRcdWM5YzRcdWIyZTRcdWIyOTQgXHVhYzgzXHVjNzQ0IFx1Yzc3ZFx1YWNlMCBcdWM4NzBcdWFlMDlcdWQ1NzRcdWM5YzRcdWIyZTQuIiwgIlx1ZDVlY1x1YmE2NyBcdWM1NDhcdWM3NTggXHViYjM0XHVjODA0XHVhZTMwXHViODVjIFx1YzExY1x1Yjg1YyBcdWM3NzRcdWM1N2NcdWFlMzBcdWQ1NWNcdWIyZTQuIiwgIlx1YjJlY1x1Yzc1OCBcdWM5MTFcdWI4MjVcdWM3NzQgXHVjOWMwXHVhZDZjXHViY2Y0XHViMmU0IFx1ZDZlOFx1YzUyYyBcdWM1N2RcdWQ1NzRcdWMxMWMgXHViYWI4XHVjNzc0IFx1YWMwMFx1YmNjZFx1YWM4YyBcdWQyODBcdWM1YjQgXHVjNjI0XHViOTc4XHViMmU0LiIsICJcdWIyZWMgXHVkNDVjXHViYTc0XHVjNWQwIFx1Yzc4OFx1YjM1OCBcdWM2ZDRcdWJhNzRcdWNjMjhcdWI5N2MgXHVkMGMwXHVhY2UwIFx1YmQ4NFx1ZDY1NFx1YWQ2YyBcdWMwYWNcdWM3NzRcdWI5N2MgXHViMmVjXHViOWIwXHViMmU0LiIsICIxOTY5XHViMTQ0IFx1YzZiMFx1YzhmY1x1YmU0NFx1ZDU4OVx1YzBhY1x1YjRlNFx1Yzc3NCBcdWQzYzlcdWQ2NTRcdWM3NTggXHViNzNiXHVjNzNjXHViODVjIFx1YzEzOFx1YzZiNCBcdWFlNDNcdWJjMWNcdWFjZmMgXHVkNDVjXHVjOWMwXHVkMzEwXHVjNzc0IFx1Yzc4OFx1YjJlNC4iLCAiXHVjNzkwXHVjMmUwXHViNGU0XHViM2M0IFx1YjJlY1x1YzVkMCBcdWQzYzlcdWQ2NTRcdWI5N2MgXHVjNzA0XHVkNTc0IFx1YzYyOCBcdWNjYWIgXHVjNTQ0XHVjNzc0XHViNGU0XHVjNzc0XHViNzdjXHViMjk0IFx1ZDQ1Y1x1YzljMFx1ZDMxMFx1Yzc0NCBcdWIwYThcdWFlMzRcdWIyZTQuIiwgIlx1YjlkMFx1YzVjNlx1Yzc3NCBcdWIyZTRcdWFjMDBcdWM2MjRcdWIyOTQgXHVjMjE4XHVjMjE4XHVhZWQ4XHViMDdjIFx1YWMxOVx1Yzc0MCBcdWM2YjBcdWM4ZmNcdWM3NzhcdWM3NDQgXHViOWNjXHViMDljXHViMmU0LiIsICJcdWM2YjRcdWMxMWRcdWM3NzQgXHVjNmQ0XHViYTc0XHVjYzI4IFx1YzU1ZVx1YzVkMCBcdWI1YThcdWM1YjRcdWM5YzBcdWM5YzBcdWI5Y2MgXHVhYzAwXHVhZTRjXHVjMmE0XHViODVjIFx1YjZmMFx1YzViNFx1YjExOFx1YjI5NFx1YjJlNC4iLCAiXHVjN2FkXHVjNzc0IFx1YWM3NFx1YjEyOCBcdWM4ODVcdWM3NzQgXHViNGI3XHViYTc0XHVjNWQwIFx1YmNjNFx1Yzc5MFx1YjlhYyBcdWM5YzBcdWIzYzRcdWI5N2MgXHVhZGY4XHViODI0IFx1YzkwMFx1YjJlNC4iLCAiXHViMTI0IFx1YmM4OFx1YzlmOCBcdWJiM2NcdWFjNzRcdWM3NDAgXHViY2M0XHVjNzkwXHViOWFjXHVhYzAwIFx1YWRmOFx1YjgyNFx1YzljNCBcdWM5YzBcdWIzYzRcdWM2MDBcdWIyZTQuIiwgIlx1YjEyNCBcdWJiM2NcdWFjNzRcdWM3NzQgXHViYWE4XHVjNzc0XHVjNzkwIFx1YWM3OFx1YjgyNCBcdWM3ODhcdWIzNTggXHViOWM4XHViYzk1XHVjNzc0IFx1ZDQ4MFx1YjlhY1x1YWNlMCBcdWJhYThcdWFjNzRcdWM3NzQgXHViMmU0XHVjMmRjIFx1YmFhOFx1YzJiNVx1Yzc0NCBcdWI0ZGNcdWI3ZWNcdWIwYjhcdWIyZTQuIl0=";
 
   var TOTAL = QUESTIONS.length;

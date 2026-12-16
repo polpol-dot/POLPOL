@@ -416,32 +416,32 @@
       q: "What is the weather like when Jack and Annie go to the tree house?",
       opts: [
         "It is a hot, sunny day",
-        "It is raining hard",
-        "It is snowing"
+        "It is snowing",
+        "It is raining hard"
       ]
     },
     {
       q: "What do they find waiting in the tree house?",
       opts: [
         "A parrot",
-        "A puppy",
-        "A small black cat"
+        "A small black cat",
+        "A puppy"
       ]
     },
     {
       q: "What does the picture in the open book show?",
       opts: [
-        "A pirate ship on the sea",
+        "A desert caravan",
         "A castle on a hill",
-        "A desert caravan"
+        "A pirate ship on the sea"
       ]
     },
     {
       q: "Who grabs Jack on the beach?",
       opts: [
+        "A soldier from a nearby fort",
         "The biggest pirate and his two friends",
-        "A fisherman looking for his boat",
-        "A soldier from a nearby fort"
+        "A fisherman looking for his boat"
       ]
     },
     {
@@ -455,41 +455,41 @@
     {
       q: "What does the map tell them?",
       opts: [
-        "The gold lies below the whale's eye",
+        "A treasure is buried in a cave",
         "The ship must sail at noon",
-        "A treasure is buried in a cave"
+        "The gold lies below the whale's eye"
       ]
     },
     {
       q: "Why does the pirate captain think Jack is lying?",
       opts: [
-        "Jack's hands are shaking",
+        "Jack cannot read at all",
         "The words on the map make no sense to him",
-        "Jack cannot read at all"
+        "Jack's hands are shaking"
       ]
     },
     {
       q: "Where do the pirates lock Jack and Annie?",
       opts: [
         "In a cave on the island",
-        "Under the ship's deck in a small cabin",
-        "In the tree house"
+        "In the tree house",
+        "Under the ship's deck in a small cabin"
       ]
     },
     {
       q: "How does Annie solve the riddle on the map?",
       opts: [
         "She remembers the island is shaped like a whale with a rock for an eye",
-        "She reads the map upside down",
-        "The parrot tells her the answer"
+        "The parrot tells her the answer",
+        "She reads the map upside down"
       ]
     },
     {
       q: "Why do the pirates row back to the island in a hurry?",
       opts: [
         "They want to leave before a storm comes",
-        "Jack says he will show them the treasure spot",
-        "Their ship is sinking"
+        "Their ship is sinking",
+        "Jack says he will show them the treasure spot"
       ]
     },
     {
@@ -519,23 +519,23 @@
     {
       q: "Who is the parrot really?",
       opts: [
-        "A pirate in disguise",
         "Morgan le Fay, the owner of the tree house",
-        "A bird from the island"
+        "A bird from the island",
+        "A pirate in disguise"
       ]
     },
     {
       q: "What does the tree house's owner explain about all the creatures they met?",
       opts: [
+        "They were other children from the past",
         "They were all Morgan herself in different forms",
-        "They were dreams Jack had",
-        "They were other children from the past"
+        "They were dreams Jack had"
       ]
     }
   ];
 
   /* 정답 키와 해설은 화면에 그대로 두지 않고, 채점할 때만 풀어서 쓴다. */
-  var KEY_B64 = "YmFhYWJhYmJhYmFiYWJh";
+  var KEY_B64 = "Y2FjYmJjYmNhY2FiYWFi";
   var EXPL_B64 = "WyJcdWJlNDRcdWFjMDAgXHVjM2RmXHVjNTQ0XHVjOWMwXHViMjk0IFx1YzYyNFx1ZDZjNCwgXHVjOWQxXHVjNWQwIFx1Yzc4OFx1YWUzMCBcdWMyZWNcdWMyZWNcdWQ1ODhcdWIzNTggXHViNDUwIFx1YzBhY1x1Yjc4Y1x1Yzc0MCBcdWIwOThcdWJiMzRcdWM5ZDFcdWM3M2NcdWI4NWMgXHVkNWE1XHVkNTVjXHViMmU0LiIsICJcdWIwOThcdWJiMzRcdWM5ZDEgXHVjNTQ4XHVjNWQwXHViMjk0IFx1YzU3NVx1YmIzNFx1YzBjOCBcdWQ1NWMgXHViOWM4XHViOWFjXHVhYzAwIFx1YzU0OVx1YzU0NCBcdWM3ODhcdWIyZTQuIiwgIlx1ZDNiY1x1Y2NkMFx1YzljNCBcdWNjNDVcdWM1ZDBcdWIyOTQgXHVkNTc0XHVjODAxXHVjMTIwXHVhY2ZjIFx1YmMxNFx1YjJmN1x1YWMwMCBcdWFkZjhcdWI5YmNcdWM3NzQgXHVjNzg4XHVjNWI0LCBcdWFkZjggXHVhZGY4XHViOWJjXHVjNzQ0IFx1YWMwMFx1YjlhY1x1ZDBhNFx1Yzc5MCBcdWJjMTRcdWIyZTRcdWI4NWMgXHVjNzc0XHViM2Q5XHVkNTVjXHViMmU0LiIsICJcdWFjMDBcdWM3YTUgXHViMzY5XHVjZTU4IFx1ZDA3MCBcdWQ1NzRcdWM4MDFcdWFjZmMgXHViNDUwIFx1Y2U1Y1x1YWQ2Y1x1YWMwMCBcdWM3YWRcdWM3NDQgXHViZDk5XHVjN2ExXHViMjk0XHViMmU0LiIsICJcdWQ1NzRcdWM4MDFcdWI0ZTRcdWM3NDAgXHViMDk4XHViYjM0XHVjOWQxXHVjNWQwXHVjMTFjIFx1YWUwOFx1YmU1YiBcdWJhNTRcdWIyZWNcdWM3NDQgXHVjYzNlXHVjNTQ0XHViMGI0IFx1YzZiMFx1YjQ1MFx1YmEzOFx1YjlhY1x1YzVkMFx1YWM4YyBcdWFjNzRcdWIxMjhcdWIyZTQuIiwgIlx1YzljMFx1YjNjNFx1YzVkMFx1YjI5NCAnXHViY2Y0XHViYjNjXHVjNzQwIFx1YWNlMFx1Yjc5OFx1Yzc1OCBcdWIyMDggXHVjNTQ0XHViNzk4XHVjNWQwIFx1Yzc4OFx1YjJlNCdcdWIyOTQgXHVhZTAwXHVhZGMwXHVhYzAwIFx1YzgwMVx1ZDYwMCBcdWM3ODhcdWIyZTQuIiwgIlx1YWNlMFx1Yjc5OFx1Yzc1OCBcdWIyMDhcdWM3NzRcdWI3N2NcdWIyOTQgXHViOWQwXHVjNzc0IFx1YjczYlx1Yzc0NCBcdWM1NGMgXHVjMjE4IFx1YzVjNlx1YzViNFx1YzExYyBcdWMxMjBcdWM3YTVcdWM3NDAgXHVjN2FkXHVjNzc0IFx1YWM3MFx1YzlkM1x1YjlkMFx1Yzc0NCBcdWQ1NWNcdWIyZTRcdWFjZTAgXHVjNWVjXHVhZTM0XHViMmU0LiIsICJcdWM1NDRcdWM3NzRcdWI0ZTRcdWM3NDAgXHViYzMwXHVjNzU4IFx1Yzg4MVx1Yzc0MCBcdWMxMjBcdWMyZTRcdWM1ZDAgXHVhYzA3XHVkNzg4XHVhY2UwIFx1YjljY1x1YjJlNC4iLCAiXHVkNTc0XHVjODAxXHViNGU0XHVjNzc0IFx1YjM3MFx1YjgyNFx1YWMwNCBcdWMxMmNcdWM3NzQgXHVhY2UwXHViNzk4XHVjYzk4XHViN2ZjIFx1YzBkZFx1YWNiY1x1YWNlMCBcdWJjMTRcdWM3MDQgXHVkNTU4XHViMDk4XHVhYzAwIFx1YjIwOFx1Y2M5OFx1YjdmYyBcdWJjZjRcdWM3NzhcdWIyZTRcdWIyOTQgXHVhYzgzXHVjNzQ0IFx1YzU2MFx1YjJjOFx1YWMwMCBcdWM1NGNcdWM1NDRcdWNjNDhcdWIyZTQuIiwgIlx1YzdhZFx1Yzc3NCBcdWJjZjRcdWJiM2NcdWM3NzQgXHVjNzg4XHViMjk0IFx1YWNmM1x1Yzc0NCBcdWM1NGNcdWI4MjQgXHVjOGZjXHVhY2EwXHViMmU0XHVhY2UwIFx1ZDU1OFx1Yzc5MCBcdWQ1NzRcdWM4MDFcdWI0ZTRcdWM3NDAgXHVjMTJjXHVjNzNjXHViODVjIFx1YjJlNFx1YzJkYyBcdWQ1YTVcdWQ1NWNcdWIyZTQuIiwgIlx1YjU0NVx1Yzc0NCBcdWQzMGNcdWIyOTQgXHViM2Q5XHVjNTQ4IFx1ZDNlZFx1ZDQ4ZFx1Yzc3NCBcdWJhYjBcdWI4MjRcdWM2NDAgXHVkMzBjXHViM2M0XHVjNjQwIFx1YmMxNFx1Yjc4Y1x1Yzc3NCBcdWFjNzBcdWMxMzhcdWM5YzRcdWIyZTQuIiwgIlx1YzU3NVx1YmIzNFx1YzBjOFx1YjI5NCBcdWFjYzRcdWMxOGQgXHVjNTQ0XHVjNzc0XHViNGU0XHVjNWQwXHVhYzhjIFx1YjNjY1x1YzU0NFx1YWMwMFx1Yjc3Y1x1YWNlMCBcdWMxOGNcdWI5YWNcdWNlNWNcdWIyZTQuIiwgIlx1YzdhZFx1Yzc0MCBcdWJjZjRcdWJiM2NcdWM3NDQgXHVjODcwXHVhZTA4XHViOWNjIFx1YjM1NCBcdWQzMGMgXHViY2Y0XHVhY2UwIFx1YzJmNlx1YzViNCBcdWM1NjBcdWIyYzhcdWM3NTggXHViOWNjXHViOTU4XHViOTdjIFx1YjRlM1x1YzljMCBcdWM1NGFcdWIyOTRcdWIyZTQuIiwgIlx1YzlkMVx1YzczY1x1Yjg1YyBcdWIzY2NcdWM1NDRcdWM2MjggXHVjNTc1XHViYjM0XHVjMGM4XHVhYzAwIFx1YjljOFx1YmM5NVx1YzBhYyBcdWJhYThcdWFjNzQgXHViOTc0IFx1ZDM5OFx1Yzc3NFx1Yjg1YyBcdWJjYzBcdWQ1NWNcdWIyZTQuIiwgIlx1ZDUwNFx1ZDE0Y1x1Yjc3Y1x1YjE3OFx1YjNjOCwgXHVhZTMwXHVjMGFjLCBcdWFjODBcdWM3NDAgXHVhY2UwXHVjNTkxXHVjNzc0LCBcdWM1NzVcdWJiMzRcdWMwYzhcdWFjMDAgXHViYWE4XHViNDUwIFx1YmFhOFx1YWM3NFx1Yzc3NCBcdWJjYzBcdWMyZTBcdWQ1NWMgXHViYWE4XHVjMmI1XHVjNzc0XHVjNWM4XHViMmU0XHViMjk0IFx1YWM4M1x1Yzc0NCBcdWM1NGNcdWFjOGMgXHViNDFjXHViMmU0LiJd";
 
   var TOTAL = QUESTIONS.length;
