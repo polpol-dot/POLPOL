@@ -415,8 +415,8 @@
     {
       q: "What does Morgan ask Jack and Annie to find in the Dark Ages?",
       opts: [
-        "A lost story called Serpens Magna",
         "A golden crown",
+        "A lost story called Serpens Magna",
         "A map of Ireland"
       ]
     },
@@ -431,25 +431,25 @@
     {
       q: "Who greets them at the top of the cliff?",
       opts: [
+        "A fisherman",
         "A monk named Brother Patrick",
-        "A Viking chief",
-        "A fisherman"
+        "A Viking chief"
       ]
     },
     {
       q: "What makes the monk decide to trust them?",
       opts: [
-        "They show him their library cards",
         "They give him a book",
-        "They speak Latin"
+        "They speak Latin",
+        "They show him their library cards"
       ]
     },
     {
       q: "What are the monks doing in the monastery?",
       opts: [
         "Copying old stories by hand",
-        "Building a new church",
-        "Farming outside the walls"
+        "Farming outside the walls",
+        "Building a new church"
       ]
     },
     {
@@ -463,16 +463,16 @@
     {
       q: "What do the monks use to write and paint?",
       opts: [
-        "Goose quill pens and colors from plants and earth",
         "Pencils and paper from town",
-        "Stone tools and water"
+        "Stone tools and water",
+        "Goose quill pens and colors from plants and earth"
       ]
     },
     {
       q: "Why do the monks suddenly have to run?",
       opts: [
-        "Viking ships are coming to the island",
         "A storm is flooding the monastery",
+        "Viking ships are coming to the island",
         "A fire starts in the library"
       ]
     },
@@ -487,17 +487,17 @@
     {
       q: "What does the monk who was writing the story give them before they leave?",
       opts: [
-        "His unfinished story",
         "A golden cross",
+        "His unfinished story",
         "A map of the island"
       ]
     },
     {
       q: "Where do the children hide from the Vikings?",
       opts: [
-        "Inside a Viking ship",
         "Behind the monastery wall",
-        "Under the cliff"
+        "Under the cliff",
+        "Inside a Viking ship"
       ]
     },
     {
@@ -511,31 +511,31 @@
     {
       q: "What appears when they are in their darkest hour?",
       opts: [
+        "A flock of gulls",
         "A giant sea serpent",
-        "A fishing boat",
-        "A flock of gulls"
+        "A fishing boat"
       ]
     },
     {
       q: "What does the great creature do for them?",
       opts: [
-        "It pushes their ship back to shore",
         "It carries them on its back",
-        "It disappears without helping"
+        "It disappears without helping",
+        "It pushes their ship back to shore"
       ]
     },
     {
       q: "What does Morgan say about the monster in the story?",
       opts: [
-        "Monsters can still be good",
+        "The story was never true",
         "Monsters must be feared",
-        "The story was never true"
+        "Monsters can still be good"
       ]
     }
   ];
 
   /* 정답 키와 해설은 화면에 그대로 두지 않고, 채점할 때만 풀어서 쓴다. */
-  var KEY_B64 = "YWFhYWFhYWFhYWFhYWFh";
+  var KEY_B64 = "YmFiY2FhY2JhYmNhYmNj";
   var EXPL_B64 = "WyJcdWJhYThcdWFjNzRcdWM3NDAgXHVjNTU0XHVkNzUxXHVjMmRjXHViMzAwXHVjNWQwIFx1YzBhY1x1Yjc3Y1x1YzljNCBcdWM3NzRcdWM1N2NcdWFlMzAgJ1x1YzEzOFx1Yjk3NFx1ZDM5Y1x1YzJhNCBcdWI5YzhcdWFkZjhcdWIwOTgnXHViOTdjIFx1Y2MzZVx1YzU0NFx1YzYyNFx1Yjc3Y1x1YWNlMCBcdWQ1NWNcdWIyZTQuIiwgIlx1YWMwMFx1YzdhNSBcdWM1YjRcdWI0NTBcdWM2YjQgXHVjMjFjXHVhYzA0XHVjNWQwXHViOWNjIFx1YzM2OFx1YzU3YyBcdWQ1NWNcdWIyZTRcdWFjZTAgXHViMmY5XHViZDgwXHVkNTVjXHViMmU0LiIsICJcdWM4MDhcdWJjYmQgXHVjNzA0XHVjNWQwXHVjMTFjIFx1YjljY1x1YjA5YyBcdWQzMjhcdWQyYjhcdWI5YWQgXHVjMjE4XHViM2M0XHVjMGFjXHVhYzAwIFx1Y2M5OFx1Yzc0Y1x1YzVkMFx1YjI5NCBcdWNlNjhcdWM3ODVcdWM3OTBcdWM3NzggXHVjOTA0IFx1YzU0Y1x1YWNlMCBcdWM3NThcdWMyZWNcdWQ1NWNcdWIyZTQuIiwgIlx1YjQ1MCBcdWMwYWNcdWI3OGNcdWM3NzQgXHViM2M0XHVjMTFjXHVhZDAwIFx1Y2U3NFx1YjRkY1x1Yjk3YyBcdWJjZjRcdWM1ZWMgXHVjOGZjXHVjNzkwIFx1YzIxOFx1YjNjNFx1YzBhY1x1YjI5NCBcdWFkZjhcdWI0ZTRcdWM3NDQgXHViYzE4XHVhYzExXHVhYzhjIFx1YjlkZVx1YjI5NFx1YjJlNC4iLCAiXHVjMjE4XHViM2M0XHVjMGFjXHViNGU0XHVjNzQwIFx1YzYxYlx1Yzc3NFx1YzU3Y1x1YWUzMFx1Yjk3YyBcdWMxOTBcdWM3M2NcdWI4NWMgXHViY2EwXHVhZWY0IFx1Y2M0NVx1Yzc0NCBcdWI5Y2NcdWI0ZTRcdWJhNzAgXHViYzMwXHVjNmMwXHVjNzQ0IFx1YzljMFx1ZDBhNFx1YWNlMCBcdWM3ODhcdWM1YzhcdWIyZTQuIiwgIlx1YjljOFx1Yzc3NFx1ZDA3NCBcdWMyMThcdWIzYzRcdWMwYWNcdWFjMDAgXHVjNTQ0XHVjOWMxIFx1YWRmOCBcdWM3NzRcdWM1N2NcdWFlMzBcdWI5N2MgXHViMmU0IFx1YzRmMFx1YzljMCBcdWJhYmJcdWQ1ODhcdWFlMzAgXHViNTRjXHViYjM4XHVjNzc0XHViMmU0LiIsICJcdWFjNzBcdWM3MDQgXHVhZTQzXHVkMzljXHVjNzNjXHViODVjIFx1YzU5MVx1YWMwMFx1YzhmZFx1YzVkMCBcdWM0ZjBcdWFjZTAsIFx1ZDc1OVx1YWNmYyBcdWMyZGRcdWJiM2NcdWM1ZDBcdWMxMWMgXHViOWNjXHViNGUwIFx1YmIzY1x1YWMxMFx1YzczY1x1Yjg1YyBcdWMwYzlcdWM3NDQgXHVjNzg1XHVkNzhjXHViMmU0LiIsICJcdWJjNDAgXHViYTM4XHViOWFjIFx1YmFhOFx1YzU5MVx1Yzc0NCBcdWQ1NWMgXHViYzE0XHVjNzc0XHVkMGI5IFx1YmMzMFx1YjRlNFx1Yzc3NCBcdWMxMmNcdWM3M2NcdWI4NWMgXHViMmU0XHVhYzAwXHVjNjI0XHVhY2UwIFx1Yzc4OFx1YjJlNC4iLCAiXHVjMjE4XHViM2M0XHVjMGFjXHViNGU0XHVjNzQwIFx1Y2M0NVx1Yzc0NCBcdWJhYThcdWM1NDQgXHVjMTJjIFx1YmMxOFx1YjMwMFx1ZDNiOCBcdWIzZDlcdWFkNzRcdWI4NWMgXHVjNjJlXHVhY2E4IFx1YzIyOFx1YWUzNFx1YjJlNC4iLCAiXHVjMmI1XHVhY2E5XHVjNzkwXHViNGU0XHVjNWQwXHVhYzhjIFx1YzVjNlx1YzViNFx1YzljOFx1YWU0YyBcdWJkMTAgXHViYmY4XHVjNjQ0XHVjMTMxIFx1Yzc3NFx1YzU3Y1x1YWUzMFx1Yjk3YyBcdWI0NTAgXHVjMGFjXHViNzhjXHVjNWQwXHVhYzhjIFx1YjllMVx1YWUzNFx1YjJlNC4iLCAiXHViZTQ0XHViYzAwIFx1YWUzOCBcdWIwNWRcdWM1ZDAgXHVjNzg4XHViMzU4IFx1YmMxNFx1Yzc3NFx1ZDBiOSBcdWJjMzAgXHVjNTQ4XHVjNWQwIFx1YmFiOFx1Yzc0NCBcdWMyMjhcdWFlMzRcdWIyZTQuIiwgIlx1YmMzMFx1YWMwMCBcdWM1NDhcdWFjMWMgXHVjMThkXHVjNzNjXHViODVjIFx1YmE0MFx1YjlhYyBcdWI1YTBcdWIwYjRcdWI4MjRcdWFjMDBcdWFjZTAsIFx1YjE3OFx1Yjk3YyBcdWM4MDBcdWM1YjRcdWIzYzQgXHViM2NjXHVjNTQ0XHVjNjI0XHVhZTMwIFx1YzViNFx1YjgyNFx1YzZjY1x1YzljNFx1YjJlNC4iLCAiXHVkM2VkXHVkNDhkIFx1YzE4ZFx1YzVkMFx1YzExYyBcdWFjNzBcdWIzMDBcdWQ1NWMgXHViYzE0XHViMmU0IFx1Yzc3NFx1YmIzNFx1YWUzMCBcdWMwYWNcdWI5NzRcdWQ1MDRcdWFjMDAgXHViMDk4XHVkMGMwXHViMDljXHViMmU0LiIsICJcdWMwYWNcdWI5NzRcdWQ1MDRcdWFjMDAgXHViYzMwXHViOTdjIFx1YmMwMFx1YzViNCBcdWQ1NzRcdWJjYzBcdWM3M2NcdWI4NWMgXHViM2NjXHViODI0XHViY2Y0XHViMGI4XHViMmU0LiIsICJcdWM3NzRcdWM1N2NcdWFlMzAgXHVjMThkIFx1YWQzNFx1YmIzY1x1YjNjNCBcdWI1NGNcdWI4NWNcdWIyOTQgXHVjYzI5XHVkNTVjIFx1YjljOFx1Yzc0Y1x1Yzc0NCBcdWM5YzBcdWIyY2NcdWIyZTRcdWFjZTAgXHViYWE4XHVhYzc0XHVjNzc0IFx1YjlkMFx1ZDU3NCBcdWM5MDBcdWIyZTQuIl0=";
 
   var TOTAL = QUESTIONS.length;
