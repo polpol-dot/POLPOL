@@ -300,6 +300,48 @@
   }
   .q .krq.open{ display:block; }
 
+  /* ---------- Today's 3-line writing ---------- */
+  .writing{
+    margin-top:26px; border:1.5px dashed #b58a00; border-radius:12px;
+    background:#fffdf0; padding:15px 14px 16px;
+  }
+  .writing h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.08em; color:#7a5300; text-transform:uppercase;
+  }
+  .writing .wlead{ margin:0 0 4px; font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a7a4e; line-height:1.55; }
+  .wrow{ display:flex; gap:9px; align-items:flex-start; margin-top:13px; }
+  .wnum{
+    flex:0 0 auto; width:24px; height:24px; margin-top:1px; border-radius:50%;
+    background:var(--navy); color:#fff; font-family:var(--ui); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .wbody{ flex:1; min-width:0; }
+  .starter{
+    display:block; font-family:var(--ui); font-size:11.5px; color:#93864f;
+    line-height:1.4; margin-bottom:2px;
+  }
+  .winput{
+    width:100%; border:0; border-bottom:1.5px solid #cdb977; background:transparent;
+    font-family:var(--body); font-size:16.5px; color:#1b232e;
+    padding:5px 2px 6px; outline:none; border-radius:0;
+    -webkit-appearance:none; appearance:none;
+  }
+  .winput:focus{ border-bottom-color:var(--crimson); background:#fffbe4; }
+  .winput::placeholder{ color:#bdb08a; font-style:italic; font-size:14px; }
+  .wprint{ display:none; }
+  .wrule{ display:none; }
+  .writing .wtip{
+    margin:14px 0 0; font-family:"Noto Sans KR", var(--ui); font-size:11.5px;
+    line-height:1.6; color:#7a6c42; background:#fff8dc; border-radius:8px; padding:8px 10px;
+  }
+  .writing .wtip b{ color:#6b4d00; }
+  .writing .wclear{
+    margin-top:10px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #d9c98d; background:#fff; color:#7a6c42; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+
   /* ---------- Footer ---------- */
   .paper-foot{
     margin-top:28px; border-top:1px solid var(--rule); padding-top:12px;
@@ -392,7 +434,7 @@
     main{ margin-top:0; }
     .story{
       break-inside:auto; page-break-inside:auto;
-      margin-top:3mm; padding-top:1.8mm; border-top-width:2px;
+      margin-top:2.2mm; padding-top:1.5mm; border-top-width:2px;
     }
     .story#s3{ break-before:page; page-break-before:always; margin-top:0; }
     .story#s3 .headline{ font-size:15.5pt; }
@@ -404,7 +446,7 @@
     .layout .text{ column-count:2; column-gap:4mm; }
     .layout.single{ grid-template-columns:1fr; }
     .layout.single .text{ column-count:2; }
-    .text p{ font-size:8.3pt; line-height:1.4; margin-bottom:1.5mm; orphans:2; widows:2; }
+    .text p{ font-size:7.95pt; line-height:1.35; margin-bottom:1.2mm; orphans:2; widows:2; }
     .figure{ margin-bottom:1.5mm; border-color:#e2dbcb; break-inside:avoid; page-break-inside:avoid; }
     .figure figcaption{ font-size:6pt; line-height:1.35; padding:1mm 1.6mm; }
     .callout{
@@ -422,14 +464,42 @@
     .s.speaking{ background:transparent !important; box-shadow:none !important; }
 
     /* quiz */
-    .quiz{ margin-top:5mm; padding:3mm 3.5mm 4mm; break-inside:avoid; page-break-inside:avoid; }
-    .quiz h2{ font-size:8.6pt; }
-    .quiz .lead{ font-size:6.8pt; margin-bottom:2.5mm; }
-    .q{ padding:2mm 2.6mm; margin-bottom:1.8mm; }
-    .q p{ font-size:8.8pt; line-height:1.5; }
+    .quiz{ margin-top:3mm; padding:2.2mm 2.8mm 2.8mm; break-inside:avoid; page-break-inside:avoid; }
+    .quiz h2{ font-size:8.2pt; }
+    .quiz .lead{ font-size:6.4pt; margin-bottom:1.6mm; }
+    .q{ padding:1.2mm 2mm; margin-bottom:1.1mm; }
+    .q p{ font-size:8.3pt; line-height:1.4; }
+
+    /* today's 3-line writing: blank ruled lines for handwriting */
+    .writing{
+      margin-top:2.2mm; padding:1.8mm 2.4mm 1.6mm;
+      background:#fff !important; border:1px solid #b58a00;
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .writing h2{ font-size:7.8pt; margin-bottom:.5mm; }
+    .writing .wlead{ font-size:6.2pt; line-height:1.3; margin-bottom:0; }
+    .wrow{ margin-top:1mm; gap:1.6mm; }
+    .wnum{ width:3.4mm; height:3.4mm; font-size:5.6pt; margin-top:.2mm; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .starter{ font-size:6pt; margin-bottom:.2mm; }
+    .winput{ display:none !important; }
+    .wprint{
+      display:block; min-height:0; padding:0;
+      font-size:7.8pt; line-height:1.25; color:#1b232e;
+      white-space:pre-wrap; word-break:break-word;
+    }
+    .wprint:empty{ display:none; }
+    .wrule{
+      display:block; height:5.8mm; border-bottom:.28mm solid #b0a077;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .writing .wtip{ font-size:5.9pt; padding:.9mm 1.6mm; margin-top:1mm; line-height:1.32; background:#fdf7e2 !important; }
+    .writing .wclear{ display:none !important; }
 
     /* footer */
-    .paper-foot{ margin-top:4mm; padding-top:2mm; font-size:6.8pt; }
+    .paper-foot{
+      margin-top:2mm; padding-top:1.4mm; font-size:6.6pt;
+      break-before:avoid; page-break-before:avoid;
+    }
   }
   @media (prefers-reduced-motion: reduce){
     .listen.playing .eq i{ animation:none; height:9px; }
@@ -715,6 +785,46 @@
     </section>
 
   </main>
+
+  <!-- ================= 3-LINE WRITING ================= -->
+  <section class="writing" aria-labelledby="writing-title">
+    <h2 id="writing-title">✍️ Today’s 3-Line Writing</h2>
+    <p class="wlead">오늘 기사 중 하나를 골라 영어로 세 줄을 써 보세요. 시작 문장을 그대로 써도 좋아요.</p>
+
+    <div class="wrow">
+      <span class="wnum">1</span>
+      <div class="wbody">
+        <span class="starter">Topic: Today I read about ______.</span>
+        <input class="winput" id="w1" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="오늘 읽은 기사를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">2</span>
+      <div class="wbody">
+        <span class="starter">Opinion: I think ______ because ______.</span>
+        <input class="winput" id="w2" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="내 생각과 그 이유를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">3</span>
+      <div class="wbody">
+        <span class="starter">My Idea / Example: For example, ______.</span>
+        <input class="winput" id="w3" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="예시나 내 아이디어를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="wtip">💡 오늘의 표현을 하나 꼭 넣어 보세요: <b>value for money</b> · <b>take up space</b> · <b>feel ashamed</b> · <b>admit</b> · <b>trust</b><br />
+      2번 줄은 <b>I think … because …</b>, 3번 줄은 <b>For example, …</b>로 이어 쓰면 쉬워요.</p>
+    <button class="wclear" type="button">✏️ 입력 지우기</button>
+  </section>
 
   <footer class="paper-foot">
     <span><b>으노은호의 어린이 신문</b> · KIDS ENGLISH NEWSPAPER</span>
@@ -1238,6 +1348,42 @@
       try { window.print(); } catch (e) {}
     }
   }, false);
+
+  /* ---------------- 3-line writing: save + print mirror ---------------- */
+  var WKEY = "kidchosun-writing-2026-12-17";
+  var winputs = Array.prototype.slice.call(document.querySelectorAll(".winput"));
+  function mirrorWriting() {
+    winputs.forEach(function (inp) {
+      var p = inp.parentNode.querySelector(".wprint");
+      if (p) p.textContent = (inp.value || "").trim();
+    });
+  }
+  function saveWriting() {
+    try { localStorage.setItem(WKEY, JSON.stringify(winputs.map(function (i) { return i.value; }))); } catch (e) {}
+  }
+  try {
+    var savedW = JSON.parse(localStorage.getItem(WKEY) || "null");
+    if (savedW && savedW.length) {
+      winputs.forEach(function (inp, i) { if (typeof savedW[i] === "string") inp.value = savedW[i]; });
+    }
+  } catch (e) {}
+  mirrorWriting();
+  var wTimer = null;
+  winputs.forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      mirrorWriting();
+      clearTimeout(wTimer);
+      wTimer = setTimeout(saveWriting, 500);
+    });
+  });
+  window.addEventListener("beforeprint", mirrorWriting);
+  var clearW = document.querySelector(".writing .wclear");
+  if (clearW) {
+    clearW.addEventListener("click", function () {
+      winputs.forEach(function (i) { i.value = ""; });
+      mirrorWriting(); saveWriting();
+    });
+  }
 
   /* count sentences per article into the bar label */
   document.querySelectorAll(".story").forEach(function (sec) {
