@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f24">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Magic Tree House #9: Dolphins at Daybreak — 15-question English quiz that reads questions and choices aloud">
+<meta name="description" content="Magic Tree House #9: Dolphins at Daybreak — 핵심 단어장과 15문제 영어 퀴즈">
 <title>Dolphins at Daybreak — 영어 퀴즈 (15문제) · Magic Tree House #9</title>
 <style>
   :root{
@@ -60,13 +60,13 @@
   }
   .hero-art{
     position:absolute; inset:-1px;
-    background-repeat:no-repeat; background-size:cover; background-position:50% 46%;
+    background-repeat:no-repeat; background-size:cover; background-position:50% 32%;
   }
   .hero-veil{
     position:absolute; inset:0; pointer-events:none;
     background:
-      linear-gradient(180deg, rgba(3,12,30,.86) 0%, rgba(3,14,34,.58) 20%, rgba(4,20,44,.14) 40%, rgba(4,20,44,.08) 54%, rgba(4,16,36,.72) 80%, #061223 100%),
-      radial-gradient(72% 52% at 50% 108%, rgba(96,196,214,.22), transparent 70%);
+      linear-gradient(180deg, rgba(6,9,24,.86) 0%, rgba(6,9,24,.66) 22%, rgba(6,9,24,.28) 40%, rgba(6,9,24,.12) 54%, rgba(7,11,26,.72) 80%, #0a0f24 100%),
+      radial-gradient(72% 52% at 50% 108%, rgba(229,145,60,.24), transparent 70%);
   }
   .hero-copy{position:relative; z-index:2; max-width:640px;}
   .kicker{
@@ -372,12 +372,13 @@
     .hero-veil{
       background:
         linear-gradient(90deg,#0a0f24 0%,rgba(10,15,36,0) 20%,rgba(10,15,36,0) 80%,#0a0f24 100%),
-        linear-gradient(180deg, rgba(3,12,30,.86) 0%, rgba(3,14,34,.58) 20%, rgba(4,20,44,.14) 40%, rgba(4,20,44,.08) 54%, rgba(4,16,36,.72) 80%, #061223 100%),
-        radial-gradient(72% 52% at 50% 108%, rgba(96,196,214,.22), transparent 70%);
+        linear-gradient(180deg, rgba(6,9,24,.82) 0%, rgba(6,9,24,.58) 20%, rgba(6,9,24,.18) 40%, rgba(6,9,24,.10) 54%, rgba(7,11,26,.72) 80%, #0a0f24 100%),
+        radial-gradient(72% 52% at 50% 108%, rgba(229,145,60,.24), transparent 70%);
     }
     .hero-copy{ max-width:700px; }
   }
 </style>
+
 
 <style id="mth-vocab-style">
   #mth-vocab{max-width:720px;margin:0 auto;padding:0 16px 2px;position:relative;z-index:2;}
@@ -1395,6 +1396,7 @@
     lastScore = correct;
     var saved = true;
     if (saveRecord) { saved = saveScore(correct); }
+    hideResumeNote();
     renderBoard();
     showResult(correct, answered, scrollTo !== false);
     saveBookState();
@@ -1524,6 +1526,7 @@
   }
 })();
 </script>
+
 
 <script id="mth-vocab-script">
 (function () {

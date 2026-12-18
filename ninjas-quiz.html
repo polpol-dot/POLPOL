@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f24">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Magic Tree House #5 Night of the Ninjas — 15-question English quiz that reads questions and choices aloud">
-<title>Night of the Ninjas — 영어 퀴즈 (15문제)</title>
+<meta name="description" content="Magic Tree House #5: Night of the Ninjas — 핵심 단어장과 15문제 영어 퀴즈">
+<title>Night of the Ninjas — 영어 퀴즈 (15문제) · Magic Tree House #5</title>
 <style>
   :root{
     --night:#0a0f24; --night-2:#0e142e; --night-3:#141c3c;
@@ -53,20 +53,20 @@
   /* ---------- 히어로 ---------- */
   .hero{
     position:relative; z-index:1; overflow:hidden;
-    display:flex; align-items:flex-end; justify-content:center;
-    min-height:clamp(300px, 46vh, 430px);
-    padding:calc(32px + env(safe-area-inset-top)) 20px 26px;
+    display:flex; align-items:flex-start; justify-content:center;
+    min-height:clamp(360px, 54vh, 500px);
+    padding:calc(30px + env(safe-area-inset-top)) 20px 26px;
     text-align:center; color:#fff; background:#050813;
   }
   .hero-art{
     position:absolute; inset:-1px;
-    background-repeat:no-repeat; background-size:cover; background-position:50% 38%;
+    background-repeat:no-repeat; background-size:cover; background-position:50% 32%;
   }
   .hero-veil{
     position:absolute; inset:0; pointer-events:none;
     background:
-      linear-gradient(180deg, rgba(4,7,20,.62) 0%, rgba(4,7,20,.12) 22%, rgba(4,7,20,.10) 44%, rgba(5,8,22,.72) 76%, #0a0f24 100%),
-      radial-gradient(72% 52% at 50% 108%, rgba(229,173,85,.20), transparent 70%);
+      linear-gradient(180deg, rgba(6,9,24,.86) 0%, rgba(6,9,24,.66) 22%, rgba(6,9,24,.28) 40%, rgba(6,9,24,.12) 54%, rgba(7,11,26,.72) 80%, #0a0f24 100%),
+      radial-gradient(72% 52% at 50% 108%, rgba(229,145,60,.24), transparent 70%);
   }
   .hero-copy{position:relative; z-index:2; max-width:640px;}
   .kicker{
@@ -77,7 +77,7 @@
   }
   h1{
     margin:12px 0 5px; font-family:var(--serif);
-    font-size:clamp(30px,8.6vw,50px); line-height:1.06; font-weight:700; letter-spacing:-.01em;
+    font-size:clamp(29px,7.9vw,48px); line-height:1.08; font-weight:700; letter-spacing:-.01em;
     color:#fffdf4; text-shadow:0 6px 26px rgba(0,0,0,.65), 0 1px 0 rgba(0,0,0,.45);
   }
   .hero-sub{margin:0; font-size:12.5px; font-weight:600; color:#e4d0a6; letter-spacing:.03em;}
@@ -344,7 +344,6 @@
   @media (prefers-reduced-motion:reduce){
     *{animation:none !important; transition:none !important;}
   }
-
   /* ---------- 전체 성적표(mth-scores.html) 링크 ---------- */
   .board-link{
     flex:0 0 auto; display:inline-flex; align-items:center; gap:4px;
@@ -361,6 +360,23 @@
     box-shadow:0 6px 16px rgba(0,0,0,.20);
   }
   .score-table:hover{background:linear-gradient(145deg,#fbe9c4,#e6b063);}
+
+  /* 넓은 화면: 세로 일러스트를 가운데 두고 양옆은 밤하늘로 잇는다. */
+  @media (min-width:760px){
+    .hero{ min-height:600px; }
+    .hero-art{
+      left:50%; right:auto; width:min(100%,660px); transform:translateX(-50%);
+      -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+      mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+    }
+    .hero-veil{
+      background:
+        linear-gradient(90deg,#0a0f24 0%,rgba(10,15,36,0) 20%,rgba(10,15,36,0) 80%,#0a0f24 100%),
+        linear-gradient(180deg, rgba(6,9,24,.82) 0%, rgba(6,9,24,.58) 20%, rgba(6,9,24,.18) 40%, rgba(6,9,24,.10) 54%, rgba(7,11,26,.72) 80%, #0a0f24 100%),
+        radial-gradient(72% 52% at 50% 108%, rgba(229,145,60,.24), transparent 70%);
+    }
+    .hero-copy{ max-width:700px; }
+  }
 </style>
 
 
@@ -409,7 +425,7 @@
   <div class="hero-copy">
     <p class="kicker">Magic Tree House · Book #5</p>
     <h1>Night of the Ninjas</h1>
-    <p class="hero-sub">영어 퀴즈 · 15 Questions</p>
+    <p class="hero-sub">by Mary Pope Osborne · 영어 퀴즈 · 15 Questions</p>
     <span class="hero-rule" aria-hidden="true"></span>
   </div>
 </header>
@@ -528,7 +544,7 @@
 
   <section class="board" id="board" aria-live="polite">
     <div class="board-head">
-      <span class="board-title">🏆 매직트리하우스 누적 성적</span>
+      <span class="board-title">🏆 원서 누적 성적</span>
       <a class="board-link" href="./mth-scores.html">🏆 전체 성적표</a>
       <button type="button" class="board-reset is-off" id="boardReset">누적 기록 초기화</button>
     </div>
@@ -697,8 +713,9 @@
     }
   ];
 
-  /* 정답 키는 화면에 그대로 두지 않고, 채점할 때만 풀어서 쓴다. */
+  /* 정답 키와 해설은 화면에 그대로 두지 않고, 채점할 때만 풀어서 쓴다. */
   var KEY_B64 = "YmNhYWJjYmJjYWJhY2Fj";
+  var EXPL_B64 = "";
 
   var TOTAL = QUESTIONS.length;
   var LETTERS = ["a", "b", "c"];
@@ -841,7 +858,7 @@
      여러 권의 퀴즈 페이지가 같은 키를 함께 쓴다.
      다른 책 페이지는 아래 BOOK 값만 바꾸면 그대로 연동된다. (예: dolphins-9 / 9 / Dolphins at Daybreak) */
   var SCORES_KEY = "mth_quiz_scores_v1";
-  var BOOK = { id: "ninjas-5", bookNum: 5, title: "Night of the Ninjas" };
+  var BOOK = { id: "ninjas-5", bookNum: 5, title: "Magic Tree House #5: Night of the Ninjas" };
   var storage = { ok: true, checked: false };
 
   function checkStorage() {
@@ -994,6 +1011,18 @@
              pct: total > 0 ? Math.round(correct / total * 100) : 0 };
   }
 
+  function bookLabel(b) {
+    var t = String((b && b.title) || "");
+    var n = Number((b && b.bookNum) || 0) || 0;
+    if (t.indexOf("The Alien Next Door #") === 0) {
+      return t.replace(/^The Alien Next Door #\d+:?\s*/, "Alien #" + n + " · ");
+    }
+    if (t.indexOf("Magic Tree House #") === 0) {
+      return t.replace(/^Magic Tree House #\d+:?\s*/, "MTH #" + n + " · ");
+    }
+    return "#" + n + " " + t;
+  }
+
   function renderBoard() {
     if (!els.boardTotal || !els.boardBadges) { return; }
     var data = readScores();
@@ -1018,7 +1047,7 @@
       var bt = Number(b.total) || 0;
       var pct = bt > 0 ? Math.round(Number(b.correct) / bt * 100) : 0;
       var chip = makeEl("span", "badge",
-        "#" + b.bookNum + " " + b.title + " " + b.correct + "/" + b.total + " (" + pct + "%)");
+        bookLabel(b) + " " + b.correct + "/" + b.total + " (" + pct + "%)");
       if (t.ids[i] === BOOK.id) { chip.classList.add("current"); }
       els.boardBadges.appendChild(chip);
     }
@@ -1042,12 +1071,13 @@
   }
 
   /* ================= 화면 만들기 ================= */
-  function decodeKey() {
+  /* base64 → ASCII 문자열 (해설은 \u 이스케이프된 JSON이라 ASCII만 나온다) */
+  function decodeB64Text(src) {
     var table = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    var src = String(KEY_B64).replace(/=+$/, "");
+    var s = String(src).replace(/=+$/, "");
     var bits = 0, buf = 0, out = "";
-    for (var i = 0; i < src.length; i++) {
-      var v = table.indexOf(src.charAt(i));
+    for (var i = 0; i < s.length; i++) {
+      var v = table.indexOf(s.charAt(i));
       if (v < 0) { continue; }
       buf = (buf << 6) | v;
       bits += 6;
@@ -1056,11 +1086,27 @@
         out += String.fromCharCode((buf >> bits) & 255);
       }
     }
+    return out;
+  }
+
+  function decodeKey() {
+    var out = decodeB64Text(KEY_B64);
     var key = [];
     for (var j = 0; j < out.length; j++) {
       key.push(LETTERS.indexOf(out.charAt(j)));
     }
     return key;
+  }
+
+  var EXPLANATIONS = null;
+  function explanations() {
+    if (EXPLANATIONS) { return EXPLANATIONS; }
+    EXPLANATIONS = [];
+    try {
+      var parsed = JSON.parse(decodeB64Text(EXPL_B64));
+      if (parsed && parsed.length === TOTAL) { EXPLANATIONS = parsed; }
+    } catch (e) { EXPLANATIONS = []; }
+    return EXPLANATIONS;
   }
 
   function makeEl(tag, className, text) {
@@ -1238,7 +1284,7 @@
 
   function messageFor(pct, correct) {
     if (correct === TOTAL) { return "완벽해요! 닌자 마스터의 제자 같아요 🥷"; }
-    if (pct >= 90) { return "정말 잘했어요! 거의 다 맞혔어요 🌕"; }
+    if (pct >= 90) { return "정말 잘했어요! 거의 다 맞혔어요 🌟"; }
     if (pct >= 75) { return "좋아요! 조금만 더 하면 완벽해요 ✨"; }
     if (pct >= 50) { return "괜찮아요! 책을 한 번 더 펼쳐 볼까요? 📖"; }
     return "다시 읽으면서 천천히 풀어 봐요 🌙";
@@ -1298,6 +1344,7 @@
     graded = true;
     if (typeof answered !== "number") { answered = answeredCount(); }
     var key = decodeKey();
+    var expls = explanations();
     var correct = 0;
 
     for (var i = 0; i < TOTAL; i++) {
@@ -1328,12 +1375,13 @@
 
       var fb = feedbackEls[i];
       if (isRight) {
-        fb.textContent = "Correct! 정답이에요.";
+        fb.textContent = "Correct! 정답이에요." + (expls[i] ? " " + expls[i] : "");
       } else {
         var mine = answers[i] === null
           ? "선택 안 함"
           : LETTERS[answers[i]] + ") " + QUESTIONS[i].opts[answers[i]];
-        fb.textContent = "내 답: " + mine + "  ·  정답: " + LETTERS[key[i]] + ") " + QUESTIONS[i].opts[key[i]];
+        fb.textContent = "내 답: " + mine + "  ·  정답: " + LETTERS[key[i]] + ") " + QUESTIONS[i].opts[key[i]]
+          + (expls[i] ? " — " + expls[i] : "");
       }
       fb.classList.add("show");
     }
@@ -1348,6 +1396,7 @@
     lastScore = correct;
     var saved = true;
     if (saveRecord) { saved = saveScore(correct); }
+    hideResumeNote();
     renderBoard();
     showResult(correct, answered, scrollTo !== false);
     saveBookState();

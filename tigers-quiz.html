@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f24">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Magic Tree House #19: Tigers at Twilight — 15-question English quiz that reads questions and choices aloud">
+<meta name="description" content="Magic Tree House #19: Tigers at Twilight — 핵심 단어장과 15문제 영어 퀴즈">
 <title>Tigers at Twilight — 영어 퀴즈 (15문제) · Magic Tree House #19</title>
 <style>
   :root{
@@ -60,12 +60,12 @@
   }
   .hero-art{
     position:absolute; inset:-1px;
-    background-repeat:no-repeat; background-size:cover; background-position:50% 100%;
+    background-repeat:no-repeat; background-size:cover; background-position:50% 32%;
   }
   .hero-veil{
     position:absolute; inset:0; pointer-events:none;
     background:
-      linear-gradient(180deg, rgba(6,9,24,.82) 0%, rgba(6,9,24,.58) 20%, rgba(6,9,24,.18) 40%, rgba(6,9,24,.10) 54%, rgba(7,11,26,.72) 80%, #0a0f24 100%),
+      linear-gradient(180deg, rgba(6,9,24,.86) 0%, rgba(6,9,24,.66) 22%, rgba(6,9,24,.28) 40%, rgba(6,9,24,.12) 54%, rgba(7,11,26,.72) 80%, #0a0f24 100%),
       radial-gradient(72% 52% at 50% 108%, rgba(229,145,60,.24), transparent 70%);
   }
   .hero-copy{position:relative; z-index:2; max-width:640px;}
@@ -1396,6 +1396,7 @@
     lastScore = correct;
     var saved = true;
     if (saveRecord) { saved = saveScore(correct); }
+    hideResumeNote();
     renderBoard();
     showResult(correct, answered, scrollTo !== false);
     saveBookState();

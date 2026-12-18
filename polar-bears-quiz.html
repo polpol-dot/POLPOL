@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f24">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Magic Tree House #12: Polar Bears Past Bedtime — 15-question English quiz that reads questions and choices aloud">
+<meta name="description" content="Magic Tree House #12: Polar Bears Past Bedtime — 핵심 단어장과 15문제 영어 퀴즈">
 <title>Polar Bears Past Bedtime — 영어 퀴즈 (15문제) · Magic Tree House #12</title>
 <style>
   :root{
@@ -60,13 +60,13 @@
   }
   .hero-art{
     position:absolute; inset:-1px;
-    background-repeat:no-repeat; background-size:cover; background-position:50% 100%;
+    background-repeat:no-repeat; background-size:cover; background-position:50% 32%;
   }
   .hero-veil{
     position:absolute; inset:0; pointer-events:none;
     background:
-      linear-gradient(180deg, rgba(4,7,20,.62) 0%, rgba(4,7,20,.12) 22%, rgba(4,7,20,.10) 44%, rgba(5,8,22,.72) 76%, #0a0f24 100%),
-      radial-gradient(72% 52% at 50% 108%, rgba(229,173,85,.20), transparent 70%);
+      linear-gradient(180deg, rgba(6,9,24,.86) 0%, rgba(6,9,24,.66) 22%, rgba(6,9,24,.28) 40%, rgba(6,9,24,.12) 54%, rgba(7,11,26,.72) 80%, #0a0f24 100%),
+      radial-gradient(72% 52% at 50% 108%, rgba(229,145,60,.24), transparent 70%);
   }
   .hero-copy{position:relative; z-index:2; max-width:640px;}
   .kicker{
@@ -77,7 +77,7 @@
   }
   h1{
     margin:12px 0 5px; font-family:var(--serif);
-    font-size:clamp(30px,8.6vw,50px); line-height:1.06; font-weight:700; letter-spacing:-.01em;
+    font-size:clamp(29px,7.9vw,48px); line-height:1.08; font-weight:700; letter-spacing:-.01em;
     color:#fffdf4; text-shadow:0 6px 26px rgba(0,0,0,.65), 0 1px 0 rgba(0,0,0,.45);
   }
   .hero-sub{margin:0; font-size:12.5px; font-weight:600; color:#e4d0a6; letter-spacing:.03em;}
@@ -372,8 +372,8 @@
     .hero-veil{
       background:
         linear-gradient(90deg,#0a0f24 0%,rgba(10,15,36,0) 20%,rgba(10,15,36,0) 80%,#0a0f24 100%),
-        linear-gradient(180deg, rgba(4,7,20,.62) 0%, rgba(4,7,20,.12) 22%, rgba(4,7,20,.10) 44%, rgba(5,8,22,.72) 76%, #0a0f24 100%),
-        radial-gradient(72% 52% at 50% 108%, rgba(229,173,85,.20), transparent 70%);
+        linear-gradient(180deg, rgba(6,9,24,.82) 0%, rgba(6,9,24,.58) 20%, rgba(6,9,24,.18) 40%, rgba(6,9,24,.10) 54%, rgba(7,11,26,.72) 80%, #0a0f24 100%),
+        radial-gradient(72% 52% at 50% 108%, rgba(229,145,60,.24), transparent 70%);
     }
     .hero-copy{ max-width:700px; }
   }
@@ -713,8 +713,9 @@
     },
   ];
 
-  /* 정답 키는 화면에 그대로 두지 않고, 채점할 때만 풀어서 쓴다. */
+  /* 정답 키와 해설은 화면에 그대로 두지 않고, 채점할 때만 풀어서 쓴다. */
   var KEY_B64 = "YWJiY2FjYmFjYmFjYmFj";
+  var EXPL_B64 = "";
 
   var TOTAL = QUESTIONS.length;
   var LETTERS = ["a", "b", "c"];
@@ -1070,12 +1071,13 @@
   }
 
   /* ================= 화면 만들기 ================= */
-  function decodeKey() {
+  /* base64 → ASCII 문자열 (해설은 \u 이스케이프된 JSON이라 ASCII만 나온다) */
+  function decodeB64Text(src) {
     var table = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    var src = String(KEY_B64).replace(/=+$/, "");
+    var s = String(src).replace(/=+$/, "");
     var bits = 0, buf = 0, out = "";
-    for (var i = 0; i < src.length; i++) {
-      var v = table.indexOf(src.charAt(i));
+    for (var i = 0; i < s.length; i++) {
+      var v = table.indexOf(s.charAt(i));
       if (v < 0) { continue; }
       buf = (buf << 6) | v;
       bits += 6;
@@ -1084,11 +1086,27 @@
         out += String.fromCharCode((buf >> bits) & 255);
       }
     }
+    return out;
+  }
+
+  function decodeKey() {
+    var out = decodeB64Text(KEY_B64);
     var key = [];
     for (var j = 0; j < out.length; j++) {
       key.push(LETTERS.indexOf(out.charAt(j)));
     }
     return key;
+  }
+
+  var EXPLANATIONS = null;
+  function explanations() {
+    if (EXPLANATIONS) { return EXPLANATIONS; }
+    EXPLANATIONS = [];
+    try {
+      var parsed = JSON.parse(decodeB64Text(EXPL_B64));
+      if (parsed && parsed.length === TOTAL) { EXPLANATIONS = parsed; }
+    } catch (e) { EXPLANATIONS = []; }
+    return EXPLANATIONS;
   }
 
   function makeEl(tag, className, text) {
@@ -1326,6 +1344,7 @@
     graded = true;
     if (typeof answered !== "number") { answered = answeredCount(); }
     var key = decodeKey();
+    var expls = explanations();
     var correct = 0;
 
     for (var i = 0; i < TOTAL; i++) {
@@ -1356,12 +1375,13 @@
 
       var fb = feedbackEls[i];
       if (isRight) {
-        fb.textContent = "Correct! 정답이에요.";
+        fb.textContent = "Correct! 정답이에요." + (expls[i] ? " " + expls[i] : "");
       } else {
         var mine = answers[i] === null
           ? "선택 안 함"
           : LETTERS[answers[i]] + ") " + QUESTIONS[i].opts[answers[i]];
-        fb.textContent = "내 답: " + mine + "  ·  정답: " + LETTERS[key[i]] + ") " + QUESTIONS[i].opts[key[i]];
+        fb.textContent = "내 답: " + mine + "  ·  정답: " + LETTERS[key[i]] + ") " + QUESTIONS[i].opts[key[i]]
+          + (expls[i] ? " — " + expls[i] : "");
       }
       fb.classList.add("show");
     }
@@ -1376,6 +1396,7 @@
     lastScore = correct;
     var saved = true;
     if (saveRecord) { saved = saveScore(correct); }
+    hideResumeNote();
     renderBoard();
     showResult(correct, answered, scrollTo !== false);
     saveBookState();

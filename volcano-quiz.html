@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f24">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Magic Tree House #13: Vacation Under the Volcano — 15-question English quiz that reads questions and choices aloud">
+<meta name="description" content="Magic Tree House #13: Vacation Under the Volcano — 핵심 단어장과 15문제 영어 퀴즈">
 <title>Vacation Under the Volcano — 영어 퀴즈 (15문제) · Magic Tree House #13</title>
 <style>
   :root{
@@ -1396,6 +1396,7 @@
     lastScore = correct;
     var saved = true;
     if (saveRecord) { saved = saveScore(correct); }
+    hideResumeNote();
     renderBoard();
     showResult(correct, answered, scrollTo !== false);
     saveBookState();

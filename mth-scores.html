@@ -399,20 +399,6 @@
   </section>
 
   <section class="tools">
-    <details class="tool" id="addTool">
-      <summary>✍️ 직접 점수 추가 · 수정</summary>
-      <form class="add-form" id="addForm" autocomplete="off" novalidate>
-        <div class="field-row">
-          <label class="field"><span>책 번호</span><input id="fNum" type="number" inputmode="numeric" min="1" max="99" placeholder="12" required></label>
-          <label class="field"><span>맞힌 수</span><input id="fCorrect" type="number" inputmode="numeric" min="0" placeholder="12" required></label>
-          <label class="field"><span>전체 문제</span><input id="fTotal" type="number" inputmode="numeric" min="1" placeholder="15" required></label>
-        </div>
-        <label class="field"><span>책 제목</span><input id="fTitle" type="text" placeholder="Polar Bears Past Bedtime" required></label>
-        <p class="form-hint">같은 책 번호가 이미 있으면 그 기록이 새 점수로 바뀌어요. (테스트로 채점한 점수를 지울 때도 쓸 수 있어요.)</p>
-        <button type="submit" class="btn-save">성적표에 저장</button>
-        <p class="form-msg" id="formMsg" role="status"></p>
-      </form>
-    </details>
     <details class="tool" id="transferTool">
       <summary>🔁 다른 브라우저 기록 옮기기 (내보내기 · 가져오기)</summary>
       <div class="add-form">
@@ -504,13 +490,6 @@
     ringPct: document.getElementById("ringPct"),
     summaryNote: document.getElementById("summaryNote"),
     bookList: document.getElementById("bookList"),
-    addTool: document.getElementById("addTool"),
-    addForm: document.getElementById("addForm"),
-    fNum: document.getElementById("fNum"),
-    fTitle: document.getElementById("fTitle"),
-    fCorrect: document.getElementById("fCorrect"),
-    fTotal: document.getElementById("fTotal"),
-    formMsg: document.getElementById("formMsg"),
     resetAll: document.getElementById("resetAll"),
     storageNote: document.getElementById("storageNote"),
     toast: document.getElementById("toast")
@@ -779,72 +758,6 @@
     });
   }
 
-  /* ================= 직접 추가 · 수정 ================= */
-  function titleMatch(a, b) {
-    var x = String(a || "").toLowerCase().replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
-    var y = String(b || "").toLowerCase().replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
-    if (x.length < 4 || y.length < 4) { return false; }
-    return x === y || x.indexOf(y) >= 0 || y.indexOf(x) >= 0;
-  }
-
-  function formMessage(text, isError) {
-    if (!els.formMsg) { return; }
-    els.formMsg.textContent = text;
-    els.formMsg.classList.toggle("is-err", !!isError);
-  }
-
-  els.addForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var bn = parseInt(els.fNum.value, 10);
-    var c = parseInt(els.fCorrect.value, 10);
-    var t = parseInt(els.fTotal.value, 10);
-    var title = String(els.fTitle.value || "").replace(/^\s+|\s+$/g, "");
-
-    if (!isFinite(bn) || bn < 1 || bn > 99) { return formMessage("책 번호를 1~99 사이로 넣어 주세요.", true); }
-    if (!title) { return formMessage("책 제목을 넣어 주세요.", true); }
-    if (!isFinite(t) || t < 1) { return formMessage("전체 문제 수를 1 이상으로 넣어 주세요.", true); }
-    if (!isFinite(c) || c < 0) { return formMessage("맞힌 수를 0 이상으로 넣어 주세요.", true); }
-    if (c > t) { return formMessage("맞힌 수는 전체 문제 수보다 클 수 없어요.", true); }
-    if (!storageOk) { return formMessage("이 브라우저에서는 기록을 저장할 수 없어요.", true); }
-
-    var data = readScores();
-    if (!data.books) { data.books = {}; }
-
-    var key = null;
-    for (var id in data.books) {
-      if (!Object.prototype.hasOwnProperty.call(data.books, id)) { continue; }
-      var b = data.books[id] || {};
-      if (num(b.bookNum) === bn && titleMatch(b.title, title)) { key = id; }
-    }
-    if (!key) {
-      var def = null;
-      for (var i = 0; i < DEFAULTS.length; i++) {
-        if (DEFAULTS[i].bookNum === bn && titleMatch(DEFAULTS[i].title, title)) { def = DEFAULTS[i]; }
-      }
-      /* 제목이 다르면(시리즈가 다른 같은 번호 등) 따로 기록한다. */
-      key = def ? def.id : ("book-" + bn);
-    }
-
-    data.books[key] = {
-      bookNum: bn,
-      title: title,
-      correct: c,
-      total: t,
-      updatedAt: new Date().toISOString()
-    };
-
-    if (!writeScores(data)) { return formMessage("저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.", true); }
-
-    formMessage("저장했어요 · #" + bn + " " + title + " " + c + "/" + t, false);
-    els.fNum.value = "";
-    els.fTitle.value = "";
-    els.fCorrect.value = "";
-    els.fTotal.value = "";
-    render();
-    toast("성적표에 저장했어요");
-  });
-
-
   /* ================= 다른 브라우저 기록 옮기기 (내보내기 · 가져오기) ================= */
   var CODE_PREFIX = "MTH1.";
 
@@ -1054,7 +967,6 @@
     if (storageOk) {
       try { window.localStorage.removeItem(SCORES_KEY); } catch (e) {}
     }
-    formMessage("");
     render();
     toast("누적 기록을 지웠어요");
   });
