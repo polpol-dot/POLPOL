@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#123a2c">
-<meta name="description" content="매직트리하우스 1~28권 전권 워크북 — 아크별 핵심 단어와 영어 퀴즈, 예전에 푼 점수 직접 입력, 다른 브라우저 기록 옮기기, 누적 성적표">
+<meta name="description" content="매직트리하우스 1~28권 전권 워크북 — 아크별 핵심 단어와 영어 퀴즈, 다른 브라우저 기록 옮기기, 누적 성적표">
 <title>🌲 매직트리하우스 전권 워크북 · Magic Tree House Workbook #1~#28</title>
 <style>
   :root{
@@ -130,40 +130,6 @@
   .state .score{color:var(--muted); font-weight:800;}
   .state .legacy{font-size:9.5px; font-weight:800; color:#8a7b60; background:#f7f4ec; border:1px solid #ece5d6; border-radius:99px; padding:2px 6px;}
 
-  /* 카드 안 점수 직접 입력 */
-  .bk-edit{grid-column:1 / -1; margin-top:8px;}
-  .bk-edit-btn{
-    width:100%; min-height:38px; padding:0 12px; border-radius:11px; cursor:pointer;
-    font:inherit; font-size:11.5px; font-weight:800; color:#4a5a50;
-    background:#f6faf7; border:1px solid #dde9e2; -webkit-appearance:none; appearance:none;
-  }
-  .bk-edit-btn:hover{background:#eef6f1;}
-  .bk-form{display:none; margin-top:9px;}
-  .bk-form.is-open{display:block;}
-  .bk-label{display:block; margin-bottom:5px; font-size:11px; font-weight:800; color:#4a5a50;}
-  .bk-input-row{display:flex; align-items:center; gap:8px;}
-  .bk-input{
-    width:92px; min-height:44px; padding:0 10px; border-radius:11px; text-align:center;
-    font:inherit; font-size:17px; font-weight:800; color:var(--ink); background:#fff;
-    border:1px solid #cfded6; -webkit-appearance:none; appearance:none;
-  }
-  .bk-input:focus{outline:3px solid rgba(47,130,89,.22); outline-offset:1px; border-color:#2f8259;}
-  .bk-den{font-size:13px; font-weight:800; color:var(--muted);}
-  .bk-form-row{display:flex; gap:8px; margin-top:9px;}
-  .bk-save{
-    flex:1 1 auto; min-height:44px; border-radius:11px; border:0; cursor:pointer;
-    font:inherit; font-size:13.5px; font-weight:800; color:#fff;
-    background:linear-gradient(150deg,#348a5e,#1f6b4b); box-shadow:0 8px 16px rgba(20,80,55,.20);
-    -webkit-appearance:none; appearance:none;
-  }
-  .bk-cancel{
-    flex:0 0 34%; min-height:44px; border-radius:11px; cursor:pointer;
-    font:inherit; font-size:13px; font-weight:800; color:#4a5a50;
-    background:#f4f8f5; border:1px solid #dde9e2; -webkit-appearance:none; appearance:none;
-  }
-  .bk-msg{margin:8px 0 0; min-height:14px; font-size:11px; font-weight:800; color:#2f8259;}
-  .bk-msg.is-err{color:#b04a30;}
-
   /* 다른 브라우저 기록 옮기기 */
   .transfer{
     margin:22px 0 0; padding:16px 15px 14px; background:#fff; border:1px solid var(--line);
@@ -243,7 +209,7 @@
       <span>푼 책 <b id="triedCount">0</b>권</span>
       <span>맞힌 문제 <b id="totalCorrect">0</b>개</span>
     </p>
-    <p class="legend">퀴즈를 채점하면 '완료'로 표시돼요. 예전에 푼 책은 카드의 <b>점수 입력</b>으로 넣으면 돼요.</p>
+    <p class="legend">퀴즈를 채점하면 '완료'로 표시돼요. 다시 풀고 싶은 책은 그 책 퀴즈 페이지에서 <b>🔄 다시 풀기 (리셋)</b>를 누르면 돼요.</p>
   </section>
 
   <div class="tabs" id="tabs" role="tablist" aria-label="아크 선택"></div>
@@ -728,10 +694,6 @@
 
   function isDone(st) { return st.kind === "done" || st.kind === "master"; }
 
-  function bookTitle(book) {
-    return "Magic Tree House #" + book.num + ": " + book.title;
-  }
-
   var toastTimer = null;
   function toast(msg) {
     var box = document.getElementById("toast");
@@ -782,101 +744,7 @@
     state.appendChild(go);
     card.appendChild(state);
 
-    /* ---- 점수 직접 입력 · 수정 ---- */
-    var edit = el("div", "bk-edit");
-    var editBtn = el("button", "bk-edit-btn", st.correct === null ? "✍️ 예전에 푼 점수 입력" : "✍️ 점수 수정");
-    editBtn.type = "button";
-    edit.appendChild(editBtn);
-
-    var form = el("form", "bk-form");
-    form.setAttribute("autocomplete", "off");
-    form.setAttribute("novalidate", "");
-
-    var label = el("label", "bk-label", book.total + "문제 중 맞힌 수");
-    var row = el("div", "bk-input-row");
-    var input = document.createElement("input");
-    input.type = "number";
-    input.className = "bk-input";
-    input.setAttribute("inputmode", "numeric");
-    input.setAttribute("min", "0");
-    input.setAttribute("max", String(book.total));
-    input.setAttribute("placeholder", st.correct !== null ? String(st.correct) : "예: " + Math.max(1, book.total - 2));
-    input.setAttribute("aria-label", "#" + book.num + " " + book.title + " " + book.total + "문제 중 맞힌 수");
-    row.appendChild(input);
-    row.appendChild(el("span", "bk-den", "/ " + book.total + "문제"));
-    label.appendChild(row);
-    form.appendChild(label);
-
-    var btns = el("div", "bk-form-row");
-    var saveBtn = el("button", "bk-save", "저장");
-    saveBtn.type = "submit";
-    var cancelBtn = el("button", "bk-cancel", "취소");
-    cancelBtn.type = "button";
-    btns.appendChild(saveBtn);
-    btns.appendChild(cancelBtn);
-    form.appendChild(btns);
-
-    var msg = el("p", "bk-msg", "");
-    msg.setAttribute("role", "status");
-    form.appendChild(msg);
-    edit.appendChild(form);
-    card.appendChild(edit);
-
-    editBtn.addEventListener("click", function () {
-      if (form.classList.contains("is-open")) {
-        form.classList.remove("is-open");
-      } else {
-        form.classList.add("is-open");
-        msg.textContent = "";
-        msg.classList.remove("is-err");
-        try { input.focus(); } catch (e) {}
-      }
-    });
-    cancelBtn.addEventListener("click", function () {
-      form.classList.remove("is-open");
-      msg.textContent = "";
-    });
-    form.addEventListener("submit", function (e) {
-      if (e && e.preventDefault) { e.preventDefault(); }
-      saveManual(book, input.value, msg, form);
-    });
-
     return card;
-  }
-
-  /* ---- 직접 입력 저장 (퀴즈 페이지와 같은 기록 · 같은 형식) ---- */
-  function saveManual(book, value, msg, form) {
-    var digits = String(value === undefined || value === null ? "" : value).replace(/[^0-9]/g, "");
-    var total = Number(book.total) || 0;
-    if (digits === "") {
-      msg.textContent = "맞힌 수를 넣어 주세요. (0 ~ " + total + ")";
-      msg.classList.add("is-err");
-      return;
-    }
-    var correct = parseInt(digits, 10);
-    if (!isFinite(correct) || correct < 0 || correct > total) {
-      msg.textContent = "0 ~ " + total + " 사이 숫자만 넣을 수 있어요.";
-      msg.classList.add("is-err");
-      return;
-    }
-    var data = readScores();
-    if (!data.books) { data.books = {}; }
-    data.books[book.id] = {
-      bookNum: book.num,
-      title: bookTitle(book),
-      correct: correct,
-      total: total,
-      manual: true,
-      updatedAt: new Date().toISOString()
-    };
-    if (!writeScores(data)) {
-      msg.textContent = "저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.";
-      msg.classList.add("is-err");
-      return;
-    }
-    if (form) { form.classList.remove("is-open"); }
-    render();
-    toast("#" + book.num + " " + correct + " / " + total + " 저장했어요");
   }
 
   function render() {
