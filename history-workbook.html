@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="용선생의 시끌벅적 한국사 전 10권 워크북 — 시대별 탭과 권별 20문제 한국사 퀴즈, 누적 점수와 정답률">
+<title>🏯 용선생 한국사 전권 워크북 · 용선생의 시끌벅적 한국사 1~10권</title>
+<style>
+  :root{
+    --night:#0a0f24; --night-2:#0e142e; --night-3:#141c3c;
+    --moon:#fdf4d8; --gold:#e5ad55; --gold-2:#f3cd8b; --gold-deep:#b07c28;
+    --paper:#fdf8ec; --paper-2:#f8efdb; --line:#e6d6b4;
+    --ink:#2b2318; --ink-2:#6d5b41; --ink-3:#8d7a5d;
+    --green:#2f7d59; --green-bg:#e9f6ee; --radius:20px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; color:#f4e8cf; font-family:var(--sans); font-size:16px; line-height:1.5;
+    background:#0a0f24; padding-bottom:30px; -webkit-tap-highlight-color:transparent; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(1.7px 1.7px at 14% 9%, rgba(255,255,255,.85), transparent 60%),
+      radial-gradient(1.3px 1.3px at 27% 18%, rgba(255,246,220,.70), transparent 60%),
+      radial-gradient(1.9px 1.9px at 68% 11%, rgba(255,255,255,.80), transparent 60%),
+      radial-gradient(1.2px 1.2px at 86% 7%, rgba(255,246,220,.75), transparent 60%),
+      radial-gradient(1.2px 1.2px at 6% 34%, rgba(255,255,255,.50), transparent 60%),
+      radial-gradient(1.6px 1.6px at 33% 44%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(1.5px 1.5px at 78% 50%, rgba(255,246,220,.45), transparent 60%),
+      radial-gradient(1.2px 1.2px at 97% 62%, rgba(255,255,255,.40), transparent 60%),
+      radial-gradient(1.4px 1.4px at 46% 82%, rgba(255,246,220,.40), transparent 60%),
+      radial-gradient(900px 520px at 50% -12%, rgba(52,74,148,.40), transparent 70%),
+      radial-gradient(700px 420px at 92% 30%, rgba(96,68,150,.16), transparent 72%),
+      linear-gradient(180deg,#0a0f24 0%, #0b1128 42%, #080c1c 100%);
+  }
+  .hero{position:relative; z-index:1; overflow:hidden; padding:calc(34px + env(safe-area-inset-top)) 20px 46px; text-align:center; color:#fff;
+    background:radial-gradient(700px 320px at 50% 0%, rgba(229,173,85,.18), transparent 70%),
+               linear-gradient(180deg,#0c1229 0%, #0b1128 55%, rgba(10,15,36,0) 100%);}
+  .hero-inner{position:relative; z-index:2; max-width:820px; margin:0 auto;}
+  .kicker{display:inline-block; margin:0; padding:5px 12px; border-radius:99px; font-size:10px; font-weight:800;
+    letter-spacing:.18em; text-transform:uppercase; color:#f7e0b2; background:rgba(229,173,85,.16);
+    border:1px solid rgba(229,173,85,.45);}
+  h1{margin:13px 0 6px; font-family:var(--serif); font-size:clamp(26px,7.4vw,42px); line-height:1.14;
+    font-weight:700; letter-spacing:-.015em; color:#fffdf4; word-break:keep-all;
+    text-shadow:0 6px 26px rgba(0,0,0,.6);}
+  .hero-sub{margin:8px 0 0; font-size:13px; font-weight:600; color:#e4d0a6; word-break:keep-all;}
+  .hero-sub b{color:#fff3d6; font-weight:800;}
+  .hero-rule{display:block; width:70px; height:1px; margin:14px auto 0;
+    background:linear-gradient(90deg, transparent, rgba(229,173,85,.9), transparent);}
+  .wrap{position:relative; z-index:2; max-width:860px; margin:0 auto; padding:0 16px;}
+  .stats{position:relative; z-index:3; margin:-24px 0 16px; border-radius:22px; padding:16px 16px 14px;
+    background:radial-gradient(120% 120% at 100% 0%, rgba(229,173,85,.16), transparent 60%),
+               linear-gradient(160deg,#151d3d,#0d132b 70%);
+    border:1px solid rgba(229,173,85,.40);
+    box-shadow:0 16px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);}
+  .stats-top{display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap;}
+  .stats-num{font-family:var(--serif); font-size:38px; font-weight:700; line-height:1; color:#f8ddaa; letter-spacing:-.02em;
+    text-shadow:0 0 22px rgba(229,173,85,.35);}
+  .stats-num small{font-family:var(--sans); font-size:15px; font-weight:800; color:rgba(246,226,187,.7); margin-left:3px;}
+  .stats-label{font-size:12px; font-weight:800; color:#e4d0a6; padding-bottom:3px;}
+  .stats-right{margin-left:auto; text-align:right; padding-bottom:2px;}
+  .stats-pct{font-size:22px; font-weight:900; color:#f3cd8b; line-height:1;}
+  .stats-pct-label{font-size:10.5px; font-weight:800; color:rgba(246,226,187,.62);}
+  .bar{margin-top:12px; height:10px; border-radius:99px; background:rgba(255,255,255,.10); overflow:hidden;}
+  .bar-fill{height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#c9902f,#f3cd8b); transition:width .4s ease;}
+  .stats-line{margin:10px 0 0; display:flex; flex-wrap:wrap; gap:5px 14px; font-size:11.5px; font-weight:700; color:rgba(246,226,187,.68);}
+  .stats-line b{color:#fff0d3; font-weight:900;}
+  .legend{margin:9px 0 0; font-size:10.5px; line-height:1.6; color:rgba(246,226,187,.45);}
+  .legend b{color:rgba(246,226,187,.72);}
+  .tabs{display:flex; gap:7px; overflow-x:auto; padding:4px 0 12px; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{flex:0 0 auto; font:inherit; font-size:12px; font-weight:800; cursor:pointer;
+    padding:9px 13px; border-radius:99px; border:1px solid rgba(229,173,85,.26);
+    background:rgba(255,255,255,.05); color:#e8d6b3; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:5px; -webkit-appearance:none; appearance:none;}
+  .tab .dot{width:7px; height:7px; border-radius:50%; background:rgba(246,226,187,.35);}
+  .tab .cnt{font-size:10px; font-weight:900; opacity:.8;}
+  .tab[aria-selected="true"]{background:linear-gradient(145deg,#f4d196,#dda23f); border-color:#e8b45a; color:#3a2506;
+    box-shadow:0 6px 16px rgba(229,173,85,.25);}
+  .tab[aria-selected="true"] .dot{background:#7a4e0e;}
+  .era-head{display:flex; align-items:center; gap:8px; margin:14px 2px 9px; flex-wrap:wrap;}
+  .era-head h2{margin:0; font-size:14px; font-weight:900; color:#fff3d8; letter-spacing:-.01em;}
+  .era-tag{font-size:10px; font-weight:900; color:#3a2506; background:linear-gradient(145deg,#f4d196,#dda23f);
+    border-radius:99px; padding:3px 9px; white-space:nowrap;}
+  .era-sub{font-size:10.5px; color:rgba(246,226,187,.55); font-weight:700; margin-left:auto; white-space:nowrap;}
+  .grid{display:grid; grid-template-columns:1fr; gap:11px;}
+  @media (min-width:640px){ .grid{grid-template-columns:1fr 1fr;} }
+  .bk{position:relative; display:grid; grid-template-columns:92px 1fr; gap:0 13px; align-items:start;
+    background:linear-gradient(180deg,#fdf9ee,#f8efdb); border:1px solid var(--line); border-radius:18px;
+    padding:11px; color:var(--ink);
+    box-shadow:0 10px 24px rgba(0,0,0,.32), inset 0 1px 0 #fffdf6;}
+  .bk.done{border-color:#a9d8bd; background:linear-gradient(180deg,#fbfffc,#f6fbf7);}
+  .bk-thumb{grid-row:1 / span 2; width:92px; height:120px; border-radius:13px; overflow:hidden;
+    background:#141c3c; border:1px solid #e6d6b4; box-shadow:0 4px 10px rgba(60,40,10,.25);}
+  .bk-thumb img{display:block; width:100%; height:100%; object-fit:cover;}
+  .bk-main{min-width:0;}
+  .bk-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .bk-num{font-size:10.5px; font-weight:900; color:#fff; background:linear-gradient(145deg,#c9902f,#a9711f);
+    border-radius:6px; padding:1.5px 7px; letter-spacing:.02em; white-space:nowrap;}
+  .bk-era{font-size:10px; font-weight:800; color:#8a6620; background:#f7e7c4; border:1px solid #e8d29f;
+    border-radius:99px; padding:1px 7px; white-space:nowrap;}
+  .bk-title{margin:6px 0 0; font-family:var(--serif); font-size:16px; font-weight:700; letter-spacing:-.01em;
+    line-height:1.3; word-break:keep-all;}
+  .bk-title a{color:inherit; text-decoration:none;}
+  .bk-sub{margin:3px 0 0; font-size:11px; font-weight:700; color:var(--ink-2); line-height:1.45; word-break:keep-all;}
+  .bk-meta{display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;}
+  .bk-meta span{font-size:9.5px; font-weight:800; color:#63756b; background:#f2eee2; border:1px solid #e6dcc4;
+    border-radius:99px; padding:2px 6px;}
+  .state{grid-column:1 / -1; display:flex; align-items:center; gap:6px; margin-top:9px; padding-top:9px;
+    border-top:1px dashed #e4d5b5; font-size:11px; font-weight:800; flex-wrap:wrap;}
+  .badge-state{border-radius:99px; padding:3px 9px; white-space:nowrap;}
+  .badge-state.todo{color:#8a5b12; background:#fdf3de; border:1px solid #f2ddb2;}
+  .badge-state.done{color:#176c46; background:#e6f7ee; border:1px solid #bfe6d2;}
+  .badge-state.master{color:#5b4413; background:linear-gradient(145deg,#fbeecb,#f0d699); border:1px solid #e6c98a;}
+  .state .score{color:var(--ink-2); font-weight:800;}
+  .state .go{margin-left:auto; display:inline-flex; align-items:center; min-height:34px; padding:0 13px;
+    border-radius:99px; text-decoration:none; white-space:nowrap; font-size:11.5px; font-weight:900;
+    color:#3a2506; background:linear-gradient(145deg,#f6d79c,#dfa848); border:1px solid rgba(168,114,31,.45);
+    box-shadow:0 4px 10px rgba(180,120,40,.2);}
+  .state .go.retry{background:#eef6f1; color:#1f4a37; border-color:#c8e5d6; box-shadow:none;}
+  .reset-all{margin:24px 0 0; padding:16px 15px 15px; border-radius:20px;
+    background:linear-gradient(160deg,#141c3c,#0e1531); border:1px solid rgba(229,173,85,.28);}
+  .reset-all h2{margin:0 0 6px; font-size:14px; font-weight:900; color:#f6dcaa;}
+  .reset-all p{margin:0 0 12px; font-size:11.5px; line-height:1.65; color:rgba(246,226,187,.66);}
+  .reset-all p b{color:#f3d79b;}
+  .danger-btn{min-height:44px; padding:0 16px; border-radius:12px; font:inherit; font-size:12.5px; font-weight:800;
+    color:#ffd9cd; background:rgba(190,80,55,.22); border:1px solid rgba(210,110,80,.45); cursor:pointer;
+    -webkit-appearance:none; appearance:none;}
+  .danger-btn:active{transform:scale(.99);}
+  footer{position:relative; z-index:1; max-width:860px; margin:24px auto 0; padding:0 20px 30px; text-align:center;
+    font-size:11px; line-height:1.8; color:rgba(246,226,187,.42);}
+  footer b{color:rgba(246,226,187,.62); font-weight:700;}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,10px); opacity:0; pointer-events:none;
+    background:rgba(18,22,44,.95); color:#ffe9bd; font-size:12.5px; font-weight:700; padding:10px 16px;
+    border-radius:99px; border:1px solid rgba(229,173,85,.35); transition:opacity .2s ease, transform .2s ease;
+    z-index:60; max-width:calc(100vw - 32px); text-align:center; line-height:1.45;
+    box-shadow:0 10px 24px rgba(0,0,0,.4);}
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important;}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">용선생의 시끌벅적 한국사 · Workbook</p>
+    <h1>🏯 용선생 한국사 전권 워크북</h1>
+    <p class="hero-sub">1권부터 10권까지, <b>시대별 탭</b>에서 골라 한 권씩 <b>20문제</b>를 풀어요.</p>
+    <span class="hero-rule" aria-hidden="true"></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="stats" id="stats" aria-live="polite">
+    <div class="stats-top">
+      <span class="stats-num" id="doneNum">0<small>&nbsp;/ 10</small></span>
+      <span class="stats-label" id="doneLabel">완료</span>
+      <div class="stats-right">
+        <div class="stats-pct" id="totalPct">0%</div>
+        <div class="stats-pct-label" id="pctLabel">누적 정답률</div>
+      </div>
+    </div>
+    <div class="bar" role="progressbar" aria-label="완료한 권" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="barFill"></div></div>
+    <p class="stats-line">
+      <span>완료 <b id="totalDone">0</b> / 10권</span>
+      <span>누적 점수 <b id="scoreSum">0</b> / <b id="scoreMax">0</b>점</span>
+      <span>도전한 책 <b id="triedCount">0</b>권 · 맞힌 문제 <b id="totalCorrect">0</b>개</span>
+    </p>
+    <p class="legend">퀴즈를 채점하면 <b>완료</b>로 표시되고 점수가 합산돼요(권당 20점 · 전체 200점). 다시 풀고 싶은 책은 그 책 퀴즈 페이지에서 <b>🔄 다시 풀기 (리셋)</b>을 누르면 돼요.</p>
+  </section>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="시대 선택"></div>
+  <div id="list"></div>
+
+  <section class="reset-all" aria-labelledby="resetTitle">
+    <h2 id="resetTitle">🧹 기록 관리</h2>
+    <p>각 권 퀴즈에서 <b>🔄 다시 풀기 (리셋)</b>을 누르면 그 책의 답안과 점수만 지워져요. 아래 버튼은 10권 전체 기록을 한 번에 지워요.</p>
+    <button type="button" class="danger-btn" id="resetAllBtn">전체 기록 초기화</button>
+  </section>
+</div>
+
+<footer>
+  <b>용선생의 시끌벅적 한국사 1~10권</b> · 한국사 퀴즈 워크북<br>
+  점수와 답안은 이 브라우저에 저장되고, 각 권 퀴즈 페이지와 이 워크북이 같은 기록을 함께 씁니다.
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var SCORES_KEY = "history_quiz_scores_v1";
+  var STATE_KEY = "history_quiz_state_v1";
+  var BOOKS = [{"num": 1, "id": "history-01", "title": "우리 역사가 시작되다", "short": "역사 여행에서 고조선·여러 나라까지", "file": "history-01-quiz.html", "img": "assets/history/history-01.jpg", "alt": "두 아이가 언덕에서 움집 마을과 고인돌, 곰과 호랑이가 있는 선사 시대 풍경을 바라보는 그림", "era": "ancient", "eraLabel": "고대", "page": "history-01-quiz.html", "total": 20}, {"num": 2, "id": "history-02", "title": "세 나라가 성장하다", "short": "건국 신화에서 삼국 문화까지", "file": "history-02-quiz.html", "img": "assets/history/history-02.jpg", "alt": "두 아이가 언덕에서 고구려 성곽과 백제 절, 신라 금관과 가야 풍경을 바라보는 그림", "era": "ancient", "eraLabel": "고대", "page": "history-02-quiz.html", "total": 20}, {"num": 3, "id": "history-03", "title": "북쪽엔 발해, 남쪽엔 신라", "short": "수·당 전쟁에서 발해와 호족까지", "file": "history-03-quiz.html", "img": "assets/history/history-03.jpg", "alt": "두 아이가 절벽에서 통일신라 석탑과 붉은 돛의 무역 배, 북쪽 발해의 눈 덮인 성을 바라보는 그림", "era": "ancient", "eraLabel": "고대", "page": "history-03-quiz.html", "total": 20}, {"num": 4, "id": "history-04", "title": "고려의 기틀을 다지다", "short": "후삼국 통일에서 이자겸·묘청까지", "file": "history-04-quiz.html", "img": "assets/history/history-04.jpg", "alt": "두 아이가 고려 성벽 위에서 말을 탄 왕과 군대, 초록 기와 궁궐과 청자를 바라보는 그림", "era": "goryeo", "eraLabel": "고려", "page": "history-04-quiz.html", "total": 20}, {"num": 5, "id": "history-05", "title": "고려, 위기 속에서 길을 찾다", "short": "무신 정변에서 위화도 회군까지", "file": "history-05-quiz.html", "img": "assets/history/history-05.jpg", "alt": "두 아이가 팔만대장경 목판이 쌓인 산사에서 몽골군과 고려 성의 전투를 바라보는 그림", "era": "goryeo", "eraLabel": "고려", "page": "history-05-quiz.html", "total": 20}, {"num": 6, "id": "history-06", "title": "새 나라 조선이 세워지다", "short": "조선 건국에서 조선의 신분까지", "file": "history-06-quiz.html", "img": "assets/history/history-06.jpg", "alt": "두 아이가 한양의 돌다리 위에서 경복궁과 훈민정음을 펼친 임금과 신하들을 바라보는 그림", "era": "joseon", "eraLabel": "조선", "page": "history-06-quiz.html", "total": 20}, {"num": 7, "id": "history-07", "title": "임진왜란과 병자호란을 극복하다", "short": "임진왜란에서 조선 여인까지", "file": "history-07-quiz.html", "img": "assets/history/history-07.jpg", "alt": "두 아이가 언덕에서 거북선과 조선 수군이 왜선에 맞서는 바다를 바라보는 그림", "era": "joseon", "eraLabel": "조선", "page": "history-07-quiz.html", "total": 20}, {"num": 8, "id": "history-08", "title": "근대화를 향한 첫걸음을 내딛다", "short": "세도정치에서 국권 피탈까지", "file": "history-08-quiz.html", "img": "assets/history/history-08.jpg", "alt": "두 아이가 증기 기관차와 전차, 태극기를 든 사람들이 있는 근대 항구 도시를 바라보는 그림", "era": "modern", "eraLabel": "근대", "page": "history-08-quiz.html", "total": 20}, {"num": 9, "id": "history-09", "title": "일본의 지배에서 해방으로", "short": "식민 통치에서 광복 준비까지", "file": "history-09-quiz.html", "img": "assets/history/history-09.jpg", "alt": "두 아이가 언덕 위에서 전차가 다니는 경성과 만세 시위, 멀리 독립군이 오르는 산을 바라보는 그림", "era": "modern", "eraLabel": "근대", "page": "history-09-quiz.html", "total": 20}, {"num": 10, "id": "history-10", "title": "우리가 사는, 우리가 만들 대한민국", "short": "해방·분단에서 오늘의 대한민국까지", "file": "history-10-quiz.html", "img": "assets/history/history-10.jpg", "alt": "두 아이가 햇살 비치는 언덕에서 한강과 다리, 서울의 빌딩과 태극기를 바라보는 그림", "era": "contemporary", "eraLabel": "현대", "page": "history-10-quiz.html", "total": 20}];
+  var ERAS = [{"key": "all", "label": "전체", "tag": "전체"}, {"key": "ancient", "label": "고대 (1~3권)", "tag": "고대"}, {"key": "goryeo", "label": "고려 (4~5권)", "tag": "고려"}, {"key": "joseon", "label": "조선 (6~7권)", "tag": "조선"}, {"key": "modern", "label": "근대 (8~9권)", "tag": "근대"}, {"key": "contemporary", "label": "현대 (10권)", "tag": "현대"}];
+  var TOTAL_BOOKS = BOOKS.length;
+  var currentEra = "all";
+  var toastTimer = null;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text !== undefined && text !== null) { e.textContent = text; }
+    return e;
+  }
+
+  function readScores() {
+    var empty = { books: {} };
+    try {
+      var raw = window.localStorage.getItem(SCORES_KEY);
+      if (!raw) { return empty; }
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || !data.books || typeof data.books !== "object") { return empty; }
+      return data;
+    } catch (e) { return empty; }
+  }
+
+  function findRecord(books, book) {
+    if (books[book.id]) { return books[book.id]; }
+    return null;
+  }
+
+  function stateOf(rec, book) {
+    if (!rec) { return { kind: "todo", label: "도전!", correct: null, total: null, pct: 0 }; }
+    var c = Number(rec.correct), t = Number(rec.total);
+    if (!isFinite(c) || !isFinite(t) || t <= 0 || c < 0) { return { kind: "todo", label: "도전!", correct: null, total: null, pct: 0 }; }
+    var want = Number(book.total) || 20;
+    if (t !== want) {
+      c = Math.round(c * want / t);
+      t = want;
+    }
+    c = Math.max(0, Math.min(t, c));
+    var pct = Math.round(c / t * 100);
+    if (pct === 100) { return { kind: "master", label: "완료 · 만점", correct: c, total: t, pct: pct }; }
+    return { kind: "done", label: "완료 ✓", correct: c, total: t, pct: pct };
+  }
+
+  function isDone(st) { return st.kind === "done" || st.kind === "master"; }
+
+  function toast(msg) {
+    var box = document.getElementById("toast");
+    if (!box) { return; }
+    box.textContent = msg;
+    box.classList.add("show");
+    if (toastTimer) { window.clearTimeout(toastTimer); }
+    toastTimer = window.setTimeout(function () { box.classList.remove("show"); }, 2400);
+  }
+
+  function buildCard(book, rec) {
+    var st = stateOf(rec, book);
+    var card = el("article", "bk" + (isDone(st) ? " done" : ""));
+    card.setAttribute("data-book", book.id);
+
+    var thumb = el("div", "bk-thumb");
+    var img = document.createElement("img");
+    img.src = book.img;
+    img.alt = book.alt || "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 900;
+    img.height = 1200;
+    thumb.appendChild(img);
+    card.appendChild(thumb);
+
+    var main = el("div", "bk-main");
+    var top = el("div", "bk-top");
+    top.appendChild(el("span", "bk-num", book.num + "권"));
+    top.appendChild(el("span", "bk-era", book.eraLabel));
+    main.appendChild(top);
+
+    var h3 = el("h3", "bk-title");
+    var link = el("a", null, book.title);
+    link.setAttribute("href", "./" + book.page);
+    h3.appendChild(link);
+    main.appendChild(h3);
+    main.appendChild(el("p", "bk-sub", book.short));
+
+    var meta = el("div", "bk-meta");
+    meta.appendChild(el("span", null, "한국사 퀴즈 20문제"));
+    meta.appendChild(el("span", null, st.correct !== null ? ("내 점수 " + st.correct + "/" + st.total) : "아직 안 풀었어요"));
+    main.appendChild(meta);
+    card.appendChild(main);
+
+    var state = el("div", "state");
+    state.appendChild(el("span", "badge-state " + st.kind, st.label));
+    if (st.correct !== null) {
+      state.appendChild(el("span", "score", st.correct + " / " + st.total + " · " + st.pct + "%"));
+    }
+    var go = el("a", "go" + (isDone(st) ? " retry" : ""), isDone(st) ? "다시 보기 →" : "문제 풀기 →");
+    go.setAttribute("href", "./" + book.page);
+    state.appendChild(go);
+    card.appendChild(state);
+
+    return card;
+  }
+
+  function renderStats(books) {
+    var doneCount = 0, tried = 0, correct = 0, total = 0;
+    for (var i = 0; i < BOOKS.length; i++) {
+      var st = stateOf(findRecord(books, BOOKS[i]), BOOKS[i]);
+      if (st.correct !== null) {
+        tried++;
+        correct += st.correct;
+        total += st.total;
+        if (isDone(st)) { doneCount++; }
+      }
+    }
+    document.getElementById("doneNum").innerHTML = doneCount + "<small>&nbsp;/ " + TOTAL_BOOKS + "</small>";
+    document.getElementById("totalPct").textContent = (total > 0 ? Math.round(correct / total * 100) : 0) + "%";
+    var donePct = Math.round(doneCount / TOTAL_BOOKS * 100);
+    var fill = document.getElementById("barFill");
+    fill.style.width = donePct + "%";
+    if (fill.parentNode && fill.parentNode.setAttribute) {
+      fill.parentNode.setAttribute("aria-valuenow", String(donePct));
+    }
+    document.getElementById("totalDone").textContent = String(doneCount);
+    document.getElementById("scoreSum").textContent = String(correct);
+    document.getElementById("scoreMax").textContent = String(total);
+    document.getElementById("triedCount").textContent = String(tried);
+    document.getElementById("totalCorrect").textContent = String(correct);
+  }
+
+  function renderTabs() {
+    var tabs = document.getElementById("tabs");
+    tabs.textContent = "";
+    for (var i = 0; i < ERAS.length; i++) {
+      (function (era) {
+        var cnt = 0;
+        for (var b = 0; b < BOOKS.length; b++) {
+          if (era.key === "all" || BOOKS[b].era === era.key) { cnt++; }
+        }
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", era.key === currentEra ? "true" : "false");
+        btn.setAttribute("data-era", era.key);
+        btn.appendChild(el("span", "dot"));
+        btn.appendChild(document.createTextNode(era.label));
+        btn.appendChild(el("span", "cnt", String(cnt)));
+        btn.addEventListener("click", function () {
+          currentEra = era.key;
+          render();
+        });
+        tabs.appendChild(btn);
+      })(ERAS[i]);
+    }
+  }
+
+  function render() {
+    var data = readScores();
+    var books = data.books || {};
+    var era = ERAS[0];
+    for (var e = 0; e < ERAS.length; e++) {
+      if (ERAS[e].key === currentEra) { era = ERAS[e]; break; }
+    }
+    var shown = BOOKS.filter(function (b) { return era.key === "all" || b.era === era.key; });
+
+    var list = document.getElementById("list");
+    list.textContent = "";
+
+    var head = el("div", "era-head");
+    head.appendChild(el("span", "era-tag", era.tag));
+    head.appendChild(el("h2", null, era.key === "all" ? "전체 1~10권" : era.label));
+    var doneN = 0;
+    for (var i = 0; i < shown.length; i++) {
+      if (isDone(stateOf(findRecord(books, shown[i]), shown[i]))) { doneN++; }
+    }
+    head.appendChild(el("span", "era-sub", doneN + " / " + shown.length + "권 완료"));
+    list.appendChild(head);
+
+    var grid = el("div", "grid");
+    for (var j = 0; j < shown.length; j++) {
+      grid.appendChild(buildCard(shown[j], findRecord(books, shown[j])));
+    }
+    list.appendChild(grid);
+
+    renderStats(books);
+    renderTabs();
+  }
+
+  function init() {
+    render();
+
+    var resetAllBtn = document.getElementById("resetAllBtn");
+    if (resetAllBtn) {
+      resetAllBtn.addEventListener("click", function () {
+        var ok = window.confirm("정말 10권 전체 기록을 초기화할까요? 지운 답안과 점수는 되돌릴 수 없어요.");
+        if (!ok) { return; }
+        try {
+          window.localStorage.removeItem(SCORES_KEY);
+          window.localStorage.removeItem(STATE_KEY);
+        } catch (err) {}
+        render();
+        toast("전체 기록을 초기화했어요");
+      });
+    }
+
+    window.addEventListener("pageshow", render);
+    window.addEventListener("focus", render);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { render(); } });
+    window.addEventListener("storage", function (e) {
+      if (!e || e.key === SCORES_KEY || e.key === STATE_KEY || e.key === null) { render(); }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
