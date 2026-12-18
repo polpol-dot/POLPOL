@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>으노은호의 어린이 신문 | KIDS ENGLISH NEWSPAPER — December 18, 2026</title>
+<meta name="description" content="으노은호의 어린이 신문 영문판 — Friday, December 18, 2026. Grade 4 · AR 4.5–5.5. 단어를 누르면 발음과 뜻이 들려주는 인터랙티브 영문 신문." />
+<meta name="theme-color" content="#122c4a" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif:wght@600;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf8;
+    --ink:#1b232e;
+    --ink-soft:#3d4652;
+    --muted:#7b7568;
+    --crimson:#c8102e;
+    --navy:#122c4a;
+    --rule:#ddd6c6;
+    --rule-strong:#122c4a;
+    --hl:#ffe98a;
+    --hl-under:#c98a06;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif", Georgia, "Times New Roman", "Noto Serif KR", serif;
+    --body: Georgia, "Noto Serif", "Times New Roman", serif;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:#f2ecdf;
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.65;
+  }
+  .page{
+    max-width:1120px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 10px 40px rgba(30,25,10,.10);
+    padding:22px 18px 40px;
+  }
+  @media (min-width:760px){ .page{ padding:34px 44px 56px; } }
+
+  /* ---------- Toolbar (print / translate) ---------- */
+  .toolbar{
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,253,248,.95);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    padding:9px 0; margin:0 0 4px; border-bottom:1px solid var(--rule);
+  }
+  .tool-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--ui); font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:40px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tool-btn.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .tool-btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .tool-btn:active{ transform:scale(.98); }
+  .toolbar .spacer{ margin-left:auto; }
+  .toolbar .tool-note{ font-family:var(--ui); font-size:11px; color:var(--muted); }
+  @media (max-width:520px){ .toolbar .tool-note{ display:none; } }
+
+  /* ---------- Korean translation boxes ---------- */
+  .kr-box{
+    display:none; margin-top:16px;
+    border:1px solid #d7e3d0; border-radius:11px;
+    background:#f7faf3; padding:13px 14px 4px;
+    font-family:"Noto Sans KR", var(--ui);
+  }
+  .kr-box.open{ display:block; }
+  .kr-box h3{
+    margin:0 0 9px; font-size:11.5px; font-weight:900; letter-spacing:.08em;
+    color:#356b43; text-transform:uppercase;
+  }
+  .kr-box p{ margin:0 0 10px; font-size:14.5px; line-height:1.75; color:#28302c; }
+  .kr-box .kr-note{ font-size:11.5px; color:#7d8b7e; line-height:1.55; margin:0 0 10px; }
+
+  @media (min-width:900px){
+    .kr-box{ column-count:1; }
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead{ border-top:5px double var(--crimson); padding-top:10px; }
+  .mast-top{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    font-family:var(--ui); font-size:11px; font-weight:700; letter-spacing:.02em;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .mast-top .date{ letter-spacing:.06em; }
+  .badge-level{
+    background:var(--navy); color:#fff; border-radius:999px;
+    padding:4px 10px; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .brand{ text-align:center; margin:6px 0 8px; }
+  .brand-kr{
+    display:block;
+    font-family:"Noto Serif KR","Noto Serif",var(--serif);
+    font-weight:900; color:var(--crimson);
+    font-size:clamp(27px, 8.2vw, 52px);
+    line-height:1.1; letter-spacing:-.01em;
+  }
+  .brand-en{
+    display:block; margin-top:6px;
+    font-family:var(--ui); font-weight:800; color:var(--navy);
+    font-size:clamp(10px, 2.7vw, 13.5px);
+    letter-spacing:.34em; text-transform:uppercase;
+    padding-left:.34em;
+  }
+  .brand-rule{ height:3px; background:var(--navy); margin-top:10px; }
+  .brand-sub{
+    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    border-bottom:1px solid var(--rule); padding:7px 0 8px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+  }
+  .brand-sub b{ color:var(--navy); }
+
+  /* ---------- How to use / tips ---------- */
+  .tips{
+    display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0;
+    font-family:var(--ui); font-size:12px; line-height:1.5;
+  }
+  .tip{
+    display:flex; align-items:center; gap:6px;
+    background:#f7f2e4; border:1px solid #e7dfc9; border-radius:9px;
+    padding:6px 10px; color:#5c5546;
+  }
+  .tip .dot{ width:8px; height:8px; border-radius:50%; flex:0 0 auto; }
+  .tip .dot.y{ background:var(--hl); box-shadow:0 0 0 1px var(--hl-under) inset; }
+
+  /* ---------- Key words ---------- */
+  .kwbox{
+    margin:18px 0 6px; border:1.5px solid #2b6cb0; border-radius:12px;
+    background:#f1f6fd; padding:12px 12px 14px;
+  }
+  .kwbox h2{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    margin:0 0 10px; font-family:var(--ui);
+    font-size:14px; font-weight:900; letter-spacing:.1em; color:#123c6b; text-transform:uppercase;
+  }
+  .kwbox h2 span{ font-size:11px; font-weight:700; letter-spacing:0; color:#3b5d88; text-transform:none; }
+  .kw-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  @media (min-width:760px){ .kw-grid{ grid-template-columns:repeat(4,1fr); } }
+  .kw-item{
+    text-align:left; cursor:pointer; font-family:var(--ui);
+    background:#fff; border:1px solid #c9dbf0; border-radius:9px;
+    padding:8px 10px; min-height:56px; display:flex; flex-direction:column; gap:3px;
+    transition:transform .08s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .kw-item:active{ transform:scale(.98); }
+  .kw-item:hover{ border-color:#2b6cb0; box-shadow:0 2px 8px rgba(43,108,176,.16); }
+  .kw-item .w{ font-weight:800; color:#17408b; font-size:13.5px; line-height:1.25; }
+  .kw-item .w .pos{ font-weight:600; font-size:10.5px; color:#7a8798; margin-left:4px; font-style:italic; }
+  .kw-item .k{ font-size:12px; color:#3f4652; line-height:1.35; }
+  .kw-item .ear{ float:right; font-size:12px; color:#2b6cb0; }
+
+  /* ---------- Stories ---------- */
+  main{ margin-top:8px; }
+  .story{ border-top:2.5px solid var(--navy); padding-top:12px; margin-top:26px; }
+  .story:first-of-type{ margin-top:20px; }
+  .cat{
+    display:inline-block; font-family:var(--ui); font-size:10px; font-weight:900;
+    letter-spacing:.12em; text-transform:uppercase; color:#fff;
+    padding:4px 9px; border-radius:3px; margin-bottom:8px;
+  }
+  .cat.teal{ background:#0d7d72; }
+  .cat.amber{ background:#a25b06; }
+  .cat.purple{ background:#5b3ea8; }
+  .cat.blue{ background:#1f4fa8; }
+  .headline{
+    font-family:var(--serif); font-weight:900; color:#10161f;
+    font-size:clamp(21px, 5.6vw, 33px); line-height:1.16; margin:0 0 6px;
+    letter-spacing:-.01em;
+  }
+  .byline{
+    font-family:var(--ui); font-size:11px; color:var(--muted); margin:0;
+  }
+  .byline b{ color:#4b5563; }
+
+  /* listen bar */
+  .listen{
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+    background:#f6f2e6; border:1px solid #e4dcc8; border-radius:11px;
+    padding:7px 8px; margin:11px 0 15px;
+    font-family:var(--ui);
+  }
+  .listen .btn{
+    display:inline-flex; align-items:center; gap:5px;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:8px; padding:0 11px; height:38px; min-width:44px;
+    font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .listen .btn.play{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .listen .btn.stop{ background:#fff; }
+  .listen .btn[disabled]{ opacity:.4; pointer-events:none; }
+  .listen .btn.kr{ font-size:12px; padding:0 9px; }
+  .listen .btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .listen .btn:active{ transform:scale(.97); }
+  .speed{ display:inline-flex; border:1px solid #cfc6ae; border-radius:8px; overflow:hidden; background:#fff; }
+  .speed button{
+    border:0; background:transparent; font-family:inherit; font-weight:800; font-size:12px;
+    color:#6b6455; padding:0 9px; height:38px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .speed button + button{ border-left:1px solid #e4dcc8; }
+  .speed button.on{ background:#ffe9a6; color:#5a4300; }
+  .listen .state{ font-size:11.5px; color:#7b7568; margin-left:auto; font-weight:700; }
+  .listen .state.live{ color:#a1470b; }
+  .eq{ display:inline-flex; align-items:flex-end; gap:2px; height:11px; margin-right:2px; }
+  .eq i{ width:2.5px; background:#c8102e; border-radius:1px; height:3px; display:block; }
+  .listen.playing .eq i{ animation:eq .9s ease-in-out infinite; }
+  .listen.playing .eq i:nth-child(2){ animation-delay:.15s; }
+  .listen.playing .eq i:nth-child(3){ animation-delay:.3s; }
+  @keyframes eq{ 0%,100%{ height:3px } 50%{ height:11px } }
+
+  /* layout */
+  .layout{ }
+  .text{ column-gap:24px; }
+  .text p{ margin:0 0 12px; font-size:17px; line-height:1.78; text-align:left; }
+  .text p:last-child{ margin-bottom:0; }
+  .figure{ margin:0 0 12px; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:#fff; }
+  .figure img{ display:block; width:100%; height:auto; }
+  .figure figcaption{
+    font-family:var(--ui); font-size:11.5px; line-height:1.5; color:#5b5548;
+    padding:7px 9px; background:#faf7ef; border-top:1px solid #eee7d7;
+  }
+  .callout{
+    font-family:"Noto Sans KR", var(--ui); font-size:12.5px; line-height:1.6;
+    color:#1f4d38; background:#eaf7f0; border-left:4px solid #0f9d69;
+    border-radius:6px; padding:9px 11px; margin:12px 0 0;
+  }
+  .callout b{ color:#0b5c40; }
+  .callout.idiom{ background:#f5f2ff; border-left-color:#7c5ce0; color:#332a5e; }
+  .callout.idiom b{ color:#4b2fa8; }
+  .callout.idiom .zh{ font-family:var(--serif); font-size:14px; }
+
+  @media (min-width:900px){
+    .layout{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:26px; align-items:start; }
+    .layout .text{ column-count:2; }
+    .layout.single{ grid-template-columns:minmax(0,1fr); }
+    .layout.single .text{ column-count:2; }
+    .layout .side{ }
+  }
+
+  /* highlight words */
+  .kw{
+    background:var(--hl);
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+    border-bottom:2px dashed var(--hl-under);
+    border-radius:3px; padding:0 2px;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .kw:hover, .kw:focus{ background:#ffe259; outline:none; }
+
+  /* sentence highlight while reading */
+  .s{ -webkit-box-decoration-break:clone; box-decoration-break:clone; border-radius:3px; transition:background .18s ease; }
+  .s.speaking{ background:#fff1b8; box-shadow:0 0 0 2px #fff1b8; }
+
+  /* ---------- Think & Talk ---------- */
+  .quiz{
+    margin-top:30px; border:1.5px solid #c8102e; border-radius:12px;
+    background:#fdf3f3; padding:14px 14px 16px;
+  }
+  .quiz h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.1em; color:#8f0b1c; text-transform:uppercase;
+  }
+  .quiz .lead{ font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a5a60; margin:0 0 12px; }
+  .q{ background:#fff; border:1px solid #f0cdd0; border-radius:9px; padding:10px 12px; margin-bottom:9px; }
+  .q p{ margin:0; font-size:16.5px; line-height:1.7; }
+  .q .no{ font-family:var(--ui); font-weight:900; color:#c8102e; margin-right:5px; }
+  .q .hintbtn{
+    margin-top:8px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #e5b6bb; background:#fff7f7; color:#a0122a; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .answer{
+    display:none; margin-top:8px; font-family:"Noto Sans KR", var(--ui);
+    font-size:12.5px; line-height:1.65; color:#3c3a44;
+    background:#fbf7ee; border-left:3px solid #e0c67a; border-radius:5px; padding:8px 10px;
+  }
+  .q .answer.show{ display:block; }
+  .q .answer .en{ font-family:var(--body); font-size:15px; }
+  .q .krq-btn{
+    margin-top:8px; margin-left:6px;
+    font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #b9c9d8; background:#f4f8fc; color:#20456b; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .krq{
+    display:none; margin-top:8px;
+    font-family:"Noto Sans KR", var(--ui); font-size:13px; line-height:1.65; color:#2b3a48;
+    background:#f2f7fb; border-left:3px solid #6f9dc4; border-radius:5px; padding:8px 10px;
+  }
+  .q .krq.open{ display:block; }
+
+  /* ---------- Today's 3-line writing ---------- */
+  .writing{
+    margin-top:26px; border:1.5px dashed #b58a00; border-radius:12px;
+    background:#fffdf0; padding:15px 14px 16px;
+  }
+  .writing h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.08em; color:#7a5300; text-transform:uppercase;
+  }
+  .writing .wlead{ margin:0 0 4px; font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a7a4e; line-height:1.55; }
+  .wrow{ display:flex; gap:9px; align-items:flex-start; margin-top:13px; }
+  .wnum{
+    flex:0 0 auto; width:24px; height:24px; margin-top:1px; border-radius:50%;
+    background:var(--navy); color:#fff; font-family:var(--ui); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .wbody{ flex:1; min-width:0; }
+  .starter{
+    display:block; font-family:var(--ui); font-size:11.5px; color:#93864f;
+    line-height:1.4; margin-bottom:2px;
+  }
+  .winput{
+    width:100%; border:0; border-bottom:1.5px solid #cdb977; background:transparent;
+    font-family:var(--body); font-size:16.5px; color:#1b232e;
+    padding:5px 2px 6px; outline:none; border-radius:0;
+    -webkit-appearance:none; appearance:none;
+  }
+  .winput:focus{ border-bottom-color:var(--crimson); background:#fffbe4; }
+  .winput::placeholder{ color:#bdb08a; font-style:italic; font-size:14px; }
+  .wprint{ display:none; }
+  .wrule{ display:none; }
+  .writing .wtip{
+    margin:14px 0 0; font-family:"Noto Sans KR", var(--ui); font-size:11.5px;
+    line-height:1.6; color:#7a6c42; background:#fff8dc; border-radius:8px; padding:8px 10px;
+  }
+  .writing .wtip b{ color:#6b4d00; }
+  .writing .wclear{
+    margin-top:10px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #d9c98d; background:#fff; color:#7a6c42; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+
+  /* ---------- Footer ---------- */
+  .paper-foot{
+    margin-top:28px; border-top:1px solid var(--rule); padding-top:12px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+    display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .paper-foot b{ color:var(--navy); }
+
+  /* ---------- Word popup ---------- */
+  #pop{
+    position:fixed; z-index:80; width:min(360px, calc(100vw - 24px));
+    background:#fff; border:1.5px solid var(--navy); border-radius:14px;
+    box-shadow:0 18px 44px rgba(16,26,40,.28);
+    padding:13px 14px 12px;
+    font-family:var(--ui);
+    opacity:0; transform:translateY(6px); pointer-events:none;
+    transition:opacity .16s ease, transform .16s ease;
+  }
+  #pop.show{ opacity:1; transform:none; pointer-events:auto; }
+  #pop .pop-top{ display:flex; align-items:flex-start; gap:8px; justify-content:space-between; }
+  #pop .pop-word{ font-family:var(--serif); font-weight:900; font-size:22px; line-height:1.2; color:#122c4a; }
+  #pop .pop-word .pos{ font-family:var(--ui); font-size:11px; font-weight:700; font-style:italic; color:#8a8478; margin-left:6px; }
+  #pop .pop-close{
+    border:0; background:#f1ede2; color:#544e42; width:30px; height:30px; border-radius:50%;
+    font-size:15px; line-height:1; cursor:pointer; flex:0 0 auto; font-weight:900;
+  }
+  #pop .pop-ko{ margin-top:6px; font-family:"Noto Sans KR", var(--ui); font-size:14px; font-weight:700; color:#1b232e; line-height:1.45; }
+  #pop .pop-ex{ margin-top:8px; font-family:var(--body); font-size:14.5px; line-height:1.6; color:#31394a; border-top:1px dashed #e3ddcd; padding-top:8px; }
+  #pop .pop-exko{ font-family:"Noto Sans KR", var(--ui); font-size:11.5px; color:#7b7568; margin-top:3px; }
+  #pop .pop-actions{ display:flex; gap:7px; margin-top:11px; flex-wrap:wrap; }
+  #pop .pop-actions button{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:inherit; font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fbf8f0; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:38px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #pop .pop-actions button.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  #pop .pop-actions button:active{ transform:scale(.97); }
+  #pop .pop-tag{ margin-top:9px; font-family:"Noto Sans KR", var(--ui); font-size:10.5px; color:#938d80; }
+
+  /* ---------- Print (A4 · 1~2 pages) ---------- */
+  @page{ size:A4; margin:10mm 12mm; }
+  @media print{
+    html, body{ background:#fff !important; }
+    body{
+      font-size:9.4pt; line-height:1.45;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .page{ box-shadow:none; max-width:none; width:auto; padding:0; margin:0; background:#fff; }
+
+    /* hide every piece of interactive UI */
+    .toolbar, .listen, #pop, .tips,
+    .q .hintbtn, .krq-btn, .speed, .pop-close{ display:none !important; }
+
+    /* translations print only when they were opened */
+    .kr-box{ display:none !important; }
+    .kr-box.open{
+      display:block !important; column-count:1;
+      break-inside:avoid; page-break-inside:avoid;
+      margin-top:5mm; padding:3mm 3.5mm 1mm; border-color:#cfdcc6;
+    }
+    .kr-box h3{ font-size:7.6pt; margin-bottom:2mm; }
+    .kr-box p{ font-size:8.6pt; line-height:1.55; margin-bottom:2mm; }
+    .krq{ display:none !important; }
+    .krq.open{ display:block !important; }
+
+    /* masthead */
+    .masthead{ border-top-width:4px; padding-top:1.6mm; }
+    .mast-top{ font-size:6.8pt; }
+    .badge-level{ border:1px solid #122c4a; background:#122c4a; color:#fff; font-size:6.4pt; padding:.7mm 2.2mm; }
+    .brand{ margin:1mm 0 1.4mm; }
+    .brand-kr{ font-size:22pt; }
+    .brand-en{ font-size:7.2pt; letter-spacing:.3em; margin-top:.8mm; }
+    .brand-rule{ height:1.6px; margin-top:1.4mm; }
+    .brand-sub{ font-size:6.6pt; padding:.8mm 0; }
+
+    /* key words */
+    .kwbox{ margin:2.2mm 0 1mm; padding:2.2mm 2.4mm 2.6mm; break-inside:avoid; page-break-inside:avoid; }
+    .kwbox h2{ font-size:7.8pt; margin-bottom:1.4mm; }
+    .kwbox h2 span{ display:none; }
+    .kw-grid{ grid-template-columns:repeat(4,1fr); gap:1.2mm; }
+    .kw-item{ min-height:0; padding:1.1mm 1.6mm; border-color:#c9dbf0; gap:0; }
+    .kw-item .w{ font-size:7.6pt; }
+    .kw-item .w .pos{ font-size:5.8pt; }
+    .kw-item .k{ font-size:6.4pt; line-height:1.3; }
+    .kw-item .ear{ display:none; }
+
+    /* stories */
+    main{ margin-top:0; }
+    .story{
+      break-inside:auto; page-break-inside:auto;
+      margin-top:2.2mm; padding-top:1.5mm; border-top-width:2px;
+    }
+    .story#s3{ break-before:page; page-break-before:always; margin-top:0; }
+    .story#s3 .headline{ font-size:15.5pt; }
+    .cat{ font-size:6.2pt; padding:.6mm 1.8mm; margin-bottom:1mm; break-after:avoid; page-break-after:avoid; }
+    .headline{ font-size:14.5pt; line-height:1.12; margin-bottom:.9mm; break-after:avoid; page-break-after:avoid; }
+    .story#s2 .headline, .story#s4 .headline{ font-size:12pt; }
+    .byline{ font-size:6.2pt; margin-bottom:1.6mm; break-after:avoid; page-break-after:avoid; }
+    .layout{ display:grid; grid-template-columns:minmax(0,1.72fr) minmax(0,1fr); gap:4mm; align-items:start; }
+    .layout .text{ column-count:2; column-gap:4mm; }
+    .layout.single{ grid-template-columns:1fr; }
+    .layout.single .text{ column-count:2; }
+    .text p{ font-size:7.95pt; line-height:1.35; margin-bottom:1.2mm; orphans:2; widows:2; }
+    .figure{ margin-bottom:1.5mm; border-color:#e2dbcb; break-inside:avoid; page-break-inside:avoid; }
+    .figure figcaption{ font-size:6pt; line-height:1.35; padding:1mm 1.6mm; }
+    .callout{
+      font-size:6.6pt; line-height:1.45; padding:1.5mm 1.8mm; margin-top:1.5mm;
+      break-inside:avoid; page-break-inside:avoid;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+
+    /* highlights keep their look on paper */
+    .kw{
+      background:#ffe98a !important;
+      border-bottom:1px dashed #b07800 !important;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .s.speaking{ background:transparent !important; box-shadow:none !important; }
+
+    /* quiz */
+    .quiz{ margin-top:3mm; padding:2.2mm 2.8mm 2.8mm; break-inside:avoid; page-break-inside:avoid; }
+    .quiz h2{ font-size:8.2pt; }
+    .quiz .lead{ font-size:6.4pt; margin-bottom:1.6mm; }
+    .q{ padding:1.2mm 2mm; margin-bottom:1.1mm; }
+    .q p{ font-size:8.3pt; line-height:1.4; }
+
+    /* today's 3-line writing: blank ruled lines for handwriting */
+    .writing{
+      margin-top:2.2mm; padding:1.8mm 2.4mm 1.6mm;
+      background:#fff !important; border:1px solid #b58a00;
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .writing h2{ font-size:7.8pt; margin-bottom:.5mm; }
+    .writing .wlead{ font-size:6.2pt; line-height:1.3; margin-bottom:0; }
+    .wrow{ margin-top:1mm; gap:1.6mm; }
+    .wnum{ width:3.4mm; height:3.4mm; font-size:5.6pt; margin-top:.2mm; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .starter{ font-size:6pt; margin-bottom:.2mm; }
+    .winput{ display:none !important; }
+    .wprint{
+      display:block; min-height:0; padding:0;
+      font-size:7.8pt; line-height:1.25; color:#1b232e;
+      white-space:pre-wrap; word-break:break-word;
+    }
+    .wprint:empty{ display:none; }
+    .wrule{
+      display:block; height:5.8mm; border-bottom:.28mm solid #b0a077;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .writing .wtip{ font-size:5.9pt; padding:.9mm 1.6mm; margin-top:1mm; line-height:1.32; background:#fdf7e2 !important; }
+    .writing .wclear{ display:none !important; }
+
+    /* footer */
+    .paper-foot{
+      margin-top:2mm; padding-top:1.4mm; font-size:6.6pt;
+      break-before:avoid; page-break-before:avoid;
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .listen.playing .eq i{ animation:none; height:9px; }
+  }
+</style>
+<style id="print-tune">
+  @media print{
+    .text p{ font-size:7.72pt; line-height:1.31; }
+    .quiz{ margin-top:2.4mm; padding:1.8mm 2.6mm 2.2mm; }
+    .q{ padding:0.85mm 1.8mm; margin-bottom:0.8mm; }
+    .q p{ font-size:8pt; line-height:1.34; }
+    .writing{ margin-top:1.8mm; padding:1.5mm 2.2mm 1.4mm; }
+    .wrow{ margin-top:0.8mm; }
+    .wrule{ height:5.2mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= TOOLBAR ================= -->
+  <div class="toolbar" role="toolbar" aria-label="읽기 도구">
+    <button class="tool-btn primary" id="print-btn" type="button">🖨️ 인쇄하기 (A4)</button>
+    <button class="tool-btn" id="kr-all" type="button">🇰🇷 전체 번역 보기</button>
+    <span class="spacer"></span>
+    <span class="tool-note">인쇄하면 재생 버튼·팝업은 빠지고 A4 1~2장으로 나와요</span>
+  </div>
+
+  <!-- ================= MASTHEAD ================= -->
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="date">Friday, December 18, 2026</span>
+      <span class="badge-level">Grade 4 · AR 4.5–5.5</span>
+    </div>
+    <div class="brand">
+      <span class="brand-kr">으노은호의 어린이 신문</span>
+      <span class="brand-en">KIDS ENGLISH NEWSPAPER</span>
+    </div>
+    <div class="brand-rule"></div>
+    <div class="brand-sub">
+      <span><b>Today's 4 stories</b> · Science · Society · Sports · History</span>
+      <span>Adapted from Kid Chosun Ilbo (Dec. 17–18 Edition)</span>
+    </div>
+    <div class="tips">
+      <span class="tip"><span class="dot y"></span>노란 단어를 누르면 발음과 뜻이 나와요</span>
+      <span class="tip"><span class="dot" style="background:#122c4a"></span>🔊 기사 듣기 로 문장마다 따라 읽어 보세요</span>
+      <span class="tip"><span class="dot" style="background:#2f7a4f"></span>🇰🇷 막히면 한글 번역 · 필요하면 🖨️ A4 인쇄</span>
+    </div>
+  </header>
+
+  <!-- ================= KEY WORDS ================= -->
+  <section class="kwbox" aria-labelledby="kw-title">
+    <h2 id="kw-title">Key Words &amp; Expressions <span>단어를 눌러 발음을 들어 보세요</span></h2>
+    <div class="kw-grid" id="kw-grid"></div>
+  </section>
+
+  <main>
+
+    <!-- ================= STORY 1 ================= -->
+    <article class="story" id="s1">
+      <span class="cat teal">Science &amp; Tech</span>
+      <h1 class="headline">Oops! This Robot Picks Up Its Own Mistake — Atlas Is Heading to the Factory</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Ahn Ye-jin</p>
+      <div class="listen" data-story="s1">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s1">🇰🇷 한글 번역</button>
+        <span class="state">12문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">A gray <span class="kw" data-w="humanoid">humanoid</span> robot is busy carrying parts in a factory.</span>
+            <span class="s">Then — clang! — it drops a small part on the floor by mistake.</span>
+            <span class="s">The robot bends down, picks up the part, and puts it on a separate shelf.</span>
+            <span class="s">It is following a factory rule: any part that falls on the floor must be checked before it is used again.</span>
+            <span class="s">Instead of just repeating orders, the robot had to <span class="kw" data-w="figure out">figure out</span> what to do — and it fixed its own mistake.</span>
+          </p>
+          <p>
+            <span class="s">This robot is Atlas, made by Boston Dynamics, a robot company of Hyundai Motor Group.</span>
+            <span class="s">On December 16, the group shared a video of Atlas working in a U.S. factory.</span>
+            <span class="s">Atlas is a “<span class="kw" data-w="physical AI">physical AI</span>.”</span>
+            <span class="s">Old factory robots only repeated the same moves, but physical AI looks around, understands the situation, and changes its actions.</span>
+            <span class="s">Workers can even give Atlas orders in <span class="kw" data-w="natural language">natural language</span>, such as “Put this part on the right shelf.”</span>
+          </p>
+          <p>
+            <span class="s">Boston Dynamics plans to put Atlas in Hyundai and Kia car factories by 2028, and to test it at a <span class="kw" data-w="semiconductor">semiconductor</span> factory early next year.</span>
+            <span class="s">Making chips needs very careful, tiny work — so the test will show how precise the robot can be.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-18-atlas.jpg" width="1000" height="750" alt="A friendly gray humanoid robot picks up a dropped metal part from the floor of a bright factory while a smiling engineer in a safety vest watches." loading="lazy" decoding="async" />
+            <figcaption>Atlas, the humanoid robot, picks up a part that fell on the floor and puts it aside to be checked.</figcaption>
+          </figure>
+          <div class="callout"><b>Did You Know?</b> The name <b>Atlas</b> comes from a giant in Greek myths who held up the sky — a strong helper who carries heavy things!</div>
+        </aside>
+      </div>
+      <div class="kr-box" data-kr="s1">
+        <h3>🇰🇷 한글 번역 · 기사 1</h3>
+        <p>회색 휴머노이드 로봇이 공장에서 부품을 나르느라 바빠요. 그런데 그만 쨍그랑! 실수로 작은 부품 하나를 바닥에 떨어뜨리고 말았죠. 로봇은 허리를 숙여 부품을 주워 들더니, 다른 부품과 섞이지 않도록 따로 선반에 올려둬요. 바닥에 떨어진 부품은 다시 쓰기 전에 꼭 검사를 받아야 한다는 공장 규칙을 따른 거예요. 시키는 일만 반복한 것이 아니라, 로봇은 스스로 무엇을 해야 할지 생각해 내고 자기 실수를 고친 거랍니다.</p>
+        <p>이 로봇은 현대차그룹의 로봇 계열사인 보스턴다이내믹스가 만든 「아틀라스」예요. 지난 16일, 현대차그룹은 미국 공장에서 일하는 아틀라스의 영상을 공개했어요. 아틀라스는 「피지컬 AI」예요. 예전 공장 로봇들은 정해진 동작만 반복했지만, 피지컬 AI는 주변을 살피고 상황을 이해하며 행동을 바꿀 수 있죠. 일하는 사람들은 아틀라스에게 “이번에는 이 부품을 오른쪽 선반에 올려줘”처럼 사람이 쓰는 말(자연어)로 일을 시킬 수도 있어요.</p>
+        <p>보스턴다이내믹스는 2028년까지 아틀라스를 현대차와 기아 자동차 공장에 투입하고, 내년 초에는 반도체 공장에서도 시험할 계획이에요. 반도체는 아주 작은 부품을 다루는 만큼 정밀한 작업이 필요해서, 이번 시험으로 로봇이 얼마나 정확하고 섬세한지 확인할 수 있을 거예요.</p>
+        <p class="kr-note">「피지컬 AI」는 로봇 몸속에 들어가 현실 세계에서 움직이는 AI를 말해요. 「자연어」는 한국어·영어처럼 사람들이 일상에서 자연스럽게 쓰는 말이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 2 ================= -->
+    <article class="story" id="s2">
+      <span class="cat amber">Society &amp; Economy</span>
+      <h1 class="headline">A Bug in the Chicken Photo? It Was Fake — “Black Consumers” Misuse AI</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Rhee Da-in</p>
+      <div class="listen" data-story="s2">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s2">🇰🇷 한글 번역</button>
+        <span class="state">12문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">A chicken shop owner got a message with a photo of fried chicken.</span>
+            <span class="s">“There is a cricket in my chicken,” the customer wrote. “Please give me my money back.”</span>
+            <span class="s">When the owner looked closely, something seemed strange.</span>
+            <span class="s">The bug did not look real — it looked like a <span class="kw" data-w="fake">fake</span> picture made by AI!</span>
+            <span class="s">The owner asked for a video, and the customer never replied.</span>
+          </p>
+          <p>
+            <span class="s">People who do this are called “<span class="kw" data-w="black consumer">black consumers</span>.”</span>
+            <span class="s">They <span class="kw" data-w="abuse">abuse</span> their rights to get unfair gains.</span>
+            <span class="s">Some wear new clothes to a party and then demand a <span class="kw" data-w="refund">refund</span> for no real reason.</span>
+            <span class="s">Others eat a meal, say it made them sick, and ask for <span class="kw" data-w="compensation">compensation</span>.</span>
+            <span class="s">Some even <span class="kw" data-w="threaten">threaten</span> to write bad reviews unless they get free service.</span>
+          </p>
+          <p>
+            <span class="s">When companies lose money, they raise prices and make refund rules stricter — so honest shoppers suffer too.</span>
+            <span class="s">Asking for compensation when a product is truly bad is your right, but making up problems or using AI fakes to get money is wrong, and it can be punished by law.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-18-fakebug.jpg" width="1000" height="750" alt="A worried chicken shop owner in an apron looks closely at a smartphone showing fried chicken with a tiny cartoon cricket on it." loading="lazy" decoding="async" />
+            <figcaption>The shop owner looks closely at the photo. The “bug” on the chicken was not real — it was made by AI.</figcaption>
+          </figure>
+          <div class="callout" style="background:#fff8e8; border-left-color:#d08a17; color:#6b4404;"><b>Did You Know?</b> AI can now make pictures of things that never happened. Always check the original photo or video before you believe it!</div>
+        </aside>
+      </div>
+      <div class="kr-box" data-kr="s2">
+        <h3>🇰🇷 한글 번역 · 기사 2</h3>
+        <p>어느 치킨집 사장님이 후라이드 치킨 사진이 담긴 문자 한 통을 받았어요. “사장님, 치킨에서 귀뚜라미가 나왔어요. 돈을 돌려주세요.” 사장님이 자세히 살펴보니 뭔가 이상했어요. 벌레가 진짜처럼 보이지 않고, AI로 만든 가짜 사진 같았거든요! 사장님이 영상으로 보내 달라고 하자 손님은 대답도 없이 연락을 끊어 버렸어요.</p>
+        <p>이런 사람들을 「블랙 컨슈머」라고 불러요. 이들은 부당한 이익을 얻으려고 자기 권리를 악용해요. 어떤 사람들은 새 옷을 사 입고 모임에 나간 뒤 별일도 없으면서 환불을 요구하고, 어떤 사람들은 음식을 먹고 배탈이 났다며 보상을 요구해요. 무료 서비스를 안 주면 인터넷에 나쁜 후기를 쓰겠다고 협박하는 사람도 있지요.</p>
+        <p>기업이 손해를 보면 상품 가격을 올리고 환불 규정을 더 까다롭게 바꿔요. 그래서 정직한 소비자들까지 피해를 보게 되죠. 정말 불량한 상품을 받았을 때 보상을 요구하는 것은 소비자의 당연한 권리예요. 하지만 없는 문제를 지어내거나 AI 가짜 사진으로 돈을 받아 내려는 것은 잘못이고, 법에 따라 처벌받을 수도 있답니다.</p>
+        <p class="kr-note">「블랙 컨슈머」는 나쁘다는 뜻의 black과 소비자라는 뜻의 consumer를 합친 말이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 3 ================= -->
+    <article class="story" id="s3">
+      <span class="cat purple">History &amp; World</span>
+      <h1 class="headline">The Night Soldiers Stopped Fighting: The Christmas Truce of 1914</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Ji-sun</p>
+      <div class="listen" data-story="s3">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s3">🇰🇷 한글 번역</button>
+        <span class="state">11문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">It was Christmas Eve in 1914, during World War I.</span>
+            <span class="s">British and German soldiers — <span class="kw" data-w="enemy">enemies</span> — sat in muddy <span class="kw" data-w="trench">trenches</span> in Belgium, facing each other.</span>
+            <span class="s">Then German voices began to sing “Silent Night,” and soldiers on the other side clapped and sang back in English.</span>
+            <span class="s">The next morning, the men put down their guns and walked into <span class="kw" data-w="no-man's-land">no-man’s-land</span>.</span>
+            <span class="s">They shared sausages and tobacco, held a funeral together for fallen friends, and kicked a football across the snow.</span>
+          </p>
+          <p>
+            <span class="s">This is the famous Christmas <span class="kw" data-w="truce">truce</span> of 1914 — a short break in a fight, but real peace does not come easily.</span>
+            <span class="s">This week, U.S. President Trump announced a Christmas ceasefire between Ukraine and Russia, yet the two countries could not even agree on the date, because their Christmas calendars are 13 days apart.</span>
+            <span class="s">Fighting has not stopped, and distrust still stands between the two sides.</span>
+          </p>
+          <p>
+            <span class="s">Wars have paused for more than treaties: India and Pakistan stopped firing when their cricket teams played, and in 2005 football star Didier Drogba begged for peace during a civil war in Ivory Coast.</span>
+            <span class="s">As John Lennon sang, “War is over, if you want it.”</span>
+            <span class="s">Peace begins when people choose it.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-18-truce.jpg" width="1000" height="750" alt="British and German soldiers shake hands, share food and play football in the snow beside a candle-lit Christmas tree during the 1914 Christmas truce." loading="lazy" decoding="async" />
+            <figcaption>On Christmas Eve of 1914, British and German soldiers sang carols, shared food, and kicked a football in the snow between their trenches.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Truce</b> The word <b>truce</b> comes from an Old English word meaning “faith.” A truce is a promise to stop fighting for a short time — and keeping that promise takes trust.</div>
+        </aside>
+      </div>
+      <div class="kr-box" data-kr="s3">
+        <h3>🇰🇷 한글 번역 · 기사 3</h3>
+        <p>1914년 제1차 세계대전 중 크리스마스 이브였어요. 벨기에의 진흙탕 참호에는 적군인 영국군과 독일군 병사들이 서로 마주 보고 앉아 있었죠. 그때 한쪽에서 독일어로 「고요한 밤 거룩한 밤」이 울려 퍼졌고, 반대편 병사들은 박수를 치며 영어로 따라 불렀어요. 이튿날 아침 병사들은 총을 내려놓고 중립 지대로 걸어 나왔어요. 그들은 소시지와 담배를 나눠 먹고, 세상을 떠난 동료를 함께 장례 지내고, 눈 위에서 축구공을 찼답니다.</p>
+        <p>이것이 바로 유명한 1914년 크리스마스 휴전이에요. 싸움을 잠시 멈추는 휴전이지만, 진짜 평화는 쉽게 오지 않아요. 이번 주 트럼프 미국 대통령은 우크라이나와 러시아의 성탄절 휴전을 발표했지만, 두 나라는 크리스마스 날짜가 13일 차이 나서 휴전 날짜조차 맞추지 못했어요. 싸움은 멈추지 않았고, 두 편 사이에는 여전히 불신이 남아 있어요.</p>
+        <p>전쟁을 멈추게 한 것은 평화 조약만이 아니었어요. 인도와 파키스탄은 크리켓 경기가 열리면 포격을 멈췄고, 2005년에는 축구 스타 드록바가 내전 중이던 코트디부아르에서 평화를 간청해 총소리가 멎기도 했지요. 존 레논은 노래했어요. “전쟁은 끝났어, 네가 원한다면.” 평화는 사람들이 평화를 선택할 때 시작되는 것입니다.</p>
+        <p class="kr-note">「휴전(truce)」은 고대 영어로 ‘믿음’을 뜻하는 말에서 왔어요. 잠시 싸움을 멈추는 약속을 지키려면 서로에 대한 믿음이 필요하답니다.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 4 ================= -->
+    <article class="story" id="s4">
+      <span class="cat blue">Sports &amp; World</span>
+      <h1 class="headline">Even 130-Year-Old Wrestling Is in Danger: The Olympics Now Chases “Popularity”</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Jang Se-in</p>
+      <div class="listen" data-story="s4">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s4">🇰🇷 한글 번역</button>
+        <span class="state">12문장</span>
+      </div>
+      <div class="layout single">
+        <div class="text">
+          <p>
+            <span class="s">Every four years, the world celebrates the Olympic Games, which began in ancient Greece to honor the god Zeus.</span>
+            <span class="s">Wrestling is one of the oldest Olympic sports — it joined the ancient games in 708 B.C. and the first modern Olympics in 1896.</span>
+            <span class="s">Yet after more than 100 years, one kind of wrestling may disappear from the 2032 Brisbane Olympics in Australia.</span>
+          </p>
+          <p>
+            <span class="s">Why? The International Olympic Committee (IOC) has changed the way it chooses sports.</span>
+            <span class="s">Now <span class="kw" data-w="popularity">popularity</span> is the most important rule — it counts for 60 percent of the score.</span>
+            <span class="s">The IOC looks at TV <span class="kw" data-w="rating">ratings</span>, social media views, ticket sales, and fan surveys.</span>
+            <span class="s">Greco-Roman wrestling, which uses only upper-body moves, is hard for ordinary fans to follow.</span>
+            <span class="s">Modern pentathlon, race walking, and equestrian events are <span class="kw" data-w="in danger">in danger</span>, too.</span>
+            <span class="s">Meanwhile, newer sports like cricket and flag football are knocking on the door.</span>
+          </p>
+          <p>
+            <span class="s">International sports federations are working hard to save their sports.</span>
+            <span class="s">If a sport leaves the Olympics, it loses money, media attention, and young fans.</span>
+            <span class="s">So the question is simple: which sports will still stand on the Olympic stage in 2032?</span>
+          </p>
+        </div>
+
+      </div>
+      <div class="callout" style="margin-top:12px;"><b>Did You Know?</b> The five Olympic rings stand for the five continents of the world, joined together by sport.</div>
+      <div class="kr-box" data-kr="s4">
+        <h3>🇰🇷 한글 번역 · 기사 4</h3>
+        <p>4년마다 열리는 올림픽은 고대 그리스에서 제우스 신을 기리기 위해 시작됐어요. 레슬링은 가장 오래된 올림픽 종목 가운데 하나로, 기원전 708년 고대 올림픽과 1896년 제1회 근대 올림픽부터 함께했죠. 그런데 100년이 넘게 이어져 온 레슬링의 한 종류가 2032년 호주 브리즈번 올림픽에서는 사라질 수도 있답니다.</p>
+        <p>왜일까요? 국제올림픽위원회(IOC)가 종목을 고르는 방식을 바꿨기 때문이에요. 이제 인기가 가장 중요한 기준으로, 점수의 60퍼센트나 차지해요. IOC는 TV 시청률과 소셜미디어 조회 수, 관중 수, 팬 설문 결과를 살펴요. 상체 기술만 쓰는 그레코로만형 레슬링은 일반 팬들이 이해하기 어렵다는 평가를 받고, 근대5종과 경보, 승마도 위험에 처했어요. 반면 크리켓과 플래그 풋볼 같은 새 종목들이 문을 두드리고 있지요.</p>
+        <p>여러 국제 연맹은 자기 종목을 지키기 위해 애쓰고 있어요. 종목이 올림픽에서 빠지면 돈과 미디어의 관심, 젊은 팬을 잃게 되거든요. 그래서 질문은 간단해요. 2032년 올림픽 무대에 어떤 종목이 남아 있을까요?</p>
+        <p class="kr-note">「그레코로만형」은 다리 기술이 금지되고 상체 기술로만 승부하는 레슬링이에요. 「근대5종」은 다섯 가지 경기를 치르는 종목이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= THINK & TALK ================= -->
+    <section class="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Think &amp; Talk · Today’s Reading Check</h2>
+      <p class="lead">영어로 답해 보거나, 가족과 함께 이야기해 보세요. 정답 예시는 버튼을 누르면 볼 수 있어요.</p>
+
+      <div class="q">
+        <p><span class="no">Q1.</span>What did Atlas do after it dropped a part? Why is that different from old factory robots?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">아틀라스는 부품을 떨어뜨린 뒤 무엇을 했나요? 예전 공장 로봇들과는 어떻게 다른가요?</div>
+        <div class="answer"><span class="en">After it dropped a part, Atlas bent down, picked it up, and put it on a separate shelf to be checked. Unlike old factory robots that only repeated set moves, Atlas is a physical AI — it looked around, understood the situation, and solved the problem by itself.</span><br />→ 부품을 떨어뜨린 아틀라스는 허리를 숙여 다시 주워 검사받을 선반에 따로 올려두었어요. 정해진 동작만 반복하던 예전 로봇과 달리, 피지컬 AI는 상황을 살피고 스스로 문제를 해결한 거예요.</div>
+      </div>
+
+      <div class="q">
+        <p><span class="no">Q2.</span>How did the customer make the “bug” in the chicken? Why do black consumers hurt honest shoppers?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">손님은 치킨에 있는 ‘벌레’를 어떻게 만들었을까요? 블랙 컨슈머는 왜 정직한 소비자들에게 피해를 줄까요?</div>
+        <div class="answer"><span class="en">The “bug” was not real; it was a fake picture made by AI. Because black consumers force companies to lose money, companies raise prices and make refund rules stricter, so honest shoppers have a harder time getting help.</span><br />→ 벌레는 진짜가 아니라 AI로 만든 가짜 사진이었어요. 블랙 컨슈머 때문에 기업이 손해를 보면 가격을 올리고 환불 규정을 까다롭게 바꾸기 때문에, 정직한 소비자들이 피해를 보게 돼요.</div>
+      </div>
+
+      <div class="q">
+        <p><span class="no">Q3.</span>What did the soldiers do during the Christmas truce? Why do you think they stopped fighting that night?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">크리스마스 휴전 때 병사들은 무엇을 했나요? 그날 밤 병사들은 왜 싸움을 멈췄다고 생각하나요?</div>
+        <div class="answer"><span class="en">They sang carols, put down their guns, walked into no-man’s-land, shared food, held a funeral for fallen friends, and played football. I think they stopped because they were tired of war and remembered that the people across the line were people just like them.</span><br />→ 병사들은 캐럴을 부르고 총을 내려놓은 채 중립 지대로 걸어 나와 음식을 나누고, 함께 장례를 치르고, 축구를 했어요. 전쟁에 지쳐 있었고, 맞은편에 있는 사람들도 자기들과 똑같은 사람이라는 것을 기억했기 때문이라고 생각해요.</div>
+      </div>
+
+      <div class="q">
+        <p><span class="no">Q4.</span>Why might Greco-Roman wrestling leave the 2032 Olympics? Is “popularity” a fair rule?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">왜 그레코로만형 레슬링이 2032년 올림픽에서 빠질 위기에 놓였나요? ‘인기’를 기준으로 종목을 고르는 것이 공정하다고 생각하나요?</div>
+        <div class="answer"><span class="en">Because the IOC now gives 60 percent of the score to popularity, and Greco-Roman wrestling is hard for ordinary fans to follow. (Your own answer) I think popularity is fair because sports need viewers, but tradition and history are valuable, too.</span><br />→ IOC가 인기에 점수의 60퍼센트를 주는데, 그레코로만형 레슬링은 일반 팬이 이해하기 어렵기 때문이에요. (자유 답) 인기가 있어야 큰 대회가 유지된다는 점에서는 공정하지만, 전통과 역사도 소중하다고 생각할 수 있어요.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 3-LINE WRITING ================= -->
+  <section class="writing" aria-labelledby="writing-title">
+    <h2 id="writing-title">✍️ Today’s 3-Line Writing</h2>
+    <p class="wlead">오늘 기사 중 하나를 골라 영어로 세 줄을 써 보세요. 시작 문장을 그대로 써도 좋아요.</p>
+
+    <div class="wrow">
+      <span class="wnum">1</span>
+      <div class="wbody">
+        <span class="starter">Topic: Today I read about ______.</span>
+        <input class="winput" id="w1" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="오늘 읽은 기사를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">2</span>
+      <div class="wbody">
+        <span class="starter">Opinion: I think ______ because ______.</span>
+        <input class="winput" id="w2" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="내 생각과 그 이유를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">3</span>
+      <div class="wbody">
+        <span class="starter">My Idea / Example: For example, ______.</span>
+        <input class="winput" id="w3" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="예시나 내 아이디어를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="wtip">💡 오늘의 표현을 하나 꼭 넣어 보세요: <b>humanoid</b> · <b>figure out</b> · <b>fake</b> · <b>refund</b> · <b>popularity</b> · <b>truce</b> · <b>enemy</b><br />
+      2번 줄은 <b>I think … because …</b>, 3번 줄은 <b>For example, …</b>로 이어 쓰면 쉬워요.</p>
+    <button class="wclear" type="button">✏️ 입력 지우기</button>
+  </section>
+
+  <footer class="paper-foot">
+    <span><b>으노은호의 어린이 신문</b> · KIDS ENGLISH NEWSPAPER</span>
+    <span>December 18, 2026 · Grade 4 · AR 4.5–5.5 · Adapted from Kid Chosun Ilbo</span>
+  </footer>
+</div>
+
+<!-- ================= WORD POPUP ================= -->
+<div id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-word" aria-hidden="true">
+  <div class="pop-top">
+    <div>
+      <div class="pop-word" id="pop-word"><span class="w"></span><span class="pos"></span></div>
+      <div class="pop-ko"></div>
+    </div>
+    <button class="pop-close" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="pop-ex"><span class="en"></span><div class="pop-exko"></div></div>
+  <div class="pop-actions">
+    <button type="button" class="primary" data-speak="1"><span aria-hidden="true">🔊</span> 다시 듣기 1.0x</button>
+    <button type="button" data-speak="0.8"><span aria-hidden="true">🐢</span> 천천히 0.8x</button>
+  </div>
+  <div class="pop-tag">단어를 다시 누르거나 바깥을 누르면 닫혀요</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- dictionary ---------------- */
+  var WORDS = {
+  "humanoid": {
+    "word": "humanoid",
+    "pos": "n./adj.",
+    "ko": "휴머노이드, 사람처럼 생긴 로봇(의)",
+    "ex": "Atlas is a humanoid robot that can walk and carry parts.",
+    "exko": "아틀라스는 걷고 부품을 나를 수 있는 휴머노이드 로봇이에요."
+  },
+  "figure out": {
+    "word": "figure out",
+    "pos": "expr.",
+    "ko": "알아내다, 생각해 내다",
+    "ex": "The robot figured out how to fix its own mistake.",
+    "exko": "로봇은 자기 실수를 고치는 방법을 스스로 알아냈어요."
+  },
+  "fake": {
+    "word": "fake",
+    "pos": "adj.",
+    "ko": "가짜의, 조작된",
+    "ex": "The bug in the photo was a fake picture made by AI.",
+    "exko": "사진 속 벌레는 AI로 만든 가짜였어요."
+  },
+  "refund": {
+    "word": "refund",
+    "pos": "n./v.",
+    "ko": "환불(하다), 돈을 돌려주다",
+    "ex": "The customer asked for a refund.",
+    "exko": "손님이 환불을 요구했어요."
+  },
+  "black consumer": {
+    "word": "black consumer",
+    "pos": "n.",
+    "ko": "블랙 컨슈머 (권리를 악용하는 소비자)",
+    "ex": "Black consumers abuse their rights for unfair gains.",
+    "exko": "블랙 컨슈머는 부당한 이익을 얻으려고 권리를 악용해요."
+  },
+  "popularity": {
+    "word": "popularity",
+    "pos": "n.",
+    "ko": "인기, 대중의 관심",
+    "ex": "Popularity counts for 60 percent of the score.",
+    "exko": "인기가 점수의 60퍼센트를 차지해요."
+  },
+  "truce": {
+    "word": "truce",
+    "pos": "n.",
+    "ko": "휴전 (싸움을 잠시 멈춤)",
+    "ex": "The soldiers stopped fighting for a Christmas truce.",
+    "exko": "병사들은 크리스마스 휴전을 위해 싸움을 멈췄어요."
+  },
+  "enemy": {
+    "word": "enemy",
+    "pos": "n.",
+    "ko": "적, 적군",
+    "ex": "The soldiers in the other trench were enemies.",
+    "exko": "다른 참호에 있던 병사들은 적이었어요."
+  },
+  "physical AI": {
+    "word": "physical AI",
+    "pos": "n.",
+    "ko": "피지컬 AI (현실 세계에서 움직이는 AI)",
+    "ex": "Physical AI can look around and change its actions.",
+    "exko": "피지컬 AI는 주변을 살피고 행동을 바꿀 수 있어요."
+  },
+  "natural language": {
+    "word": "natural language",
+    "pos": "n.",
+    "ko": "자연어 (사람이 일상에서 쓰는 말)",
+    "ex": "Workers can give Atlas orders in natural language.",
+    "exko": "일하는 사람들은 아틀라스에게 자연어로 일을 시킬 수 있어요."
+  },
+  "semiconductor": {
+    "word": "semiconductor",
+    "pos": "n.",
+    "ko": "반도체 (아주 작은 전자 부품)",
+    "ex": "Atlas will be tested at a semiconductor factory.",
+    "exko": "아틀라스는 반도체 공장에서 시험될 거예요."
+  },
+  "abuse": {
+    "word": "abuse",
+    "pos": "v.",
+    "ko": "악용하다, 함부로 쓰다",
+    "ex": "They abuse their rights to get unfair gains.",
+    "exko": "그들은 부당한 이익을 얻으려고 권리를 악용해요."
+  },
+  "compensation": {
+    "word": "compensation",
+    "pos": "n.",
+    "ko": "보상(금), 배상",
+    "ex": "Some people ask for compensation after a meal.",
+    "exko": "어떤 사람들은 밥을 먹고 보상을 요구해요."
+  },
+  "threaten": {
+    "word": "threaten",
+    "pos": "v.",
+    "ko": "협박하다, 위협하다",
+    "ex": "Some threaten to write bad reviews online.",
+    "exko": "어떤 사람들은 인터넷에 나쁜 후기를 쓰겠다고 협박해요."
+  },
+  "in danger": {
+    "word": "in danger",
+    "pos": "expr.",
+    "ko": "위험에 처한",
+    "ex": "Many old Olympic sports are in danger.",
+    "exko": "많은 오래된 올림픽 종목이 위험에 처해 있어요."
+  },
+  "rating": {
+    "word": "rating",
+    "pos": "n.",
+    "ko": "시청률, 평가 점수",
+    "ex": "The IOC looks at TV ratings and fan surveys.",
+    "exko": "IOC는 TV 시청률과 팬 설문 결과를 살펴요."
+  },
+  "trench": {
+    "word": "trench",
+    "pos": "n.",
+    "ko": "참호 (땅을 파서 만든 전쟁터 방어선)",
+    "ex": "Soldiers waited in muddy trenches.",
+    "exko": "병사들은 진흙탕 참호에서 기다렸어요."
+  },
+  "no-man's-land": {
+    "word": "no-man's-land",
+    "pos": "n.",
+    "ko": "중립 지대 (양쪽 참호 사이의 땅)",
+    "ex": "The soldiers walked into no-man's-land.",
+    "exko": "병사들은 중립 지대로 걸어 나갔어요."
+  }
+};
+
+  var CORE = [
+  "humanoid",
+  "figure out",
+  "fake",
+  "black consumer",
+  "refund",
+  "popularity",
+  "truce",
+  "enemy"
+];
+
+  var SHORT = {
+  "humanoid": "휴머노이드 로봇",
+  "figure out": "알아내다, 생각해 내다",
+  "fake": "가짜의",
+  "black consumer": "권리를 악용하는 소비자",
+  "refund": "환불(하다)",
+  "popularity": "인기",
+  "truce": "휴전",
+  "enemy": "적, 적군"
+};
+
+  /* ---------------- build key-word cards ---------------- */
+  var grid = document.getElementById("kw-grid");
+  CORE.forEach(function (key) {
+    var d = WORDS[key];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "kw-item";
+    b.setAttribute("data-w", key);
+    b.innerHTML =
+      '<span class="w"><span class="ear" aria-hidden="true">🔊</span>' + d.word +
+      ' <span class="pos">' + d.pos + '</span></span>' +
+      '<span class="k">' + (SHORT[key] || d.ko) + '</span>';
+    grid.appendChild(b);
+  });
+
+  /* ---------------- speech ---------------- */
+  var synth = window.speechSynthesis || null;
+  var voices = [];
+
+  function refreshVoices() {
+    if (!synth) return;
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+  }
+  refreshVoices();
+  if (synth) {
+    if (typeof synth.addEventListener === "function") {
+      synth.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      synth.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function pickVoice() {
+    if (!voices.length) refreshVoices();
+    var us = voices.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+    var preferred = us.filter(function (v) {
+      return /samantha|ava|allison|alex|google us english|aria|jenny|zira|natural/i.test(v.name);
+    });
+    if (preferred.length) return preferred[0];
+    if (us.length) return us[0];
+    var anyEn = voices.filter(function (v) { return /^en/i.test(v.lang); });
+    return anyEn[0] || null;
+  }
+
+  function makeUtterance(text, rate) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = rate || 1;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if (v) { u.voice = v; }
+    return u;
+  }
+
+  /* ---------------- article player ---------------- */
+  var player = {
+    section: null,       // <article> element
+    bar: null,
+    sents: [],
+    i: 0,
+    rate: 1,
+    playing: false,
+    utter: null,
+    tick: null
+  };
+
+  function setBarState(bar, on) {
+    if (!bar) return;
+    bar.classList.toggle("playing", !!on);
+    var play = bar.querySelector('[data-act="play"]');
+    var stop = bar.querySelector('[data-act="stop"]');
+    var state = bar.querySelector(".state");
+    if (play) {
+      play.querySelector(".lbl").textContent = on ? "일시정지" : "기사 듣기";
+    }
+    if (stop) stop.disabled = !on;
+    if (state && on) { state.classList.add("live"); }
+    else if (state) { state.classList.remove("live"); }
+  }
+
+  function clearSpeaking() {
+    document.querySelectorAll(".s.speaking").forEach(function (el) {
+      el.classList.remove("speaking");
+    });
+  }
+
+  function reveal(el) {
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || 640;
+    if (r.top < 90 || r.bottom > vh - 40) {
+      try { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      catch (e) { el.scrollIntoView(); }
+    }
+  }
+
+  function halt(clearPos) {
+    player.playing = false;
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (player.bar) setBarState(player.bar, false);
+    clearSpeaking();
+    if (clearPos) { player.i = 0; player.sents = []; player.section = null; player.bar = null; }
+  }
+
+  function speakCurrent(retry) {
+    if (!player.playing || !synth) return;
+    if (player.i >= player.sents.length) {
+      // finished
+      player.playing = false;
+      setBarState(player.bar, false);
+      clearSpeaking();
+      var st = player.bar && player.bar.querySelector(".state");
+      if (st) { st.textContent = "읽기 끝! ✔"; st.classList.remove("live"); }
+      return;
+    }
+    var el = player.sents[player.i];
+    clearSpeaking();
+    el.classList.add("speaking");
+    reveal(el);
+
+    var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!text) { player.i += 1; speakCurrent(); return; }
+
+    var u = makeUtterance(text, player.rate);
+    var started = false;
+    u.onstart = function () { started = true; };
+    u.onend = function () {
+      started = true;
+      if (!player.playing) return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    u.onerror = function (ev) {
+      started = true;
+      var err = ev && ev.error ? ev.error : "";
+      if (err === "interrupted" || err === "canceled") return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    player.utter = u;
+    try { synth.speak(u); } catch (e) {}
+
+    // watchdog: Safari sometimes drops the very first speak() after cancel()
+    setTimeout(function () {
+      if (!player.playing || started) return;
+      var busy = false;
+      try { busy = synth.speaking || synth.pending; } catch (e) { busy = false; }
+      if (busy) return;
+      var retryU = makeUtterance(text, player.rate);
+      retryU.onstart = function () { started = true; };
+      retryU.onend = u.onend;
+      retryU.onerror = u.onerror;
+      player.utter = retryU;
+      try { synth.speak(retryU); } catch (e) {}
+    }, 400);
+  }
+
+  function startStory(section, bar, resume) {
+    if (!synth) {
+      alert("이 브라우저에서는 소리 읽기를 지원하지 않아요. 사파리나 크롬에서 열어 주세요.");
+      return;
+    }
+    var wasSame = (player.section === section);
+
+    // stop any other article first
+    if (!wasSame) {
+      halt(true);
+      player.section = section;
+      player.bar = bar;
+      player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      player.i = 0;
+      player.rate = currentRate(bar);
+      setBarState(bar, false);
+    } else {
+      player.bar = bar;
+      player.rate = currentRate(bar);
+      if (!player.sents.length) {
+        player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      }
+    }
+    if (!resume) { player.i = 0; }
+
+    // iOS Safari: cancel() then speak() from inside the user gesture
+    try { synth.cancel(); } catch (e) {}
+    player.playing = true;
+    setBarState(bar, true);
+    var st = bar.querySelector(".state");
+    if (st) { st.textContent = "읽는 중…"; }
+
+    speakCurrent();
+  }
+
+  function currentRate(bar) {
+    var on = bar.querySelector(".speed button.on");
+    return on ? parseFloat(on.getAttribute("data-rate")) : 1;
+  }
+
+  /* ---------------- listen bar wiring ---------------- */
+  document.querySelectorAll(".listen").forEach(function (bar) {
+    var section = document.getElementById(bar.getAttribute("data-story"));
+    if (!section) return;
+    if (!synth) { bar.style.display = "none"; return; }
+
+    bar.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest("button") : null;
+      if (!btn) return;
+
+      if (btn.hasAttribute("data-rate")) {
+        bar.querySelectorAll(".speed button").forEach(function (b) { b.classList.remove("on"); });
+        btn.classList.add("on");
+        var rate = parseFloat(btn.getAttribute("data-rate"));
+        if (player.playing && player.section === section) {
+          player.rate = rate;
+          // restart the current sentence at the new speed
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setTimeout(function () { if (player.playing) speakCurrent(); }, 40);
+        }
+        return;
+      }
+
+      var act = btn.getAttribute("data-act");
+      if (act === "stop") {
+        halt(true);
+        var st = bar.querySelector(".state");
+        if (st) st.textContent = bar.getAttribute("data-count") || "정지됨";
+        return;
+      }
+      if (act === "play") {
+        var sameSection = (player.section === section);
+        if (sameSection && player.playing) {
+          // pause: keep position, so resume re-reads the current sentence
+          player.playing = false;
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setBarState(bar, false);
+          var s2 = bar.querySelector(".state");
+          if (s2) { s2.textContent = "일시정지"; s2.classList.remove("live"); }
+          return;
+        }
+        // resume only in the middle of an article; a finished article starts over
+        var midArticle = sameSection && player.i > 0 && player.sents.length > 0 &&
+                         player.i < player.sents.length;
+        startStory(section, bar, midArticle);
+      }
+    });
+  });
+
+  /* ---------------- word popup ---------------- */
+  var pop = document.getElementById("pop");
+  var popWord = pop.querySelector("#pop-word .w");
+  var popPos = pop.querySelector("#pop-word .pos");
+  var popKo = pop.querySelector(".pop-ko");
+  var popExEn = pop.querySelector(".pop-ex .en");
+  var popExKo = pop.querySelector(".pop-ex .pop-exko");
+  var popKey = null;
+
+  function speakWord(key, rate) {
+    if (!synth) return;
+    var d = WORDS[key];
+    if (!d) return;
+    try { synth.cancel(); } catch (e) {}
+    var u = makeUtterance(d.word, rate || 0.95);
+    u.pitch = 1.0;
+    setTimeout(function () {
+      try { synth.speak(u); } catch (e) {}
+    }, 60);
+  }
+
+  function openPop(el) {
+    var key = el.getAttribute("data-w");
+    var d = WORDS[key];
+    if (!d) return;
+
+    // if narration is running, pause it so the word can be heard
+    if (player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+      if (player.bar) {
+        var st = player.bar.querySelector(".state");
+        if (st) { st.textContent = "일시정지"; st.classList.remove("live"); }
+      }
+    }
+
+    popKey = key;
+    popWord.textContent = d.word;
+    popPos.textContent = d.pos;
+    popKo.textContent = d.ko;
+    popExEn.textContent = "“" + d.ex + "”";
+    popExKo.textContent = d.exko;
+    pop.classList.add("show");
+    pop.setAttribute("aria-hidden", "false");
+
+    placePop(el);
+    speakWord(key, 0.95);
+
+    el.classList.add("kw-visited");
+  }
+
+  function placePop(el) {
+    var r = el.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    if (vw < 700) {
+      pop.style.left = "12px";
+      pop.style.right = "12px";
+      pop.style.width = "auto";
+      pop.style.top = "auto";
+      pop.style.bottom = "calc(12px + env(safe-area-inset-bottom, 0px))";
+    } else {
+      pop.style.width = "";
+      pop.style.right = "auto";
+      pop.style.bottom = "auto";
+      var w = pop.offsetWidth || 360;
+      var h = pop.offsetHeight || 220;
+      var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+      var top = r.bottom + 10;
+      if (top + h > vh - 12) { top = Math.max(12, r.top - h - 10); }
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+  }
+
+  function closePop() {
+    pop.classList.remove("show");
+    pop.setAttribute("aria-hidden", "true");
+    popKey = null;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var kw = t.closest ? t.closest(".kw, .kw-item") : null;
+    if (kw) {
+      ev.preventDefault();
+      openPop(kw);
+      return;
+    }
+    if (pop.classList.contains("show")) {
+      if (t.closest && t.closest("#pop")) {
+        if (t.closest(".pop-close")) closePop();
+        var sp = t.closest("[data-speak]");
+        if (sp && popKey) speakWord(popKey, parseFloat(sp.getAttribute("data-speak")));
+        return;
+      }
+      closePop();
+    }
+  }, false);
+
+  // keyboard support
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && pop.classList.contains("show")) closePop();
+  });
+
+  document.querySelectorAll(".kw").forEach(function (el) {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPop(el); }
+    });
+  });
+
+  /* stop narration when the tab is hidden, so it does not talk alone */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+    }
+  });
+
+  /* ---------------- quiz hints ---------------- */
+  document.querySelectorAll(".quiz .hintbtn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ans = btn.parentNode.querySelector(".answer");
+      if (!ans) return;
+      var open = ans.classList.toggle("show");
+      btn.textContent = open ? "힌트 · 예시 답 숨기기" : "힌트 · 예시 답 보기";
+    });
+  });
+
+  /* ---------------- Korean translation toggles ---------------- */
+  function krBox(id) {
+    return document.querySelector('.kr-box[data-kr="' + id + '"]');
+  }
+  function krButtons(id) {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('[data-act="kr"][data-for="' + id + '"]')
+    );
+  }
+  function syncKrAll() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+    var g = document.getElementById('kr-all');
+    if (!g || !boxes.length) return;
+    var allOpen = boxes.every(function (b) { return b.classList.contains('open'); });
+    if (allOpen) { g.classList.add('on'); g.textContent = '🇰🇷 전체 번역 숨기기'; }
+    else { g.classList.remove('on'); g.textContent = '🇰🇷 전체 번역 보기'; }
+  }
+  function setKr(id, on) {
+    var box = krBox(id);
+    if (!box) return;
+    box.classList.toggle('open', !!on);
+    krButtons(id).forEach(function (b) {
+      b.classList.toggle('on', !!on);
+      b.textContent = on ? '🇰🇷 한글 번역 닫기' : '🇰🇷 한글 번역';
+    });
+    syncKrAll();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    var krBtn = t.closest('[data-act="kr"]');
+    if (krBtn) {
+      var id = krBtn.getAttribute('data-for');
+      var box = krBox(id);
+      setKr(id, box ? !box.classList.contains('open') : true);
+      return;
+    }
+
+    if (t.closest('#kr-all')) {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+      var openAll = !boxes.every(function (b) { return b.classList.contains('open'); });
+      boxes.forEach(function (b) { setKr(b.getAttribute('data-kr'), openAll); });
+      return;
+    }
+
+    var qbtn = t.closest('.krq-btn');
+    if (qbtn) {
+      var q = qbtn.closest('.q');
+      var kq = q ? q.querySelector('.krq') : null;
+      if (!kq) return;
+      var opened = kq.classList.toggle('open');
+      qbtn.textContent = opened ? '🇰🇷 문제 뜻 숨기기' : '🇰🇷 문제 뜻 보기';
+      return;
+    }
+
+    if (t.closest('#print-btn')) {
+      try { window.print(); } catch (e) {}
+    }
+  }, false);
+
+  /* ---------------- 3-line writing: save + print mirror ---------------- */
+  var WKEY = "kidchosun-writing-2026-12-18";
+  var winputs = Array.prototype.slice.call(document.querySelectorAll(".winput"));
+  function mirrorWriting() {
+    winputs.forEach(function (inp) {
+      var p = inp.parentNode.querySelector(".wprint");
+      if (p) p.textContent = (inp.value || "").trim();
+    });
+  }
+  function saveWriting() {
+    try { localStorage.setItem(WKEY, JSON.stringify(winputs.map(function (i) { return i.value; }))); } catch (e) {}
+  }
+  try {
+    var savedW = JSON.parse(localStorage.getItem(WKEY) || "null");
+    if (savedW && savedW.length) {
+      winputs.forEach(function (inp, i) { if (typeof savedW[i] === "string") inp.value = savedW[i]; });
+    }
+  } catch (e) {}
+  mirrorWriting();
+  var wTimer = null;
+  winputs.forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      mirrorWriting();
+      clearTimeout(wTimer);
+      wTimer = setTimeout(saveWriting, 500);
+    });
+  });
+  window.addEventListener("beforeprint", mirrorWriting);
+  var clearW = document.querySelector(".writing .wclear");
+  if (clearW) {
+    clearW.addEventListener("click", function () {
+      winputs.forEach(function (i) { i.value = ""; });
+      mirrorWriting(); saveWriting();
+    });
+  }
+
+  /* count sentences per article into the bar label */
+  document.querySelectorAll(".story").forEach(function (sec) {
+    var bar = sec.querySelector(".listen");
+    if (!bar) return;
+    var n = sec.querySelectorAll(".s").length;
+    bar.setAttribute("data-count", n + "문장");
+    var st = bar.querySelector(".state");
+    if (st && !bar.classList.contains("playing")) st.textContent = n + "문장";
+  });
+})();
+</script>
+</body>
+</html>
