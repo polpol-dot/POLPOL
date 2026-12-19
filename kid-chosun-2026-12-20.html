@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>으노은호의 어린이 신문 | KIDS ENGLISH NEWSPAPER — December 20, 2026</title>
+<meta name="description" content="으노은호의 어린이 신문 영문판 — Sunday, December 20, 2026. Grade 4 · AR 4.5–5.5. 단어를 누르면 발음과 뜻이 들려주는 인터랙티브 영문 신문." />
+<meta name="theme-color" content="#122c4a" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif:wght@600;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf8;
+    --ink:#1b232e;
+    --ink-soft:#3d4652;
+    --muted:#7b7568;
+    --crimson:#c8102e;
+    --navy:#122c4a;
+    --rule:#ddd6c6;
+    --rule-strong:#122c4a;
+    --hl:#ffe98a;
+    --hl-under:#c98a06;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif", Georgia, "Times New Roman", "Noto Serif KR", serif;
+    --body: Georgia, "Noto Serif", "Times New Roman", serif;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:#f2ecdf;
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.65;
+  }
+  .page{
+    max-width:1120px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 10px 40px rgba(30,25,10,.10);
+    padding:22px 18px 40px;
+  }
+  @media (min-width:760px){ .page{ padding:34px 44px 56px; } }
+
+  /* ---------- Toolbar (print / translate) ---------- */
+  .toolbar{
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,253,248,.95);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    padding:9px 0; margin:0 0 4px; border-bottom:1px solid var(--rule);
+  }
+  .tool-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--ui); font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:40px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tool-btn.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .tool-btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .tool-btn:active{ transform:scale(.98); }
+  .toolbar .spacer{ margin-left:auto; }
+  .toolbar .tool-note{ font-family:var(--ui); font-size:11px; color:var(--muted); }
+  @media (max-width:520px){ .toolbar .tool-note{ display:none; } }
+
+  /* ---------- Korean translation boxes ---------- */
+  .kr-box{
+    display:none; margin-top:16px;
+    border:1px solid #d7e3d0; border-radius:11px;
+    background:#f7faf3; padding:13px 14px 4px;
+    font-family:"Noto Sans KR", var(--ui);
+  }
+  .kr-box.open{ display:block; }
+  .kr-box h3{
+    margin:0 0 9px; font-size:11.5px; font-weight:900; letter-spacing:.08em;
+    color:#356b43; text-transform:uppercase;
+  }
+  .kr-box p{ margin:0 0 10px; font-size:14.5px; line-height:1.75; color:#28302c; }
+  .kr-box .kr-note{ font-size:11.5px; color:#7d8b7e; line-height:1.55; margin:0 0 10px; }
+
+  @media (min-width:900px){
+    .kr-box{ column-count:1; }
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead{ border-top:5px double var(--crimson); padding-top:10px; }
+  .mast-top{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    font-family:var(--ui); font-size:11px; font-weight:700; letter-spacing:.02em;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .mast-top .date{ letter-spacing:.06em; }
+  .badge-level{
+    background:var(--navy); color:#fff; border-radius:999px;
+    padding:4px 10px; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .brand{ text-align:center; margin:6px 0 8px; }
+  .brand-kr{
+    display:block;
+    font-family:"Noto Serif KR","Noto Serif",var(--serif);
+    font-weight:900; color:var(--crimson);
+    font-size:clamp(27px, 8.2vw, 52px);
+    line-height:1.1; letter-spacing:-.01em;
+  }
+  .brand-en{
+    display:block; margin-top:6px;
+    font-family:var(--ui); font-weight:800; color:var(--navy);
+    font-size:clamp(10px, 2.7vw, 13.5px);
+    letter-spacing:.34em; text-transform:uppercase;
+    padding-left:.34em;
+  }
+  .brand-rule{ height:3px; background:var(--navy); margin-top:10px; }
+  .brand-sub{
+    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    border-bottom:1px solid var(--rule); padding:7px 0 8px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+  }
+  .brand-sub b{ color:var(--navy); }
+
+  /* ---------- How to use / tips ---------- */
+  .tips{
+    display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0;
+    font-family:var(--ui); font-size:12px; line-height:1.5;
+  }
+  .tip{
+    display:flex; align-items:center; gap:6px;
+    background:#f7f2e4; border:1px solid #e7dfc9; border-radius:9px;
+    padding:6px 10px; color:#5c5546;
+  }
+  .tip .dot{ width:8px; height:8px; border-radius:50%; flex:0 0 auto; }
+  .tip .dot.y{ background:var(--hl); box-shadow:0 0 0 1px var(--hl-under) inset; }
+
+  /* ---------- Key words ---------- */
+  .kwbox{
+    margin:18px 0 6px; border:1.5px solid #2b6cb0; border-radius:12px;
+    background:#f1f6fd; padding:12px 12px 14px;
+  }
+  .kwbox h2{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    margin:0 0 10px; font-family:var(--ui);
+    font-size:14px; font-weight:900; letter-spacing:.1em; color:#123c6b; text-transform:uppercase;
+  }
+  .kwbox h2 span{ font-size:11px; font-weight:700; letter-spacing:0; color:#3b5d88; text-transform:none; }
+  .kw-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  @media (min-width:760px){ .kw-grid{ grid-template-columns:repeat(4,1fr); } }
+  .kw-item{
+    text-align:left; cursor:pointer; font-family:var(--ui);
+    background:#fff; border:1px solid #c9dbf0; border-radius:9px;
+    padding:8px 10px; min-height:56px; display:flex; flex-direction:column; gap:3px;
+    transition:transform .08s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .kw-item:active{ transform:scale(.98); }
+  .kw-item:hover{ border-color:#2b6cb0; box-shadow:0 2px 8px rgba(43,108,176,.16); }
+  .kw-item .w{ font-weight:800; color:#17408b; font-size:13.5px; line-height:1.25; }
+  .kw-item .w .pos{ font-weight:600; font-size:10.5px; color:#7a8798; margin-left:4px; font-style:italic; }
+  .kw-item .k{ font-size:12px; color:#3f4652; line-height:1.35; }
+  .kw-item .ear{ float:right; font-size:12px; color:#2b6cb0; }
+
+  /* ---------- Stories ---------- */
+  main{ margin-top:8px; }
+  .story{ border-top:2.5px solid var(--navy); padding-top:12px; margin-top:26px; }
+  .story:first-of-type{ margin-top:20px; }
+  .cat{
+    display:inline-block; font-family:var(--ui); font-size:10px; font-weight:900;
+    letter-spacing:.12em; text-transform:uppercase; color:#fff;
+    padding:4px 9px; border-radius:3px; margin-bottom:8px;
+  }
+  .cat.teal{ background:#0d7d72; }
+  .cat.amber{ background:#a25b06; }
+  .cat.purple{ background:#5b3ea8; }
+  .cat.blue{ background:#1f4fa8; }
+  .headline{
+    font-family:var(--serif); font-weight:900; color:#10161f;
+    font-size:clamp(21px, 5.6vw, 33px); line-height:1.16; margin:0 0 6px;
+    letter-spacing:-.01em;
+  }
+  .byline{
+    font-family:var(--ui); font-size:11px; color:var(--muted); margin:0;
+  }
+  .byline b{ color:#4b5563; }
+
+  /* listen bar */
+  .listen{
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+    background:#f6f2e6; border:1px solid #e4dcc8; border-radius:11px;
+    padding:7px 8px; margin:11px 0 15px;
+    font-family:var(--ui);
+  }
+  .listen .btn{
+    display:inline-flex; align-items:center; gap:5px;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:8px; padding:0 11px; height:38px; min-width:44px;
+    font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .listen .btn.play{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .listen .btn.stop{ background:#fff; }
+  .listen .btn[disabled]{ opacity:.4; pointer-events:none; }
+  .listen .btn.kr{ font-size:12px; padding:0 9px; }
+  .listen .btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .listen .btn:active{ transform:scale(.97); }
+  .speed{ display:inline-flex; border:1px solid #cfc6ae; border-radius:8px; overflow:hidden; background:#fff; }
+  .speed button{
+    border:0; background:transparent; font-family:inherit; font-weight:800; font-size:12px;
+    color:#6b6455; padding:0 9px; height:38px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .speed button + button{ border-left:1px solid #e4dcc8; }
+  .speed button.on{ background:#ffe9a6; color:#5a4300; }
+  .listen .state{ font-size:11.5px; color:#7b7568; margin-left:auto; font-weight:700; }
+  .listen .state.live{ color:#a1470b; }
+  .eq{ display:inline-flex; align-items:flex-end; gap:2px; height:11px; margin-right:2px; }
+  .eq i{ width:2.5px; background:#c8102e; border-radius:1px; height:3px; display:block; }
+  .listen.playing .eq i{ animation:eq .9s ease-in-out infinite; }
+  .listen.playing .eq i:nth-child(2){ animation-delay:.15s; }
+  .listen.playing .eq i:nth-child(3){ animation-delay:.3s; }
+  @keyframes eq{ 0%,100%{ height:3px } 50%{ height:11px } }
+
+  /* layout */
+  .layout{ }
+  .text{ column-gap:24px; }
+  .text p{ margin:0 0 12px; font-size:17px; line-height:1.78; text-align:left; }
+  .text p:last-child{ margin-bottom:0; }
+  .figure{ margin:0 0 12px; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:#fff; }
+  .figure img{ display:block; width:100%; height:auto; }
+  .figure figcaption{
+    font-family:var(--ui); font-size:11.5px; line-height:1.5; color:#5b5548;
+    padding:7px 9px; background:#faf7ef; border-top:1px solid #eee7d7;
+  }
+  .callout{
+    font-family:"Noto Sans KR", var(--ui); font-size:12.5px; line-height:1.6;
+    color:#1f4d38; background:#eaf7f0; border-left:4px solid #0f9d69;
+    border-radius:6px; padding:9px 11px; margin:12px 0 0;
+  }
+  .callout b{ color:#0b5c40; }
+  .callout.idiom{ background:#f5f2ff; border-left-color:#7c5ce0; color:#332a5e; }
+  .callout.idiom b{ color:#4b2fa8; }
+  .callout.idiom .zh{ font-family:var(--serif); font-size:14px; }
+
+  @media (min-width:900px){
+    .layout{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:26px; align-items:start; }
+    .layout .text{ column-count:2; }
+    .layout.single{ grid-template-columns:minmax(0,1fr); }
+    .layout.single .text{ column-count:2; }
+    .layout .side{ }
+  }
+
+  /* highlight words */
+  .kw{
+    background:var(--hl);
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+    border-bottom:2px dashed var(--hl-under);
+    border-radius:3px; padding:0 2px;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .kw:hover, .kw:focus{ background:#ffe259; outline:none; }
+
+  /* sentence highlight while reading */
+  .s{ -webkit-box-decoration-break:clone; box-decoration-break:clone; border-radius:3px; transition:background .18s ease; }
+  .s.speaking{ background:#fff1b8; box-shadow:0 0 0 2px #fff1b8; }
+
+  /* ---------- Think & Talk ---------- */
+  .quiz{
+    margin-top:30px; border:1.5px solid #c8102e; border-radius:12px;
+    background:#fdf3f3; padding:14px 14px 16px;
+  }
+  .quiz h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.1em; color:#8f0b1c; text-transform:uppercase;
+  }
+  .quiz .lead{ font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a5a60; margin:0 0 12px; }
+  .q{ background:#fff; border:1px solid #f0cdd0; border-radius:9px; padding:10px 12px; margin-bottom:9px; }
+  .q p{ margin:0; font-size:16.5px; line-height:1.7; }
+  .q .no{ font-family:var(--ui); font-weight:900; color:#c8102e; margin-right:5px; }
+  .q .hintbtn{
+    margin-top:8px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #e5b6bb; background:#fff7f7; color:#a0122a; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .answer{
+    display:none; margin-top:8px; font-family:"Noto Sans KR", var(--ui);
+    font-size:12.5px; line-height:1.65; color:#3c3a44;
+    background:#fbf7ee; border-left:3px solid #e0c67a; border-radius:5px; padding:8px 10px;
+  }
+  .q .answer.show{ display:block; }
+  .q .answer .en{ font-family:var(--body); font-size:15px; }
+  .q .krq-btn{
+    margin-top:8px; margin-left:6px;
+    font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #b9c9d8; background:#f4f8fc; color:#20456b; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .krq{
+    display:none; margin-top:8px;
+    font-family:"Noto Sans KR", var(--ui); font-size:13px; line-height:1.65; color:#2b3a48;
+    background:#f2f7fb; border-left:3px solid #6f9dc4; border-radius:5px; padding:8px 10px;
+  }
+  .q .krq.open{ display:block; }
+
+  /* ---------- Today's 3-line writing ---------- */
+  .writing{
+    margin-top:26px; border:1.5px dashed #b58a00; border-radius:12px;
+    background:#fffdf0; padding:15px 14px 16px;
+  }
+  .writing h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.08em; color:#7a5300; text-transform:uppercase;
+  }
+  .writing .wlead{ margin:0 0 4px; font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a7a4e; line-height:1.55; }
+  .wrow{ display:flex; gap:9px; align-items:flex-start; margin-top:13px; }
+  .wnum{
+    flex:0 0 auto; width:24px; height:24px; margin-top:1px; border-radius:50%;
+    background:var(--navy); color:#fff; font-family:var(--ui); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .wbody{ flex:1; min-width:0; }
+  .starter{
+    display:block; font-family:var(--ui); font-size:11.5px; color:#93864f;
+    line-height:1.4; margin-bottom:2px;
+  }
+  .winput{
+    width:100%; border:0; border-bottom:1.5px solid #cdb977; background:transparent;
+    font-family:var(--body); font-size:16.5px; color:#1b232e;
+    padding:5px 2px 6px; outline:none; border-radius:0;
+    -webkit-appearance:none; appearance:none;
+  }
+  .winput:focus{ border-bottom-color:var(--crimson); background:#fffbe4; }
+  .winput::placeholder{ color:#bdb08a; font-style:italic; font-size:14px; }
+  .wprint{ display:none; }
+  .wrule{ display:none; }
+  .writing .wtip{
+    margin:14px 0 0; font-family:"Noto Sans KR", var(--ui); font-size:11.5px;
+    line-height:1.6; color:#7a6c42; background:#fff8dc; border-radius:8px; padding:8px 10px;
+  }
+  .writing .wtip b{ color:#6b4d00; }
+  .writing .wclear{
+    margin-top:10px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #d9c98d; background:#fff; color:#7a6c42; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+
+  /* ---------- Footer ---------- */
+  .paper-foot{
+    margin-top:28px; border-top:1px solid var(--rule); padding-top:12px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+    display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .paper-foot b{ color:var(--navy); }
+
+  /* ---------- Word popup ---------- */
+  #pop{
+    position:fixed; z-index:80; width:min(360px, calc(100vw - 24px));
+    background:#fff; border:1.5px solid var(--navy); border-radius:14px;
+    box-shadow:0 18px 44px rgba(16,26,40,.28);
+    padding:13px 14px 12px;
+    font-family:var(--ui);
+    opacity:0; transform:translateY(6px); pointer-events:none;
+    transition:opacity .16s ease, transform .16s ease;
+  }
+  #pop.show{ opacity:1; transform:none; pointer-events:auto; }
+  #pop .pop-top{ display:flex; align-items:flex-start; gap:8px; justify-content:space-between; }
+  #pop .pop-word{ font-family:var(--serif); font-weight:900; font-size:22px; line-height:1.2; color:#122c4a; }
+  #pop .pop-word .pos{ font-family:var(--ui); font-size:11px; font-weight:700; font-style:italic; color:#8a8478; margin-left:6px; }
+  #pop .pop-close{
+    border:0; background:#f1ede2; color:#544e42; width:30px; height:30px; border-radius:50%;
+    font-size:15px; line-height:1; cursor:pointer; flex:0 0 auto; font-weight:900;
+  }
+  #pop .pop-ko{ margin-top:6px; font-family:"Noto Sans KR", var(--ui); font-size:14px; font-weight:700; color:#1b232e; line-height:1.45; }
+  #pop .pop-ex{ margin-top:8px; font-family:var(--body); font-size:14.5px; line-height:1.6; color:#31394a; border-top:1px dashed #e3ddcd; padding-top:8px; }
+  #pop .pop-exko{ font-family:"Noto Sans KR", var(--ui); font-size:11.5px; color:#7b7568; margin-top:3px; }
+  #pop .pop-actions{ display:flex; gap:7px; margin-top:11px; flex-wrap:wrap; }
+  #pop .pop-actions button{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:inherit; font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fbf8f0; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:38px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #pop .pop-actions button.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  #pop .pop-actions button:active{ transform:scale(.97); }
+  #pop .pop-tag{ margin-top:9px; font-family:"Noto Sans KR", var(--ui); font-size:10.5px; color:#938d80; }
+
+  /* ---------- Print (A4 · 1~2 pages) ---------- */
+  @page{ size:A4; margin:10mm 12mm; }
+  @media print{
+    html, body{ background:#fff !important; }
+    body{
+      font-size:9.4pt; line-height:1.45;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .page{ box-shadow:none; max-width:none; width:auto; padding:0; margin:0; background:#fff; }
+
+    /* hide every piece of interactive UI */
+    .toolbar, .listen, #pop, .tips,
+    .q .hintbtn, .krq-btn, .speed, .pop-close{ display:none !important; }
+
+    /* translations print only when they were opened */
+    .kr-box{ display:none !important; }
+    .kr-box.open{
+      display:block !important; column-count:1;
+      break-inside:avoid; page-break-inside:avoid;
+      margin-top:5mm; padding:3mm 3.5mm 1mm; border-color:#cfdcc6;
+    }
+    .kr-box h3{ font-size:7.6pt; margin-bottom:2mm; }
+    .kr-box p{ font-size:8.6pt; line-height:1.55; margin-bottom:2mm; }
+    .krq{ display:none !important; }
+    .krq.open{ display:block !important; }
+
+    /* masthead */
+    .masthead{ border-top-width:4px; padding-top:1.6mm; }
+    .mast-top{ font-size:6.8pt; }
+    .badge-level{ border:1px solid #122c4a; background:#122c4a; color:#fff; font-size:6.4pt; padding:.7mm 2.2mm; }
+    .brand{ margin:1mm 0 1.4mm; }
+    .brand-kr{ font-size:22pt; }
+    .brand-en{ font-size:7.2pt; letter-spacing:.3em; margin-top:.8mm; }
+    .brand-rule{ height:1.6px; margin-top:1.4mm; }
+    .brand-sub{ font-size:6.6pt; padding:.8mm 0; }
+
+    /* key words */
+    .kwbox{ margin:2.2mm 0 1mm; padding:2.2mm 2.4mm 2.6mm; break-inside:avoid; page-break-inside:avoid; }
+    .kwbox h2{ font-size:7.8pt; margin-bottom:1.4mm; }
+    .kwbox h2 span{ display:none; }
+    .kw-grid{ grid-template-columns:repeat(4,1fr); gap:1.2mm; }
+    .kw-item{ min-height:0; padding:1.1mm 1.6mm; border-color:#c9dbf0; gap:0; }
+    .kw-item .w{ font-size:7.6pt; }
+    .kw-item .w .pos{ font-size:5.8pt; }
+    .kw-item .k{ font-size:6.4pt; line-height:1.3; }
+    .kw-item .ear{ display:none; }
+
+    /* stories */
+    main{ margin-top:0; }
+    .story{
+      break-inside:auto; page-break-inside:auto;
+      margin-top:2.2mm; padding-top:1.5mm; border-top-width:2px;
+    }
+    .story#s3{ break-before:page; page-break-before:always; margin-top:0; }
+    .story#s3 .headline{ font-size:15.5pt; }
+    .cat{ font-size:6.2pt; padding:.6mm 1.8mm; margin-bottom:1mm; break-after:avoid; page-break-after:avoid; }
+    .headline{ font-size:14.5pt; line-height:1.12; margin-bottom:.9mm; break-after:avoid; page-break-after:avoid; }
+    .story#s2 .headline, .story#s4 .headline{ font-size:12pt; }
+    .byline{ font-size:6.2pt; margin-bottom:1.6mm; break-after:avoid; page-break-after:avoid; }
+    .layout{ display:grid; grid-template-columns:minmax(0,1.72fr) minmax(0,1fr); gap:4mm; align-items:start; }
+    .layout .text{ column-count:2; column-gap:4mm; }
+    .layout.single{ grid-template-columns:1fr; }
+    .layout.single .text{ column-count:2; }
+    .text p{ font-size:7.95pt; line-height:1.35; margin-bottom:1.2mm; orphans:2; widows:2; }
+    .figure{ margin-bottom:1.5mm; border-color:#e2dbcb; break-inside:avoid; page-break-inside:avoid; }
+    .figure figcaption{ font-size:6pt; line-height:1.35; padding:1mm 1.6mm; }
+    .callout{
+      font-size:6.6pt; line-height:1.45; padding:1.5mm 1.8mm; margin-top:1.5mm;
+      break-inside:avoid; page-break-inside:avoid;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+
+    /* highlights keep their look on paper */
+    .kw{
+      background:#ffe98a !important;
+      border-bottom:1px dashed #b07800 !important;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .s.speaking{ background:transparent !important; box-shadow:none !important; }
+
+    /* quiz */
+    .quiz{ margin-top:3mm; padding:2.2mm 2.8mm 2.8mm; break-inside:avoid; page-break-inside:avoid; }
+    .quiz h2{ font-size:8.2pt; }
+    .quiz .lead{ font-size:6.4pt; margin-bottom:1.6mm; }
+    .q{ padding:1.2mm 2mm; margin-bottom:1.1mm; }
+    .q p{ font-size:8.3pt; line-height:1.4; }
+
+    /* today's 3-line writing: blank ruled lines for handwriting */
+    .writing{
+      margin-top:2.2mm; padding:1.8mm 2.4mm 1.6mm;
+      background:#fff !important; border:1px solid #b58a00;
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .writing h2{ font-size:7.8pt; margin-bottom:.5mm; }
+    .writing .wlead{ font-size:6.2pt; line-height:1.3; margin-bottom:0; }
+    .wrow{ margin-top:1mm; gap:1.6mm; }
+    .wnum{ width:3.4mm; height:3.4mm; font-size:5.6pt; margin-top:.2mm; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .starter{ font-size:6pt; margin-bottom:.2mm; }
+    .winput{ display:none !important; }
+    .wprint{
+      display:block; min-height:0; padding:0;
+      font-size:7.8pt; line-height:1.25; color:#1b232e;
+      white-space:pre-wrap; word-break:break-word;
+    }
+    .wprint:empty{ display:none; }
+    .wrule{
+      display:block; height:5.8mm; border-bottom:.28mm solid #b0a077;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .writing .wtip{ font-size:5.9pt; padding:.9mm 1.6mm; margin-top:1mm; line-height:1.32; background:#fdf7e2 !important; }
+    .writing .wclear{ display:none !important; }
+
+    /* footer */
+    .paper-foot{
+      margin-top:2mm; padding-top:1.4mm; font-size:6.6pt;
+      break-before:avoid; page-break-before:avoid;
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .listen.playing .eq i{ animation:none; height:9px; }
+  }
+</style>
+<style id="print-tune">
+  @media print{
+    .text p{ font-size:7.5pt; line-height:1.28; }
+    .story#s3 .headline{ font-size:14pt; }
+    .quiz{ margin-top:2mm; padding:1.6mm 2.6mm 2mm; }
+    .q{ padding:0.7mm 1.8mm; margin-bottom:0.6mm; }
+    .q p{ font-size:7.8pt; line-height:1.32; }
+    .writing{ margin-top:1.4mm; padding:1.3mm 2.2mm 1.2mm; }
+    .wrow{ margin-top:0.5mm; }
+    .wrule{ height:4.8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= TOOLBAR ================= -->
+  <div class="toolbar" role="toolbar" aria-label="읽기 도구">
+    <button class="tool-btn primary" id="print-btn" type="button">🖨️ 인쇄하기 (A4)</button>
+    <button class="tool-btn" id="kr-all" type="button">🇰🇷 전체 번역 보기</button>
+    <span class="spacer"></span>
+    <span class="tool-note">인쇄하면 재생 버튼·팝업은 빠지고 A4 1~2장으로 나와요</span>
+  </div>
+
+  <!-- ================= MASTHEAD ================= -->
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="date">Sunday, December 20, 2026</span>
+      <span class="badge-level">Grade 4 · AR 4.5–5.5</span>
+    </div>
+    <div class="brand">
+      <span class="brand-kr">으노은호의 어린이 신문</span>
+      <span class="brand-en">KIDS ENGLISH NEWSPAPER</span>
+    </div>
+    <div class="brand-rule"></div>
+    <div class="brand-sub">
+      <span><b>Today's 4 stories</b> · Tech · Animals · Culture · Environment</span>
+      <span>Adapted from Kid Chosun Ilbo (Dec. 15–17 Edition)</span>
+    </div>
+    <div class="tips">
+      <span class="tip"><span class="dot y"></span>노란 단어를 누르면 발음과 뜻이 나와요</span>
+      <span class="tip"><span class="dot" style="background:#122c4a"></span>🔊 기사 듣기 로 문장마다 따라 읽어 보세요</span>
+      <span class="tip"><span class="dot" style="background:#2f7a4f"></span>🇰🇷 막히면 한글 번역 · 필요하면 🖨️ A4 인쇄</span>
+    </div>
+  </header>
+
+  <!-- ================= KEY WORDS ================= -->
+  <section class="kwbox" aria-labelledby="kw-title">
+    <h2 id="kw-title">Key Words &amp; Expressions <span>단어를 눌러 발음을 들어 보세요</span></h2>
+    <div class="kw-grid" id="kw-grid"></div>
+  </section>
+
+  <main>
+
+    <!-- ================= STORY 1 ================= -->
+    <article class="story" id="s1">
+      <span class="cat teal">Science &amp; Tech</span>
+      <h1 class="headline">“AI for Everyone” Is Here — Korea’s New Helper Can Call, Text, and Plan for You</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Rhee Da-in</p>
+      <div class="listen" data-story="s1">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s1">🇰🇷 한글 번역</button>
+        <span class="state">14문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">“Please book a restaurant for this weekend.”</span>
+            <span class="s">When you say this to <span class="kw" data-w="artificial intelligence">artificial intelligence</span>, or AI, it does not just show you a list of restaurants.</span>
+            <span class="s">It calls the restaurant itself and checks whether a table is free.</span>
+            <span class="s">On December 14, a new service called “AI for Everyone” was introduced so that all people in Korea can try this kind of helper.</span>
+          </p>
+          <p>
+            <span class="s">The Ministry of Science and ICT, SK Telecom, KT, and Kakao worked together on the service, which is built on AI models made by Korean companies.</span>
+            <span class="s">Instead of downloading a special app or opening a website, you can talk to the AI through your usual phone calls, text messages, KakaoTalk, and even your TV.</span>
+            <span class="s">That means even grandparents who are not good with smartphones can get help easily.</span>
+          </p>
+          <p>
+            <span class="s">Each company offers a different kind of <span class="kw" data-w="agent">agent</span>.</span>
+            <span class="s">SK Telecom’s “Aidot All” can call a restaurant or plan a meeting with friends, and it can also help you get 79 kinds of public <span class="kw" data-w="certificate">certificates</span> after you prove who you are.</span>
+            <span class="s">KT’s “EumCube” helps people find clothes or a house and helps them study, while Kakao’s “TokTok Doctor” sends messages about <span class="kw" data-w="benefit">benefits</span> you might have missed.</span>
+            <span class="s">In the future, the team hopes the service will find government benefits for you and even help you apply for them.</span>
+          </p>
+          <p>
+            <span class="s">An AI that does tasks for you, instead of only answering questions, is called an AI agent.</span>
+            <span class="s">Tech companies around the world are already racing to build agents, and Naver plans to join them.</span>
+            <span class="s">Now the question is: how many people will choose Korea’s own AI helper?</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-20-ai.jpg" width="1000" height="750" alt="A friendly round AI robot pops out of a smartphone with phone-call waves, text bubbles and a small TV around it while a smiling grandmother and a young boy sit on a sofa and use a simple phone together." loading="lazy" decoding="async" />
+            <figcaption>AI for Everyone lets people use Korean-made AI helpers through ordinary phone calls, texts, KakaoTalk, and TV.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · AI Agent</b> A chatbot only answers your questions. An <b>AI agent</b> goes one step further: it makes the call, books the table, or sends the message for you.</div>
+        </aside>
+      </div>
+      <div class="kr-box" data-kr="s1">
+        <h3>🇰🇷 한글 번역 · 기사 1</h3>
+        <p>“이번 주말에 갈 식당을 예약해 줘.” 인공지능(AI)에게 이렇게 말했더니 식당 목록만 보여 주는 게 아니라, AI가 직접 식당에 전화를 걸어 빈자리가 있는지 확인해요. 지난 14일에는 대한민국 모든 국민이 이런 도우미를 써 볼 수 있도록 ‘모두의 AI’라는 새로운 서비스가 공개됐어요.</p>
+        <p>과학기술정보통신부가 SK텔레콤, KT, 카카오와 함께 만든 이 서비스는 국내 기업이 개발한 AI 모델을 기반으로 해요. 별도의 앱을 내려받거나 홈페이지에 접속할 필요 없이, 평소 쓰는 전화와 문자메시지, 카카오톡은 물론 TV로도 AI와 대화할 수 있죠. 스마트폰이 서툰 어르신도 쉽게 AI의 도움을 받을 수 있게 된 거예요.</p>
+        <p>회사마다 내놓은 에이전트도 달라요. SK텔레콤의 ‘에이닷올’은 식당에 전화를 걸거나 친구와 만날 일정을 잡아 주고, 본인 확인을 거치면 주민등록등본 같은 공공 증명서 79종 발급도 도와줘요. KT의 ‘이음큐브’는 옷이나 집을 찾고 공부하는 것을 돕고, 카카오의 ‘톡톡박사’는 놓치기 쉬운 혜택과 소식을 메시지로 알려 주죠. 앞으로는 정부와 지방자치단체의 혜택을 찾아 신청까지 도와주는 것이 목표예요.</p>
+        <p>질문에 답만 하는 것을 넘어 사람을 대신해 일을 처리하는 AI를 ‘AI 에이전트’라고 해요. 전 세계 정보기술(IT) 기업들이 이미 에이전트 경쟁을 시작했고, 네이버도 곧 뛰어들 예정이에요. 이제 궁금한 것은, 얼마나 많은 사람이 우리나라가 만든 AI 도우미를 선택할지랍니다.</p>
+        <p class="kr-note">「에이닷올」 「이음큐브」 「톡톡박사」는 SK텔레콤·KT·카카오가 각각 내놓은 ‘모두의 AI’ 서비스 이름이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 2 ================= -->
+    <article class="story" id="s2">
+      <span class="cat amber">Animals &amp; Nature</span>
+      <h1 class="headline">Squirrel vs. Owl! One Brave Leap Wins the Funniest Wildlife Photo of 2026</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Ahn Ye-jin</p>
+      <div class="listen" data-story="s2">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s2">🇰🇷 한글 번역</button>
+        <span class="state">13문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">An owl sits still on a tree branch in a sunny park.</span>
+            <span class="s">Suddenly, a small squirrel <span class="kw" data-w="leap">leaps</span> straight at it.</span>
+            <span class="s">The young owl throws up its wings, and its round yellow eyes open wide — as if it is asking, “What did I do to you?”</span>
+            <span class="s">That funny face won the top prize at the 2026 Nikon Comedy Wildlife Photography Awards.</span>
+          </p>
+          <p>
+            <span class="s">British photographer Kevin Lohman took the picture at a park in California, USA, and the winners were announced in London on December 8.</span>
+            <span class="s">More than 10,000 photos from 112 countries entered this year’s <span class="kw" data-w="contest">contest</span>.</span>
+            <span class="s">The awards celebrate the funniest moments of wild animals and hope to make people care more about endangered wildlife.</span>
+          </p>
+          <p>
+            <span class="s">So why did a squirrel attack such a big bird?</span>
+            <span class="s">The owl in the photo is a young great horned owl.</span>
+            <span class="s">It had just left its nest and was exploring the branches when it went too close to a squirrel’s nest.</span>
+            <span class="s">Owls are a <span class="kw" data-w="predator">predator</span> that can hunt and eat small squirrels, so the mother squirrel had to <span class="kw" data-w="defend">defend</span> her babies.</span>
+            <span class="s">She <span class="kw" data-w="leap">leaped</span> at the owl and chased it away, and the poor owl fell from the tree three times before it got back to its own mother.</span>
+          </p>
+          <p>
+            <span class="s">Thanks to one brave squirrel, a very surprised owl may now be the most famous bird in the world.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-20-squirrel.jpg" width="1000" height="750" alt="A small red-brown squirrel leaps through the air toward a startled young great horned owl with round yellow eyes and spread wings on a mossy tree branch in a sunny park." loading="lazy" decoding="async" />
+            <figcaption>A mother squirrel leaps at a young great horned owl that came too close to her nest. Kevin Lohman’s photo won the 2026 Nikon Comedy Wildlife Photography Awards.</figcaption>
+          </figure>
+          <div class="callout" style="background:#fff8e8; border-left-color:#d08a17; color:#6b4404;"><b>Did You Know?</b> A great horned owl’s body is 50–60 cm long, and its wings can open up to 153 cm wide. It hunts mice, birds, and even small squirrels!</div>
+        </aside>
+      </div>
+      <div class="kr-box" data-kr="s2">
+        <h3>🇰🇷 한글 번역 · 기사 2</h3>
+        <p>나무 위에 가만히 앉아 있던 어린 부엉이에게 작은 다람쥐가 갑자기 뛰어올라요. 부엉이는 날개를 번쩍 들고 노란 눈을 동그랗게 뜨며 ‘나한테 왜 그래!’ 하는 표정을 짓죠. 이 웃긴 표정이 2026년 ‘니콘 웃긴 야생동물 사진전’에서 종합 1위를 차지했어요.</p>
+        <p>영국 사진작가 케빈 로만이 미국 캘리포니아주의 한 공원에서 찍은 이 사진은 지난 8일 영국 런던에서 열린 시상식에서 수상했어요. 올해는 112개국에서 1만 점이 넘는 사진이 출품됐죠. 이 사진전은 야생동물의 재미난 순간을 알리고 멸종 위기 동물에 대한 관심을 높이기 위해 열려요.</p>
+        <p>다람쥐는 왜 커다란 새를 공격했을까요? 사진 속 부엉이는 미국수리부엉이 새끼예요. 최근 둥지를 떠나 나뭇가지 사이를 돌아다니다가 다람쥐 둥지 가까이까지 간 거죠. 부엉이는 작은 다람쥐도 잡아먹을 수 있는 천적이기 때문에, 어미 다람쥐는 새끼들을 지키려고 용감하게 달려들었어요. 어미 다람쥐에게 쫓긴 부엉이는 나무에서 세 번이나 떨어진 뒤에야 엄마 부엉이에게 돌아갔답니다.</p>
+        <p>용감한 다람쥐 덕분에, 깜짝 놀란 이 부엉이는 지금 세계에서 가장 유명한 새가 되었을지도 몰라요.</p>
+        <p class="kr-note">「미국수리부엉이」는 아메리카에 사는 큰 올빼미로, 몸길이 50~60㎝, 날개를 펴면 최대 153㎝까지 돼요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 3 ================= -->
+    <article class="story" id="s3">
+      <span class="cat purple">Culture &amp; Economy</span>
+      <h1 class="headline">Ancient Relics Go Trendy: Fish Jars on Bread, Statues on Doughnuts</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Seo-young</p>
+      <div class="listen" data-story="s3">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s3">🇰🇷 한글 번역</button>
+        <span class="state">14문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Have you ever seen a fish-shaped <span class="kw" data-w="porcelain">porcelain</span> jar that can turn into a dragon?</span>
+            <span class="s">Recently, Jeon Eun-seul painted her face blue, put on a white robe, and raised her arms like a fish’s tail.</span>
+            <span class="s">She was copying a famous Korean <span class="kw" data-w="relic">relic</span>, a white porcelain <span class="kw" data-w="water dropper">water dropper</span> shaped like a carp — and she won first prize at a costume contest held by the National Museum of Korea.</span>
+          </p>
+          <p>
+            <span class="s">Now that fish is showing up in some surprising places: on bread, ice cream, and gimbap.</span>
+            <span class="s">On December 2, Emart24 launched seven “RelicZ” snacks, a name that mixes the words “relic” and “Gen Z.”</span>
+            <span class="s">The grand-prize and runner-up winners helped plan the line.</span>
+            <span class="s">One ice cream copies Eun-seul’s fish pose, and a cream bread copies a golden statue posed by webtoon artist Dr. Ver.</span>
+            <span class="s">Each snack comes with a random photo card that shows a real relic and tells its story.</span>
+          </p>
+          <p>
+            <span class="s">The relic boom began with K-pop Demon Hunters, a hit animated film that made young people curious about Korean history.</span>
+            <span class="s">The Hyundai Seoul opened a pop-up store with more than 170 items made from Hangul, hanbok, and hanji, and fashion brand Matin Kim released seven items inspired by Hangul metal type and an old Korean novel, including clothes shaped like a traditional gat hat.</span>
+            <span class="s">BTS also designed a pensive statue and moon-jar series with their song lyrics.</span>
+            <span class="s">Companies love relics because Korean tradition feels hip to young shoppers, and every old object holds a story that can <span class="kw" data-w="inspire">inspire</span> new ideas.</span>
+          </p>
+          <p>
+            <span class="s">Shoppers get fun and style, companies get attention, and museums welcome curious new visitors.</span>
+            <span class="s">Next time you visit a museum, look closely — the next big snack or bag may be hiding in a glass case.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-20-relics.jpg" width="1000" height="750" alt="A white porcelain fish-shaped water dropper glows on a wooden museum table surrounded by a fish ice cream, a chocolate-filled fish bun, a silk tote bag with fish patterns and a photo card, while a family of young visitors looks at it happily." loading="lazy" decoding="async" />
+            <figcaption>Museum relics turn into trendy snacks and goods — fish-shaped buns, fish ice cream, silk bags, and photo cards.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Relic</b> A <b>relic</b> is a precious object from long ago. The fish-shaped porcelain jar in the story is a real Korean relic — legend says a carp that passes a great test can turn into a dragon!</div>
+        </aside>
+      </div>
+      <div class="kr-box" data-kr="s3">
+        <h3>🇰🇷 한글 번역 · 기사 3</h3>
+        <p>용이 될 수 있다는 물고기 모양 도자기 그릇을 본 적 있나요? 지난달 전은슬 씨는 얼굴을 파랗게 칠하고 흰 옷을 입은 뒤 양팔을 물고기 꼬리처럼 높이 들었어요. 국립중앙박물관이 연 분장 대회에서 우리나라 유물인 ‘백자 잉어 모양 연적’의 포즈를 그대로 따라 해 우승을 차지한 거예요.</p>
+        <p>이제 그 물고기는 빵과 아이스크림, 김밥 위에서도 만날 수 있어요. 지난 2일 이마트24는 ‘유물’과 ‘Z세대’를 합친 ‘유물Z’ 상품 7종을 내놓았어요. 대상과 최우수상 수상자가 기획에 참여했는데, 한 아이스크림은 은슬 씨의 잉어 포즈를 그대로 담았고, 웹툰 작가 닥터베르 씨가 따라 한 금동반가사유상 포즈를 본뜬 크림빵도 있죠. 상품을 사면 실제 유물 사진과 역사적 의미가 담긴 포토카드를 랜덤으로 받을 수 있답니다.</p>
+        <p>유물 열풍은 인기 애니메이션 ‘케이팝 데몬 헌터스’ 덕분에 젊은이들이 우리 역사에 관심을 갖기 시작하면서 불붙었어요. 더현대 서울에서는 한글·한복·한지로 만든 170여 종의 뮷즈 상품을 선보이는 팝업스토어가 열렸고, 패션 브랜드 마뗑킴은 한글 금속활자와 고전 소설에서 영감을 받은 협업 상품 7종을 내놓았고, 갓 모양 옷도 선보였죠. 방탄소년단(BTS)도 반가사유상과 백자 달항아리에 노래 가사를 새긴 ‘달마중’ 시리즈를 만들었어요. 한국 전통이 ‘힙하다’는 인식이 퍼지고, 옛 물건마다 담긴 이야기가 새로운 아이디어에 영감을 주기 때문에 기업들이 유물에 열광하는 거예요.</p>
+        <p>소비자는 즐거움과 개성을 얻고, 기업은 판매와 화제를 얻으며, 박물관에는 유물이 궁금해진 사람들이 찾아와요. 다음에 박물관에 간다면 전시장 안을 자세히 들여다보세요. 다음 인기 간식이나 가방이 유리 진열장 안에 숨어 있을지 모르니까요.</p>
+        <p class="kr-note">「연적」은 벼루에 물을 담아 두던 작은 그릇이고, 「반가사유상」은 한쪽 뺨을 손으로 괴고 깊은 생각에 잠긴 모습을 나타낸 불교 조각상이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 4 ================= -->
+    <article class="story" id="s4">
+      <span class="cat blue">Society &amp; Environment</span>
+      <h1 class="headline">Four-Legged Workers! Goats Are Eating Tokyo’s Weeds for a Living</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Ji-sun</p>
+      <div class="listen" data-story="s4">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s4">🇰🇷 한글 번역</button>
+        <span class="state">14문장</span>
+      </div>
+      <div class="layout single">
+        <div class="text">
+          <p>
+            <span class="s">“Meeeh!” Two goats are munching grass beside tall office buildings and rushing trains in the heart of Tokyo, Japan.</span>
+            <span class="s">Office workers hurry past in suits just a few steps away.</span>
+            <span class="s">These goats are not lost visitors — they have a job at Yotsuya Station.</span>
+          </p>
+          <p>
+            <span class="s">In October, JR East <span class="kw" data-w="rent">rented</span> two goats from a farm: Poke, a two-year-old female, and Nagi, a one-year-old male.</span>
+            <span class="s">Their task is to eat the <span class="kw" data-w="weed">weeds</span> that grow thick around the station.</span>
+            <span class="s">The pair munches through an area twice the size of a basketball court every day.</span>
+            <span class="s">Pulling weeds by hand is expensive, and so are grass-cutting machines, so renting goats is cheaper — and much cuter.</span>
+          </p>
+          <p>
+            <span class="s">Tokyo is not the only city that rents goats: in the United States, a company lends its goats to people with weedy land, and the “goat weeding” business is worth more than 260 billion won.</span>
+            <span class="s">Google even rented 200 goats this year to clean up the weeds around its offices.</span>
+          </p>
+          <p>
+            <span class="s">Why are goats so good at this job?</span>
+            <span class="s">A goat’s <span class="kw" data-w="stomach">stomach</span> has four parts, and the first part is full of tiny microorganisms that break down tough plants.</span>
+            <span class="s">Goats also <span class="kw" data-w="chew the cud">chew the cud</span>: they bring swallowed grass back up and chew it again.</span>
+            <span class="s">Their split <span class="kw" data-w="hoof">hooves</span> grip steep <span class="kw" data-w="slope">slopes</span>, their wide, horizontal pupils watch for danger while they eat, and their beards protect their mouths from scratchy weeds.</span>
+            <span class="s">As cities look for greener ways to clean up, these four-legged workers may soon be coming to a station near you.</span>
+          </p>
+        </div>
+
+      </div>
+      <div class="callout" style="margin-top:12px;"><b>Word Box · Chew the cud</b> Cows and goats “chew the cud.” They swallow grass first, then bring it back up and chew it slowly — sometimes while they are resting!</div>
+      <div class="kr-box" data-kr="s4">
+        <h3>🇰🇷 한글 번역 · 기사 4</h3>
+        <p>“메에에에!” 일본 도쿄 한복판, 높은 빌딩과 쌩쌩 달리는 기차 옆에서 염소 두 마리가 풀을 뜯어 먹고 있어요. 정장을 입은 직장인들이 바로 몇 걸음 옆을 바쁘게 지나다니죠. 이 염소들은 길을 잃은 방문객이 아니라, 요쓰야역에서 일하는 ‘직원’이랍니다.</p>
+        <p>지난 10월 JR동일본은 농장에서 두 살배기 암컷 ‘포케’와 한 살배기 수컷 ‘나기’를 빌려왔어요. 두 염소의 임무는 역 주변에 무성하게 자란 잡초를 먹어 치우는 거였죠. 둘은 하루에 농구장 두 배 넓이의 잡초를 먹어 치웠어요. 사람이 손으로 풀을 뽑거나 제초 기계를 쓰면 돈이 많이 들지만, 염소를 빌리면 더 싸고 훨씬 귀엽답니다.</p>
+        <p>염소를 빌리는 곳은 도쿄만이 아니에요. 미국에는 잡초가 무성한 땅을 가진 사람들에게 염소를 빌려주는 회사도 있는데, 이 ‘염소 제초’ 사업 규모만 2600억 원이 넘어요. 구글도 올해 회사 주변의 잡초를 없애려고 염소 200마리를 빌렸죠.</p>
+        <p>염소는 왜 이 일을 잘할까요? 염소의 위는 네 부분으로 나뉘어 있고, 첫 번째 위에는 질긴 풀을 잘게 부수는 보이지 않는 미생물들이 살아요. 염소는 또 삼킨 풀을 입으로 다시 끌어올려 잘게 씹는 ‘되새김질’을 해요. 두 갈래로 갈라진 발굽은 가파른 비탈길을 붙잡아 주고, 가로로 긴 동공은 먹으면서도 적을 살필 수 있게 해 주며, 수염은 턱이 풀에 쓸리지 않게 보호하죠. 도시들이 더 친환경적인 방법을 찾으면서, 이 네 발 달린 일꾼들은 곧 우리 동네 역에도 나타날지 모른답니다.</p>
+      </div>
+    </article>
+
+    <!-- ================= THINK & TALK ================= -->
+    <section class="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Think &amp; Talk · Today’s Reading Check</h2>
+      <p class="lead">영어로 답해 보거나, 가족과 함께 이야기해 보세요. 정답 예시는 버튼을 누르면 볼 수 있어요.</p>
+
+      <div class="q">
+        <p><span class="no">Q1.</span>What is “AI for Everyone,” and how is it different from other AI services?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">‘모두의 AI’는 무엇이고, 다른 AI 서비스와 어떻게 다른가요?</div>
+        <div class="answer"><span class="en">It is a service introduced by Korea’s Ministry of Science and ICT with SK Telecom, KT, and Kakao, built on Korean AI models. You do not need a special app: you can use it through ordinary phone calls, text messages, KakaoTalk, and TV, so even people who are not good with smartphones can get help easily.</span><br />→ 과학기술정보통신부가 SK텔레콤·KT·카카오와 함께 내놓은 국산 AI 모델 기반 서비스예요. 별도 앱 없이 전화, 문자, 카카오톡, TV로 쓸 수 있어 스마트폰이 서툰 어르신도 쉽게 도움을 받을 수 있죠.</div>
+      </div>
+
+      <div class="q">
+        <p><span class="no">Q2.</span>Why did the mother squirrel leap at the young owl? How did the owl end up?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">어미 다람쥐는 왜 어린 부엉이에게 뛰어올랐나요? 부엉이는 어떻게 되었나요?</div>
+        <div class="answer"><span class="en">The young owl wandered too close to the squirrel’s nest. Because owls are predators that can eat small squirrels, the mother squirrel leaped at the owl to defend her babies. The owl was chased away and fell from the tree three times before it returned to its own mother.</span><br />→ 어린 부엉이가 다람쥐 둥지 가까이까지 왔기 때문이에요. 부엉이는 작은 다람쥐를 잡아먹는 천적이라, 어미 다람쥐가 새끼를 지키려고 달려들었어요. 부엉이는 쫓겨 나무에서 세 번이나 떨어진 뒤에야 엄마에게 돌아갔어요.</div>
+      </div>
+
+      <div class="q">
+        <p><span class="no">Q3.</span>How are old Korean relics being used in new products, and why do companies do this?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">우리나라 옛 유물은 새로운 상품에 어떻게 활용되고 있고, 기업들은 왜 그렇게 할까요?</div>
+        <div class="answer"><span class="en">Relics appear on Emart24 snacks, photo cards, pop-up store goods, clothes, and BTS merchandise. Companies use them because Korean tradition feels hip to young shoppers, and relics carry stories that inspire new ideas. Shoppers get fun, companies get attention, and museums get more curious visitors.</span><br />→ 유물은 이마트24 간식과 포토카드, 팝업스토어 상품, 옷, 방탄소년단 굿즈 등에 등장해요. 한국 전통이 힙하다고 느끼는 젊은 소비자가 늘었고, 유물에 담긴 이야기가 새 아이디어에 영감을 주기 때문이죠. 소비자는 즐거움을, 기업은 화제를, 박물관은 새로운 관람객을 얻어요.</div>
+      </div>
+
+      <div class="q">
+        <p><span class="no">Q4.</span>Why do cities like Tokyo rent goats instead of using people or machines? What makes goats good weed eaters?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">도쿄 같은 도시는 사람이나 기계 대신 왜 염소를 빌릴까요? 염소가 잡초를 잘 먹는 이유는 무엇인가요?</div>
+        <div class="answer"><span class="en">Renting goats is cheaper than paying workers or buying grass-cutting machines. Goats have a four-part stomach with microorganisms that break down tough plants, they chew the cud, and their split hooves, wide pupils, and beards help them eat weeds safely on steep slopes.</span><br />→ 염소를 빌리는 것이 사람을 고용하거나 제초 기계를 사는 것보다 돈이 덜 들기 때문이에요. 염소는 네 부분으로 나뉜 위에 미생물이 살아 질긴 풀도 잘 소화하고, 되새김질을 하며, 갈라진 발굽과 넓은 동공, 수염 덕분에 가파른 비탈길에서도 안전하게 잡초를 먹어요.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 3-LINE WRITING ================= -->
+  <section class="writing" aria-labelledby="writing-title">
+    <h2 id="writing-title">✍️ Today’s 3-Line Writing</h2>
+    <p class="wlead">오늘 기사 중 하나를 골라 영어로 세 줄을 써 보세요. 시작 문장을 그대로 써도 좋아요.</p>
+
+    <div class="wrow">
+      <span class="wnum">1</span>
+      <div class="wbody">
+        <span class="starter">Topic: Today I read about ______.</span>
+        <input class="winput" id="w1" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="오늘 읽은 기사를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">2</span>
+      <div class="wbody">
+        <span class="starter">Opinion: I think ______ because ______.</span>
+        <input class="winput" id="w2" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="내 생각과 그 이유를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">3</span>
+      <div class="wbody">
+        <span class="starter">My Idea / Example: For example, ______.</span>
+        <input class="winput" id="w3" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="예시나 내 아이디어를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="wtip">💡 오늘의 표현을 하나 꼭 넣어 보세요: <b>artificial intelligence</b> · <b>agent</b> · <b>leap</b> · <b>defend</b> · <b>relic</b> · <b>inspire</b> · <b>weed</b> · <b>rent</b><br />
+      2번 줄은 <b>I think … because …</b>, 3번 줄은 <b>For example, …</b>로 이어 쓰면 쉬워요.</p>
+    <button class="wclear" type="button">✏️ 입력 지우기</button>
+  </section>
+
+  <footer class="paper-foot">
+    <span><b>으노은호의 어린이 신문</b> · KIDS ENGLISH NEWSPAPER</span>
+    <span>December 20, 2026 · Grade 4 · AR 4.5–5.5 · Adapted from Kid Chosun Ilbo</span>
+  </footer>
+</div>
+
+<!-- ================= WORD POPUP ================= -->
+<div id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-word" aria-hidden="true">
+  <div class="pop-top">
+    <div>
+      <div class="pop-word" id="pop-word"><span class="w"></span><span class="pos"></span></div>
+      <div class="pop-ko"></div>
+    </div>
+    <button class="pop-close" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="pop-ex"><span class="en"></span><div class="pop-exko"></div></div>
+  <div class="pop-actions">
+    <button type="button" class="primary" data-speak="1"><span aria-hidden="true">🔊</span> 다시 듣기 1.0x</button>
+    <button type="button" data-speak="0.8"><span aria-hidden="true">🐢</span> 천천히 0.8x</button>
+  </div>
+  <div class="pop-tag">단어를 다시 누르거나 바깥을 누르면 닫혀요</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- dictionary ---------------- */
+  var WORDS = {
+  "artificial intelligence": {
+    "word": "artificial intelligence",
+    "pos": "n.",
+    "ko": "인공지능",
+    "ex": "Artificial intelligence can help you book a table and plan your day.",
+    "exko": "인공지능은 식당 예약이나 하루 계획을 도와줄 수 있어요."
+  },
+  "agent": {
+    "word": "agent",
+    "pos": "n.",
+    "ko": "대리인, 에이전트",
+    "ex": "An AI agent can make a phone call and do a task for you.",
+    "exko": "AI 에이전트는 전화를 걸고 일을 대신 처리해 줄 수 있어요."
+  },
+  "leap": {
+    "word": "leap",
+    "pos": "v.",
+    "ko": "뛰어오르다, 도약하다",
+    "ex": "The mother squirrel leaped straight at the young owl.",
+    "exko": "어미 다람쥐가 어린 부엉이를 향해 곧장 뛰어올랐어요."
+  },
+  "defend": {
+    "word": "defend",
+    "pos": "v.",
+    "ko": "지키다, 방어하다",
+    "ex": "The mother squirrel tried to defend her babies.",
+    "exko": "어미 다람쥐는 새끼들을 지키려고 했어요."
+  },
+  "relic": {
+    "word": "relic",
+    "pos": "n.",
+    "ko": "유물",
+    "ex": "Ancient relics are now appearing on bread and bags.",
+    "exko": "이제 옛 유물이 빵과 가방에 나타나고 있어요."
+  },
+  "inspire": {
+    "word": "inspire",
+    "pos": "v.",
+    "ko": "영감을 주다",
+    "ex": "The old fish-shaped jar inspired a new kind of bread.",
+    "exko": "옛 물고기 모양 그릇이 새로운 빵에 영감을 주었어요."
+  },
+  "weed": {
+    "word": "weed",
+    "pos": "n.",
+    "ko": "잡초",
+    "ex": "Two goats eat weeds near the station every day.",
+    "exko": "두 염소가 매일 역 근처의 잡초를 먹어요."
+  },
+  "rent": {
+    "word": "rent",
+    "pos": "v.",
+    "ko": "빌리다, 임대하다",
+    "ex": "JR East rented two goats from a farm.",
+    "exko": "JR동일본은 농장에서 염소 두 마리를 빌렸어요."
+  },
+  "certificate": {
+    "word": "certificate",
+    "pos": "n.",
+    "ko": "증명서",
+    "ex": "The AI can help you get 79 kinds of public certificates.",
+    "exko": "AI가 79종의 공공 증명서 발급을 도와줄 수 있어요."
+  },
+  "benefit": {
+    "word": "benefit",
+    "pos": "n.",
+    "ko": "혜택, 이익",
+    "ex": "The AI sends messages about benefits you might have missed.",
+    "exko": "AI가 놓치기 쉬운 혜택을 메시지로 알려 줘요."
+  },
+  "predator": {
+    "word": "predator",
+    "pos": "n.",
+    "ko": "포식자, 천적",
+    "ex": "An owl is a predator that can eat small squirrels.",
+    "exko": "부엉이는 작은 다람쥐를 잡아먹을 수 있는 천적이에요."
+  },
+  "contest": {
+    "word": "contest",
+    "pos": "n.",
+    "ko": "대회, 공모전",
+    "ex": "More than 10,000 photos from 112 countries entered the contest.",
+    "exko": "112개국에서 1만 점이 넘는 사진이 이 대회에 출품됐어요."
+  },
+  "porcelain": {
+    "word": "porcelain",
+    "pos": "n.",
+    "ko": "도자기, 자기",
+    "ex": "The white porcelain water dropper is shaped like a fish.",
+    "exko": "하얀 백자 연적은 물고기 모양이에요."
+  },
+  "water dropper": {
+    "word": "water dropper",
+    "pos": "n.",
+    "ko": "연적 (벼루에 물을 담아 두는 작은 그릇)",
+    "ex": "The fish-shaped water dropper once held water for painting.",
+    "exko": "물고기 모양 연적은 예전에 그림을 그릴 물을 담아 두던 그릇이에요."
+  },
+  "stomach": {
+    "word": "stomach",
+    "pos": "n.",
+    "ko": "위",
+    "ex": "A goat’s stomach has four parts.",
+    "exko": "염소의 위는 네 부분으로 나뉘어 있어요."
+  },
+  "hoof": {
+    "word": "hoof",
+    "pos": "n.",
+    "ko": "발굽 (복수형 hooves)",
+    "ex": "Split hooves help goats walk on steep slopes.",
+    "exko": "두 갈래로 갈라진 발굽은 염소가 비탈길을 걷게 도와줘요."
+  },
+  "chew the cud": {
+    "word": "chew the cud",
+    "pos": "phr.",
+    "ko": "되새김질하다",
+    "ex": "Goats chew the cud, bringing swallowed grass back up to chew again.",
+    "exko": "염소는 되새김질을 하며 삼킨 풀을 다시 올려 여러 번 씹어요."
+  },
+  "slope": {
+    "word": "slope",
+    "pos": "n.",
+    "ko": "비탈길, 경사",
+    "ex": "Goats can eat weeds on steep slopes where machines cannot go.",
+    "exko": "염소는 기계가 들어가기 어려운 가파른 비탈길의 잡초도 먹어요."
+  }
+};
+
+  var CORE = [
+  "artificial intelligence",
+  "agent",
+  "leap",
+  "defend",
+  "relic",
+  "inspire",
+  "weed",
+  "rent"
+];
+
+  var SHORT = {
+  "artificial intelligence": "인공지능",
+  "agent": "대리인, 에이전트",
+  "leap": "뛰어오르다",
+  "defend": "지키다, 방어하다",
+  "relic": "유물",
+  "inspire": "영감을 주다",
+  "weed": "잡초",
+  "rent": "빌리다, 임대하다"
+};
+
+  /* ---------------- build key-word cards ---------------- */
+  var grid = document.getElementById("kw-grid");
+  CORE.forEach(function (key) {
+    var d = WORDS[key];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "kw-item";
+    b.setAttribute("data-w", key);
+    b.innerHTML =
+      '<span class="w"><span class="ear" aria-hidden="true">🔊</span>' + d.word +
+      ' <span class="pos">' + d.pos + '</span></span>' +
+      '<span class="k">' + (SHORT[key] || d.ko) + '</span>';
+    grid.appendChild(b);
+  });
+
+  /* ---------------- speech ---------------- */
+  var synth = window.speechSynthesis || null;
+  var voices = [];
+
+  function refreshVoices() {
+    if (!synth) return;
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+  }
+  refreshVoices();
+  if (synth) {
+    if (typeof synth.addEventListener === "function") {
+      synth.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      synth.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function pickVoice() {
+    if (!voices.length) refreshVoices();
+    var us = voices.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+    var preferred = us.filter(function (v) {
+      return /samantha|ava|allison|alex|google us english|aria|jenny|zira|natural/i.test(v.name);
+    });
+    if (preferred.length) return preferred[0];
+    if (us.length) return us[0];
+    var anyEn = voices.filter(function (v) { return /^en/i.test(v.lang); });
+    return anyEn[0] || null;
+  }
+
+  function makeUtterance(text, rate) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = rate || 1;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if (v) { u.voice = v; }
+    return u;
+  }
+
+  /* ---------------- article player ---------------- */
+  var player = {
+    section: null,       // <article> element
+    bar: null,
+    sents: [],
+    i: 0,
+    rate: 1,
+    playing: false,
+    utter: null,
+    tick: null
+  };
+
+  function setBarState(bar, on) {
+    if (!bar) return;
+    bar.classList.toggle("playing", !!on);
+    var play = bar.querySelector('[data-act="play"]');
+    var stop = bar.querySelector('[data-act="stop"]');
+    var state = bar.querySelector(".state");
+    if (play) {
+      play.querySelector(".lbl").textContent = on ? "일시정지" : "기사 듣기";
+    }
+    if (stop) stop.disabled = !on;
+    if (state && on) { state.classList.add("live"); }
+    else if (state) { state.classList.remove("live"); }
+  }
+
+  function clearSpeaking() {
+    document.querySelectorAll(".s.speaking").forEach(function (el) {
+      el.classList.remove("speaking");
+    });
+  }
+
+  function reveal(el) {
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || 640;
+    if (r.top < 90 || r.bottom > vh - 40) {
+      try { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      catch (e) { el.scrollIntoView(); }
+    }
+  }
+
+  function halt(clearPos) {
+    player.playing = false;
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (player.bar) setBarState(player.bar, false);
+    clearSpeaking();
+    if (clearPos) { player.i = 0; player.sents = []; player.section = null; player.bar = null; }
+  }
+
+  function speakCurrent(retry) {
+    if (!player.playing || !synth) return;
+    if (player.i >= player.sents.length) {
+      // finished
+      player.playing = false;
+      setBarState(player.bar, false);
+      clearSpeaking();
+      var st = player.bar && player.bar.querySelector(".state");
+      if (st) { st.textContent = "읽기 끝! ✔"; st.classList.remove("live"); }
+      return;
+    }
+    var el = player.sents[player.i];
+    clearSpeaking();
+    el.classList.add("speaking");
+    reveal(el);
+
+    var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!text) { player.i += 1; speakCurrent(); return; }
+
+    var u = makeUtterance(text, player.rate);
+    var started = false;
+    u.onstart = function () { started = true; };
+    u.onend = function () {
+      started = true;
+      if (!player.playing) return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    u.onerror = function (ev) {
+      started = true;
+      var err = ev && ev.error ? ev.error : "";
+      if (err === "interrupted" || err === "canceled") return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    player.utter = u;
+    try { synth.speak(u); } catch (e) {}
+
+    // watchdog: Safari sometimes drops the very first speak() after cancel()
+    setTimeout(function () {
+      if (!player.playing || started) return;
+      var busy = false;
+      try { busy = synth.speaking || synth.pending; } catch (e) { busy = false; }
+      if (busy) return;
+      var retryU = makeUtterance(text, player.rate);
+      retryU.onstart = function () { started = true; };
+      retryU.onend = u.onend;
+      retryU.onerror = u.onerror;
+      player.utter = retryU;
+      try { synth.speak(retryU); } catch (e) {}
+    }, 400);
+  }
+
+  function startStory(section, bar, resume) {
+    if (!synth) {
+      alert("이 브라우저에서는 소리 읽기를 지원하지 않아요. 사파리나 크롬에서 열어 주세요.");
+      return;
+    }
+    var wasSame = (player.section === section);
+
+    // stop any other article first
+    if (!wasSame) {
+      halt(true);
+      player.section = section;
+      player.bar = bar;
+      player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      player.i = 0;
+      player.rate = currentRate(bar);
+      setBarState(bar, false);
+    } else {
+      player.bar = bar;
+      player.rate = currentRate(bar);
+      if (!player.sents.length) {
+        player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      }
+    }
+    if (!resume) { player.i = 0; }
+
+    // iOS Safari: cancel() then speak() from inside the user gesture
+    try { synth.cancel(); } catch (e) {}
+    player.playing = true;
+    setBarState(bar, true);
+    var st = bar.querySelector(".state");
+    if (st) { st.textContent = "읽는 중…"; }
+
+    speakCurrent();
+  }
+
+  function currentRate(bar) {
+    var on = bar.querySelector(".speed button.on");
+    return on ? parseFloat(on.getAttribute("data-rate")) : 1;
+  }
+
+  /* ---------------- listen bar wiring ---------------- */
+  document.querySelectorAll(".listen").forEach(function (bar) {
+    var section = document.getElementById(bar.getAttribute("data-story"));
+    if (!section) return;
+    if (!synth) { bar.style.display = "none"; return; }
+
+    bar.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest("button") : null;
+      if (!btn) return;
+
+      if (btn.hasAttribute("data-rate")) {
+        bar.querySelectorAll(".speed button").forEach(function (b) { b.classList.remove("on"); });
+        btn.classList.add("on");
+        var rate = parseFloat(btn.getAttribute("data-rate"));
+        if (player.playing && player.section === section) {
+          player.rate = rate;
+          // restart the current sentence at the new speed
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setTimeout(function () { if (player.playing) speakCurrent(); }, 40);
+        }
+        return;
+      }
+
+      var act = btn.getAttribute("data-act");
+      if (act === "stop") {
+        halt(true);
+        var st = bar.querySelector(".state");
+        if (st) st.textContent = bar.getAttribute("data-count") || "정지됨";
+        return;
+      }
+      if (act === "play") {
+        var sameSection = (player.section === section);
+        if (sameSection && player.playing) {
+          // pause: keep position, so resume re-reads the current sentence
+          player.playing = false;
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setBarState(bar, false);
+          var s2 = bar.querySelector(".state");
+          if (s2) { s2.textContent = "일시정지"; s2.classList.remove("live"); }
+          return;
+        }
+        // resume only in the middle of an article; a finished article starts over
+        var midArticle = sameSection && player.i > 0 && player.sents.length > 0 &&
+                         player.i < player.sents.length;
+        startStory(section, bar, midArticle);
+      }
+    });
+  });
+
+  /* ---------------- word popup ---------------- */
+  var pop = document.getElementById("pop");
+  var popWord = pop.querySelector("#pop-word .w");
+  var popPos = pop.querySelector("#pop-word .pos");
+  var popKo = pop.querySelector(".pop-ko");
+  var popExEn = pop.querySelector(".pop-ex .en");
+  var popExKo = pop.querySelector(".pop-ex .pop-exko");
+  var popKey = null;
+
+  function speakWord(key, rate) {
+    if (!synth) return;
+    var d = WORDS[key];
+    if (!d) return;
+    try { synth.cancel(); } catch (e) {}
+    var u = makeUtterance(d.word, rate || 0.95);
+    u.pitch = 1.0;
+    setTimeout(function () {
+      try { synth.speak(u); } catch (e) {}
+    }, 60);
+  }
+
+  function openPop(el) {
+    var key = el.getAttribute("data-w");
+    var d = WORDS[key];
+    if (!d) return;
+
+    // if narration is running, pause it so the word can be heard
+    if (player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+      if (player.bar) {
+        var st = player.bar.querySelector(".state");
+        if (st) { st.textContent = "일시정지"; st.classList.remove("live"); }
+      }
+    }
+
+    popKey = key;
+    popWord.textContent = d.word;
+    popPos.textContent = d.pos;
+    popKo.textContent = d.ko;
+    popExEn.textContent = "“" + d.ex + "”";
+    popExKo.textContent = d.exko;
+    pop.classList.add("show");
+    pop.setAttribute("aria-hidden", "false");
+
+    placePop(el);
+    speakWord(key, 0.95);
+
+    el.classList.add("kw-visited");
+  }
+
+  function placePop(el) {
+    var r = el.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    if (vw < 700) {
+      pop.style.left = "12px";
+      pop.style.right = "12px";
+      pop.style.width = "auto";
+      pop.style.top = "auto";
+      pop.style.bottom = "calc(12px + env(safe-area-inset-bottom, 0px))";
+    } else {
+      pop.style.width = "";
+      pop.style.right = "auto";
+      pop.style.bottom = "auto";
+      var w = pop.offsetWidth || 360;
+      var h = pop.offsetHeight || 220;
+      var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+      var top = r.bottom + 10;
+      if (top + h > vh - 12) { top = Math.max(12, r.top - h - 10); }
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+  }
+
+  function closePop() {
+    pop.classList.remove("show");
+    pop.setAttribute("aria-hidden", "true");
+    popKey = null;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var kw = t.closest ? t.closest(".kw, .kw-item") : null;
+    if (kw) {
+      ev.preventDefault();
+      openPop(kw);
+      return;
+    }
+    if (pop.classList.contains("show")) {
+      if (t.closest && t.closest("#pop")) {
+        if (t.closest(".pop-close")) closePop();
+        var sp = t.closest("[data-speak]");
+        if (sp && popKey) speakWord(popKey, parseFloat(sp.getAttribute("data-speak")));
+        return;
+      }
+      closePop();
+    }
+  }, false);
+
+  // keyboard support
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && pop.classList.contains("show")) closePop();
+  });
+
+  document.querySelectorAll(".kw").forEach(function (el) {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPop(el); }
+    });
+  });
+
+  /* stop narration when the tab is hidden, so it does not talk alone */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+    }
+  });
+
+  /* ---------------- quiz hints ---------------- */
+  document.querySelectorAll(".quiz .hintbtn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ans = btn.parentNode.querySelector(".answer");
+      if (!ans) return;
+      var open = ans.classList.toggle("show");
+      btn.textContent = open ? "힌트 · 예시 답 숨기기" : "힌트 · 예시 답 보기";
+    });
+  });
+
+  /* ---------------- Korean translation toggles ---------------- */
+  function krBox(id) {
+    return document.querySelector('.kr-box[data-kr="' + id + '"]');
+  }
+  function krButtons(id) {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('[data-act="kr"][data-for="' + id + '"]')
+    );
+  }
+  function syncKrAll() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+    var g = document.getElementById('kr-all');
+    if (!g || !boxes.length) return;
+    var allOpen = boxes.every(function (b) { return b.classList.contains('open'); });
+    if (allOpen) { g.classList.add('on'); g.textContent = '🇰🇷 전체 번역 숨기기'; }
+    else { g.classList.remove('on'); g.textContent = '🇰🇷 전체 번역 보기'; }
+  }
+  function setKr(id, on) {
+    var box = krBox(id);
+    if (!box) return;
+    box.classList.toggle('open', !!on);
+    krButtons(id).forEach(function (b) {
+      b.classList.toggle('on', !!on);
+      b.textContent = on ? '🇰🇷 한글 번역 닫기' : '🇰🇷 한글 번역';
+    });
+    syncKrAll();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    var krBtn = t.closest('[data-act="kr"]');
+    if (krBtn) {
+      var id = krBtn.getAttribute('data-for');
+      var box = krBox(id);
+      setKr(id, box ? !box.classList.contains('open') : true);
+      return;
+    }
+
+    if (t.closest('#kr-all')) {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+      var openAll = !boxes.every(function (b) { return b.classList.contains('open'); });
+      boxes.forEach(function (b) { setKr(b.getAttribute('data-kr'), openAll); });
+      return;
+    }
+
+    var qbtn = t.closest('.krq-btn');
+    if (qbtn) {
+      var q = qbtn.closest('.q');
+      var kq = q ? q.querySelector('.krq') : null;
+      if (!kq) return;
+      var opened = kq.classList.toggle('open');
+      qbtn.textContent = opened ? '🇰🇷 문제 뜻 숨기기' : '🇰🇷 문제 뜻 보기';
+      return;
+    }
+
+    if (t.closest('#print-btn')) {
+      try { window.print(); } catch (e) {}
+    }
+  }, false);
+
+  /* ---------------- 3-line writing: save + print mirror ---------------- */
+  var WKEY = "kidchosun-writing-2026-12-20";
+  var winputs = Array.prototype.slice.call(document.querySelectorAll(".winput"));
+  function mirrorWriting() {
+    winputs.forEach(function (inp) {
+      var p = inp.parentNode.querySelector(".wprint");
+      if (p) p.textContent = (inp.value || "").trim();
+    });
+  }
+  function saveWriting() {
+    try { localStorage.setItem(WKEY, JSON.stringify(winputs.map(function (i) { return i.value; }))); } catch (e) {}
+  }
+  try {
+    var savedW = JSON.parse(localStorage.getItem(WKEY) || "null");
+    if (savedW && savedW.length) {
+      winputs.forEach(function (inp, i) { if (typeof savedW[i] === "string") inp.value = savedW[i]; });
+    }
+  } catch (e) {}
+  mirrorWriting();
+  var wTimer = null;
+  winputs.forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      mirrorWriting();
+      clearTimeout(wTimer);
+      wTimer = setTimeout(saveWriting, 500);
+    });
+  });
+  window.addEventListener("beforeprint", mirrorWriting);
+  var clearW = document.querySelector(".writing .wclear");
+  if (clearW) {
+    clearW.addEventListener("click", function () {
+      winputs.forEach(function (i) { i.value = ""; });
+      mirrorWriting(); saveWriting();
+    });
+  }
+
+  /* count sentences per article into the bar label */
+  document.querySelectorAll(".story").forEach(function (sec) {
+    var bar = sec.querySelector(".listen");
+    if (!bar) return;
+    var n = sec.querySelectorAll(".s").length;
+    bar.setAttribute("data-count", n + "문장");
+    var st = bar.querySelector(".state");
+    if (st && !bar.classList.contains("playing")) st.textContent = n + "문장";
+  });
+})();
+</script>
+</body>
+</html>
