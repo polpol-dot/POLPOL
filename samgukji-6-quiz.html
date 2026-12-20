@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="고정욱 삼국지 6권 우뚝 선 세 나라 — 삼국지 퀴즈 25문제">
+<title>6권 우뚝 선 세 나라 — 삼국지 퀴즈 (25문제) · 고정욱 삼국지</title>
+<style>
+  :root{
+    --night:#0a0f24; --night-2:#0e142e; --night-3:#141c3c;
+    --moon:#fdf4d8; --gold:#e5ad55; --gold-2:#f3cd8b; --gold-deep:#b07c28;
+    --paper:#fdf8ec; --paper-2:#f8efdb; --line:#e6d6b4;
+    --ink:#2b2318; --ink-2:#6d5b41; --ink-3:#8d7a5d;
+    --green:#2f7d59; --green-bg:#e9f6ee; --red:#b04a30; --red-bg:#fbeae4;
+    --radius:20px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; color:var(--ink); font-family:var(--sans);
+    font-size:16px; line-height:1.5; background:#0a0f24;
+    padding-bottom:calc(94px + env(safe-area-inset-bottom));
+    -webkit-tap-highlight-color:transparent; overflow-x:hidden;
+  }
+  /* 별이 총총한 밤하늘 */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(1.7px 1.7px at 14% 9%, rgba(255,255,255,.85), transparent 60%),
+      radial-gradient(1.3px 1.3px at 27% 18%, rgba(255,246,220,.70), transparent 60%),
+      radial-gradient(1.1px 1.1px at 42% 6%, rgba(255,255,255,.55), transparent 60%),
+      radial-gradient(1.9px 1.9px at 68% 11%, rgba(255,255,255,.80), transparent 60%),
+      radial-gradient(1.2px 1.2px at 86% 7%, rgba(255,246,220,.75), transparent 60%),
+      radial-gradient(1.4px 1.4px at 93% 24%, rgba(255,255,255,.60), transparent 60%),
+      radial-gradient(1.2px 1.2px at 6% 34%, rgba(255,255,255,.50), transparent 60%),
+      radial-gradient(1.6px 1.6px at 33% 44%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(1.1px 1.1px at 55% 36%, rgba(255,255,255,.40), transparent 60%),
+      radial-gradient(1.5px 1.5px at 78% 50%, rgba(255,246,220,.45), transparent 60%),
+      radial-gradient(1.2px 1.2px at 97% 62%, rgba(255,255,255,.40), transparent 60%),
+      radial-gradient(1.3px 1.3px at 12% 70%, rgba(255,255,255,.42), transparent 60%),
+      radial-gradient(1.4px 1.4px at 46% 82%, rgba(255,246,220,.40), transparent 60%),
+      radial-gradient(1.1px 1.1px at 72% 92%, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(1.6px 1.6px at 88% 79%, rgba(255,255,255,.40), transparent 60%),
+      radial-gradient(900px 520px at 50% -12%, rgba(52,74,148,.40), transparent 70%),
+      radial-gradient(700px 420px at 92% 30%, rgba(96,68,150,.16), transparent 72%),
+      linear-gradient(180deg,#0a0f24 0%, #0b1128 42%, #080c1c 100%);
+  }
+
+  /* ---------- 히어로 ---------- */
+  .hero{
+    position:relative; z-index:1; overflow:hidden;
+    display:flex; align-items:flex-start; justify-content:center;
+    min-height:clamp(360px, 54vh, 500px);
+    padding:calc(30px + env(safe-area-inset-top)) 20px 26px;
+    text-align:center; color:#fff; background:#050813;
+  }
+  .hero-art{
+    position:absolute; inset:-1px;
+    background-repeat:no-repeat; background-size:cover; background-position:50% 32%;
+  }
+  .hero-veil{
+    position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(6,9,24,.86) 0%, rgba(6,9,24,.66) 22%, rgba(6,9,24,.28) 40%, rgba(6,9,24,.12) 54%, rgba(7,11,26,.72) 80%, #0a0f24 100%),
+      radial-gradient(72% 52% at 50% 108%, rgba(229,145,60,.24), transparent 70%);
+  }
+  .hero-copy{position:relative; z-index:2; max-width:640px;}
+  .kicker{
+    display:inline-block; margin:0; padding:5px 12px; border-radius:99px;
+    font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+    color:#f7e0b2; background:rgba(229,173,85,.16); border:1px solid rgba(229,173,85,.45);
+    backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+  }
+  h1{
+    margin:12px 0 5px; font-family:var(--serif);
+    font-size:clamp(29px,7.9vw,48px); line-height:1.08; font-weight:700; letter-spacing:-.01em;
+    color:#fffdf4; text-shadow:0 6px 26px rgba(0,0,0,.65), 0 1px 0 rgba(0,0,0,.45);
+  }
+  .hero-sub{margin:0; font-size:12.5px; font-weight:600; color:#e4d0a6; letter-spacing:.03em;}
+  .hero-rule{display:block; width:70px; height:1px; margin:13px auto 0;
+    background:linear-gradient(90deg, transparent, rgba(229,173,85,.9), transparent);}
+
+  /* ---------- 진행·속도 바 ---------- */
+  .sticky{
+    position:sticky; top:0; z-index:30;
+    background:rgba(9,13,32,.90);
+    backdrop-filter:blur(14px) saturate(120%); -webkit-backdrop-filter:blur(14px) saturate(120%);
+    border-bottom:1px solid rgba(229,173,85,.16);
+    box-shadow:0 8px 22px rgba(0,0,0,.35);
+  }
+  .sticky-inner{max-width:720px; margin:0 auto; padding:9px 16px 8px;}
+  .prog-row{display:flex; align-items:center; gap:10px;}
+  .prog-text{font-size:11.5px; font-weight:800; color:#f0d9ad; white-space:nowrap;}
+  .track{flex:1; height:6px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden;}
+  .fill{height:100%; width:0%; border-radius:99px;
+    background:linear-gradient(90deg,#c9902f,#f3cd8b); transition:width .25s ease;}
+  .sound-row{display:flex; align-items:center; gap:8px; margin-top:8px; min-width:0;}
+  .sound-label{display:inline-flex; align-items:center; gap:4px; flex:0 0 auto;
+    font-size:10.5px; font-weight:800; color:rgba(246,226,187,.62); letter-spacing:.02em;}
+  .sound-label svg{display:block;}
+  .speed{display:flex; gap:3px; flex:0 0 auto; padding:2px; border-radius:99px;
+    background:rgba(255,255,255,.06); border:1px solid rgba(229,173,85,.20);}
+  .speed-btn{
+    min-height:28px; padding:0 10px; border:0; border-radius:99px; background:transparent;
+    color:#e6d3ad; font:inherit; font-size:11px; font-weight:700; cursor:pointer;
+    -webkit-appearance:none; appearance:none; white-space:nowrap;
+    transition:background .18s ease, color .18s ease;
+  }
+  .speed-btn:focus-visible{outline:2px solid rgba(229,173,85,.65); outline-offset:1px;}
+  .speed-btn[aria-pressed="true"]{
+    background:linear-gradient(145deg,#f4d196,#dda23f); color:#3a2506;
+    box-shadow:0 2px 8px rgba(229,173,85,.32);
+  }
+  .sound-state{
+    flex:1 1 auto; min-width:0; text-align:right;
+    font-size:10.5px; font-weight:600; color:rgba(246,226,187,.55);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+
+  /* ---------- 본문 ---------- */
+  main{position:relative; z-index:1; max-width:720px; margin:0 auto; padding:16px 16px 6px;}
+  .intro{display:flex; gap:8px; align-items:flex-start; margin:2px 2px 14px;
+    font-size:12.5px; line-height:1.65; color:#c6b9a0;}
+  .intro svg{flex:0 0 auto; margin-top:2px;}
+  .intro b{color:#f3d79b; font-weight:800;}
+
+  /* ---------- 누적 성적판 ---------- */
+  .board{
+    position:relative; margin:0 0 14px; padding:13px 14px 12px; border-radius:18px;
+    color:#f4e3c0;
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(229,173,85,.16), transparent 60%),
+      linear-gradient(160deg,#141c3c,#0e1531);
+    border:1px solid rgba(229,173,85,.34);
+    box-shadow:0 12px 26px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .board-head{display:flex; align-items:center; gap:8px;}
+  .board-title{flex:1 1 auto; font-size:12.5px; font-weight:800; color:#f6dcaa;}
+  .board-reset{
+    flex:0 0 auto; min-height:26px; padding:0 9px; border-radius:99px;
+    font:inherit; font-size:10.5px; font-weight:700; color:rgba(246,226,187,.62);
+    background:transparent; border:1px solid rgba(246,226,187,.22); cursor:pointer;
+    -webkit-appearance:none; appearance:none;
+  }
+  .board-reset:hover{color:#f6e6c4; border-color:rgba(229,173,85,.5);}
+  .board-total{margin:7px 0 0; font-size:15px; font-weight:800; color:#ffe9bd; letter-spacing:.01em;}
+  .board-empty{margin:6px 0 0; font-size:12px; color:rgba(246,226,187,.62);}
+  .board-badges{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;}
+  .badge{font-size:11px; font-weight:700; padding:4px 9px; border-radius:99px; line-height:1.35;
+    color:#efdcb6; background:rgba(255,255,255,.06); border:1px solid rgba(229,173,85,.26);}
+  .badge.current{color:#3a2506; background:linear-gradient(145deg,#f4d196,#dda23f); border-color:#e8b45a;}
+  .board-note{margin:8px 0 0; font-size:10.5px; line-height:1.5; color:rgba(246,226,187,.5);}
+  .is-off{display:none !important;}
+  /* 이미 푼 기록 안내 */
+  .resume-note{
+    margin:0 0 12px; padding:12px 14px; border-radius:14px;
+    font-size:12.5px; font-weight:800; line-height:1.55;
+    color:#17694a; background:#e8f8f0; border:1px solid #bfe6d2;
+  }
+
+
+  /* ---------- 결과 ---------- */
+  .result{
+    display:none; position:relative; overflow:hidden;
+    margin:0 0 16px; padding:22px 18px 20px; border-radius:22px; text-align:center;
+    color:var(--moon);
+    background:
+      radial-gradient(120% 100% at 50% 0%, rgba(229,173,85,.20), transparent 62%),
+      linear-gradient(170deg,#151d3d,#0d132b 58%,#0a1024);
+    border:1px solid rgba(229,173,85,.40);
+    box-shadow:0 18px 36px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+    scroll-margin-top:84px;
+  }
+  .result.show{display:block; animation:rise .34s ease both;}
+  @keyframes rise{from{opacity:0; transform:translateY(12px) scale(.99);} to{opacity:1; transform:none;}}
+  .score-line{display:flex; align-items:baseline; justify-content:center; gap:6px;}
+  .score-num{font-family:var(--serif); font-size:clamp(48px,15vw,68px); font-weight:700;
+    line-height:1; letter-spacing:-.03em; color:#f8ddaa;
+    text-shadow:0 0 26px rgba(229,173,85,.45);}
+  .score-den{font-size:20px; font-weight:800; color:rgba(246,226,187,.7);}
+  .score-pct{display:inline-block; margin-top:11px; padding:4px 12px; border-radius:99px;
+    font-size:12px; font-weight:700; color:#f7e6c2; background:rgba(255,255,255,.10);
+    border:1px solid rgba(229,173,85,.28);}
+  .score-msg{margin:12px 0 0; font-size:15.5px; font-weight:800; color:#fff6e0;}
+  .chips{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:11px;}
+  .chip{font-size:12.5px; font-weight:700; padding:5px 12px; border-radius:99px;
+    background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.10);}
+  .chip.ok{color:#c9f2d9; background:rgba(64,170,120,.20); border-color:rgba(80,190,140,.32);}
+  .chip.no{color:#f8cfc2; background:rgba(190,80,55,.26); border-color:rgba(210,110,80,.32);}
+  .score-note{margin:12px 0 0; font-size:12.5px; line-height:1.6; color:rgba(246,226,187,.66);}
+  .score-total{
+    display:inline-block; margin:12px 0 0; padding:5px 12px; border-radius:99px;
+    font-size:12px; font-weight:800; color:#ffe3ac;
+    background:rgba(229,173,85,.14); border:1px solid rgba(229,173,85,.34);
+  }
+
+  /* ---------- 문제 카드 ---------- */
+  .card{
+    position:relative; padding:15px 14px 13px; margin-bottom:13px;
+    background:linear-gradient(180deg,#fdf9ee,#f8efdb);
+    border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:0 14px 28px rgba(0,0,0,.34), inset 0 1px 0 #fffdf6;
+    transition:border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .card::before{
+    content:""; position:absolute; left:14px; right:14px; top:0; height:2px;
+    border-radius:0 0 2px 2px;
+    background:linear-gradient(90deg, transparent, rgba(229,173,85,.55), transparent);
+  }
+  .card.correct{border-color:#a9d8bd; background:linear-gradient(180deg,#f7fdf8,#edf8f1);}
+  .card.wrong{border-color:#efc0b0; background:linear-gradient(180deg,#fffaf8,#fbece6);}
+
+  .q-head{
+    display:flex; align-items:flex-start; gap:10px; width:100%;
+    margin:0 0 11px; padding:2px; border:0; border-radius:12px; background:none;
+    font:inherit; color:inherit; text-align:left; cursor:pointer;
+    -webkit-appearance:none; appearance:none;
+    transition:background .18s ease;
+  }
+  .q-head:hover{background:rgba(229,173,85,.09);}
+  .q-head:focus-visible{outline:3px solid rgba(190,135,55,.45); outline-offset:3px;}
+  .q-num{
+    flex:0 0 auto; width:31px; height:31px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif); font-size:12.5px; font-weight:700; color:#5a3c10;
+    background:radial-gradient(circle at 32% 26%, #fdeccb, #efc37a 62%, #d79a3c);
+    border:1px solid #c98f3c;
+    box-shadow:0 2px 6px rgba(120,80,20,.25), inset 0 1px 0 rgba(255,255,255,.65);
+  }
+  .card.correct .q-num{background:radial-gradient(circle at 32% 26%,#d9f5e5,#7fcca5 62%,#3f9a6e); border-color:#3f9a6e; color:#0f422d;}
+  .card.wrong .q-num{background:radial-gradient(circle at 32% 26%,#fde0d6,#f0a68d 62%,#cf6a4f); border-color:#cf6a4f; color:#5c1f10;}
+  .q-body{flex:1 1 auto; min-width:0;}
+  .q-text{margin:0; font-size:15.5px; line-height:1.45; font-weight:700; color:var(--ink); word-break:break-word;}
+  .q-head .spk{flex:0 0 auto; margin-top:5px; color:#b3936a; opacity:.85;}
+  .q-head.speaking{background:linear-gradient(90deg, rgba(229,173,85,.26), rgba(229,173,85,0) 85%);}
+  .q-head.speaking .spk{color:#a86f14; opacity:1; animation:ping .75s ease-in-out infinite;}
+
+  .options{display:flex; flex-direction:column; gap:8px;}
+  .opt{
+    display:flex; align-items:center; gap:9px; width:100%; min-height:52px;
+    padding:9px 11px; text-align:left; font:inherit; font-size:14.5px; line-height:1.38;
+    color:var(--ink); background:#fffdf6; border:1.5px solid #ecdfc2; border-radius:13px;
+    cursor:pointer; -webkit-appearance:none; appearance:none;
+    transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .opt:hover{border-color:#dcc196; background:#fffaf0;}
+  .opt:focus-visible{outline:3px solid rgba(190,135,55,.4); outline-offset:2px;}
+  .opt:active{transform:scale(.996);}
+  .letter{
+    flex:0 0 auto; width:25px; height:25px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11.5px; font-weight:800; color:#8a6620; text-transform:uppercase;
+    background:#f7e7c4; border:1px solid #e8d29f;
+  }
+  .opt-label{flex:1 1 auto; min-width:0; word-break:break-word;}
+  .opt .spk{flex:0 0 auto; margin-left:auto; color:#c0a478; opacity:.7;}
+  .mark{flex:0 0 auto; font-size:14px; font-weight:800; color:transparent;}
+
+  .opt.speaking{border-color:#e3bb74; background:#fdf4e0;}
+  .opt.speaking .spk{color:#a86f14; opacity:1; animation:ping .75s ease-in-out infinite;}
+  .opt[aria-pressed="true"]{border-color:#d9a24a; background:#fdf3dd; box-shadow:0 0 0 3px rgba(229,173,85,.18);}
+  .opt[aria-pressed="true"] .letter{background:linear-gradient(145deg,#e9b862,#c98f33); color:#fffdf5; border-color:#c98f33;}
+  .opt.correct{border-color:#3f9a6e; background:var(--green-bg); box-shadow:none;}
+  .opt.correct .letter{background:#3f9a6e; color:#fff; border-color:#3f9a6e;}
+  .opt.correct .mark{color:var(--green);}
+  .opt.wrong{border-color:#cf6a4f; background:var(--red-bg); box-shadow:none;}
+  .opt.wrong .letter{background:#cf6a4f; color:#fff; border-color:#cf6a4f;}
+  .opt.wrong .mark{color:var(--red);}
+  .card.correct .opt:not(.correct){opacity:.6;}
+  .card.wrong .opt:not(.correct):not(.wrong){opacity:.55;}
+
+  .feedback{
+    display:none; margin:9px 0 0; padding:9px 11px; border-radius:11px;
+    font-size:12.5px; line-height:1.55; color:var(--ink-2);
+    background:rgba(120,90,40,.07); border:1px solid rgba(180,140,80,.18);
+    word-break:break-word;
+  }
+  .feedback.show{display:block;}
+  .card.correct .feedback{color:#1f6a4a; background:#eaf6ee; border-color:#c7e6d5;}
+  .card.wrong .feedback{color:#96402a; background:#fbeae4; border-color:#f0cdc1;}
+  .feedback b{font-weight:800;}
+
+  /* ---------- 하단 버튼 ---------- */
+  .actionbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(10,14,34,.93);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-top:1px solid rgba(229,173,85,.20);
+  }
+  .actionbar-inner{max-width:720px; margin:0 auto; display:flex; gap:10px;}
+  .btn{
+    flex:1 1 auto; min-height:52px; padding:0 14px; border-radius:14px;
+    font:inherit; font-size:15.5px; font-weight:800; border:1.5px solid transparent;
+    cursor:pointer; -webkit-appearance:none; appearance:none;
+    transition:transform .12s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .btn:active{transform:scale(.986);}
+  .btn:focus-visible{outline:3px solid rgba(229,173,85,.55); outline-offset:2px;}
+  .btn-primary{
+    flex:1 1 62%; color:#3a2506;
+    background:linear-gradient(145deg,#f6d79c,#dfa848);
+    box-shadow:0 10px 22px rgba(200,140,50,.28), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn-primary:disabled{background:rgba(255,255,255,.10); color:rgba(246,226,187,.45); box-shadow:none; cursor:default;}
+  .btn-ghost{flex:0 0 40%; font-size:12.5px; padding:12px 6px; line-height:1.25; letter-spacing:-.02em;
+    display:flex; align-items:center; justify-content:center; text-align:center; color:#f0d9ad; background:rgba(255,255,255,.07); border-color:rgba(229,173,85,.32);}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:50;
+    transform:translate(-50%,10px); opacity:0; pointer-events:none;
+    padding:10px 16px; border-radius:18px; white-space:normal; text-align:center; line-height:1.45; width:max-content;
+    font-size:13px; font-weight:700; color:#241a08; background:#f3d9a6;
+    box-shadow:0 10px 24px rgba(0,0,0,.4);
+    transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 32px); overflow:hidden; text-overflow:ellipsis;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+
+  footer{
+    position:relative; z-index:1;
+    max-width:720px; margin:0 auto; padding:8px 20px 24px;
+    text-align:center; font-size:11.5px; line-height:1.7; color:rgba(246,226,187,.42);
+  }
+  footer b{color:rgba(246,226,187,.62); font-weight:700;}
+
+  @keyframes ping{0%,100%{opacity:.55; transform:scale(.94);} 50%{opacity:1; transform:scale(1.06);}}
+
+  @media (min-width:600px){
+    .sticky-inner{display:flex; align-items:center; gap:18px; padding:11px 20px 10px;}
+    .prog-row{flex:1 1 auto;}
+    .sound-row{margin-top:0; flex:0 0 auto;}
+    .sound-state{max-width:170px;}
+    main{padding:20px 20px 6px;}
+    .card{padding:19px 20px 17px; margin-bottom:15px;}
+    .q-text{font-size:17px;}
+    .opt{font-size:15px; min-height:54px; padding:10px 13px;}
+    .letter{width:27px; height:27px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+  /* ---------- 전체 성적표(mth-scores.html) 링크 ---------- */
+  .board-link{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:4px;
+    min-height:26px; padding:0 10px; border-radius:99px; text-decoration:none; white-space:nowrap;
+    font-size:10.5px; font-weight:800; color:#3a2a0c;
+    background:linear-gradient(145deg,#f5d79b,#e0a84f); border:1px solid rgba(168,114,31,.45);
+  }
+  .board-link:hover{background:linear-gradient(145deg,#f8e2b6,#e6b063);}
+  .score-table{
+    display:inline-flex; align-items:center; gap:6px; margin:12px 0 0; padding:6px 14px;
+    border-radius:99px; text-decoration:none; white-space:nowrap;
+    font-size:12.5px; font-weight:800; color:#33240c;
+    background:linear-gradient(145deg,#f7e0b1,#e0a84f); border:1px solid rgba(255,240,205,.55);
+    box-shadow:0 6px 16px rgba(0,0,0,.20);
+  }
+  .score-table:hover{background:linear-gradient(145deg,#fbe9c4,#e6b063);}
+
+  /* 넓은 화면: 세로 일러스트를 가운데 두고 양옆은 밤하늘로 잇는다. */
+  @media (min-width:760px){
+    .hero{ min-height:600px; }
+    .hero-art{
+      left:50%; right:auto; width:min(100%,660px); transform:translateX(-50%);
+      -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+      mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+    }
+    .hero-veil{
+      background:
+        linear-gradient(90deg,#0a0f24 0%,rgba(10,15,36,0) 20%,rgba(10,15,36,0) 80%,#0a0f24 100%),
+        linear-gradient(180deg, rgba(6,9,24,.82) 0%, rgba(6,9,24,.58) 20%, rgba(6,9,24,.18) 40%, rgba(6,9,24,.10) 54%, rgba(7,11,26,.72) 80%, #0a0f24 100%),
+        radial-gradient(72% 52% at 50% 108%, rgba(229,145,60,.24), transparent 70%);
+    }
+    .hero-copy{ max-width:700px; }
+  }
+
+  /* ---------- 역사 퀴즈 추가 ---------- */
+  .hero h1{ word-break:keep-all; font-size:clamp(27px,7.2vw,44px); line-height:1.14; }
+  .h1-vol{ display:block; margin-bottom:5px; font-family:var(--sans); font-size:12px; font-weight:800;
+    letter-spacing:.26em; color:#f7dca6; }
+  .top-nav{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:0 0 14px; }
+  .nav-pill{
+    display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 14px;
+    border-radius:99px; text-decoration:none; white-space:nowrap;
+    font-size:12px; font-weight:800; color:#33240c;
+    background:linear-gradient(145deg,#f7e0b1,#e0a84f); border:1px solid rgba(255,240,205,.55);
+    box-shadow:0 6px 16px rgba(0,0,0,.20);
+  }
+  .prog-note{ flex:0 0 auto; font-size:10.5px; font-weight:800; color:rgba(246,226,187,.62); white-space:nowrap; }
+  .result .score-table{ margin-top:14px; }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-art" role="img" aria-label="높은 산 언덕에서 제갈량과 유비가 황금빛 들판과 세 깃발을 바라보는 그림" style="background-image:url('assets/samgukji/samgukji-06.jpg')"></div>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="kicker">고정욱 삼국지 · 6권</p>
+    <h1><span class="h1-vol">6권</span>우뚝 선 세 나라</h1>
+    <p class="hero-sub">삼국지 퀴즈 · 25문제</p>
+    <span class="hero-rule" aria-hidden="true"></span>
+  </div>
+</header>
+
+<div class="sticky" id="sticky">
+  <div class="sticky-inner">
+    <div class="prog-row">
+      <span class="prog-text" id="progressText">0 / 25 답함</span>
+      <div class="track" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" aria-label="푼 문제 수">
+        <div class="fill" id="progressFill"></div>
+      </div>
+      <span class="prog-note" id="progNote">채점 전</span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="top-nav">
+    <a class="nav-pill" href="./samgukji-workbook.html">⚔️ 삼국지 워크북</a>
+  </div>
+
+  <p class="intro">
+    <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.8 8.8 0 1 0 10.9 10.9z" fill="#e5ad55" opacity=".9"/>
+    </svg>
+    <span>6권에서 읽은 내용을 바탕으로 냈어요. 정답과 해설은 <b>채점하기</b>를 누른 뒤에 보여요. 고른 답은 이 기기에 저장되어 다음에 열어도 그대로 남아 있어요.</span>
+  </p>
+
+  <section class="result" id="result" aria-live="polite">
+    <div class="score-line"><span class="score-num" id="scoreNum">0</span><span class="score-den" id="scoreDen">/ 25</span></div>
+    <div><span class="score-pct" id="scorePct">정답률 0%</span></div>
+    <p class="score-msg" id="scoreMsg"></p>
+    <div class="chips">
+      <span class="chip ok" id="chipOk">정답 0</span>
+      <span class="chip no" id="chipNo">오답 0</span>
+    </div>
+    <p class="score-note" id="scoreNote"></p>
+    <p class="score-total is-off" id="scoreTotal"></p>
+    <div><a class="score-table" href="./samgukji-workbook.html">⚔️ 삼국지 워크북에서 보기</a></div>
+  </section>
+
+  <p class="resume-note is-off" id="resumeNote" hidden></p>
+
+  <div id="quiz"></div>
+</main>
+
+<footer>
+  <b>고정욱 삼국지 6권 · 우뚝 선 세 나라</b> · 삼국지 퀴즈 25문제<br>
+  틀린 문제는 채점 후 카드에서 정답과 해설을 확인할 수 있어요.
+</footer>
+
+<div class="actionbar">
+  <div class="actionbar-inner">
+    <button type="button" class="btn btn-primary" id="checkBtn">채점하기 · Check</button>
+    <button type="button" class="btn btn-ghost" id="resetBtn">🔄 다시 풀기 (리셋)</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var QUESTIONS = [{"q": "마초가 조조에게 크게 패한 뒤 몸을 의탁한 곳은 어디일까요?", "opts": ["한중의 장로", "강동의 손권", "형주의 유비"]}, {"q": "장로가 마초에게 군사를 내어 준 까닭은 무엇일까요?", "opts": ["손권이 마초를 돕겠다고 약속했기 때문", "마초가 조조의 본진을 칠 계획을 냈기 때문", "마초가 스스로 나서서 유비를 잡아 오겠다고 했기 때문"]}, {"q": "마초가 장로의 군사를 이끌고 유비를 치러 간 관문은 어디일까요?", "opts": ["가맹관", "호로관", "오관"]}, {"q": "장송이 조조의 신간 병법서 《맹덕신서》를 보고 한 일은 무엇일까요?", "opts": ["책을 베껴 서천의 왕에게 바치겠다고 했다", "한 번 읽고 그대로 외워 흔히 보는 글이라며 놀리자 조조가 책을 불태웠다", "값을 치러 달라며 조조에게 돈을 요구했다"]}, {"q": "장송이 유비에게 바친 것은 무엇일까요?", "opts": ["산과 강, 군사 요충지가 자세히 그려진 지도", "조조의 군사 배치도", "손권과 맺은 동맹 문서"]}, {"q": "조조가 구석의 예우를 받으려 하자 순욱이 반대한 까닭은 무엇일까요?", "opts": ["의병을 일으킨 처음 마음을 잊지 말고 덕으로 백성을 사랑해야 한다고 생각해서", "장수들이 순욱의 공을 가로챌까 봐서", "구석은 오직 황제만이 받을 수 있는 예우라서"]}, {"q": "유비가 유장을 만난 연회에서 방통이 유장을 죽이자고 했으나 유비가 거절한 까닭은 무엇일까요?", "opts": ["유장의 군사가 훨씬 많았기 때문", "촉 땅에 들어온 지 얼마 되지 않아 은혜와 신망을 얻기 전이었기 때문", "조조가 바로 뒤에서 공격해 왔기 때문"]}, {"q": "유장이 유비와 사이가 틀어진 계기는 무엇이었을까요?", "opts": ["장송이 유비에게 몰래 내통한 일이 탄로 났기 때문", "유비가 성도를 먼저 공격했기 때문", "손권이 유장에게 밀서를 보냈기 때문"]}, {"q": "방통이 내놓은 세 가지 계책 가운데 유비가 택한 것은 무엇일까요?", "opts": ["백제성으로 물러나 힘을 기르는 계책", "양회와 고패를 불러들여 베고 그 군사를 빼앗은 뒤 성도로 향하는 계책", "성도를 곧바로 기습하는 계책"]}, {"q": "방통이 적의 화살을 맞아 세상을 떠난 곳은 어디일까요?", "opts": ["목문도", "오장원", "낙봉파"]}, {"q": "방통의 죽음 소식을 들은 제갈량이 유비를 돕기 위해 한 일은 무엇일까요?", "opts": ["관우를 형주에 남기고 장비·조운과 함께 서천으로 갔다", "조조와 화친을 맺고 군사를 돌렸다", "강동을 먼저 공격해 손권을 굴복시켰다"]}, {"q": "제갈량이 형주를 맡긴 관우에게 당부한 여덟 글자는 무엇일까요?", "opts": ["북쪽으로는 원소를 치고 남쪽으로는 맹획을 평정하라", "성문을 굳게 닫고 절대 싸우지 말라", "북쪽으로는 조조를 막고 동쪽으로는 손권과 화친하라"]}, {"q": "장비가 사로잡은 노장 엄안이 굽히지 않자 장비가 한 일은 무엇일까요?", "opts": ["그 충절에 감탄해 결박을 풀고 윗자리에 앉혀 예를 갖췄다", "곤장으로 때려 항복을 받았다", "성 앞에서 목을 베어 보였다"]}, {"q": "장비와 마초가 낮부터 밤까지 승부를 가리지 못하자 장비가 한 일은 무엇일까요?", "opts": ["군사를 물려 성으로 들어갔다", "횃불을 밝히고 밤늦도록 마초와 다시 맞붙었다", "마초에게 활을 쏘았다"]}, {"q": "마초를 설득해 유비에게 귀순하게 만든 사람은 누구일까요?", "opts": ["서서", "마초와 옛날부터 알던 이회", "노숙"]}, {"q": "마초가 유비에게 귀순한 뒤 유비가 그를 어떻게 대했나요?", "opts": ["친히 나가 예로 맞아들이고 크게 후대했다", "성을 지키지 못하게 하고 돌려보냈다", "조조에게 인질로 보내려 했다"]}, {"q": "유비가 성도를 얻은 뒤 옛 주인 유장을 어떻게 했나요?", "opts": ["성도에 두고 황제로 세웠다", "목을 베어 조조에게 보냈다", "목숨은 해치지 않고 벼슬을 주어 공안으로 옮기게 했다"]}, {"q": "유비가 익주를 얻자 손권이 형주 땅을 돌려 달라고 보낸 사람은 누구일까요?", "opts": ["육손", "제갈량의 형 제갈근", "노숙"]}, {"q": "관우가 노숙과 형주 문제를 의논하며 칼 한 자루만 들고 배를 타고 건너간 일을 이르는 말은 무엇일까요?", "opts": ["삼고초려", "도원결의", "단도부회"]}, {"q": "유비가 손권과 형주를 나누어 가지기로 한 까닭은 무엇일까요?", "opts": ["관우가 전투에서 크게 다쳤기 때문", "조조가 한중을 차지해 익주가 위태로워졌기 때문", "손권에게 빌린 돈을 갚지 못했기 때문"]}, {"q": "손권이 합비를 공격했다가 장료에게 크게 패한 뒤, 강동의 아이들에게 생긴 말은 무엇일까요?", "opts": ["'관우가 온다'고 하면 잠이 들었다", "'조조가 온다'고 하면 웃기 시작했다", "우는 아이에게 '장료가 온다'고 하면 울음을 그쳤다"]}, {"q": "감녕이 백 명의 기병으로 조조의 군영을 습격한 결과는 무엇이었을까요?", "opts": ["적에게 붙잡혀 오히려 항복했다", "조조의 군량 창고를 불태웠다", "군기를 꺾고 한 사람도 잃지 않고 돌아왔다"]}, {"q": "조조가 자신의 뜻을 반대한 순욱에게 빈 음식 상자를 보낸 뜻은 무엇일까요?", "opts": ["고기를 나누어 먹으라는 뜻", "스스로 목숨을 끊으라는 뜻", "벼슬에서 물러나라는 뜻"]}, {"q": "황후 복씨가 조조를 치려다 들통나자 한 일은 무엇일까요?", "opts": ["조조에게 무릎을 꿇고 목숨을 빌었다", "아들들을 데리고 성도로 달아났다", "궁의 담장 속에 숨었다가 화흠에게 끌려나왔다"]}, {"q": "도사 좌자가 조조 앞에서 용의 간을 꺼내 보인 뒤 조조가 한 일은 무엇일까요?", "opts": ["좌자를 죽이려 했으나 좌자는 도술로 빠져나갔다", "좌자를 스승으로 삼아 도를 배웠다", "좌자에게 큰 벼슬을 내렸다"]}];
+  var KEY_B64 = "YWNhYmFhYmFiY2FjYWJiYWNiY2JjY2JjYQ==";
+  var EXPL_B64 = "WyJcdWI5YzhcdWNkMDhcdWIyOTQgXHVjMTFjXHViN2M5XHVjNWQwXHVjMTFjIFx1Yzg3MFx1Yzg3MFx1YzVkMFx1YWM4YyBcdWQzMjhcdWQ1NWMgXHViNGE0IFx1ZDU1Y1x1YzkxMVx1YzczY1x1Yjg1YyBcdWIyZWNcdWM1NDRcdWIwOTggXHVjN2E1XHViODVjXHVjNWQwXHVhYzhjIFx1YmFiOFx1Yzc0NCBcdWM3NThcdWM5YzBcdWQ1ODhcdWM1YjRcdWM2OTQuIFx1YzdhNVx1Yjg1Y1x1YjI5NCBcdWI5YzhcdWNkMDhcdWM3NTggXHVjNmE5XHViOWY5XHVjNzQ0IFx1YzU0NFx1YWVmNCBcdWFkZjhcdWI5N2MgXHViYzFiXHVjNTQ0XHViNGU0XHVjNjAwXHVjOWMwXHVjNjk0LiIsICJcdWI5YzhcdWNkMDhcdWIyOTQgJ1x1ZDU1YyBcdWFkNzBcdWMwYWNcdWI5N2MgXHViZTRjXHViODI0IFx1YWMwMFx1YjlmOVx1YWQwMFx1Yzc0NCBcdWNjZDBcdWMxMWMgXHVjNzIwXHViZTQ0XHViOTdjIFx1YzBhY1x1Yjg1Y1x1YzdhMVx1YzU0NCBcdWM2MjRcdWFjYTBcdWIyZTQnXHViYTcwIFx1YzdhNVx1Yjg1Y1x1YzVkMFx1YWM4YyBcdWM3OTBcdWM2ZDBcdWQ1ODhcdWM1YjRcdWM2OTQuIFx1Yzc3NVx1YzhmY1x1Yzc1OCBcdWM3MjBcdWM3YTVcdWM3NzQgXHViM2M0XHVjNmMwXHVjNzQ0IFx1Y2NhZFx1ZDU3NCBcdWM2MjRcdWM3OTAgXHVjN2E1XHViODVjXHViMjk0IFx1ZDA2Y1x1YWM4YyBcdWFlMzBcdWJlZDBcdWQ1NThcdWJhNzAgXHVhZDcwXHVjMGFjXHViOTdjIFx1YjBiNFx1YzhmY1x1YzVjOFx1YjJmNVx1YjJjOFx1YjJlNC4iLCAiXHViOWM4XHVjZDA4XHViMjk0IFx1YzU0NFx1YzZiMCBcdWI5YzhcdWIzMDBcdWM2NDAgXHVkNTY4XHVhZWQ4IFx1YWMwMFx1YjlmOVx1YWQwMFx1Yzc0NCBcdWFjZjVcdWFjYTlcdWQ1ODhcdWM1YjRcdWM2OTQuIFx1YWRmOFx1YWNmM1x1Yzc0NCBcdWM5YzBcdWQwYTRcdWIzNTggXHVjN2E1XHVjMjE4XHViNGU0XHVjNzQwIFx1YjljOFx1Y2QwOFx1Yjk3YyBcdWFjMTBcdWIyZjlcdWQ1NThcdWM5YzAgXHViYWJiXHVkNTc0IFx1YzcyMFx1YmU0NFx1YzVkMFx1YWM4YyBcdWFlMDlcdWQ3ODggXHVhZDZjXHVjNmQwXHVjNzQ0IFx1Y2NhZFx1ZDU4OFx1YzljMFx1YzY5NC4iLCAiXHVjN2E1XHVjMWExXHVjNzQwIFx1YzU5MVx1YzIxOFx1YWMwMCBcdWJjZjRcdWM1ZWMgXHVjOTAwIFx1Y2M0NVx1Yzc0NCBcdWQ1NWMgXHViYzg4IFx1ZDZkMVx1YzViNFx1YmNmNFx1YWNlMFx1YjI5NCBcdWNjOThcdWM3NGNcdWJkODBcdWQxMzAgXHViMDVkXHVhZTRjXHVjOWMwIFx1ZDU1YyBcdWFlMDBcdWM3OTBcdWIzYzQgXHVkMmMwXHViOWFjXHVjOWMwIFx1YzU0YVx1YWNlMCBcdWM2NzhcdWM2Y2MgXHViYzg0XHViODM4XHVjNWI0XHVjNjk0LiAnXHVjZDA5XHVjNWQwXHVjMTFjXHViMjk0IFx1YzEzOCBcdWMwYjRcdWJjMzBcdWFlMzBcdWIzYzQgXHVjNTQ0XHViMjk0IFx1YWUwMCdcdWM3NzRcdWI3N2NcdWFjZTAgXHViMTgwXHViOWFjXHVjNzkwIFx1ZDY1NFx1YWMwMCBcdWIwOWMgXHVjODcwXHVjODcwXHVhYzAwIFx1Y2M0NVx1Yzc0NCBcdWNjMjJcdWM1YjQgXHViZDg4XHVkMGRjXHVjNmUwXHViMmY1XHViMmM4XHViMmU0LiIsICJcdWM3YTVcdWMxYTFcdWM3NDAgXHVjODcwXHVjODcwXHVjNWQwXHVhYzhjIFx1YmIzNFx1YzJkY1x1YjJmOVx1ZDU1YyBcdWI0YTQgXHVjNzIwXHViZTQ0XHViOTdjIFx1Y2MzZVx1YzU0NFx1YWMwMCBcdWFkZjlcdWM5YzRcdWQ1NWMgXHViMzAwXHVjODExXHVjNzQ0IFx1YmMxYlx1YzU1OFx1YzViNFx1YzY5NC4gXHVhYzEwXHViM2Q5XHVkNTVjIFx1YWRmOFx1YjI5NCBcdWNkMDkgXHViNTQ1XHVjNzU4IFx1YzljMFx1YjlhY1x1YzY0MCBcdWFkNzBcdWMwYWMgXHVjNjk0XHVjZGE5XHVjNzQ0IFx1Yzc5MFx1YzEzOFx1ZDc4OCBcdWFkZjhcdWI5YjAgXHVjOWMwXHViM2M0XHViOTdjIFx1YzcyMFx1YmU0NFx1YzVkMFx1YWM4YyBcdWJjMTRcdWNjZTRcdWIyZjVcdWIyYzhcdWIyZTQuIiwgIlx1YzIxY1x1YzZiMVx1Yzc0MCAnXHVjNzU4XHViY2QxXHVjNzQ0IFx1Yzc3Y1x1YzczY1x1Y2YxYyBcdWQ2NjlcdWM4MWNcdWI5N2MgXHViYWE4XHVjMmUwIFx1YWM4M1x1Yzc0MCBcdWNkYTlcdWM4MTVcdWM3M2NcdWI4NWMgXHVjMmRjXHVjNzkxXHVkNTVjIFx1Yzc3Y1x1Yzc3NFx1YjJjOCBcdWJiM2NcdWI3ZWNcdWMxMWNcdWIyOTQgXHVjODA4XHViM2M0XHViOTdjIFx1YzljMFx1Y2YxY1x1YzU3YyBcdWQ1NjlcdWIyYzhcdWIyZTQnXHViNzdjXHViYTcwIFx1YmMxOFx1YjMwMFx1ZDU4OFx1YzViNFx1YzY5NC4gXHVjODcwXHVjODcwXHViMjk0IFx1Yzc3NFx1YjdmMCBcdWNkYTlcdWM1YjhcdWM3NDQgXHViNGUzXHVjNzkwIFx1ZDA2Y1x1YWM4YyBcdWJkODhcdWNmOGNcdWQ1NzRcdWQ1ODhcdWM5YzBcdWM2OTQuIiwgIlx1YzcyMFx1YmU0NFx1YjI5NCAnXHViMGI0XHVhYzAwIFx1Y2M5OFx1Yzc0YyBcdWNkMDlcdWM1ZDAgXHViNGU0XHVjNWI0XHVjNjU0XHVjNzQ0IFx1YjU0Y1x1YjI5NCBcdWM3NDBcdWQ2MWNcdWM2NDAgXHVjMmUwXHViOWRkXHVjNzc0IFx1YzExY1x1YzljMCBcdWM1NGFcdWM1NThcdWM3M2NcdWIyYzggXHVhZGY4XHViN2YwIFx1Yzc3Y1x1Yzc0MCBcdWQ1NjAgXHVjMjE4IFx1YzVjNlx1YjJlNCdcdWFjZTAgXHVkNTg4XHVjNWI0XHVjNjk0LiBcdWFkZjhcdWIyOTQgXHVjNzkxXHVjNzQwIFx1Yzc3NFx1YjRkZFx1Yzc0NCBcdWM3MDRcdWQ1NzQgXHVjNzc4XHVjNzU4XHViOTdjIFx1Yzc4M1x1YzljMCBcdWM1NGFcdWM3M2NcdWI4MjQgXHVkNTg4XHViMmY1XHViMmM4XHViMmU0LiIsICJcdWM3YTVcdWMxYTFcdWM3NTggXHVkNjE1IFx1YzdhNVx1YzIxOVx1Yzc3NCBcdWM3YTVcdWMxYTFcdWM3NzQgXHVjNzIwXHViZTQ0XHVjNjQwIFx1YjBiNFx1ZDFiNVx1ZDU1YyBcdWMwYWNcdWMyZTRcdWM3NDQgXHVjNTRjXHVhY2UwIFx1YzcyMFx1YzdhNVx1YzVkMFx1YWM4YyBcdWFjZTBcdWQ1ODhcdWM1YjRcdWM2OTQuIFx1ZDA2Y1x1YWM4YyBcdWIxNzhcdWQ1NWMgXHVjNzIwXHVjN2E1XHVjNzQwIFx1YzdhNVx1YzFhMVx1Yzc0NCBcdWJjYTBcdWFjZTAgXHVjNzIwXHViZTQ0XHVjNzU4IFx1YWQ3MFx1YjdjOSBcdWFlMzhcdWM3NDQgXHViMDRhXHVjNWI0IFx1YmM4NFx1YjgzOFx1YzljMFx1YzY5NC4iLCAiXHViYzI5XHVkMWI1XHVjNzQwIFx1YzBjMVx1MDBiN1x1YzkxMVx1MDBiN1x1ZDU1OCBcdWMxMzggXHVhYzAwXHVjOWMwIFx1YWNjNFx1Y2M0NVx1Yzc0NCBcdWIwYzhcdWM1YjRcdWM2OTQuIFx1YzcyMFx1YmU0NFx1YjI5NCBcdWFjMDBcdWM3YTUgXHVjNTQ4XHVjODA0XHVkNTVjIFx1YWMwMFx1YzZiNFx1YjM3MCBcdWFjYzRcdWNjNDVcdWM3NDQgXHVkMGRkXHVkNTc0IFx1YzU5MVx1ZDY4Y1x1YzY0MCBcdWFjZTBcdWQzMjhcdWI5N2MgXHViZDg4XHViN2VjXHViNGU0XHVjNWVjIFx1YmNhMFx1YWNlMCwgXHVhZGY4IFx1YWQ3MFx1YzBhY1x1Yjk3YyBcdWFjNzBcdWIyOTBcdWI5YWNcdWFjZTAgXHVjMTMxXHViM2M0XHViODVjIFx1YjA5OFx1YzU0NFx1YWMxNFx1YjJmNVx1YjJjOFx1YjJlNC4iLCAiXHViYzI5XHVkMWI1XHVjNzQwIFx1YmNjNFx1YmE4NVx1Yzc3NCBcdWJkMDlcdWNkOTRcdWM2MDBcdWM1YjRcdWM2OTQuIFx1YzViNFx1Y2E0Y1x1YjJlNCAnXHViZDA5XHVjZDk0XHVhYzAwIFx1YjA5OVx1YmQwOVx1ZDMwY1x1YzVkMFx1YzExYyBcdWM4ZmRcdWIyOTRcdWIyZTQnXHViMjk0IFx1YjlkMFx1Yzc0NCBcdWI0ZTRcdWM3NDAgXHVhZGY4XHViMjk0IFx1YWRmOFx1YWNmM1x1YzVkMFx1YzExYyBcdWM4MDFcdWM3NTggXHVkNjU0XHVjMGI0XHVjNzQ0IFx1YjlkZVx1YWNlMCBcdWMxMzhcdWMwYzFcdWM3NDQgXHViNWEwXHViMGFjXHViMmY1XHViMmM4XHViMmU0LiIsICJcdWM4MWNcdWFjMDhcdWI3YzlcdWM3NDAgXHVkNjE1XHVjOGZjXHViOTdjIFx1YzljMFx1ZDBhYyBcdWMwYWNcdWI3OGNcdWM3NDQgXHVjODE1XHVkNTU4XHVhY2UwIFx1YzdhNVx1YmU0NFx1YzY0MCBcdWM4NzBcdWM2YjRcdWM3NDQgXHVhYzcwXHViMjkwXHViOWIwIFx1Y2M0NCBcdWM3MjBcdWJlNDRcdWFjMDAgXHVjNzg4XHViMjk0IFx1YzExY1x1Y2M5Y1x1YzczY1x1Yjg1YyBcdWQ1YTVcdWQ1ODhcdWM1YjRcdWM2OTQuIFx1ZDYxNVx1YzhmY1x1YjI5NCBcdWFkMDBcdWM2YjBcdWM1ZDBcdWFjOGMgXHViOWUxXHVhY2JjXHVjOWMwXHVjNjk0LiIsICJcdWM4MWNcdWFjMDhcdWI3YzlcdWM3NDAgXHVhZDAwXHVjNmIwXHVjNWQwXHVhYzhjICdcdWJkODFcdWNhYmRcdWM3M2NcdWI4NWNcdWIyOTQgXHVjODcwXHVjODcwXHViOTdjIFx1YjljOVx1YWNlMCwgXHViM2Q5XHVjYWJkXHVjNzNjXHViODVjXHViMjk0IFx1YzE5MFx1YWQ4Y1x1YWNmYyBcdWQ2NTRcdWNlNWNcdWQ1NThcdWI3N2MnXHViMjk0IFx1YzVlY1x1YjM1ZiBcdWFlMDBcdWM3OTBcdWI5N2MgXHViMGE4XHVhY2JjXHVjNWI0XHVjNjk0LiBcdWQ2MTVcdWM4ZmNcdWI5N2MgXHVjOWMwXHVkMGE0XHViMjk0IFx1YWMwMFx1YzdhNSBcdWM5MTFcdWM2OTRcdWQ1NWMgXHVjNmQwXHVjZTU5XHVjNzc0XHVjNWM4XHVjOWMwXHVjNjk0LiIsICJcdWM1YzRcdWM1NDhcdWM3NDAgJ1x1YzZiMFx1YjlhYyBcdWFjZTBcdWM3NDRcdWM1ZDBcdWIyOTQgXHViYWE5XHVjNzQ0IFx1YmNhMFx1Yzc3YyBcdWM3YTVcdWMyMThcdWI5Y2MgXHVjNzg4XHVhY2UwIFx1ZDU2ZFx1YmNmNVx1ZDU2MCBcdWM3YTVcdWMyMThcdWIyOTQgXHVjNWM2XHViMmU0J1x1YmE3MCBcdWFmY2JcdWFmY2JcdWQ1NThcdWFjOGMgXHVhZDc0XHVjNWM4XHVjNWI0XHVjNjk0LiBcdWM3YTVcdWJlNDRcdWIyOTQgXHVjNjI0XHVkNzg4XHViODI0IFx1YWRmOFx1YjdmMCBcdWFkZjhcdWI5N2MgXHVjODc0XHVhY2JkXHVkNTc0IFx1YzYwOFx1Yjg1YyBcdWIzMDBcdWQ1ODhcdWFjZTAsIFx1YzVjNFx1YzU0OFx1Yzc0MCBcdWFjMTBcdWJjZjVcdWQ1NzQgXHVjMTMxXHViNGU0XHVjNzQ0IFx1Y2MyOFx1Yjg0MFx1Yjg1YyBcdWM1ZjRcdWM1YjQgXHVjOGZjXHVjNWM4XHViMmY1XHViMmM4XHViMmU0LiIsICJcdWM3YTVcdWJlNDRcdWIyOTQgJ1x1YzYyNFx1YjI5OCBcdWIxMDhcdWI5N2MgXHVjN2ExXHVjOWMwIFx1YmFiYlx1ZDU1OFx1YmE3NCBcdWMxMzFcdWM1ZDAgXHVjNjI0XHViOTc0XHVjOWMwIFx1YzU0YVx1YWNhMFx1YjJlNCdcdWJhNzAgXHVkNjgzXHViZDg4XHVjNzQ0IFx1YmMxZFx1ZDc4OFx1YWNlMCBcdWJjMjRcdWIyYTZcdWIzYzRcdWI4NWQgXHViOWM4XHVjZDA4XHVjNjQwIFx1YzJmOFx1YzZlMFx1YzViNFx1YzY5NC4gXHViYzMxXHVjNWVjIFx1ZDU2OVx1Yzc0NCBcdWM5YzBcdWIwOThcdWIzYzRcdWI4NWQgXHVjMmI5XHViZDgwXHVhYzAwIFx1YjA5OFx1YzljMCBcdWM1NGFcdWM3OTAgXHVjNzIwXHViZTQ0XHVhYzAwIFx1YWUwOFx1Yzc0NCBcdWM2YjhcdWI4MjQgXHViNDU4XHVjNzQ0IFx1YmQ4OFx1YjdlY1x1YjRlNFx1YzYwMFx1YzljMFx1YzY5NC4iLCAiXHVjN2E1XHViODVjXHVhYzAwIFx1YjljOFx1Y2QwOFx1Yjk3YyBcdWM3NThcdWMyZWNcdWQ1NzQgXHVhZDcwXHVjMGFjXHViOTdjIFx1YmIzY1x1YjlhY1x1Yzc5MCBcdWI5YzhcdWNkMDhcdWIyOTQgXHVjNTVlXHVjNzNjXHViODVjXHViM2M0IFx1YjRhNFx1Yjg1Y1x1YjNjNCBcdWFjMDggXHVjMjE4IFx1YzVjNlx1YjI5NCBcdWNjOThcdWM5YzBcdWFjMDAgXHViNDE4XHVjNWM4XHVjNWI0XHVjNjk0LiBcdWM4MWNcdWFjMDhcdWI3YzlcdWM3NDAgXHViOWM4XHVjZDA4XHVjNjQwIFx1YzYxYiBcdWNlNWNcdWJkODRcdWM3NzQgXHVjNzg4XHViMjk0IFx1Yzc3NFx1ZDY4Y1x1Yjk3YyBcdWJjZjRcdWIwYjQgXHVjMTI0XHViNGRkXHVkNTg4XHVhY2UwLCBcdWI5YzhcdWNkMDhcdWIyOTQgXHVjNzIwXHViZTQ0XHVjNWQwXHVhYzhjIFx1YWRjMFx1YzIxY1x1ZDU4OFx1YjJmNVx1YjJjOFx1YjJlNC4iLCAiXHVjNzIwXHViZTQ0XHViMjk0IFx1YjljOFx1Y2QwOFx1Yjk3YyBcdWM5YzFcdWM4MTEgXHViOWRlXHVjNTQ0IFx1YWRmOVx1YzljNFx1ZDc4OCBcdWM2MDhcdWM2YjBcdWQ1ODhcdWM1YjRcdWM2OTQuIFx1YjljOFx1Y2QwOFx1YjI5NCBcdWFkZjggXHVjNzQwXHVkNjFjXHVjNWQwIFx1YWMxMFx1YmNmNVx1ZDU3NCBcdWMxMzFcdWIzYzQgXHVjMTMxIFx1YzU0NFx1Yjc5OFx1Yjg1YyBcdWIwOThcdWFjMDAgXHVjNzIwXHVjN2E1XHVjNzQ0IFx1YzEyNFx1YjRkZFx1ZDU4OFx1YWNlMCwgXHVjNzIwXHVjN2E1XHVjNzQwIFx1YWNiMFx1YWQ2ZCBcdWQ1NmRcdWJjZjVcdWQ1ODhcdWM5YzBcdWM2OTQuIiwgIlx1YzcyMFx1YmU0NFx1YjI5NCBcdWM3MjBcdWM3YTVcdWM3NTggXHViYWE5XHVjMjI4XHVjNzQ0IFx1ZDU3NFx1Y2U1OFx1YzljMCBcdWM1NGFcdWFjZTAgXHVjOWM0XHVjNzA0XHVjN2E1XHVhZDcwXHVjNzc0XHViNzdjXHViMjk0IFx1YmNiY1x1YzJhY1x1Yzc0NCBcdWM4ZmNcdWM1YjQgXHVhY2Y1XHVjNTQ4XHVjNzNjXHViODVjIFx1YzYyZVx1YWNhOCBcdWMwYjRcdWFjOGMgXHVkNTg4XHVjNWI0XHVjNjk0LiBcdWFkZjhcdWIyOTQgXHVjNzIwXHVjN2E1XHVjNzQ0IFx1ZDU3NFx1Y2U1OFx1YzljMCBcdWM1NGFcdWFjYTBcdWIyZTRcdWFjZTAgXHVkNTVjIFx1YzU3ZFx1YzE4ZFx1Yzc0NCBcdWM5YzBcdWNmMzBcdWIyZjVcdWIyYzhcdWIyZTQuIiwgIlx1YzE5MFx1YWQ4Y1x1Yzc0MCBcdWM3MjBcdWJlNDRcdWFjMDAgXHVjNzc1XHVjOGZjXHVhZTRjXHVjOWMwIFx1Y2MyOFx1YzljMFx1ZDU1OFx1Yzc5MCBcdWQ2MTVcdWM4ZmNcdWI5N2MgXHViM2NjXHViODI0IFx1YjJlY1x1Yjc3Y1x1YmE3MCBcdWM4MWNcdWFjMDhcdWFkZmNcdWM3NDQgXHVjMGFjXHVjNzkwXHViODVjIFx1YmNmNFx1YjBjOFx1YzViNFx1YzY5NC4gXHVjODFjXHVhYzA4XHVhZGZjXHVjNzQwIFx1YjNkOVx1YzBkZCBcdWM4MWNcdWFjMDhcdWI3YzlcdWM3NzQgXHVjNzg4XHViMjk0IFx1YzcyMFx1YmU0NFx1YzVkMFx1YWM4YyBcdWM2MDhcdWI5N2MgXHVhYzE2XHVjZGIwIFx1YjlkMFx1Yzc0NCBcdWM4MDRcdWQ1ODhcdWM5YzBcdWI5Y2MsIFx1YzcyMFx1YmU0NFx1YjI5NCBcdWFjNzBcdWM4MDhcdWQ1ODhcdWM5YzBcdWM2OTQuIiwgIlx1YjE3OFx1YzIxOVx1Yzc3NCBcdWFkMDBcdWM2YjBcdWI5N2MgXHViZDgwXHViOTc0XHVjNzkwIFx1YWQwMFx1YzZiMFx1YjI5NCBcdWM4ZmNcdWNjM2QgXHVkNTVjIFx1YzBhY1x1Yjc4Y1x1YjljYyBcdWIzNzBcdWI5YWNcdWFjZTAgXHVjZTdjIFx1ZDU1YyBcdWM3OTBcdWI4ZThcdWI5N2MgXHViNGUwIFx1Y2M0NCBcdWJjMzBcdWI5N2MgXHVkMGMwXHVhY2UwIFx1YWM3NFx1YjEwOFx1YWMxNFx1YzViNFx1YzY5NC4gXHViMTc4XHVjMjE5XHVjNzc0IFx1ZDYxNVx1YzhmY1x1Yjk3YyBcdWIwYjRcdWIxOTNcdWM3M2NcdWI3N2NcdWFjZTAgXHViMmU0XHVhZGY4XHVjY2QwXHViM2M0IFx1YWQwMFx1YzZiMFx1YjI5NCBcdWFmY2JcdWFmY2JcdWM3NzQgXHViYzg0XHVkMmYwXHVhY2UwIFx1YjNjY1x1YzU0NFx1YzY1NFx1YzljMFx1YzY5NC4iLCAiXHVjODcwXHVjODcwXHVhYzAwIFx1ZDU1Y1x1YzkxMVx1Yzc0NCBcdWMxOTBcdWM1ZDAgXHViMTIzXHVjNzkwIFx1Yzc3NVx1YzhmY1x1YWMwMCBcdWJjMTRcdWI4NWMgXHVjNzA0XHVkNjExXHVjNzQ0IFx1YmMxYlx1YWM4YyBcdWI0MThcdWM1YzhcdWM1YjRcdWM2OTQuIFx1YzcyMFx1YmU0NFx1YjI5NCBcdWMxOTBcdWFkOGNcdWFjZmMgXHVkNjU0XHVjZTVjXHVkNTc0IFx1ZDYxNVx1YzhmY1x1Yjk3YyBcdWJjMThcdWM3M2NcdWI4NWMgXHViMDk4XHViMjA0XHVhY2UwLCBcdWMxOTBcdWFkOGNcdWM3M2NcdWI4NWMgXHVkNTU4XHVjNWVjXHVhZTA4IFx1ZDU2OVx1YmU0NCBcdWNhYmRcdWM1ZDBcdWMxMWMgXHVjODcwXHVjODcwXHViOTdjIFx1Y2U1OFx1YWM4YyBcdWQ1ODhcdWIyZjVcdWIyYzhcdWIyZTQuIiwgIlx1YzdhNVx1YjhjY1x1YjI5NCBcdWQzMTRcdWJjMzEgXHViYTg1XHVjNzNjXHViODVjIFx1YzE5MFx1YWQ4Y1x1Yzc1OCBcdWMyZWRcdWI5Y2MgXHViMzAwXHVhZDcwXHVjNzQ0IFx1Y2NkMFx1YzExYyBcdWQwNmNcdWFjOGMgXHVjNzc0XHVhY2JjXHVjNWI0XHVjNjk0LiBcdWFkZjggXHViNGE0IFx1YWMxNVx1YjNkOVx1YzVkMFx1YzExY1x1YjI5NCBcdWM1NDRcdWM3NzRcdWFjMDAgXHVjNmI4XHViYTc0IFx1YzViNFx1Yjk3OFx1YjRlNFx1Yzc3NCAnXHVjN2E1XHViOGNjXHVhYzAwIFx1YzYyOFx1YjJlNCdcdWFjZTAgXHVkNTc0XHViM2M0IFx1YzZiOFx1Yzc0Y1x1Yzc0NCBcdWJhNDhcdWNkYzRcdWIyZTRcdWIyOTQgXHViOWQwXHVjNzc0IFx1YzBkZFx1YWNiY1x1YjJmNVx1YjJjOFx1YjJlNC4iLCAiXHVhYzEwXHViMTU1XHVjNzQwIFx1YmMzMSBcdWJhODVcdWM3NTggXHVhZTMwXHViY2QxXHVjNzQ0IFx1Yzc3NFx1YjA0Y1x1YWNlMCBcdWJjMjRcdWM1ZDAgXHVjODcwXHVjODcwXHVjNzU4IFx1YWQ3MFx1YzYwMVx1Yzc0NCBcdWI0ZTRcdWI3N2RcdWIwYTBcdWI3N2RcdWQ1NThcdWJhNzAgXHVjODAxXHVjNzQ0IFx1ZDA2Y1x1YWM4YyBcdWIxODBcdWI3N2NcdWFjOGMgXHVkNTg4XHVjNWI0XHVjNjk0LiBcdWFkZjhcdWIyOTQgXHViMmU4IFx1ZDU1YyBcdWMwYWNcdWI3OGNcdWIzYzQgXHVjNzgzXHVjOWMwIFx1YzU0YVx1YWNlMCBcdWIzY2NcdWM1NDRcdWM2NDAgXHVjMTkwXHVhZDhjXHVjNzU4IFx1ZDA3MCBcdWNlNmRcdWNjMmNcdWM3NDQgXHViYzFiXHVjNTU4XHVjOWMwXHVjNjk0LiIsICJcdWM4NzBcdWM4NzBcdWIyOTQgXHVjMjFjXHVjNmIxXHVjNWQwXHVhYzhjIFx1YzBiY1x1Y2UzNSBcdWM3NGNcdWMyZGQgXHVjMGMxXHVjNzkwXHViOTdjIFx1YmNmNFx1YjBjOFx1YzViNFx1YzY5NC4gXHViNjljXHVhZWQxXHVjNzQ0IFx1YzVmNFx1Yzc5MCBcdWM1NDRcdWJiMzRcdWFjODNcdWIzYzQgXHVjNWM2XHVjNWM4XHVhY2UwLCBcdWI3M2JcdWM3NDQgXHVjNTRjXHVjNTQ0XHVjYzI4XHViOWIwIFx1YzIxY1x1YzZiMVx1Yzc0MCBcdWFjYjBcdWFkNmQgXHVjMmE0XHVjMmE0XHViODVjIFx1YmFhOVx1YzIyOFx1Yzc0NCBcdWIwNGFcdWM1YzhcdWIyZjVcdWIyYzhcdWIyZTQuIiwgIlx1YmNmNVx1ZDY2OVx1ZDZjNFx1YjI5NCBcdWM1NDRcdWJjODRcdWM5YzBcdWM1ZDBcdWFjOGMgXHVkM2I4XHVjOWMwXHViOTdjIFx1YmNmNFx1YjBiNCBcdWM4NzBcdWM4NzBcdWI5N2MgXHVjZTU4XHVjNzkwXHVhY2UwIFx1ZDU4OFx1YzljMFx1YjljYyBcdWM3N2NcdWM3NzQgXHViNGRjXHViN2VjXHViMDk4XHVhY2UwIFx1YjlkMFx1YzU1OFx1YzViNFx1YzY5NC4gXHVkNjU0XHVkNzYwXHVjNzc0IFx1YWQ3MFx1YzBhY1x1Yjk3YyBcdWIzNzBcdWI5YWNcdWFjZTAgXHVhZDgxXHVjNWQwIFx1YjRlNFx1YzViNFx1YzY0MCBcdWIyZjRcdWM3YTUgXHVjMThkXHVjNWQwIFx1YzIyOFx1Yzc0MCBcdWQ2NjlcdWQ2YzRcdWI5N2MgXHViMDRjXHVjNWI0XHViMGM4XHVjOWMwXHVjNjk0LiIsICJcdWM4OGNcdWM3OTBcdWIyOTQgXHViY2JkXHVjNWQwIFx1YWRmOFx1YjliMCBcdWM2YTlcdWM3NTggXHViYzMwXHViOTdjIFx1YWMwMFx1Yjk3NFx1YWNlMCBcdWM2YTlcdWM3NTggXHVhYzA0XHVjNzQ0IFx1YWViY1x1YjBiNCBcdWJjZjRcdWM3NzRcdWIyOTQgXHViNGYxIFx1YWUzMFx1Yzc3NFx1ZDU1YyBcdWM3YWNcdWM4ZmNcdWI5N2MgXHViZDgwXHViODM4XHVjNWI0XHVjNjk0LiBcdWM4NzBcdWM4NzBcdWIyOTQgXHVhZGY4XHViN2YwIFx1Yzg4Y1x1Yzc5MFx1YWMwMCBcdWI0NTBcdWI4MjRcdWM2Y2MgXHVjOGZkXHVjNzc0XHViODI0IFx1ZDU4OFx1YzljMFx1YjljYywgXHVhZGY4XHViMjk0IFx1YjNjNFx1YzIyMFx1Yjg1YyBcdWJhYjhcdWM3NDQgXHVjMjI4XHVhZTMwXHVhY2UwIFx1YzBhY1x1Yjc3Y1x1Yzg0Y1x1YjJmNVx1YjJjOFx1YjJlNC4iXQ==";
+  var TOTAL = QUESTIONS.length;
+  var LETTERS = ["a", "b", "c"];
+
+  var answers = new Array(TOTAL);
+  for (var ai = 0; ai < TOTAL; ai++) { answers[ai] = null; }
+  var graded = false;
+  var lastScore = 0;
+
+  var cards = [];
+  var optionEls = [];
+  var feedbackEls = [];
+  var els = {};
+
+  /* ================= 인코딩된 정답 키·해설 풀기 ================= */
+  function decodeB64Text(src) {
+    var table = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    var s = String(src).replace(/=+$/, "");
+    var bits = 0, buf = 0, out = "";
+    for (var i = 0; i < s.length; i++) {
+      var v = table.indexOf(s.charAt(i));
+      if (v < 0) { continue; }
+      buf = (buf << 6) | v;
+      bits += 6;
+      if (bits >= 8) { bits -= 8; out += String.fromCharCode((buf >> bits) & 255); }
+    }
+    return out;
+  }
+  function decodeKey() {
+    var out = decodeB64Text(KEY_B64);
+    var key = [];
+    for (var j = 0; j < out.length; j++) { key.push(LETTERS.indexOf(out.charAt(j))); }
+    return key;
+  }
+  var EXPLANATIONS = null;
+  function explanations() {
+    if (EXPLANATIONS) { return EXPLANATIONS; }
+    EXPLANATIONS = [];
+    try {
+      var parsed = JSON.parse(decodeB64Text(EXPL_B64));
+      if (parsed && parsed.length === TOTAL) { EXPLANATIONS = parsed; }
+    } catch (e) { EXPLANATIONS = []; }
+    return EXPLANATIONS;
+  }
+
+  /* ================= 점수·답안 저장 (localStorage) =================
+     samgukji_quiz_scores_v1 : 권별 점수·완료 기록 (워크북과 함께 쓴다)
+     samgukji_quiz_state_v1  : 문항별 선택 답안·채점 상태                */
+  var SCORES_KEY = "samgukji_quiz_scores_v1";
+  var STATE_KEY = "samgukji_quiz_state_v1";
+  var BOOK = {"id": "samgukji-6", "bookNum": 6, "vol": 6, "label": "6권", "title": "6권 · 우뚝 선 세 나라", "range": "1~216쪽 · 1~6장"};
+  var storage = { ok: true, checked: false };
+
+  function checkStorage() {
+    if (storage.checked) { return storage.ok; }
+    storage.checked = true;
+    storage.ok = false;
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return false; }
+      var probe = "__samgukji_quiz_probe__";
+      window.localStorage.setItem(probe, "1");
+      window.localStorage.removeItem(probe);
+      storage.ok = true;
+    } catch (e) { storage.ok = false; }
+    return storage.ok;
+  }
+
+  function readScores() {
+    var empty = { parts: {} };
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return empty; }
+      var raw = window.localStorage.getItem(SCORES_KEY);
+      if (!raw) { return empty; }
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || !data.parts || typeof data.parts !== "object") { return empty; }
+      return data;
+    } catch (e) { return empty; }
+  }
+
+  function writeScores(data) {
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return false; }
+      window.localStorage.setItem(SCORES_KEY, JSON.stringify(data));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function saveScore(correct) {
+    var data = readScores();
+    if (!data.parts) { data.parts = {}; }
+    data.parts[BOOK.id] = {
+      id: BOOK.id,
+      volume: BOOK.vol,
+      label: BOOK.label,
+      title: BOOK.title,
+      range: BOOK.range,
+      bookNum: BOOK.bookNum,
+      correct: correct,
+      total: TOTAL,
+      updatedAt: new Date().toISOString()
+    };
+    return writeScores(data);
+  }
+
+  function removeScore() {
+    var data = readScores();
+    if (data.parts && data.parts[BOOK.id]) {
+      delete data.parts[BOOK.id];
+      return writeScores(data);
+    }
+    return true;
+  }
+
+  function readStates() {
+    var empty = { parts: {} };
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return empty; }
+      var raw = window.localStorage.getItem(STATE_KEY);
+      if (!raw) { return empty; }
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || !data.parts || typeof data.parts !== "object") { return empty; }
+      return data;
+    } catch (e) { return empty; }
+  }
+
+  function writeStates(data) {
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return false; }
+      window.localStorage.setItem(STATE_KEY, JSON.stringify(data));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function readBookState() {
+    var data = readStates();
+    var s = (data.parts && data.parts[BOOK.id]) || null;
+    if (!s || typeof s !== "object") { return null; }
+    var arr = s.answers;
+    if (!arr || typeof arr.length !== "number" || arr.length !== TOTAL) { return null; }
+    var list = [];
+    for (var i = 0; i < TOTAL; i++) {
+      var v = arr[i];
+      list.push(typeof v === "number" && v >= 0 && v < 3 ? v : null);
+    }
+    return { answers: list, graded: !!s.graded, score: Number(s.score) || 0, updatedAt: s.updatedAt || "" };
+  }
+
+  function saveBookState() {
+    var data = readStates();
+    if (!data.parts) { data.parts = {}; }
+    var list = [];
+    for (var i = 0; i < TOTAL; i++) { list.push(answers[i] === null || answers[i] === undefined ? null : answers[i]); }
+    data.parts[BOOK.id] = {
+      bookNum: BOOK.bookNum,
+      title: BOOK.title,
+      answers: list,
+      graded: !!graded,
+      score: graded ? lastScore : null,
+      updatedAt: new Date().toISOString()
+    };
+    return writeStates(data);
+  }
+
+  function resetBookState() {
+    var data = readStates();
+    if (!data.parts) { data.parts = {}; }
+    var blank = [];
+    for (var i = 0; i < TOTAL; i++) { blank.push(null); }
+    data.parts[BOOK.id] = {
+      bookNum: BOOK.bookNum,
+      title: BOOK.title,
+      answers: blank,
+      graded: false,
+      score: null,
+      reset: true,
+      updatedAt: new Date().toISOString()
+    };
+    return writeStates(data);
+  }
+
+  function savedScoreOf() {
+    var data = readScores();
+    var b = (data.parts && data.parts[BOOK.id]) || null;
+    if (!b) { return null; }
+    var c = Number(b.correct), t = Number(b.total);
+    if (!isFinite(c) || !isFinite(t) || t <= 0) { return null; }
+    return { correct: c, total: t };
+  }
+
+  function totalsOf(data) {
+    var parts = (data && data.parts) || {};
+    var correct = 0, total = 0, count = 0;
+    for (var id in parts) {
+      if (!Object.prototype.hasOwnProperty.call(parts, id)) { continue; }
+      if (id.indexOf("samgukji-") !== 0) { continue; }
+      var b = parts[id] || {};
+      var c = Number(b.correct), t = Number(b.total);
+      if (!isFinite(c) || !isFinite(t) || t <= 0 || c < 0) { continue; }
+      correct += c;
+      total += t;
+      count++;
+    }
+    return { correct: correct, total: total, count: count,
+             pct: total > 0 ? Math.round(correct / total * 100) : 0 };
+  }
+
+  /* ================= 화면 만들기 ================= */
+  function makeEl(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) { el.className = className; }
+    if (text !== undefined && text !== null) { el.textContent = text; }
+    return el;
+  }
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function buildCard(item, index) {
+    var card = makeEl("section", "card");
+    card.setAttribute("data-q", String(index));
+
+    var head = makeEl("div", "q-head");
+    var num = makeEl("span", "q-num", pad2(index + 1));
+    num.setAttribute("aria-hidden", "true");
+
+    var body = makeEl("div", "q-body");
+    var text = makeEl("h2", "q-text", item.q);
+    body.appendChild(text);
+
+    head.appendChild(num);
+    head.appendChild(body);
+
+    var list = makeEl("div", "options");
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", "문제 " + (index + 1) + " 보기");
+
+    var buttons = [];
+    for (var oi = 0; oi < item.opts.length; oi++) {
+      (function (qIndex, optIndex) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt";
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("data-opt", String(optIndex));
+        btn.appendChild(makeEl("span", "letter", LETTERS[optIndex]));
+        btn.appendChild(makeEl("span", "opt-label", item.opts[optIndex]));
+        btn.appendChild(makeEl("span", "mark", ""));
+
+        btn.addEventListener("click", function () {
+          chooseOption(qIndex, optIndex);
+        });
+        list.appendChild(btn);
+        buttons.push(btn);
+      })(index, oi);
+    }
+
+    var fb = makeEl("p", "feedback", "");
+    fb.setAttribute("aria-live", "polite");
+
+    card.appendChild(head);
+    card.appendChild(list);
+    card.appendChild(fb);
+
+    cards[index] = card;
+    optionEls[index] = buttons;
+    feedbackEls[index] = fb;
+    return card;
+  }
+
+  function render() {
+    var quiz = document.getElementById("quiz");
+    for (var i = 0; i < TOTAL; i++) {
+      quiz.appendChild(buildCard(QUESTIONS[i], i));
+    }
+  }
+
+  function answeredCount() {
+    var n = 0;
+    for (var i = 0; i < TOTAL; i++) {
+      if (answers[i] !== null) { n++; }
+    }
+    return n;
+  }
+
+  function updateProgress() {
+    var n = answeredCount();
+    if (graded) {
+      els.progressText.textContent = "채점 완료 · " + lastScore + " / " + TOTAL;
+      els.progNote.textContent = "결과 보기";
+    } else {
+      els.progressText.textContent = n + " / " + TOTAL + " 답함";
+      els.progNote.textContent = n === TOTAL ? "다 풀었어요" : "채점 전";
+    }
+    els.progressFill.style.width = (n / TOTAL * 100) + "%";
+    if (els.progressBar && els.progressBar.setAttribute) {
+      els.progressBar.setAttribute("aria-valuenow", String(n));
+    }
+  }
+
+  function chooseOption(qIndex, optIndex) {
+    if (graded) { return; }
+    answers[qIndex] = optIndex;
+    var buttons = optionEls[qIndex];
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", i === optIndex ? "true" : "false");
+    }
+    updateProgress();
+    saveBookState();
+  }
+
+  /* 저장된 답안·채점 결과를 화면에 되살린다 */
+  function restoreBookState() {
+    var s = readBookState();
+    if (!s) { return false; }
+    for (var i = 0; i < TOTAL; i++) { answers[i] = s.answers[i]; }
+    if (s.graded) {
+      applyGrade(false, answeredCount(), false);
+      return true;
+    }
+    var any = false;
+    for (var q = 0; q < TOTAL; q++) {
+      var pick = answers[q];
+      if (pick === null) { continue; }
+      any = true;
+      var buttons = optionEls[q];
+      for (var k = 0; k < buttons.length; k++) {
+        buttons[k].setAttribute("aria-pressed", k === pick ? "true" : "false");
+      }
+    }
+    updateProgress();
+    return any;
+  }
+
+  /* 점수는 남아 있는데 이 기기에 답안이 없을 때 */
+  function showResumeNote() {
+    if (!els.resumeNote) { return; }
+    var prev = savedScoreOf();
+    if (!prev || readBookState()) { hideResumeNote(); return; }
+    els.resumeNote.textContent = "✅ 이미 푼 책이에요 (저장된 점수: " + prev.correct + " / " + prev.total
+      + "점) · 다시 풀려면 아래 '🔄 다시 풀기 (리셋)' 버튼을 눌러 주세요";
+    els.resumeNote.hidden = false;
+    els.resumeNote.classList.remove("is-off");
+  }
+
+  function hideResumeNote() {
+    if (!els.resumeNote) { return; }
+    els.resumeNote.hidden = true;
+    els.resumeNote.classList.add("is-off");
+  }
+
+  function messageFor(pct, correct) {
+    if (correct === TOTAL) { return "완벽해요! 삼국지 박사가 된 기분이에요 ⚔️"; }
+    if (pct >= 90) { return "정말 잘했어요! 거의 다 맞혔어요 ✨"; }
+    if (pct >= 75) { return "좋아요! 조금만 더 하면 완벽해요 🌟"; }
+    if (pct >= 50) { return "괜찮아요! 책을 한 번 더 펼쳐 볼까요? 📖"; }
+    return "다시 읽으면서 천천히 풀어 봐요 🌙";
+  }
+
+  function showResult(correct, answered, scroll) {
+    var pct = Math.round(correct / TOTAL * 100);
+    if (!els.result) { return; }
+    els.scoreNum.textContent = String(correct);
+    els.scoreDen.textContent = "/ " + TOTAL;
+    els.scorePct.textContent = "정답률 " + pct + "%";
+    els.scoreMsg.textContent = messageFor(pct, correct);
+    els.chipOk.textContent = "정답 " + correct;
+    els.chipNo.textContent = "오답 " + (TOTAL - correct);
+
+    var blank = TOTAL - answered;
+    if (correct === TOTAL) {
+      els.scoreNote.textContent = TOTAL + "문제를 모두 맞혔어요! 멋져요!";
+    } else if (blank > 0) {
+      els.scoreNote.textContent = "선택하지 않은 " + blank + "문제는 오답으로 처리했어요. 다시 풀기로 새로 시작할 수 있어요.";
+    } else {
+      els.scoreNote.textContent = "틀린 문제는 카드에서 내 답과 정답, 해설을 함께 확인해 보세요.";
+    }
+
+    els.result.classList.add("show");
+    els.checkBtn.disabled = true;
+    els.checkBtn.textContent = "채점 완료";
+    updateProgress();
+
+    if (els.scoreTotal) {
+      var tt = totalsOf(readScores());
+      if (tt.count > 0) {
+        els.scoreTotal.textContent = "⚔️ 지금까지 " + tt.count + "편 · " + tt.correct + " / " + tt.total + "문제 · " + tt.pct + "%";
+        els.scoreTotal.classList.remove("is-off");
+      } else {
+        els.scoreTotal.textContent = "";
+        els.scoreTotal.classList.add("is-off");
+      }
+    }
+
+    if (scroll && els.result.scrollIntoView) {
+      els.result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function grade() {
+    if (graded) { return; }
+    var answered = answeredCount();
+    if (answered === 0) {
+      toast("먼저 보기를 하나 골라 주세요");
+      return;
+    }
+    applyGrade(true, answered, true);
+  }
+
+  function applyGrade(saveRecord, answered, scrollTo) {
+    graded = true;
+    if (typeof answered !== "number") { answered = answeredCount(); }
+    var key = decodeKey();
+    var expls = explanations();
+    var correct = 0;
+
+    for (var i = 0; i < TOTAL; i++) {
+      var isRight = answers[i] === key[i];
+      var card = cards[i];
+      if (isRight) { correct++; }
+      card.className = "card " + (isRight ? "correct" : "wrong");
+
+      var buttons = optionEls[i];
+      for (var j = 0; j < buttons.length; j++) {
+        var btn = buttons[j];
+        btn.setAttribute("aria-disabled", "true");
+        if (j === key[i]) {
+          btn.className = "opt correct";
+          btn.setAttribute("aria-pressed", answers[i] === j ? "true" : "false");
+          btn.lastChild.textContent = "✓";
+        } else if (j === answers[i]) {
+          btn.className = "opt wrong";
+          btn.setAttribute("aria-pressed", "true");
+          btn.lastChild.textContent = "✕";
+        } else {
+          btn.className = "opt";
+          btn.setAttribute("aria-pressed", "false");
+          btn.lastChild.textContent = "";
+        }
+      }
+
+      var fb = feedbackEls[i];
+      if (isRight) {
+        fb.textContent = "정답이에요!" + (expls[i] ? " " + expls[i] : "");
+      } else {
+        var mine = answers[i] === null
+          ? "선택 안 함"
+          : LETTERS[answers[i]] + ") " + QUESTIONS[i].opts[answers[i]];
+        fb.textContent = "내 답: " + mine + "  ·  정답: " + LETTERS[key[i]] + ") " + QUESTIONS[i].opts[key[i]]
+          + (expls[i] ? " — " + expls[i] : "");
+      }
+      fb.classList.add("show");
+    }
+
+    lastScore = correct;
+    var saved = true;
+    if (saveRecord) { saved = saveScore(correct); }
+    hideResumeNote();
+    showResult(correct, answered, scrollTo !== false);
+    saveBookState();
+    if (!saved) { toast("점수를 저장하지 못했어요"); }
+  }
+
+  function resetQuiz() {
+    resetBookState();
+    removeScore();
+    graded = false;
+    lastScore = 0;
+    for (var i = 0; i < TOTAL; i++) {
+      answers[i] = null;
+      cards[i].className = "card";
+      var fb = feedbackEls[i];
+      fb.textContent = "";
+      fb.classList.remove("show");
+      var buttons = optionEls[i];
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].className = "opt";
+        buttons[j].setAttribute("aria-pressed", "false");
+        buttons[j].setAttribute("aria-disabled", "false");
+        buttons[j].lastChild.textContent = "";
+      }
+    }
+    els.result.classList.remove("show");
+    if (els.scoreTotal) {
+      els.scoreTotal.textContent = "";
+      els.scoreTotal.classList.add("is-off");
+    }
+    els.checkBtn.disabled = false;
+    els.checkBtn.textContent = "채점하기 · Check";
+    updateProgress();
+    hideResumeNote();
+    toast("이 책의 풀이 기록과 점수를 지웠어요");
+    if (els.top && els.top.scrollIntoView) {
+      els.top.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  var toastTimer = null;
+  function toast(message) {
+    if (!els.toast) { return; }
+    els.toast.textContent = message;
+    els.toast.classList.add("show");
+    if (typeof setTimeout === "function") {
+      if (toastTimer) { clearTimeout(toastTimer); }
+      toastTimer = setTimeout(function () {
+        els.toast.classList.remove("show");
+      }, 2400);
+    }
+  }
+
+  function init() {
+    els.progressText = document.getElementById("progressText");
+    els.progressFill = document.getElementById("progressFill");
+    els.progressBar = document.getElementById("progressBar");
+    els.progNote = document.getElementById("progNote");
+    els.result = document.getElementById("result");
+    els.scoreNum = document.getElementById("scoreNum");
+    els.scoreDen = document.getElementById("scoreDen");
+    els.scorePct = document.getElementById("scorePct");
+    els.scoreMsg = document.getElementById("scoreMsg");
+    els.chipOk = document.getElementById("chipOk");
+    els.chipNo = document.getElementById("chipNo");
+    els.scoreNote = document.getElementById("scoreNote");
+    els.checkBtn = document.getElementById("checkBtn");
+    els.resetBtn = document.getElementById("resetBtn");
+    els.toast = document.getElementById("toast");
+    els.top = document.getElementById("top");
+    els.scoreTotal = document.getElementById("scoreTotal");
+    els.resumeNote = document.getElementById("resumeNote");
+
+    render();
+    updateProgress();
+
+    els.checkBtn.addEventListener("click", grade);
+    els.resetBtn.addEventListener("click", resetQuiz);
+
+    checkStorage();
+    if (!restoreBookState()) { showResumeNote(); }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
