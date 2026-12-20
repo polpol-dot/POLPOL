@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>으노은호의 어린이 신문 | KIDS ENGLISH NEWSPAPER — December 21, 2026</title>
+<meta name="description" content="으노은호의 어린이 신문 영문판 — Monday, December 21, 2026. Grade 4 · AR 4.5–5.5. 단어를 누르면 발음과 뜻이 들려주는 인터랙티브 영문 신문." />
+<meta name="theme-color" content="#122c4a" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif:wght@600;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf8;
+    --ink:#1b232e;
+    --ink-soft:#3d4652;
+    --muted:#7b7568;
+    --crimson:#c8102e;
+    --navy:#122c4a;
+    --rule:#ddd6c6;
+    --rule-strong:#122c4a;
+    --hl:#ffe98a;
+    --hl-under:#c98a06;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif", Georgia, "Times New Roman", "Noto Serif KR", serif;
+    --body: Georgia, "Noto Serif", "Times New Roman", serif;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:#f2ecdf;
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.65;
+  }
+  .page{
+    max-width:1120px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 10px 40px rgba(30,25,10,.10);
+    padding:22px 18px 40px;
+  }
+  @media (min-width:760px){ .page{ padding:34px 44px 56px; } }
+
+  /* ---------- Toolbar (print / translate) ---------- */
+  .toolbar{
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,253,248,.95);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    padding:9px 0; margin:0 0 4px; border-bottom:1px solid var(--rule);
+  }
+  .tool-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--ui); font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:40px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tool-btn.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .tool-btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .tool-btn:active{ transform:scale(.98); }
+  .toolbar .spacer{ margin-left:auto; }
+  .toolbar .tool-note{ font-family:var(--ui); font-size:11px; color:var(--muted); }
+  @media (max-width:520px){ .toolbar .tool-note{ display:none; } }
+
+  /* ---------- Korean translation boxes ---------- */
+  .kr-box{
+    display:none; margin-top:16px;
+    border:1px solid #d7e3d0; border-radius:11px;
+    background:#f7faf3; padding:13px 14px 4px;
+    font-family:"Noto Sans KR", var(--ui);
+  }
+  .kr-box.open{ display:block; }
+  .kr-box h3{
+    margin:0 0 9px; font-size:11.5px; font-weight:900; letter-spacing:.08em;
+    color:#356b43; text-transform:uppercase;
+  }
+  .kr-box p{ margin:0 0 10px; font-size:14.5px; line-height:1.75; color:#28302c; }
+  .kr-box .kr-note{ font-size:11.5px; color:#7d8b7e; line-height:1.55; margin:0 0 10px; }
+
+  @media (min-width:900px){
+    .kr-box{ column-count:1; }
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead{ border-top:5px double var(--crimson); padding-top:10px; }
+  .mast-top{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    font-family:var(--ui); font-size:11px; font-weight:700; letter-spacing:.02em;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .mast-top .date{ letter-spacing:.06em; }
+  .badge-level{
+    background:var(--navy); color:#fff; border-radius:999px;
+    padding:4px 10px; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .brand{ text-align:center; margin:6px 0 8px; }
+  .brand-kr{
+    display:block;
+    font-family:"Noto Serif KR","Noto Serif",var(--serif);
+    font-weight:900; color:var(--crimson);
+    font-size:clamp(27px, 8.2vw, 52px);
+    line-height:1.1; letter-spacing:-.01em;
+  }
+  .brand-en{
+    display:block; margin-top:6px;
+    font-family:var(--ui); font-weight:800; color:var(--navy);
+    font-size:clamp(10px, 2.7vw, 13.5px);
+    letter-spacing:.34em; text-transform:uppercase;
+    padding-left:.34em;
+  }
+  .brand-rule{ height:3px; background:var(--navy); margin-top:10px; }
+  .brand-sub{
+    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    border-bottom:1px solid var(--rule); padding:7px 0 8px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+  }
+  .brand-sub b{ color:var(--navy); }
+
+  /* ---------- How to use / tips ---------- */
+  .tips{
+    display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0;
+    font-family:var(--ui); font-size:12px; line-height:1.5;
+  }
+  .tip{
+    display:flex; align-items:center; gap:6px;
+    background:#f7f2e4; border:1px solid #e7dfc9; border-radius:9px;
+    padding:6px 10px; color:#5c5546;
+  }
+  .tip .dot{ width:8px; height:8px; border-radius:50%; flex:0 0 auto; }
+  .tip .dot.y{ background:var(--hl); box-shadow:0 0 0 1px var(--hl-under) inset; }
+
+  /* ---------- Key words ---------- */
+  .kwbox{
+    margin:18px 0 6px; border:1.5px solid #2b6cb0; border-radius:12px;
+    background:#f1f6fd; padding:12px 12px 14px;
+  }
+  .kwbox h2{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    margin:0 0 10px; font-family:var(--ui);
+    font-size:14px; font-weight:900; letter-spacing:.1em; color:#123c6b; text-transform:uppercase;
+  }
+  .kwbox h2 span{ font-size:11px; font-weight:700; letter-spacing:0; color:#3b5d88; text-transform:none; }
+  .kw-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  @media (min-width:760px){ .kw-grid{ grid-template-columns:repeat(4,1fr); } }
+  .kw-item{
+    text-align:left; cursor:pointer; font-family:var(--ui);
+    background:#fff; border:1px solid #c9dbf0; border-radius:9px;
+    padding:8px 10px; min-height:56px; display:flex; flex-direction:column; gap:3px;
+    transition:transform .08s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .kw-item:active{ transform:scale(.98); }
+  .kw-item:hover{ border-color:#2b6cb0; box-shadow:0 2px 8px rgba(43,108,176,.16); }
+  .kw-item .w{ font-weight:800; color:#17408b; font-size:13.5px; line-height:1.25; }
+  .kw-item .w .pos{ font-weight:600; font-size:10.5px; color:#7a8798; margin-left:4px; font-style:italic; }
+  .kw-item .k{ font-size:12px; color:#3f4652; line-height:1.35; }
+  .kw-item .ear{ float:right; font-size:12px; color:#2b6cb0; }
+
+  /* ---------- Stories ---------- */
+  main{ margin-top:8px; }
+  .story{ border-top:2.5px solid var(--navy); padding-top:12px; margin-top:26px; }
+  .story:first-of-type{ margin-top:20px; }
+  .cat{
+    display:inline-block; font-family:var(--ui); font-size:10px; font-weight:900;
+    letter-spacing:.12em; text-transform:uppercase; color:#fff;
+    padding:4px 9px; border-radius:3px; margin-bottom:8px;
+  }
+  .cat.teal{ background:#0d7d72; }
+  .cat.amber{ background:#a25b06; }
+  .cat.purple{ background:#5b3ea8; }
+  .cat.blue{ background:#1f4fa8; }
+  .headline{
+    font-family:var(--serif); font-weight:900; color:#10161f;
+    font-size:clamp(21px, 5.6vw, 33px); line-height:1.16; margin:0 0 6px;
+    letter-spacing:-.01em;
+  }
+  .byline{
+    font-family:var(--ui); font-size:11px; color:var(--muted); margin:0;
+  }
+  .byline b{ color:#4b5563; }
+
+  /* listen bar */
+  .listen{
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+    background:#f6f2e6; border:1px solid #e4dcc8; border-radius:11px;
+    padding:7px 8px; margin:11px 0 15px;
+    font-family:var(--ui);
+  }
+  .listen .btn{
+    display:inline-flex; align-items:center; gap:5px;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:8px; padding:0 11px; height:38px; min-width:44px;
+    font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .listen .btn.play{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .listen .btn.stop{ background:#fff; }
+  .listen .btn[disabled]{ opacity:.4; pointer-events:none; }
+  .listen .btn.kr{ font-size:12px; padding:0 9px; }
+  .listen .btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .listen .btn:active{ transform:scale(.97); }
+  .speed{ display:inline-flex; border:1px solid #cfc6ae; border-radius:8px; overflow:hidden; background:#fff; }
+  .speed button{
+    border:0; background:transparent; font-family:inherit; font-weight:800; font-size:12px;
+    color:#6b6455; padding:0 9px; height:38px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .speed button + button{ border-left:1px solid #e4dcc8; }
+  .speed button.on{ background:#ffe9a6; color:#5a4300; }
+  .listen .state{ font-size:11.5px; color:#7b7568; margin-left:auto; font-weight:700; }
+  .listen .state.live{ color:#a1470b; }
+  .eq{ display:inline-flex; align-items:flex-end; gap:2px; height:11px; margin-right:2px; }
+  .eq i{ width:2.5px; background:#c8102e; border-radius:1px; height:3px; display:block; }
+  .listen.playing .eq i{ animation:eq .9s ease-in-out infinite; }
+  .listen.playing .eq i:nth-child(2){ animation-delay:.15s; }
+  .listen.playing .eq i:nth-child(3){ animation-delay:.3s; }
+  @keyframes eq{ 0%,100%{ height:3px } 50%{ height:11px } }
+
+  /* layout */
+  .layout{ }
+  .text{ column-gap:24px; }
+  .text p{ margin:0 0 12px; font-size:17px; line-height:1.78; text-align:left; }
+  .text p:last-child{ margin-bottom:0; }
+  .figure{ margin:0 0 12px; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:#fff; }
+  .figure img{ display:block; width:100%; height:auto; }
+  .figure figcaption{
+    font-family:var(--ui); font-size:11.5px; line-height:1.5; color:#5b5548;
+    padding:7px 9px; background:#faf7ef; border-top:1px solid #eee7d7;
+  }
+  .callout{
+    font-family:"Noto Sans KR", var(--ui); font-size:12.5px; line-height:1.6;
+    color:#1f4d38; background:#eaf7f0; border-left:4px solid #0f9d69;
+    border-radius:6px; padding:9px 11px; margin:12px 0 0;
+  }
+  .callout b{ color:#0b5c40; }
+  .callout.idiom{ background:#f5f2ff; border-left-color:#7c5ce0; color:#332a5e; }
+  .callout.idiom b{ color:#4b2fa8; }
+  .callout.idiom .zh{ font-family:var(--serif); font-size:14px; }
+
+  @media (min-width:900px){
+    .layout{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:26px; align-items:start; }
+    .layout .text{ column-count:2; }
+    .layout.single{ grid-template-columns:minmax(0,1fr); }
+    .layout.single .text{ column-count:2; }
+    .layout .side{ }
+  }
+
+  /* highlight words */
+  .kw{
+    background:var(--hl);
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+    border-bottom:2px dashed var(--hl-under);
+    border-radius:3px; padding:0 2px;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .kw:hover, .kw:focus{ background:#ffe259; outline:none; }
+
+  /* sentence highlight while reading */
+  .s{ -webkit-box-decoration-break:clone; box-decoration-break:clone; border-radius:3px; transition:background .18s ease; }
+  .s.speaking{ background:#fff1b8; box-shadow:0 0 0 2px #fff1b8; }
+
+  /* ---------- Think & Talk ---------- */
+  .quiz{
+    margin-top:30px; border:1.5px solid #c8102e; border-radius:12px;
+    background:#fdf3f3; padding:14px 14px 16px;
+  }
+  .quiz h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.1em; color:#8f0b1c; text-transform:uppercase;
+  }
+  .quiz .lead{ font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a5a60; margin:0 0 12px; }
+  .q{ background:#fff; border:1px solid #f0cdd0; border-radius:9px; padding:10px 12px; margin-bottom:9px; }
+  .q p{ margin:0; font-size:16.5px; line-height:1.7; }
+  .q .no{ font-family:var(--ui); font-weight:900; color:#c8102e; margin-right:5px; }
+  .q .hintbtn{
+    margin-top:8px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #e5b6bb; background:#fff7f7; color:#a0122a; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .answer{
+    display:none; margin-top:8px; font-family:"Noto Sans KR", var(--ui);
+    font-size:12.5px; line-height:1.65; color:#3c3a44;
+    background:#fbf7ee; border-left:3px solid #e0c67a; border-radius:5px; padding:8px 10px;
+  }
+  .q .answer.show{ display:block; }
+  .q .answer .en{ font-family:var(--body); font-size:15px; }
+  .q .krq-btn{
+    margin-top:8px; margin-left:6px;
+    font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #b9c9d8; background:#f4f8fc; color:#20456b; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .krq{
+    display:none; margin-top:8px;
+    font-family:"Noto Sans KR", var(--ui); font-size:13px; line-height:1.65; color:#2b3a48;
+    background:#f2f7fb; border-left:3px solid #6f9dc4; border-radius:5px; padding:8px 10px;
+  }
+  .q .krq.open{ display:block; }
+
+  /* ---------- Today's 3-line writing ---------- */
+  .writing{
+    margin-top:26px; border:1.5px dashed #b58a00; border-radius:12px;
+    background:#fffdf0; padding:15px 14px 16px;
+  }
+  .writing h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.08em; color:#7a5300; text-transform:uppercase;
+  }
+  .writing .wlead{ margin:0 0 4px; font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a7a4e; line-height:1.55; }
+  .wrow{ display:flex; gap:9px; align-items:flex-start; margin-top:13px; }
+  .wnum{
+    flex:0 0 auto; width:24px; height:24px; margin-top:1px; border-radius:50%;
+    background:var(--navy); color:#fff; font-family:var(--ui); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .wbody{ flex:1; min-width:0; }
+  .starter{
+    display:block; font-family:var(--ui); font-size:11.5px; color:#93864f;
+    line-height:1.4; margin-bottom:2px;
+  }
+  .winput{
+    width:100%; border:0; border-bottom:1.5px solid #cdb977; background:transparent;
+    font-family:var(--body); font-size:16.5px; color:#1b232e;
+    padding:5px 2px 6px; outline:none; border-radius:0;
+    -webkit-appearance:none; appearance:none;
+  }
+  .winput:focus{ border-bottom-color:var(--crimson); background:#fffbe4; }
+  .winput::placeholder{ color:#bdb08a; font-style:italic; font-size:14px; }
+  .wprint{ display:none; }
+  .wrule{ display:none; }
+  .writing .wtip{
+    margin:14px 0 0; font-family:"Noto Sans KR", var(--ui); font-size:11.5px;
+    line-height:1.6; color:#7a6c42; background:#fff8dc; border-radius:8px; padding:8px 10px;
+  }
+  .writing .wtip b{ color:#6b4d00; }
+  .writing .wclear{
+    margin-top:10px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #d9c98d; background:#fff; color:#7a6c42; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+
+  /* ---------- Footer ---------- */
+  .paper-foot{
+    margin-top:28px; border-top:1px solid var(--rule); padding-top:12px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+    display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .paper-foot b{ color:var(--navy); }
+
+  /* ---------- Word popup ---------- */
+  #pop{
+    position:fixed; z-index:80; width:min(360px, calc(100vw - 24px));
+    background:#fff; border:1.5px solid var(--navy); border-radius:14px;
+    box-shadow:0 18px 44px rgba(16,26,40,.28);
+    padding:13px 14px 12px;
+    font-family:var(--ui);
+    opacity:0; transform:translateY(6px); pointer-events:none;
+    transition:opacity .16s ease, transform .16s ease;
+  }
+  #pop.show{ opacity:1; transform:none; pointer-events:auto; }
+  #pop .pop-top{ display:flex; align-items:flex-start; gap:8px; justify-content:space-between; }
+  #pop .pop-word{ font-family:var(--serif); font-weight:900; font-size:22px; line-height:1.2; color:#122c4a; }
+  #pop .pop-word .pos{ font-family:var(--ui); font-size:11px; font-weight:700; font-style:italic; color:#8a8478; margin-left:6px; }
+  #pop .pop-close{
+    border:0; background:#f1ede2; color:#544e42; width:30px; height:30px; border-radius:50%;
+    font-size:15px; line-height:1; cursor:pointer; flex:0 0 auto; font-weight:900;
+  }
+  #pop .pop-ko{ margin-top:6px; font-family:"Noto Sans KR", var(--ui); font-size:14px; font-weight:700; color:#1b232e; line-height:1.45; }
+  #pop .pop-ex{ margin-top:8px; font-family:var(--body); font-size:14.5px; line-height:1.6; color:#31394a; border-top:1px dashed #e3ddcd; padding-top:8px; }
+  #pop .pop-exko{ font-family:"Noto Sans KR", var(--ui); font-size:11.5px; color:#7b7568; margin-top:3px; }
+  #pop .pop-actions{ display:flex; gap:7px; margin-top:11px; flex-wrap:wrap; }
+  #pop .pop-actions button{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:inherit; font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fbf8f0; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:38px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #pop .pop-actions button.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  #pop .pop-actions button:active{ transform:scale(.97); }
+  #pop .pop-tag{ margin-top:9px; font-family:"Noto Sans KR", var(--ui); font-size:10.5px; color:#938d80; }
+
+  /* ---------- Print (A4 · 1~2 pages) ---------- */
+  @page{ size:A4; margin:10mm 12mm; }
+  @media print{
+    html, body{ background:#fff !important; }
+    body{
+      font-size:9.4pt; line-height:1.45;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .page{ box-shadow:none; max-width:none; width:auto; padding:0; margin:0; background:#fff; }
+
+    /* hide every piece of interactive UI */
+    .toolbar, .listen, #pop, .tips,
+    .q .hintbtn, .krq-btn, .speed, .pop-close{ display:none !important; }
+
+    /* translations print only when they were opened */
+    .kr-box{ display:none !important; }
+    .kr-box.open{
+      display:block !important; column-count:1;
+      break-inside:avoid; page-break-inside:avoid;
+      margin-top:5mm; padding:3mm 3.5mm 1mm; border-color:#cfdcc6;
+    }
+    .kr-box h3{ font-size:7.6pt; margin-bottom:2mm; }
+    .kr-box p{ font-size:8.6pt; line-height:1.55; margin-bottom:2mm; }
+    .krq{ display:none !important; }
+    .krq.open{ display:block !important; }
+
+    /* masthead */
+    .masthead{ border-top-width:4px; padding-top:1.6mm; }
+    .mast-top{ font-size:6.8pt; }
+    .badge-level{ border:1px solid #122c4a; background:#122c4a; color:#fff; font-size:6.4pt; padding:.7mm 2.2mm; }
+    .brand{ margin:1mm 0 1.4mm; }
+    .brand-kr{ font-size:22pt; }
+    .brand-en{ font-size:7.2pt; letter-spacing:.3em; margin-top:.8mm; }
+    .brand-rule{ height:1.6px; margin-top:1.4mm; }
+    .brand-sub{ font-size:6.6pt; padding:.8mm 0; }
+
+    /* key words */
+    .kwbox{ margin:2.2mm 0 1mm; padding:2.2mm 2.4mm 2.6mm; break-inside:avoid; page-break-inside:avoid; }
+    .kwbox h2{ font-size:7.8pt; margin-bottom:1.4mm; }
+    .kwbox h2 span{ display:none; }
+    .kw-grid{ grid-template-columns:repeat(4,1fr); gap:1.2mm; }
+    .kw-item{ min-height:0; padding:1.1mm 1.6mm; border-color:#c9dbf0; gap:0; }
+    .kw-item .w{ font-size:7.6pt; }
+    .kw-item .w .pos{ font-size:5.8pt; }
+    .kw-item .k{ font-size:6.4pt; line-height:1.3; }
+    .kw-item .ear{ display:none; }
+
+    /* stories */
+    main{ margin-top:0; }
+    .story{
+      break-inside:auto; page-break-inside:auto;
+      margin-top:2.2mm; padding-top:1.5mm; border-top-width:2px;
+    }
+    .story#s3{ break-before:page; page-break-before:always; margin-top:0; }
+    .story#s3 .headline{ font-size:15.5pt; }
+    .cat{ font-size:6.2pt; padding:.6mm 1.8mm; margin-bottom:1mm; break-after:avoid; page-break-after:avoid; }
+    .headline{ font-size:14.5pt; line-height:1.12; margin-bottom:.9mm; break-after:avoid; page-break-after:avoid; }
+    .story#s2 .headline, .story#s4 .headline{ font-size:12pt; }
+    .byline{ font-size:6.2pt; margin-bottom:1.6mm; break-after:avoid; page-break-after:avoid; }
+    .layout{ display:grid; grid-template-columns:minmax(0,1.72fr) minmax(0,1fr); gap:4mm; align-items:start; }
+    .layout .text{ column-count:2; column-gap:4mm; }
+    .layout.single{ grid-template-columns:1fr; }
+    .layout.single .text{ column-count:2; }
+    .text p{ font-size:7.95pt; line-height:1.35; margin-bottom:1.2mm; orphans:2; widows:2; }
+    .figure{ margin-bottom:1.5mm; border-color:#e2dbcb; break-inside:avoid; page-break-inside:avoid; }
+    .figure figcaption{ font-size:6pt; line-height:1.35; padding:1mm 1.6mm; }
+    .callout{
+      font-size:6.6pt; line-height:1.45; padding:1.5mm 1.8mm; margin-top:1.5mm;
+      break-inside:avoid; page-break-inside:avoid;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+
+    /* highlights keep their look on paper */
+    .kw{
+      background:#ffe98a !important;
+      border-bottom:1px dashed #b07800 !important;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .s.speaking{ background:transparent !important; box-shadow:none !important; }
+
+    /* quiz */
+    .quiz{ margin-top:3mm; padding:2.2mm 2.8mm 2.8mm; break-inside:avoid; page-break-inside:avoid; }
+    .quiz h2{ font-size:8.2pt; }
+    .quiz .lead{ font-size:6.4pt; margin-bottom:1.6mm; }
+    .q{ padding:1.2mm 2mm; margin-bottom:1.1mm; }
+    .q p{ font-size:8.3pt; line-height:1.4; }
+
+    /* today's 3-line writing: blank ruled lines for handwriting */
+    .writing{
+      margin-top:2.2mm; padding:1.8mm 2.4mm 1.6mm;
+      background:#fff !important; border:1px solid #b58a00;
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .writing h2{ font-size:7.8pt; margin-bottom:.5mm; }
+    .writing .wlead{ font-size:6.2pt; line-height:1.3; margin-bottom:0; }
+    .wrow{ margin-top:1mm; gap:1.6mm; }
+    .wnum{ width:3.4mm; height:3.4mm; font-size:5.6pt; margin-top:.2mm; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .starter{ font-size:6pt; margin-bottom:.2mm; }
+    .winput{ display:none !important; }
+    .wprint{
+      display:block; min-height:0; padding:0;
+      font-size:7.8pt; line-height:1.25; color:#1b232e;
+      white-space:pre-wrap; word-break:break-word;
+    }
+    .wprint:empty{ display:none; }
+    .wrule{
+      display:block; height:5.8mm; border-bottom:.28mm solid #b0a077;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .writing .wtip{ font-size:5.9pt; padding:.9mm 1.6mm; margin-top:1mm; line-height:1.32; background:#fdf7e2 !important; }
+    .writing .wclear{ display:none !important; }
+
+    /* footer */
+    .paper-foot{
+      margin-top:2mm; padding-top:1.4mm; font-size:6.6pt;
+      break-before:avoid; page-break-before:avoid;
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .listen.playing .eq i{ animation:none; height:9px; }
+  }
+</style>
+<style id="print-tune">
+  @media print{
+    .text p{ font-size:7.5pt; line-height:1.28; }
+    .story#s3 .headline{ font-size:14pt; }
+    .quiz{ margin-top:2mm; padding:1.6mm 2.6mm 2mm; }
+    .q{ padding:0.7mm 1.8mm; margin-bottom:0.6mm; }
+    .q p{ font-size:7.8pt; line-height:1.32; }
+    .writing{ margin-top:1.4mm; padding:1.3mm 2.2mm 1.2mm; }
+    .wrow{ margin-top:0.5mm; }
+    .wrule{ height:4.8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= TOOLBAR ================= -->
+  <div class="toolbar" role="toolbar" aria-label="읽기 도구">
+    <button class="tool-btn primary" id="print-btn" type="button">🖨️ 인쇄하기 (A4)</button>
+    <button class="tool-btn" id="kr-all" type="button">🇰🇷 전체 번역 보기</button>
+    <button class="tool-btn kncal-btn" id="kid-cal-btn" type="button" aria-haspopup="dialog" aria-controls="kncal-modal" aria-expanded="false" aria-label="발행된 날짜 달력 열기" title="발행된 날짜 달력">
+      <svg class="kncal-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="7.5" y="13.2" width="3" height="3" rx=".7" fill="currentColor"/></svg>
+      <span>날짜</span>
+    </button>
+    <span class="spacer"></span>
+    <span class="tool-note">인쇄하면 재생 버튼·팝업은 빠지고 A4 1~2장으로 나와요</span>
+  </div>
+
+  <!-- ================= MASTHEAD ================= -->
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="date">Monday, December 21, 2026</span>
+      <span class="badge-level">Grade 4 · AR 4.5–5.5</span>
+    </div>
+    <div class="brand">
+      <span class="brand-kr">으노은호의 어린이 신문</span>
+      <span class="brand-en">KIDS ENGLISH NEWSPAPER</span>
+    </div>
+    <div class="brand-rule"></div>
+    <div class="brand-sub">
+      <span><b>Today's 4 stories</b> · Culture · Weather · Tech · Art</span>
+      <span>Adapted from Kid Chosun Ilbo (Dec. 14–17 Edition)</span>
+    </div>
+    <div class="tips">
+      <span class="tip"><span class="dot y"></span>노란 단어를 누르면 발음과 뜻이 나와요</span>
+      <span class="tip"><span class="dot" style="background:#122c4a"></span>🔊 기사 듣기 로 문장마다 따라 읽어 보세요</span>
+      <span class="tip"><span class="dot" style="background:#2f7a4f"></span>🇰🇷 막히면 한글 번역 · 필요하면 🖨️ A4 인쇄</span>
+    </div>
+  </header>
+
+  <!-- ================= KEY WORDS ================= -->
+  <section class="kwbox" aria-labelledby="kw-title">
+    <h2 id="kw-title">Key Words &amp; Expressions <span>단어를 눌러 발음을 들어 보세요</span></h2>
+    <div class="kw-grid" id="kw-grid"></div>
+  </section>
+
+  <main>
+
+    <!-- ================= STORY 1 ================= -->
+    <article class="story" id="s1">
+      <span class="cat purple">Culture &amp; Economy</span>
+      <h1 class="headline">Move Over, Hamburgers! People Are Lining Up for the Chiikawa Toy</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Jang Se-in</p>
+      <div class="listen" data-story="s1">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s1">🇰🇷 한글 번역</button>
+        <span class="state">14문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">It is still dark before sunrise, but a long line of people is already waiting outside a McDonald’s in Korea.</span>
+            <span class="s">Rain is pouring down, yet nobody walks away.</span>
+            <span class="s">They are not waiting for a hamburger. They want the small toy that comes with it.</span>
+            <span class="s">The toy is based on Chiikawa, a Japanese comic <span class="kw" data-w="character">character</span> that has become a huge <span class="kw" data-w="craze">craze</span> in Korea.</span>
+          </p>
+          <p>
+            <span class="s">Chiikawa was created by Japanese artist Nagano in 2020.</span>
+            <span class="s">Its tiny, round characters look soft and happy, but they work hard picking grass, fighting monsters, and studying for tests.</span>
+            <span class="s">Many young adults in their twenties and thirties love them because the cute faces seem to say, “Life is hard, but let’s try anyway.”</span>
+            <span class="s">When McDonald’s sold breakfast meals with Chiikawa toys, the meals <span class="kw" data-w="sell out">sold out</span> on the very first day.</span>
+          </p>
+          <p>
+            <span class="s">Some people even tried to sell the toys <span class="kw" data-w="secondhand">secondhand</span> for twice the original price.</span>
+            <span class="s">The craze has reached city halls, too.</span>
+            <span class="s">Under Korea’s Hometown Love Gift program, people can <span class="kw" data-w="donate">donate</span> money to a town that is not their home and get a tax benefit and a thank-you gift in return.</span>
+            <span class="s">One company that runs the program offered Chiikawa key chains and calendars to anyone who gave more than 100,000 won to 13 towns.</span>
+            <span class="s">All 30,000 sets disappeared within a week, and donations to some towns rose up to five times.</span>
+          </p>
+          <p>
+            <span class="s">From hamburgers to hometown gifts, a tiny character with a tired sigh is changing the way people spend their money.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-21-chiikawa.jpg" width="1000" height="750" alt="A long line of young people with umbrellas waits in gentle rain outside a fast-food restaurant before sunrise while a glowing window displays three tiny round pastel toy mascots: a white hamster-like creature, a blue-eared cat, and a yellow rabbit." loading="lazy" decoding="async" />
+            <figcaption>Before sunrise, people wait in the rain outside McDonald’s for a breakfast meal that comes with a Chiikawa toy.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Craze</b> A <b>craze</b> is something that suddenly becomes super popular. When everyone wants the same toy at the same time, stores <b>sell out</b> fast!</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s1">
+        <h3>🇰🇷 한글 번역 · 기사 1</h3>
+        <p>해가 뜨기 전 캄캄한 새벽인데도 한국의 한 맥도날드 앞에는 사람들이 길게 줄을 서 있어요. 비가 쏟아지는 날씨에도 아무도 발길을 돌리지 않죠. 이들은 햄버거가 아니라, 햄버거를 사면 따라 나오는 작은 장난감을 기다리는 거예요. 그 장난감은 요즘 한국에서 엄청난 열풍을 일으키고 있는 일본 만화 캐릭터 ‘치이카와’를 바탕으로 만들었어요.</p>
+        <p>치이카와는 일본 만화가 나가노가 2020년에 만들었어요. 작고 동그란 캐릭터들은 부드럽고 행복해 보이지만, 풀을 뽑고 괴물과 싸우고 시험 공부를 하느라 열심히 일해요. 20~30대 젊은이들이 이 캐릭터를 좋아하는 이유는 귀여운 얼굴이 “인생은 힘들지만 그래도 해 보자”라고 말하는 것 같기 때문이에요. 맥도날드가 치이카와 장난감이 들어간 아침 해피밀을 내놓자, 그 세트는 첫날부터 모두 팔려 나갔어요.</p>
+        <p>어떤 사람들은 그 장난감을 원래 가격의 두 배에 중고로 팔려고 하기도 했죠. 이 열풍은 지자체까지 번졌어요. 고향사랑기부제는 자신의 고향이 아닌 지자체에 돈을 기부하면 세금 혜택과 답례품을 받을 수 있는 제도예요. 이 제도를 운영하는 한 회사는 13개 지역에 10만 원 이상을 기부한 사람에게 치이카와 키링과 달력을 주었어요. 준비한 3만 세트가 일주일 만에 모두 사라졌고, 일부 지역의 기부금은 다섯 배까지 늘었어요.</p>
+        <p>햄버거부터 고향 선물까지, 지친 한숨을 쉬는 작은 캐릭터 하나가 사람들이 돈을 쓰는 방식을 바꾸고 있답니다.</p>
+        <p class="kr-note">「치이카와」는 ‘뭔가 작고 귀여운 녀석’이라는 뜻의 일본 인기 만화예요. 「고향사랑기부제」는 내가 사는 지역이 아닌 곳에 기부하면 세금 혜택과 답례품(기부금의 30% 이내)을 받는 제도예요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 2 ================= -->
+    <article class="story" id="s2">
+      <span class="cat blue">Weather &amp; Economy</span>
+      <h1 class="headline">Shorts in December? A Warm Winter Changes What We Wear and Eat</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Seo-young</p>
+      <div class="listen" data-story="s2">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s2">🇰🇷 한글 번역</button>
+        <span class="state">15문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">When Woobin walked to school one morning in December, he got a big surprise.</span>
+            <span class="s">People on the street were wearing shorts, even though winter had already begun.</span>
+            <span class="s">Why was everyone dressed so lightly in the middle of winter?</span>
+            <span class="s">The answer is the weather — this winter has been much <span class="kw" data-w="mild">milder</span> than usual.</span>
+          </p>
+          <p>
+            <span class="s">One reason is a “super El Niño,” which happens when the ocean near the <span class="kw" data-w="equator">equator</span> becomes unusually warm and changes weather around the world.</span>
+            <span class="s">This year, the sea temperature rose more than ever before.</span>
+            <span class="s">Warm, wet air moved up from the south, and global warming made the air even hotter.</span>
+            <span class="s">In early December, daytime highs in Seoul averaged 14.1°C, and Busan hit 20.9°C — the hottest December temperature since <span class="kw" data-w="record">records</span> began.</span>
+          </p>
+          <p>
+            <span class="s">Stores noticed the change quickly: shorts sales at GS Retail rose 21.7 percent from a year earlier, and sales of cropped pants on the fashion app Zigzag jumped almost 40 times.</span>
+            <span class="s">Because indoor heating makes rooms feel hot, fleece or angora winter shorts have become a new <span class="kw" data-w="trend">trend</span>.</span>
+            <span class="s">Winter coats, on the other hand, are not selling well: outdoor coat sales at department stores fell, and hot pack sales at convenience stores dropped 23.3 percent in just one week.</span>
+            <span class="s">So stores are cutting thick coat orders by 30 percent and bringing light knitwear and even summer T-shirts back to the shelves.</span>
+          </p>
+          <p>
+            <span class="s">Food is changing too.</span>
+            <span class="s">Ice cream and iced coffee sales rose at convenience stores, and cold noodle sales at GS25 more than <span class="kw" data-w="triple">tripled</span> in late November.</span>
+            <span class="s">These days, what people wear and eat may depend less on the calendar and more on the weather outside.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-21-shorts.jpg" width="1000" height="750" alt="A surprised elementary-school boy with a backpack stands on a sunny Seoul street in December while people pass by in shorts and light clothes; shop windows display shorts, light cardigans, and an ice cream cone sign under warm sunshine." loading="lazy" decoding="async" />
+            <figcaption>A warm December has people trading heavy winter coats for shorts, light cardigans, and even ice cream.</figcaption>
+          </figure>
+          <div class="callout" style="background:#fff8e8; border-left-color:#d08a17; color:#6b4404;"><b>Did You Know?</b> El Niño happens when trade winds near the equator get weaker, so warm ocean water spreads across the Pacific. When the sea is more than 2°C warmer than usual, it is called a <b>super El Niño</b>.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s2">
+        <h3>🇰🇷 한글 번역 · 기사 2</h3>
+        <p>12월 어느 아침, 우진이는 학교에 가려고 길을 나섰다가 깜짝 놀랐어요. 한겨울이 시작됐는데도 거리의 사람들은 반바지를 입고 있었거든요. 한겨울 한복판에서 왜 모두 이렇게 가볍게 입은 걸까요? 답은 날씨예요. 올겨울은 예년보다 훨씬 포근해요.</p>
+        <p>한 원인은 ‘슈퍼 엘니뇨’예요. 적도 부근의 바닷물이 평소보다 따뜻해지면서 세계 곳곳의 날씨가 바뀌는 현상이죠. 올해는 바닷물 온도가 역대 가장 크게 올랐어요. 남쪽에서 따뜻하고 습한 공기가 올라왔고, 지구온난화까지 겹쳐 공기는 더 뜨거워졌어요. 12월 초 서울의 낮 최고기온은 평균 14.1도였고, 부산은 20.9도까지 올라 기상 관측을 시작한 이래 12월 중 가장 높은 기온을 기록했어요.</p>
+        <p>상점들은 이런 변화를 재빨리 알아챘어요. GS리테일의 반바지 매출은 지난해 같은 기간보다 21.7% 늘었고, 패션 앱 지그재그에서는 발목이 드러나는 짧은 바지 거래액이 거의 40배로 뛰었어요. 실내 난방 때문에 방이 덥게 느껴지면서 플리스나 앙고라 소재의 겨울용 반바지가 새로운 유행이 됐죠. 반대로 겨울 코트는 잘 팔리지 않아요. 백화점의 아웃도어 매출은 줄었고, 편의점 핫팩 매출은 불과 일주일 만에 23.3% 떨어졌어요. 그래서 상점들은 두꺼운 코트 주문을 30% 줄이고, 얇은 니트와 심지어 여름용 반팔 티셔츠까지 다시 진열대에 꺼내 놓고 있답니다.</p>
+        <p>먹거리도 변하고 있어요. 편의점에서는 아이스크림과 아이스커피 매출이 늘었고, GS25의 냉면 매출은 11월 말에 세 배 넘게 뛰었어요. 이제 사람들이 무엇을 입고 먹는지는 달력보다 바깥 날씨에 따라 달라지는 것 같아요.</p>
+        <p class="kr-note">「슈퍼 엘니뇨」는 적도 부근 바닷물 온도가 평소보다 2도 이상 높아지는 현상이고, 「지그재그」는 온라인 패션 쇼핑 앱이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 3 ================= -->
+    <article class="story" id="s3">
+      <span class="cat teal">Tech &amp; Business</span>
+      <h1 class="headline">Goodbye, Keyboard Phone! BlackBerry Is Back — Inside Your Car</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Ji-sun</p>
+      <div class="listen" data-story="s3">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s3">🇰🇷 한글 번역</button>
+        <span class="state">15문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Look at the bottom of this old phone: it has a tiny <span class="kw" data-w="keyboard">keyboard</span> packed with buttons, just like a computer.</span>
+            <span class="s">This is a BlackBerry, a mobile phone that people around the world loved about ten years ago.</span>
+            <span class="s">Singer G-Dragon, actor Leonardo DiCaprio, and even former U.S. President Barack Obama used one, and about 40 percent of Americans owned a BlackBerry.</span>
+            <span class="s">Then Samsung’s Galaxy and Apple’s iPhone pushed it aside, and the BlackBerry phone <span class="kw" data-w="disappear">disappeared</span> in 2016.</span>
+          </p>
+          <p>
+            <span class="s">But the company is back — not in your pocket, but inside the family car.</span>
+            <span class="s">What goes into the car is not a phone but BlackBerry’s <span class="kw" data-w="software">software</span>.</span>
+            <span class="s">Software is a set of programs that tells a machine what to do, like playing your favorite music, showing the way on a map, or making a phone call through the car’s speaker.</span>
+            <span class="s">Cars from Hyundai, Toyota, BMW, and Mercedes-Benz all use BlackBerry software, and about 270 million cars on the road run on it.</span>
+          </p>
+          <p>
+            <span class="s">This year alone, BlackBerry is expected to earn more than 840 billion won in operating <span class="kw" data-w="profit">profit</span> from car software.</span>
+            <span class="s">The company changed its business model — the way it makes money.</span>
+            <span class="s">In the past, BlackBerry sold phones to individual people. That is called B2C, or business to <span class="kw" data-w="consumer">consumer</span>.</span>
+            <span class="s">Now it sells software to other companies. That is called B2B, or business to business.</span>
+            <span class="s">If one car company buys BlackBerry’s software and sells a million cars, BlackBerry does one deal and reaches a million people.</span>
+          </p>
+          <p>
+            <span class="s">The keyboard phone is gone, but the company that made it is now a leader in car software.</span>
+            <span class="s">Its story shows that a good idea can find a brand-new home.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-21-blackberry.jpg" width="1000" height="750" alt="A friendly older black smartphone with a tiny physical keyboard sits on the grass beside a modern silver car with its door open; a glowing ribbon of music notes, a map pin, a phone, and dashboard icons flows from the phone into the car’s dashboard screen." loading="lazy" decoding="async" />
+            <figcaption>The BlackBerry phone is gone, but its software now helps run about 270 million cars around the world.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · B2B and B2C</b> <b>B2C</b> means a company sells to people like you and me (Business to Consumer). <b>B2B</b> means a company sells to other companies (Business to Business). BlackBerry switched from B2C to B2B!</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s3">
+        <h3>🇰🇷 한글 번역 · 기사 3</h3>
+        <p>이 오래된 휴대전화의 아래쪽을 보세요. 컴퓨터 자판처럼 작은 버튼이 빼곡한 키보드가 있어요. 이것은 약 10년 전 전 세계 사람들에게 사랑받았던 휴대전화 ‘블랙베리’예요. 가수 지드래곤, 배우 레오나르도 디카프리오, 심지어 버락 오바마 전 미국 대통령도 썼고, 미국인의 약 40%가 블랙베리를 가지고 있었죠. 그러다 삼성의 갤럭시와 애플의 아이폰에 밀려나 2016년 휴대전화로서의 블랙베리는 사라졌어요.</p>
+        <p>하지만 그 회사는 돌아왔어요. 주머니가 아니라 가족이 타는 자동차 안으로요. 자동차에 들어가는 것은 휴대전화가 아니라 블랙베리의 ‘소프트웨어’예요. 소프트웨어는 기계에 무엇을 할지 알려 주는 프로그램이에요. 좋아하는 음악을 틀고, 지도로 길을 보여 주고, 자동차 스피커로 전화를 받게 하는 것처럼요. 현대차와 도요타, BMW, 메르세데스-벤츠의 자동차들이 모두 블랙베리 소프트웨어를 쓰고 있으며, 도로를 달리는 약 2억 7000만 대의 차가 이 소프트웨어로 작동해요.</p>
+        <p>올해만 해도 블랙베리는 자동차 소프트웨어로 8400억 원이 넘는 영업이익을 낼 것으로 예상돼요. 이 회사는 돈을 버는 방식, 즉 사업 모델을 바꾸었어요. 예전에는 개인에게 휴대전화를 팔았는데, 이를 B2C, 즉 기업이 소비자에게 파는 방식이라고 해요. 이제는 다른 기업에 소프트웨어를 팔아요. 이를 B2B, 즉 기업 간 거래라고 하죠. 자동차 회사 한 곳이 블랙베리 소프트웨어를 사서 100만 대의 차를 판다면, 블랙베리는 한 번의 계약으로 100만 명에게 닿는 셈이에요.</p>
+        <p>키보드 휴대전화는 사라졌지만, 그것을 만든 회사는 이제 자동차 소프트웨어의 선두 주자가 되었어요. 이 이야기는 좋은 아이디어가 완전히 새로운 곳에서 다시 살아날 수 있다는 것을 보여 줍니다.</p>
+        <p class="kr-note">「소프트웨어」는 컴퓨터나 자동차 같은 기계가 일을 하도록 명령을 내리는 프로그램이에요. 「B2C」는 기업이 개인 소비자에게, 「B2B」는 기업이 다른 기업에 물건이나 서비스를 파는 방식이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 4 ================= -->
+    <article class="story" id="s4">
+      <span class="cat amber">Art &amp; History</span>
+      <h1 class="headline">He Could Barely See, but He Never Put Down His Brush</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Jang Se-in</p>
+      <div class="listen" data-story="s4">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s4">🇰🇷 한글 번역</button>
+        <span class="state">14문장</span>
+      </div>
+      <div class="layout single">
+        <div class="text">
+          <p>
+            <span class="s">Look at a quiet sea with an orange sun and two small boats rowing slowly across the water.</span>
+            <span class="s">Can you feel the chill of a foggy morning?</span>
+            <span class="s">This famous painting is “Impression, Sunrise” by Claude Monet, the French artist who began a style called Impressionism.</span>
+            <span class="s">Before showing it in a gallery, Monet was asked what to call it, and he simply answered, “<span class="kw" data-w="impression">Impression</span>.”</span>
+          </p>
+          <p>
+            <span class="s">A <span class="kw" data-w="critic">critic</span> laughed at the painting and called Monet an “Impressionist,” saying it looked like an unfinished sketch.</span>
+            <span class="s">In those days, people admired paintings that looked exactly like real life, so Monet’s soft, quick <span class="kw" data-w="brushstroke">brushstrokes</span> seemed careless to them.</span>
+            <span class="s">But Monet did not give up.</span>
+            <span class="s">Instead, he accepted the word as a proud name and kept painting how light changes from hour to hour.</span>
+          </p>
+          <p>
+            <span class="s">Starting around 1897, he spent about 30 years painting the pond in his garden at Giverny, France.</span>
+            <span class="s">He made about 250 paintings of water lilies, focusing on how the colors on the water changed with the light.</span>
+            <span class="s">In 1912, he became seriously ill with <span class="kw" data-w="cataract">cataracts</span>, and his eyesight grew so weak that he could hardly see.</span>
+            <span class="s">Even then, he kept painting, trusting the labels on his paint tubes and the pictures in his memory until the end of his life.</span>
+          </p>
+          <p>
+            <span class="s">Impressionism grew into one of the most loved styles in art history, all because one artist refused to stop looking at the light.</span>
+            <span class="s">This year marks 100 years since Monet died, and an <span class="kw" data-w="exhibition">exhibition</span> called “Monet 100” is open at Shinsegae Department Store in Seoul until February 28 next year.</span>
+          </p>
+        </div>
+
+      </div>
+      <div class="callout" style="margin-top:12px;"><b>Word Box · Impression</b> An <b>impression</b> is a quick feeling or picture in your mind. Monet did not try to copy every detail — he painted the <b>impression</b> that the morning light left on him.</div>
+      <div class="kr-box" data-kr="s4">
+        <h3>🇰🇷 한글 번역 · 기사 4</h3>
+        <p>주황빛 해 너머로 펼쳐진 조용한 바다와, 그 위를 천천히 젓는 작은 배 두 척을 보세요. 안개 낀 아침의 서늘한 느낌이 느껴지나요? 이 유명한 그림은 프랑스 화가 클로드 모네의 ‘인상, 해돋이’예요. 모네는 ‘인상주의’라는 화풍을 시작한 화가이죠. 전시회에 내놓기 전에 그림 제목을 묻자 모네는 그냥 “인상”이라고 답했어요.</p>
+        <p>한 비평가는 그 그림을 비웃으며 모네를 ‘인상주의자’라고 불렀어요. 미완성 스케치 같다고요. 당시 사람들은 대상을 실제처럼 정확하게 그린 그림을 높이 평가했기 때문에, 모네의 부드럽고 빠른 붓터치는 대충 그린 것처럼 보였어요. 하지만 모네는 포기하지 않았어요. 오히려 그 말을 자랑스러운 이름으로 받아들이고, 빛이 시간마다 어떻게 변하는지를 계속 그렸답니다.</p>
+        <p>1897년 무렵부터 모네는 약 30년 동안 프랑스 지베르니에 있는 자기 정원의 연못을 그렸어요. 수련을 그린 그림만 약 250점으로, 물 위의 색이 빛에 따라 어떻게 변하는지에 집중했죠. 1912년에는 심한 백내장에 걸려 시력이 거의 보이지 않을 정도로 나빠졌어요. 그래도 그는 물감 튜브의 라벨과 기억 속 그림을 믿으며 세상을 떠나기 직전까지 붓을 놓지 않았어요.</p>
+        <p>인상주의는 미술 역사에서 가장 사랑받는 화풍 중 하나가 되었어요. 모두 한 화가가 빛을 보기를 멈추지 않았기 때문이죠. 올해는 모네가 세상을 떠난 지 100년이 되는 해예요. 서울의 신세계백화점에서는 내년 2월 28일까지 ‘모네 100’ 전시회가 열려요.</p>
+        <p class="kr-note">「인상주의」는 빛과 색의 순간적인 느낌을 빠르게 포착해 그리는 19세기 프랑스 미술 사조예요. ‘인상, 해돋이’는 1872년에 그린 모네의 대표작이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= THINK & TALK ================= -->
+    <section class="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Think &amp; Talk · Today’s Reading Check</h2>
+      <p class="lead">영어로 답해 보거나, 가족과 함께 이야기해 보세요. 정답 예시는 버튼을 누르면 볼 수 있어요.</p>
+
+      <div class="q">
+        <p><span class="no">Q1.</span>What is Chiikawa, and why do young adults like it?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">치이카와는 무엇이고, 젊은 어른들은 왜 좋아하나요?</div>
+        <div class="answer"><span class="en">Chiikawa is a Japanese comic created by Nagano in 2020. Its tiny characters look cute, but they work hard to pick grass, fight monsters, and pass tests. Young adults feel the characters understand their busy lives — as if they are saying, “Life is hard, but let’s try anyway.” That is why McDonald’s toys and hometown gifts with Chiikawa sold out so fast.</span><br />→ 치이카와는 나가노가 2020년에 만든 일본 만화예요. 작고 귀여운 캐릭터들이 풀을 뽑고 괴물과 싸우고 시험을 준비하느라 열심히 일하죠. 젊은 어른들은 바쁜 자신의 삶을 이해해 주는 것 같다고 느껴요. “인생은 힘들지만 그래도 해 보자”라고 말하는 것 같기 때문이에요. 그래서 치이카와가 들어간 맥도날드 장난감과 고향 답례품이 그렇게 빨리 팔렸답니다.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q2.</span>Why are people wearing shorts in December, and how are stores changing?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">왜 12월에 사람들이 반바지를 입고 있고, 상점들은 어떻게 바뀌고 있나요?</div>
+        <div class="answer"><span class="en">This winter is much milder than usual because of a super El Niño and global warming. Indoor heating also makes rooms feel hot, so shorts and light clothes are selling well, while thick coats and hot packs sell less. Stores are cutting coat orders and bringing out knitwear and even summer T-shirts; ice cream and cold noodles are popular too.</span><br />→ 슈퍼 엘니뇨와 지구온난화 때문에 올겨울이 예년보다 훨씬 포근해요. 실내 난방으로 방이 덥게 느껴져서 반바지와 얇은 옷이 잘 팔리고, 두꺼운 코트와 핫팩은 덜 팔리죠. 상점들은 코트 주문을 줄이고 니트와 여름 반팔까지 꺼내 놓았고, 아이스크림과 냉면도 인기예요.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q3.</span>What did BlackBerry sell in the past, and what does it sell now? What do B2C and B2B mean?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">블랙베리는 예전에 무엇을 팔았고 지금은 무엇을 파나요? B2C와 B2B는 무슨 뜻인가요?</div>
+        <div class="answer"><span class="en">In the past, BlackBerry sold mobile phones with tiny keyboards to individual people. That is B2C — business to consumer. Now it sells car software to other companies, which is B2B — business to business. Its software is used in about 270 million cars, and the company is earning large profits from it.</span><br />→ 예전에는 개인에게 작은 키보드가 달린 휴대전화를 팔았어요. 이것이 B2C(기업이 소비자에게)예요. 지금은 다른 기업에 자동차 소프트웨어를 팔며, 이를 B2B(기업 간 거래)라고 해요. 블랙베리 소프트웨어는 약 2억 7000만 대의 차에 들어가고, 회사는 여기서 큰 이익을 얻고 있어요.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q4.</span>Why did critics laugh at Monet’s painting, and what did he do when his eyesight got worse?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">비평가들은 왜 모네의 그림을 비웃었고, 모네는 시력이 나빠졌을 때 어떻게 했나요?</div>
+        <div class="answer"><span class="en">Critics thought Monet’s quick, soft brushstrokes looked like an unfinished sketch, because people then admired paintings that looked exactly like real life. Monet did not give up: he accepted the name “Impressionist” and kept painting light. Later, even with cataracts and very weak eyesight, he painted about 250 water lilies by trusting the labels on his paint tubes and his memory.</span><br />→ 당시 사람들은 실물처럼 정확한 그림을 높이 평가해서, 모네의 빠르고 부드러운 붓터치가 미완성 스케치처럼 보였기 때문이에요. 모네는 포기하지 않고 ‘인상주의자’라는 이름을 받아들이며 빛을 계속 그렸어요. 나중에는 백내장으로 시력이 거의 보이지 않게 되었는데도, 물감 튜브 라벨과 기억을 믿으며 수련 그림 약 250점을 그렸답니다.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 3-LINE WRITING ================= -->
+  <section class="writing" aria-labelledby="writing-title">
+    <h2 id="writing-title">✍️ Today’s 3-Line Writing</h2>
+    <p class="wlead">오늘 기사 중 하나를 골라 영어로 세 줄을 써 보세요. 시작 문장을 그대로 써도 좋아요.</p>
+
+    <div class="wrow">
+      <span class="wnum">1</span>
+      <div class="wbody">
+        <span class="starter">Topic: Today I read about ______.</span>
+        <input class="winput" id="w1" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="오늘 읽은 기사를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">2</span>
+      <div class="wbody">
+        <span class="starter">Opinion: I think ______ because ______.</span>
+        <input class="winput" id="w2" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="내 생각과 그 이유를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">3</span>
+      <div class="wbody">
+        <span class="starter">My Idea / Example: For example, ______.</span>
+        <input class="winput" id="w3" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="예시나 내 아이디어를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="wtip">💡 오늘의 표현을 하나 꼭 넣어 보세요: <b>character</b> · <b>sell out</b> · <b>mild</b> · <b>trend</b> · <b>software</b> · <b>consumer</b> · <b>impression</b> · <b>exhibition</b><br />
+      2번 줄은 <b>I think … because …</b>, 3번 줄은 <b>For example, …</b>로 이어 쓰면 쉬워요.</p>
+    <button class="wclear" type="button">✏️ 입력 지우기</button>
+  </section>
+
+  <footer class="paper-foot">
+    <span><b>으노은호의 어린이 신문</b> · KIDS ENGLISH NEWSPAPER</span>
+    <span>December 21, 2026 · Grade 4 · AR 4.5–5.5 · Adapted from Kid Chosun Ilbo</span>
+  </footer>
+</div>
+
+<!-- ================= WORD POPUP ================= -->
+<div id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-word" aria-hidden="true">
+  <div class="pop-top">
+    <div>
+      <div class="pop-word" id="pop-word"><span class="w"></span><span class="pos"></span></div>
+      <div class="pop-ko"></div>
+    </div>
+    <button class="pop-close" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="pop-ex"><span class="en"></span><div class="pop-exko"></div></div>
+  <div class="pop-actions">
+    <button type="button" class="primary" data-speak="1"><span aria-hidden="true">🔊</span> 다시 듣기 1.0x</button>
+    <button type="button" data-speak="0.8"><span aria-hidden="true">🐢</span> 천천히 0.8x</button>
+  </div>
+  <div class="pop-tag">단어를 다시 누르거나 바깥을 누르면 닫혀요</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- dictionary ---------------- */
+  var WORDS = {
+  "character": {
+    "word": "character",
+    "pos": "n.",
+    "ko": "캐릭터, (이야기 속) 인물",
+    "ex": "Chiikawa is a small comic character from Japan.",
+    "exko": "치이카와는 일본의 작은 만화 캐릭터예요."
+  },
+  "sell out": {
+    "word": "sell out",
+    "pos": "phr.",
+    "ko": "매진되다, 다 팔리다",
+    "ex": "The Chiikawa meals sold out on the first day.",
+    "exko": "치이카와 세트는 첫날부터 다 팔렸어요."
+  },
+  "mild": {
+    "word": "mild",
+    "pos": "adj.",
+    "ko": "(날씨가) 포근한, 온화한",
+    "ex": "This winter has been much milder than usual.",
+    "exko": "올겨울은 예년보다 훨씬 포근했어요."
+  },
+  "trend": {
+    "word": "trend",
+    "pos": "n.",
+    "ko": "유행, 추세",
+    "ex": "Winter shorts became a new trend because rooms felt hot.",
+    "exko": "방이 덥게 느껴져 겨울용 반바지가 새 유행이 됐어요."
+  },
+  "software": {
+    "word": "software",
+    "pos": "n.",
+    "ko": "소프트웨어 (기계를 움직이는 프로그램)",
+    "ex": "BlackBerry now sells software for cars.",
+    "exko": "블랙베리는 이제 자동차용 소프트웨어를 팔아요."
+  },
+  "consumer": {
+    "word": "consumer",
+    "pos": "n.",
+    "ko": "소비자",
+    "ex": "B2C means a business sells to a consumer like you.",
+    "exko": "B2C는 기업이 나 같은 소비자에게 파는 것을 뜻해요."
+  },
+  "impression": {
+    "word": "impression",
+    "pos": "n.",
+    "ko": "인상, 느낌",
+    "ex": "Monet painted the impression of a foggy morning.",
+    "exko": "모네는 안개 낀 아침의 느낌을 그렸어요."
+  },
+  "exhibition": {
+    "word": "exhibition",
+    "pos": "n.",
+    "ko": "전시회",
+    "ex": "The Monet 100 exhibition is open in Seoul.",
+    "exko": "모네 100 전시회가 서울에서 열리고 있어요."
+  },
+  "craze": {
+    "word": "craze",
+    "pos": "n.",
+    "ko": "열풍, 대유행",
+    "ex": "The Chiikawa craze has reached city halls.",
+    "exko": "치이카와 열풍은 지자체까지 번졌어요."
+  },
+  "secondhand": {
+    "word": "secondhand",
+    "pos": "adv.",
+    "ko": "중고로, 중고의",
+    "ex": "Some toys were sold secondhand for twice the price.",
+    "exko": "어떤 장난감은 두 배 가격에 중고로 팔리기도 했어요."
+  },
+  "donate": {
+    "word": "donate",
+    "pos": "v.",
+    "ko": "기부하다",
+    "ex": "People can donate money to a town that is not their home.",
+    "exko": "사람들은 자신의 고향이 아닌 지역에도 돈을 기부할 수 있어요."
+  },
+  "equator": {
+    "word": "equator",
+    "pos": "n.",
+    "ko": "적도",
+    "ex": "El Niño starts when the ocean near the equator gets warmer.",
+    "exko": "엘니뇨는 적도 부근의 바다가 따뜻해지면서 시작돼요."
+  },
+  "record": {
+    "word": "record",
+    "pos": "n.",
+    "ko": "기록",
+    "ex": "Busan hit its hottest December temperature since records began.",
+    "exko": "부산은 관측 기록이 시작된 뒤 12월 중 가장 높은 기온을 기록했어요."
+  },
+  "triple": {
+    "word": "triple",
+    "pos": "v.",
+    "ko": "세 배가 되다",
+    "ex": "Cold noodle sales more than tripled in late November.",
+    "exko": "냉면 매출은 11월 말에 세 배 넘게 늘었어요."
+  },
+  "keyboard": {
+    "word": "keyboard",
+    "pos": "n.",
+    "ko": "자판, 키보드",
+    "ex": "The old phone had a tiny keyboard with many buttons.",
+    "exko": "그 옛날 휴대전화에는 버튼이 많은 작은 자판이 있었어요."
+  },
+  "profit": {
+    "word": "profit",
+    "pos": "n.",
+    "ko": "이익, 수익",
+    "ex": "BlackBerry earns a large profit from car software.",
+    "exko": "블랙베리는 자동차 소프트웨어로 큰 이익을 벌어요."
+  },
+  "disappear": {
+    "word": "disappear",
+    "pos": "v.",
+    "ko": "사라지다",
+    "ex": "The BlackBerry phone disappeared in 2016.",
+    "exko": "블랙베리 휴대전화는 2016년에 사라졌어요."
+  },
+  "critic": {
+    "word": "critic",
+    "pos": "n.",
+    "ko": "비평가",
+    "ex": "A critic laughed at Monet’s painting.",
+    "exko": "한 비평가가 모네의 그림을 비웃었어요."
+  },
+  "brushstroke": {
+    "word": "brushstroke",
+    "pos": "n.",
+    "ko": "붓터치, 붓질",
+    "ex": "Monet used quick, soft brushstrokes.",
+    "exko": "모네는 빠르고 부드러운 붓터치를 썼어요."
+  },
+  "cataract": {
+    "word": "cataract",
+    "pos": "n.",
+    "ko": "백내장 (눈이 흐려지는 병)",
+    "ex": "Monet had cataracts, so he could hardly see.",
+    "exko": "모네는 백내장에 걸려 거의 보지 못했어요."
+  }
+};
+
+  var CORE = [
+  "character",
+  "sell out",
+  "mild",
+  "trend",
+  "software",
+  "consumer",
+  "impression",
+  "exhibition"
+];
+
+  var SHORT = {
+  "character": "캐릭터",
+  "sell out": "매진되다",
+  "mild": "포근한",
+  "trend": "유행",
+  "software": "소프트웨어",
+  "consumer": "소비자",
+  "impression": "인상",
+  "exhibition": "전시회"
+};
+
+  /* ---------------- build key-word cards ---------------- */
+  var grid = document.getElementById("kw-grid");
+  CORE.forEach(function (key) {
+    var d = WORDS[key];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "kw-item";
+    b.setAttribute("data-w", key);
+    b.innerHTML =
+      '<span class="w"><span class="ear" aria-hidden="true">🔊</span>' + d.word +
+      ' <span class="pos">' + d.pos + '</span></span>' +
+      '<span class="k">' + (SHORT[key] || d.ko) + '</span>';
+    grid.appendChild(b);
+  });
+
+  /* ---------------- speech ---------------- */
+  var synth = window.speechSynthesis || null;
+  var voices = [];
+
+  function refreshVoices() {
+    if (!synth) return;
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+  }
+  refreshVoices();
+  if (synth) {
+    if (typeof synth.addEventListener === "function") {
+      synth.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      synth.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function pickVoice() {
+    if (!voices.length) refreshVoices();
+    var us = voices.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+    var preferred = us.filter(function (v) {
+      return /samantha|ava|allison|alex|google us english|aria|jenny|zira|natural/i.test(v.name);
+    });
+    if (preferred.length) return preferred[0];
+    if (us.length) return us[0];
+    var anyEn = voices.filter(function (v) { return /^en/i.test(v.lang); });
+    return anyEn[0] || null;
+  }
+
+  function makeUtterance(text, rate) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = rate || 1;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if (v) { u.voice = v; }
+    return u;
+  }
+
+  /* ---------------- article player ---------------- */
+  var player = {
+    section: null,       // <article> element
+    bar: null,
+    sents: [],
+    i: 0,
+    rate: 1,
+    playing: false,
+    utter: null,
+    tick: null
+  };
+
+  function setBarState(bar, on) {
+    if (!bar) return;
+    bar.classList.toggle("playing", !!on);
+    var play = bar.querySelector('[data-act="play"]');
+    var stop = bar.querySelector('[data-act="stop"]');
+    var state = bar.querySelector(".state");
+    if (play) {
+      play.querySelector(".lbl").textContent = on ? "일시정지" : "기사 듣기";
+    }
+    if (stop) stop.disabled = !on;
+    if (state && on) { state.classList.add("live"); }
+    else if (state) { state.classList.remove("live"); }
+  }
+
+  function clearSpeaking() {
+    document.querySelectorAll(".s.speaking").forEach(function (el) {
+      el.classList.remove("speaking");
+    });
+  }
+
+  function reveal(el) {
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || 640;
+    if (r.top < 90 || r.bottom > vh - 40) {
+      try { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      catch (e) { el.scrollIntoView(); }
+    }
+  }
+
+  function halt(clearPos) {
+    player.playing = false;
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (player.bar) setBarState(player.bar, false);
+    clearSpeaking();
+    if (clearPos) { player.i = 0; player.sents = []; player.section = null; player.bar = null; }
+  }
+
+  function speakCurrent(retry) {
+    if (!player.playing || !synth) return;
+    if (player.i >= player.sents.length) {
+      // finished
+      player.playing = false;
+      setBarState(player.bar, false);
+      clearSpeaking();
+      var st = player.bar && player.bar.querySelector(".state");
+      if (st) { st.textContent = "읽기 끝! ✔"; st.classList.remove("live"); }
+      return;
+    }
+    var el = player.sents[player.i];
+    clearSpeaking();
+    el.classList.add("speaking");
+    reveal(el);
+
+    var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!text) { player.i += 1; speakCurrent(); return; }
+
+    var u = makeUtterance(text, player.rate);
+    var started = false;
+    u.onstart = function () { started = true; };
+    u.onend = function () {
+      started = true;
+      if (!player.playing) return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    u.onerror = function (ev) {
+      started = true;
+      var err = ev && ev.error ? ev.error : "";
+      if (err === "interrupted" || err === "canceled") return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    player.utter = u;
+    try { synth.speak(u); } catch (e) {}
+
+    // watchdog: Safari sometimes drops the very first speak() after cancel()
+    setTimeout(function () {
+      if (!player.playing || started) return;
+      var busy = false;
+      try { busy = synth.speaking || synth.pending; } catch (e) { busy = false; }
+      if (busy) return;
+      var retryU = makeUtterance(text, player.rate);
+      retryU.onstart = function () { started = true; };
+      retryU.onend = u.onend;
+      retryU.onerror = u.onerror;
+      player.utter = retryU;
+      try { synth.speak(retryU); } catch (e) {}
+    }, 400);
+  }
+
+  function startStory(section, bar, resume) {
+    if (!synth) {
+      alert("이 브라우저에서는 소리 읽기를 지원하지 않아요. 사파리나 크롬에서 열어 주세요.");
+      return;
+    }
+    var wasSame = (player.section === section);
+
+    // stop any other article first
+    if (!wasSame) {
+      halt(true);
+      player.section = section;
+      player.bar = bar;
+      player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      player.i = 0;
+      player.rate = currentRate(bar);
+      setBarState(bar, false);
+    } else {
+      player.bar = bar;
+      player.rate = currentRate(bar);
+      if (!player.sents.length) {
+        player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      }
+    }
+    if (!resume) { player.i = 0; }
+
+    // iOS Safari: cancel() then speak() from inside the user gesture
+    try { synth.cancel(); } catch (e) {}
+    player.playing = true;
+    setBarState(bar, true);
+    var st = bar.querySelector(".state");
+    if (st) { st.textContent = "읽는 중…"; }
+
+    speakCurrent();
+  }
+
+  function currentRate(bar) {
+    var on = bar.querySelector(".speed button.on");
+    return on ? parseFloat(on.getAttribute("data-rate")) : 1;
+  }
+
+  /* ---------------- listen bar wiring ---------------- */
+  document.querySelectorAll(".listen").forEach(function (bar) {
+    var section = document.getElementById(bar.getAttribute("data-story"));
+    if (!section) return;
+    if (!synth) { bar.style.display = "none"; return; }
+
+    bar.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest("button") : null;
+      if (!btn) return;
+
+      if (btn.hasAttribute("data-rate")) {
+        bar.querySelectorAll(".speed button").forEach(function (b) { b.classList.remove("on"); });
+        btn.classList.add("on");
+        var rate = parseFloat(btn.getAttribute("data-rate"));
+        if (player.playing && player.section === section) {
+          player.rate = rate;
+          // restart the current sentence at the new speed
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setTimeout(function () { if (player.playing) speakCurrent(); }, 40);
+        }
+        return;
+      }
+
+      var act = btn.getAttribute("data-act");
+      if (act === "stop") {
+        halt(true);
+        var st = bar.querySelector(".state");
+        if (st) st.textContent = bar.getAttribute("data-count") || "정지됨";
+        return;
+      }
+      if (act === "play") {
+        var sameSection = (player.section === section);
+        if (sameSection && player.playing) {
+          // pause: keep position, so resume re-reads the current sentence
+          player.playing = false;
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setBarState(bar, false);
+          var s2 = bar.querySelector(".state");
+          if (s2) { s2.textContent = "일시정지"; s2.classList.remove("live"); }
+          return;
+        }
+        // resume only in the middle of an article; a finished article starts over
+        var midArticle = sameSection && player.i > 0 && player.sents.length > 0 &&
+                         player.i < player.sents.length;
+        startStory(section, bar, midArticle);
+      }
+    });
+  });
+
+  /* ---------------- word popup ---------------- */
+  var pop = document.getElementById("pop");
+  var popWord = pop.querySelector("#pop-word .w");
+  var popPos = pop.querySelector("#pop-word .pos");
+  var popKo = pop.querySelector(".pop-ko");
+  var popExEn = pop.querySelector(".pop-ex .en");
+  var popExKo = pop.querySelector(".pop-ex .pop-exko");
+  var popKey = null;
+
+  function speakWord(key, rate) {
+    if (!synth) return;
+    var d = WORDS[key];
+    if (!d) return;
+    try { synth.cancel(); } catch (e) {}
+    var u = makeUtterance(d.word, rate || 0.95);
+    u.pitch = 1.0;
+    setTimeout(function () {
+      try { synth.speak(u); } catch (e) {}
+    }, 60);
+  }
+
+  function openPop(el) {
+    var key = el.getAttribute("data-w");
+    var d = WORDS[key];
+    if (!d) return;
+
+    // if narration is running, pause it so the word can be heard
+    if (player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+      if (player.bar) {
+        var st = player.bar.querySelector(".state");
+        if (st) { st.textContent = "일시정지"; st.classList.remove("live"); }
+      }
+    }
+
+    popKey = key;
+    popWord.textContent = d.word;
+    popPos.textContent = d.pos;
+    popKo.textContent = d.ko;
+    popExEn.textContent = "“" + d.ex + "”";
+    popExKo.textContent = d.exko;
+    pop.classList.add("show");
+    pop.setAttribute("aria-hidden", "false");
+
+    placePop(el);
+    speakWord(key, 0.95);
+
+    el.classList.add("kw-visited");
+  }
+
+  function placePop(el) {
+    var r = el.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    if (vw < 700) {
+      pop.style.left = "12px";
+      pop.style.right = "12px";
+      pop.style.width = "auto";
+      pop.style.top = "auto";
+      pop.style.bottom = "calc(12px + env(safe-area-inset-bottom, 0px))";
+    } else {
+      pop.style.width = "";
+      pop.style.right = "auto";
+      pop.style.bottom = "auto";
+      var w = pop.offsetWidth || 360;
+      var h = pop.offsetHeight || 220;
+      var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+      var top = r.bottom + 10;
+      if (top + h > vh - 12) { top = Math.max(12, r.top - h - 10); }
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+  }
+
+  function closePop() {
+    pop.classList.remove("show");
+    pop.setAttribute("aria-hidden", "true");
+    popKey = null;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var kw = t.closest ? t.closest(".kw, .kw-item") : null;
+    if (kw) {
+      ev.preventDefault();
+      openPop(kw);
+      return;
+    }
+    if (pop.classList.contains("show")) {
+      if (t.closest && t.closest("#pop")) {
+        if (t.closest(".pop-close")) closePop();
+        var sp = t.closest("[data-speak]");
+        if (sp && popKey) speakWord(popKey, parseFloat(sp.getAttribute("data-speak")));
+        return;
+      }
+      closePop();
+    }
+  }, false);
+
+  // keyboard support
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && pop.classList.contains("show")) closePop();
+  });
+
+  document.querySelectorAll(".kw").forEach(function (el) {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPop(el); }
+    });
+  });
+
+  /* stop narration when the tab is hidden, so it does not talk alone */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+    }
+  });
+
+  /* ---------------- quiz hints ---------------- */
+  document.querySelectorAll(".quiz .hintbtn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ans = btn.parentNode.querySelector(".answer");
+      if (!ans) return;
+      var open = ans.classList.toggle("show");
+      btn.textContent = open ? "힌트 · 예시 답 숨기기" : "힌트 · 예시 답 보기";
+    });
+  });
+
+  /* ---------------- Korean translation toggles ---------------- */
+  function krBox(id) {
+    return document.querySelector('.kr-box[data-kr="' + id + '"]');
+  }
+  function krButtons(id) {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('[data-act="kr"][data-for="' + id + '"]')
+    );
+  }
+  function syncKrAll() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+    var g = document.getElementById('kr-all');
+    if (!g || !boxes.length) return;
+    var allOpen = boxes.every(function (b) { return b.classList.contains('open'); });
+    if (allOpen) { g.classList.add('on'); g.textContent = '🇰🇷 전체 번역 숨기기'; }
+    else { g.classList.remove('on'); g.textContent = '🇰🇷 전체 번역 보기'; }
+  }
+  function setKr(id, on) {
+    var box = krBox(id);
+    if (!box) return;
+    box.classList.toggle('open', !!on);
+    krButtons(id).forEach(function (b) {
+      b.classList.toggle('on', !!on);
+      b.textContent = on ? '🇰🇷 한글 번역 닫기' : '🇰🇷 한글 번역';
+    });
+    syncKrAll();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    var krBtn = t.closest('[data-act="kr"]');
+    if (krBtn) {
+      var id = krBtn.getAttribute('data-for');
+      var box = krBox(id);
+      setKr(id, box ? !box.classList.contains('open') : true);
+      return;
+    }
+
+    if (t.closest('#kr-all')) {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+      var openAll = !boxes.every(function (b) { return b.classList.contains('open'); });
+      boxes.forEach(function (b) { setKr(b.getAttribute('data-kr'), openAll); });
+      return;
+    }
+
+    var qbtn = t.closest('.krq-btn');
+    if (qbtn) {
+      var q = qbtn.closest('.q');
+      var kq = q ? q.querySelector('.krq') : null;
+      if (!kq) return;
+      var opened = kq.classList.toggle('open');
+      qbtn.textContent = opened ? '🇰🇷 문제 뜻 숨기기' : '🇰🇷 문제 뜻 보기';
+      return;
+    }
+
+    if (t.closest('#print-btn')) {
+      try { window.print(); } catch (e) {}
+    }
+  }, false);
+
+  /* ---------------- 3-line writing: save + print mirror ---------------- */
+  var WKEY = "kidchosun-writing-2026-12-21";
+  var winputs = Array.prototype.slice.call(document.querySelectorAll(".winput"));
+  function mirrorWriting() {
+    winputs.forEach(function (inp) {
+      var p = inp.parentNode.querySelector(".wprint");
+      if (p) p.textContent = (inp.value || "").trim();
+    });
+  }
+  function saveWriting() {
+    try { localStorage.setItem(WKEY, JSON.stringify(winputs.map(function (i) { return i.value; }))); } catch (e) {}
+  }
+  try {
+    var savedW = JSON.parse(localStorage.getItem(WKEY) || "null");
+    if (savedW && savedW.length) {
+      winputs.forEach(function (inp, i) { if (typeof savedW[i] === "string") inp.value = savedW[i]; });
+    }
+  } catch (e) {}
+  mirrorWriting();
+  var wTimer = null;
+  winputs.forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      mirrorWriting();
+      clearTimeout(wTimer);
+      wTimer = setTimeout(saveWriting, 500);
+    });
+  });
+  window.addEventListener("beforeprint", mirrorWriting);
+  var clearW = document.querySelector(".writing .wclear");
+  if (clearW) {
+    clearW.addEventListener("click", function () {
+      winputs.forEach(function (i) { i.value = ""; });
+      mirrorWriting(); saveWriting();
+    });
+  }
+
+  /* count sentences per article into the bar label */
+  document.querySelectorAll(".story").forEach(function (sec) {
+    var bar = sec.querySelector(".listen");
+    if (!bar) return;
+    var n = sec.querySelectorAll(".s").length;
+    bar.setAttribute("data-count", n + "문장");
+    var st = bar.querySelector(".state");
+    if (st && !bar.classList.contains("playing")) st.textContent = n + "문장";
+  });
+})();
+</script>
+<script id="kid-news-archive" type="application/json">{"latest":"2026-12-21","editions":[{"date":"2026-12-17","file":"kid-chosun-2026-12-17.html","title":"가성비 ‘미니멀 트리’ 유행 · 대방어 가격 차이 · 올해의 사자성어 ‘무치지치’ · 재키 량 추모 행진","headline":"“Minimal Trees” Become a Holiday Hit as Prices Rise"},{"date":"2026-12-18","file":"kid-chosun-2026-12-18.html","title":"아틀라스 로봇 공장 투입 · AI 가짜 사진 ‘블랙 컨슈머’ · 1914년 크리스마스 휴전 · 올림픽 종목 인기도 개편","headline":"Oops! This Robot Picks Up Its Own Mistake — Atlas Is Heading to the Factory"},{"date":"2026-12-19","file":"kid-chosun-2026-12-19.html","title":"먹을 수 있는 로봇 · Q데이와 양자컴퓨터 · 루이바오·후이바오 중국 반환 · 겨울 길거리 간식","headline":"Crash! Rubble! Then a Cookie Rolls In — Meet the Edible Robot"},{"date":"2026-12-20","file":"kid-chosun-2026-12-20.html","title":"모두의 AI · 다람쥐와 부엉이 니콘 사진전 · 유물 굿즈 ‘유물Z’ · 도쿄 염소 제초","headline":"“AI for Everyone” Is Here — Korea’s New Helper Can Call, Text, and Plan for You"},{"date":"2026-12-21","file":"kid-chosun-2026-12-21.html","title":"치이카와 열풍 · 12월 반바지와 포근한 겨울 · 블랙베리 자동차 소프트웨어 · 모네와 인상주의","headline":"Move Over, Hamburgers! People Are Lining Up for the Chiikawa Toy"}],"updated":"2026-12-21"}</script>
+<script defer src="assets/kid-news/sentence-tts.js"></script>
+<script src="assets/kid-news/calendar.js" defer></script>
+</body>
+</html>
