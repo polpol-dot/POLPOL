@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>으노은호의 어린이 신문 | KIDS ENGLISH NEWSPAPER — December 22, 2026</title>
+<meta name="description" content="으노은호의 어린이 신문 영문판 — Tuesday, December 22, 2026. Grade 4 · AR 4.5–5.5. 단어를 누르면 발음과 뜻이 들려주는 인터랙티브 영문 신문." />
+<meta name="theme-color" content="#122c4a" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif:wght@600;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf8;
+    --ink:#1b232e;
+    --ink-soft:#3d4652;
+    --muted:#7b7568;
+    --crimson:#c8102e;
+    --navy:#122c4a;
+    --rule:#ddd6c6;
+    --rule-strong:#122c4a;
+    --hl:#ffe98a;
+    --hl-under:#c98a06;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif", Georgia, "Times New Roman", "Noto Serif KR", serif;
+    --body: Georgia, "Noto Serif", "Times New Roman", serif;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:#f2ecdf;
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.65;
+  }
+  .page{
+    max-width:1120px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 10px 40px rgba(30,25,10,.10);
+    padding:22px 18px 40px;
+  }
+  @media (min-width:760px){ .page{ padding:34px 44px 56px; } }
+
+  /* ---------- Toolbar (print / translate) ---------- */
+  .toolbar{
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,253,248,.95);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    padding:9px 0; margin:0 0 4px; border-bottom:1px solid var(--rule);
+  }
+  .tool-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--ui); font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:40px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tool-btn.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .tool-btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .tool-btn:active{ transform:scale(.98); }
+  .toolbar .spacer{ margin-left:auto; }
+  .toolbar .tool-note{ font-family:var(--ui); font-size:11px; color:var(--muted); }
+  @media (max-width:520px){ .toolbar .tool-note{ display:none; } }
+
+  /* ---------- Korean translation boxes ---------- */
+  .kr-box{
+    display:none; margin-top:16px;
+    border:1px solid #d7e3d0; border-radius:11px;
+    background:#f7faf3; padding:13px 14px 4px;
+    font-family:"Noto Sans KR", var(--ui);
+  }
+  .kr-box.open{ display:block; }
+  .kr-box h3{
+    margin:0 0 9px; font-size:11.5px; font-weight:900; letter-spacing:.08em;
+    color:#356b43; text-transform:uppercase;
+  }
+  .kr-box p{ margin:0 0 10px; font-size:14.5px; line-height:1.75; color:#28302c; }
+  .kr-box .kr-note{ font-size:11.5px; color:#7d8b7e; line-height:1.55; margin:0 0 10px; }
+
+  @media (min-width:900px){
+    .kr-box{ column-count:1; }
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead{ border-top:5px double var(--crimson); padding-top:10px; }
+  .mast-top{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    font-family:var(--ui); font-size:11px; font-weight:700; letter-spacing:.02em;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .mast-top .date{ letter-spacing:.06em; }
+  .badge-level{
+    background:var(--navy); color:#fff; border-radius:999px;
+    padding:4px 10px; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .brand{ text-align:center; margin:6px 0 8px; }
+  .brand-kr{
+    display:block;
+    font-family:"Noto Serif KR","Noto Serif",var(--serif);
+    font-weight:900; color:var(--crimson);
+    font-size:clamp(27px, 8.2vw, 52px);
+    line-height:1.1; letter-spacing:-.01em;
+  }
+  .brand-en{
+    display:block; margin-top:6px;
+    font-family:var(--ui); font-weight:800; color:var(--navy);
+    font-size:clamp(10px, 2.7vw, 13.5px);
+    letter-spacing:.34em; text-transform:uppercase;
+    padding-left:.34em;
+  }
+  .brand-rule{ height:3px; background:var(--navy); margin-top:10px; }
+  .brand-sub{
+    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    border-bottom:1px solid var(--rule); padding:7px 0 8px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+  }
+  .brand-sub b{ color:var(--navy); }
+
+  /* ---------- How to use / tips ---------- */
+  .tips{
+    display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0;
+    font-family:var(--ui); font-size:12px; line-height:1.5;
+  }
+  .tip{
+    display:flex; align-items:center; gap:6px;
+    background:#f7f2e4; border:1px solid #e7dfc9; border-radius:9px;
+    padding:6px 10px; color:#5c5546;
+  }
+  .tip .dot{ width:8px; height:8px; border-radius:50%; flex:0 0 auto; }
+  .tip .dot.y{ background:var(--hl); box-shadow:0 0 0 1px var(--hl-under) inset; }
+
+  /* ---------- Key words ---------- */
+  .kwbox{
+    margin:18px 0 6px; border:1.5px solid #2b6cb0; border-radius:12px;
+    background:#f1f6fd; padding:12px 12px 14px;
+  }
+  .kwbox h2{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    margin:0 0 10px; font-family:var(--ui);
+    font-size:14px; font-weight:900; letter-spacing:.1em; color:#123c6b; text-transform:uppercase;
+  }
+  .kwbox h2 span{ font-size:11px; font-weight:700; letter-spacing:0; color:#3b5d88; text-transform:none; }
+  .kw-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  @media (min-width:760px){ .kw-grid{ grid-template-columns:repeat(4,1fr); } }
+  .kw-item{
+    text-align:left; cursor:pointer; font-family:var(--ui);
+    background:#fff; border:1px solid #c9dbf0; border-radius:9px;
+    padding:8px 10px; min-height:56px; display:flex; flex-direction:column; gap:3px;
+    transition:transform .08s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .kw-item:active{ transform:scale(.98); }
+  .kw-item:hover{ border-color:#2b6cb0; box-shadow:0 2px 8px rgba(43,108,176,.16); }
+  .kw-item .w{ font-weight:800; color:#17408b; font-size:13.5px; line-height:1.25; }
+  .kw-item .w .pos{ font-weight:600; font-size:10.5px; color:#7a8798; margin-left:4px; font-style:italic; }
+  .kw-item .k{ font-size:12px; color:#3f4652; line-height:1.35; }
+  .kw-item .ear{ float:right; font-size:12px; color:#2b6cb0; }
+
+  /* ---------- Stories ---------- */
+  main{ margin-top:8px; }
+  .story{ border-top:2.5px solid var(--navy); padding-top:12px; margin-top:26px; }
+  .story:first-of-type{ margin-top:20px; }
+  .cat{
+    display:inline-block; font-family:var(--ui); font-size:10px; font-weight:900;
+    letter-spacing:.12em; text-transform:uppercase; color:#fff;
+    padding:4px 9px; border-radius:3px; margin-bottom:8px;
+  }
+  .cat.teal{ background:#0d7d72; }
+  .cat.amber{ background:#a25b06; }
+  .cat.purple{ background:#5b3ea8; }
+  .cat.blue{ background:#1f4fa8; }
+  .headline{
+    font-family:var(--serif); font-weight:900; color:#10161f;
+    font-size:clamp(21px, 5.6vw, 33px); line-height:1.16; margin:0 0 6px;
+    letter-spacing:-.01em;
+  }
+  .byline{
+    font-family:var(--ui); font-size:11px; color:var(--muted); margin:0;
+  }
+  .byline b{ color:#4b5563; }
+
+  /* listen bar */
+  .listen{
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+    background:#f6f2e6; border:1px solid #e4dcc8; border-radius:11px;
+    padding:7px 8px; margin:11px 0 15px;
+    font-family:var(--ui);
+  }
+  .listen .btn{
+    display:inline-flex; align-items:center; gap:5px;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:8px; padding:0 11px; height:38px; min-width:44px;
+    font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .listen .btn.play{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .listen .btn.stop{ background:#fff; }
+  .listen .btn[disabled]{ opacity:.4; pointer-events:none; }
+  .listen .btn.kr{ font-size:12px; padding:0 9px; }
+  .listen .btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .listen .btn:active{ transform:scale(.97); }
+  .speed{ display:inline-flex; border:1px solid #cfc6ae; border-radius:8px; overflow:hidden; background:#fff; }
+  .speed button{
+    border:0; background:transparent; font-family:inherit; font-weight:800; font-size:12px;
+    color:#6b6455; padding:0 9px; height:38px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .speed button + button{ border-left:1px solid #e4dcc8; }
+  .speed button.on{ background:#ffe9a6; color:#5a4300; }
+  .listen .state{ font-size:11.5px; color:#7b7568; margin-left:auto; font-weight:700; }
+  .listen .state.live{ color:#a1470b; }
+  .eq{ display:inline-flex; align-items:flex-end; gap:2px; height:11px; margin-right:2px; }
+  .eq i{ width:2.5px; background:#c8102e; border-radius:1px; height:3px; display:block; }
+  .listen.playing .eq i{ animation:eq .9s ease-in-out infinite; }
+  .listen.playing .eq i:nth-child(2){ animation-delay:.15s; }
+  .listen.playing .eq i:nth-child(3){ animation-delay:.3s; }
+  @keyframes eq{ 0%,100%{ height:3px } 50%{ height:11px } }
+
+  /* layout */
+  .layout{ }
+  .text{ column-gap:24px; }
+  .text p{ margin:0 0 12px; font-size:17px; line-height:1.78; text-align:left; }
+  .text p:last-child{ margin-bottom:0; }
+  .figure{ margin:0 0 12px; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:#fff; }
+  .figure img{ display:block; width:100%; height:auto; }
+  .figure figcaption{
+    font-family:var(--ui); font-size:11.5px; line-height:1.5; color:#5b5548;
+    padding:7px 9px; background:#faf7ef; border-top:1px solid #eee7d7;
+  }
+  .callout{
+    font-family:"Noto Sans KR", var(--ui); font-size:12.5px; line-height:1.6;
+    color:#1f4d38; background:#eaf7f0; border-left:4px solid #0f9d69;
+    border-radius:6px; padding:9px 11px; margin:12px 0 0;
+  }
+  .callout b{ color:#0b5c40; }
+  .callout.idiom{ background:#f5f2ff; border-left-color:#7c5ce0; color:#332a5e; }
+  .callout.idiom b{ color:#4b2fa8; }
+  .callout.idiom .zh{ font-family:var(--serif); font-size:14px; }
+
+  @media (min-width:900px){
+    .layout{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:26px; align-items:start; }
+    .layout .text{ column-count:2; }
+    .layout.single{ grid-template-columns:minmax(0,1fr); }
+    .layout.single .text{ column-count:2; }
+    .layout .side{ }
+  }
+
+  /* highlight words */
+  .kw{
+    background:var(--hl);
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+    border-bottom:2px dashed var(--hl-under);
+    border-radius:3px; padding:0 2px;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .kw:hover, .kw:focus{ background:#ffe259; outline:none; }
+
+  /* sentence highlight while reading */
+  .s{ -webkit-box-decoration-break:clone; box-decoration-break:clone; border-radius:3px; transition:background .18s ease; }
+  .s.speaking{ background:#fff1b8; box-shadow:0 0 0 2px #fff1b8; }
+
+  /* ---------- Think & Talk ---------- */
+  .quiz{
+    margin-top:30px; border:1.5px solid #c8102e; border-radius:12px;
+    background:#fdf3f3; padding:14px 14px 16px;
+  }
+  .quiz h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.1em; color:#8f0b1c; text-transform:uppercase;
+  }
+  .quiz .lead{ font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a5a60; margin:0 0 12px; }
+  .q{ background:#fff; border:1px solid #f0cdd0; border-radius:9px; padding:10px 12px; margin-bottom:9px; }
+  .q p{ margin:0; font-size:16.5px; line-height:1.7; }
+  .q .no{ font-family:var(--ui); font-weight:900; color:#c8102e; margin-right:5px; }
+  .q .hintbtn{
+    margin-top:8px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #e5b6bb; background:#fff7f7; color:#a0122a; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .answer{
+    display:none; margin-top:8px; font-family:"Noto Sans KR", var(--ui);
+    font-size:12.5px; line-height:1.65; color:#3c3a44;
+    background:#fbf7ee; border-left:3px solid #e0c67a; border-radius:5px; padding:8px 10px;
+  }
+  .q .answer.show{ display:block; }
+  .q .answer .en{ font-family:var(--body); font-size:15px; }
+  .q .krq-btn{
+    margin-top:8px; margin-left:6px;
+    font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #b9c9d8; background:#f4f8fc; color:#20456b; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .krq{
+    display:none; margin-top:8px;
+    font-family:"Noto Sans KR", var(--ui); font-size:13px; line-height:1.65; color:#2b3a48;
+    background:#f2f7fb; border-left:3px solid #6f9dc4; border-radius:5px; padding:8px 10px;
+  }
+  .q .krq.open{ display:block; }
+
+  /* ---------- Today's 3-line writing ---------- */
+  .writing{
+    margin-top:26px; border:1.5px dashed #b58a00; border-radius:12px;
+    background:#fffdf0; padding:15px 14px 16px;
+  }
+  .writing h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.08em; color:#7a5300; text-transform:uppercase;
+  }
+  .writing .wlead{ margin:0 0 4px; font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a7a4e; line-height:1.55; }
+  .wrow{ display:flex; gap:9px; align-items:flex-start; margin-top:13px; }
+  .wnum{
+    flex:0 0 auto; width:24px; height:24px; margin-top:1px; border-radius:50%;
+    background:var(--navy); color:#fff; font-family:var(--ui); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .wbody{ flex:1; min-width:0; }
+  .starter{
+    display:block; font-family:var(--ui); font-size:11.5px; color:#93864f;
+    line-height:1.4; margin-bottom:2px;
+  }
+  .winput{
+    width:100%; border:0; border-bottom:1.5px solid #cdb977; background:transparent;
+    font-family:var(--body); font-size:16.5px; color:#1b232e;
+    padding:5px 2px 6px; outline:none; border-radius:0;
+    -webkit-appearance:none; appearance:none;
+  }
+  .winput:focus{ border-bottom-color:var(--crimson); background:#fffbe4; }
+  .winput::placeholder{ color:#bdb08a; font-style:italic; font-size:14px; }
+  .wprint{ display:none; }
+  .wrule{ display:none; }
+  .writing .wtip{
+    margin:14px 0 0; font-family:"Noto Sans KR", var(--ui); font-size:11.5px;
+    line-height:1.6; color:#7a6c42; background:#fff8dc; border-radius:8px; padding:8px 10px;
+  }
+  .writing .wtip b{ color:#6b4d00; }
+  .writing .wclear{
+    margin-top:10px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #d9c98d; background:#fff; color:#7a6c42; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+
+  /* ---------- Footer ---------- */
+  .paper-foot{
+    margin-top:28px; border-top:1px solid var(--rule); padding-top:12px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+    display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .paper-foot b{ color:var(--navy); }
+
+  /* ---------- Word popup ---------- */
+  #pop{
+    position:fixed; z-index:80; width:min(360px, calc(100vw - 24px));
+    background:#fff; border:1.5px solid var(--navy); border-radius:14px;
+    box-shadow:0 18px 44px rgba(16,26,40,.28);
+    padding:13px 14px 12px;
+    font-family:var(--ui);
+    opacity:0; transform:translateY(6px); pointer-events:none;
+    transition:opacity .16s ease, transform .16s ease;
+  }
+  #pop.show{ opacity:1; transform:none; pointer-events:auto; }
+  #pop .pop-top{ display:flex; align-items:flex-start; gap:8px; justify-content:space-between; }
+  #pop .pop-word{ font-family:var(--serif); font-weight:900; font-size:22px; line-height:1.2; color:#122c4a; }
+  #pop .pop-word .pos{ font-family:var(--ui); font-size:11px; font-weight:700; font-style:italic; color:#8a8478; margin-left:6px; }
+  #pop .pop-close{
+    border:0; background:#f1ede2; color:#544e42; width:30px; height:30px; border-radius:50%;
+    font-size:15px; line-height:1; cursor:pointer; flex:0 0 auto; font-weight:900;
+  }
+  #pop .pop-ko{ margin-top:6px; font-family:"Noto Sans KR", var(--ui); font-size:14px; font-weight:700; color:#1b232e; line-height:1.45; }
+  #pop .pop-ex{ margin-top:8px; font-family:var(--body); font-size:14.5px; line-height:1.6; color:#31394a; border-top:1px dashed #e3ddcd; padding-top:8px; }
+  #pop .pop-exko{ font-family:"Noto Sans KR", var(--ui); font-size:11.5px; color:#7b7568; margin-top:3px; }
+  #pop .pop-actions{ display:flex; gap:7px; margin-top:11px; flex-wrap:wrap; }
+  #pop .pop-actions button{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:inherit; font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fbf8f0; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:38px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #pop .pop-actions button.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  #pop .pop-actions button:active{ transform:scale(.97); }
+  #pop .pop-tag{ margin-top:9px; font-family:"Noto Sans KR", var(--ui); font-size:10.5px; color:#938d80; }
+
+  /* ---------- Print (A4 · 1~2 pages) ---------- */
+  @page{ size:A4; margin:10mm 12mm; }
+  @media print{
+    html, body{ background:#fff !important; }
+    body{
+      font-size:9.4pt; line-height:1.45;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .page{ box-shadow:none; max-width:none; width:auto; padding:0; margin:0; background:#fff; }
+
+    /* hide every piece of interactive UI */
+    .toolbar, .listen, #pop, .tips,
+    .q .hintbtn, .krq-btn, .speed, .pop-close{ display:none !important; }
+
+    /* translations print only when they were opened */
+    .kr-box{ display:none !important; }
+    .kr-box.open{
+      display:block !important; column-count:1;
+      break-inside:avoid; page-break-inside:avoid;
+      margin-top:5mm; padding:3mm 3.5mm 1mm; border-color:#cfdcc6;
+    }
+    .kr-box h3{ font-size:7.6pt; margin-bottom:2mm; }
+    .kr-box p{ font-size:8.6pt; line-height:1.55; margin-bottom:2mm; }
+    .krq{ display:none !important; }
+    .krq.open{ display:block !important; }
+
+    /* masthead */
+    .masthead{ border-top-width:4px; padding-top:1.6mm; }
+    .mast-top{ font-size:6.8pt; }
+    .badge-level{ border:1px solid #122c4a; background:#122c4a; color:#fff; font-size:6.4pt; padding:.7mm 2.2mm; }
+    .brand{ margin:1mm 0 1.4mm; }
+    .brand-kr{ font-size:22pt; }
+    .brand-en{ font-size:7.2pt; letter-spacing:.3em; margin-top:.8mm; }
+    .brand-rule{ height:1.6px; margin-top:1.4mm; }
+    .brand-sub{ font-size:6.6pt; padding:.8mm 0; }
+
+    /* key words */
+    .kwbox{ margin:2.2mm 0 1mm; padding:2.2mm 2.4mm 2.6mm; break-inside:avoid; page-break-inside:avoid; }
+    .kwbox h2{ font-size:7.8pt; margin-bottom:1.4mm; }
+    .kwbox h2 span{ display:none; }
+    .kw-grid{ grid-template-columns:repeat(4,1fr); gap:1.2mm; }
+    .kw-item{ min-height:0; padding:1.1mm 1.6mm; border-color:#c9dbf0; gap:0; }
+    .kw-item .w{ font-size:7.6pt; }
+    .kw-item .w .pos{ font-size:5.8pt; }
+    .kw-item .k{ font-size:6.4pt; line-height:1.3; }
+    .kw-item .ear{ display:none; }
+
+    /* stories */
+    main{ margin-top:0; }
+    .story{
+      break-inside:auto; page-break-inside:auto;
+      margin-top:2.2mm; padding-top:1.5mm; border-top-width:2px;
+    }
+    .story#s3{ break-before:page; page-break-before:always; margin-top:0; }
+    .story#s3 .headline{ font-size:15.5pt; }
+    .cat{ font-size:6.2pt; padding:.6mm 1.8mm; margin-bottom:1mm; break-after:avoid; page-break-after:avoid; }
+    .headline{ font-size:14.5pt; line-height:1.12; margin-bottom:.9mm; break-after:avoid; page-break-after:avoid; }
+    .story#s2 .headline, .story#s4 .headline{ font-size:12pt; }
+    .byline{ font-size:6.2pt; margin-bottom:1.6mm; break-after:avoid; page-break-after:avoid; }
+    .layout{ display:grid; grid-template-columns:minmax(0,1.72fr) minmax(0,1fr); gap:4mm; align-items:start; }
+    .layout .text{ column-count:2; column-gap:4mm; }
+    .layout.single{ grid-template-columns:1fr; }
+    .layout.single .text{ column-count:2; }
+    .text p{ font-size:7.95pt; line-height:1.35; margin-bottom:1.2mm; orphans:2; widows:2; }
+    .figure{ margin-bottom:1.5mm; border-color:#e2dbcb; break-inside:avoid; page-break-inside:avoid; }
+    .figure figcaption{ font-size:6pt; line-height:1.35; padding:1mm 1.6mm; }
+    .callout{
+      font-size:6.6pt; line-height:1.45; padding:1.5mm 1.8mm; margin-top:1.5mm;
+      break-inside:avoid; page-break-inside:avoid;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+
+    /* highlights keep their look on paper */
+    .kw{
+      background:#ffe98a !important;
+      border-bottom:1px dashed #b07800 !important;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .s.speaking{ background:transparent !important; box-shadow:none !important; }
+
+    /* quiz */
+    .quiz{ margin-top:3mm; padding:2.2mm 2.8mm 2.8mm; break-inside:avoid; page-break-inside:avoid; }
+    .quiz h2{ font-size:8.2pt; }
+    .quiz .lead{ font-size:6.4pt; margin-bottom:1.6mm; }
+    .q{ padding:1.2mm 2mm; margin-bottom:1.1mm; }
+    .q p{ font-size:8.3pt; line-height:1.4; }
+
+    /* today's 3-line writing: blank ruled lines for handwriting */
+    .writing{
+      margin-top:2.2mm; padding:1.8mm 2.4mm 1.6mm;
+      background:#fff !important; border:1px solid #b58a00;
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .writing h2{ font-size:7.8pt; margin-bottom:.5mm; }
+    .writing .wlead{ font-size:6.2pt; line-height:1.3; margin-bottom:0; }
+    .wrow{ margin-top:1mm; gap:1.6mm; }
+    .wnum{ width:3.4mm; height:3.4mm; font-size:5.6pt; margin-top:.2mm; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .starter{ font-size:6pt; margin-bottom:.2mm; }
+    .winput{ display:none !important; }
+    .wprint{
+      display:block; min-height:0; padding:0;
+      font-size:7.8pt; line-height:1.25; color:#1b232e;
+      white-space:pre-wrap; word-break:break-word;
+    }
+    .wprint:empty{ display:none; }
+    .wrule{
+      display:block; height:5.8mm; border-bottom:.28mm solid #b0a077;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .writing .wtip{ font-size:5.9pt; padding:.9mm 1.6mm; margin-top:1mm; line-height:1.32; background:#fdf7e2 !important; }
+    .writing .wclear{ display:none !important; }
+
+    /* footer */
+    .paper-foot{
+      margin-top:2mm; padding-top:1.4mm; font-size:6.6pt;
+      break-before:avoid; page-break-before:avoid;
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .listen.playing .eq i{ animation:none; height:9px; }
+  }
+</style>
+<style id="print-tune">
+  @media print{
+    .text p{ font-size:7.5pt; line-height:1.28; }
+    .story#s3 .headline{ font-size:14pt; }
+    .quiz{ margin-top:2mm; padding:1.6mm 2.6mm 2mm; }
+    .q{ padding:0.7mm 1.8mm; margin-bottom:0.6mm; }
+    .q p{ font-size:7.8pt; line-height:1.32; }
+    .writing{ margin-top:1.4mm; padding:1.3mm 2.2mm 1.2mm; }
+    .wrow{ margin-top:0.5mm; }
+    .wrule{ height:4.8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= TOOLBAR ================= -->
+  <div class="toolbar" role="toolbar" aria-label="읽기 도구">
+    <button class="tool-btn primary" id="print-btn" type="button">🖨️ 인쇄하기 (A4)</button>
+    <button class="tool-btn" id="kr-all" type="button">🇰🇷 전체 번역 보기</button>
+    <button class="tool-btn kncal-btn" id="kid-cal-btn" type="button" aria-haspopup="dialog" aria-controls="kncal-modal" aria-expanded="false" aria-label="발행된 날짜 달력 열기" title="발행된 날짜 달력">
+      <svg class="kncal-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="7.5" y="13.2" width="3" height="3" rx=".7" fill="currentColor"/></svg>
+      <span>날짜</span>
+    </button>
+    <span class="spacer"></span>
+    <span class="tool-note">인쇄하면 재생 버튼·팝업은 빠지고 A4 1~2장으로 나와요</span>
+  </div>
+
+  <!-- ================= MASTHEAD ================= -->
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="date">Tuesday, December 22, 2026</span>
+      <span class="badge-level">Grade 4 · AR 4.5–5.5</span>
+    </div>
+    <div class="brand">
+      <span class="brand-kr">으노은호의 어린이 신문</span>
+      <span class="brand-en">KIDS ENGLISH NEWSPAPER</span>
+    </div>
+    <div class="brand-rule"></div>
+    <div class="brand-sub">
+      <span><b>Today's 4 stories</b> · Animals · Math · Economy · Literature</span>
+      <span>Adapted from Kid Chosun Ilbo (Dec. 21 Edition)</span>
+    </div>
+    <div class="tips">
+      <span class="tip"><span class="dot y"></span>노란 단어를 누르면 발음과 뜻이 나와요</span>
+      <span class="tip"><span class="dot" style="background:#122c4a"></span>🔊 기사 듣기 로 문장마다 따라 읽어 보세요</span>
+      <span class="tip"><span class="dot" style="background:#2f7a4f"></span>🇰🇷 막히면 한글 번역 · 필요하면 🖨️ A4 인쇄</span>
+    </div>
+  </header>
+
+  <!-- ================= KEY WORDS ================= -->
+  <section class="kwbox" aria-labelledby="kw-title">
+    <h2 id="kw-title">Key Words &amp; Expressions <span>단어를 눌러 발음을 들어 보세요</span></h2>
+    <div class="kw-grid" id="kw-grid"></div>
+  </section>
+
+  <main>
+
+    <!-- ================= STORY 1 ================= -->
+    <article class="story" id="s1">
+      <span class="cat purple">Animals &amp; Science</span>
+      <h1 class="headline">Why Did Little Monkey Punch Hug an Orangutan Toy?</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Rhee Da-in</p>
+      <div class="listen" data-story="s1">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s1">🇰🇷 한글 번역</button>
+        <span class="state">18문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Rain fell softly as visitors came to say good-bye to a little monkey named Punch at a zoo in Ichikawa, Japan.</span>
+            <span class="s">They laid white flowers by the glass and wiped tears from their eyes.</span>
+            <span class="s">Punch, a baby Japanese macaque, died on December 11.</span>
+            <span class="s">He became famous around the world because he always carried a soft orangutan toy that looked just like him.</span>
+          </p>
+          <p>
+            <span class="s">Punch was born at the zoo in July last year.</span>
+            <span class="s">His mother was tired from the summer heat and a difficult birth, so she did not care for her <span class="kw" data-w="newborn">newborn</span>.</span>
+            <span class="s">That was unusual, because a mother’s <span class="kw" data-w="instinct">instinct</span> usually tells her to hold and protect her baby.</span>
+            <span class="s">A mother teaches her baby how to eat, gives milk that builds its strength, and gives it a warm feeling of <span class="kw" data-w="comfort">comfort</span>.</span>
+            <span class="s">Without a mother, a baby may grow slowly, get sick easily, and find it hard to calm down.</span>
+            <span class="s">So the zookeepers cared for Punch themselves and gave him an orangutan plush toy to hug in place of his mother.</span>
+          </p>
+          <p>
+            <span class="s">Punch felt safe with the toy, and he practiced using his small hands to <span class="kw" data-w="grip">grip</span> it.</span>
+            <span class="s">But he could not join the other monkeys in his <span class="kw" data-w="troop">troop</span>, and they often pushed him away.</span>
+            <span class="s">On those days, he held his toy even more tightly.</span>
+            <span class="s">In February, a photo of Punch hugging his toy spread on social media, and he became a star.</span>
+            <span class="s">Visitors doubled, the orangutan toy sold out, and more than 2,500 birthday cards arrived for his first birthday.</span>
+          </p>
+          <p>
+            <span class="s">Sadly, Punch grew weak, and doctors found a <span class="kw" data-w="parasite">parasite</span> in his body.</span>
+            <span class="s">The keepers gently laid his toy beside him on the day he died.</span>
+            <span class="s">Punch stayed with us for only 16 months, but he showed how much a mother’s care matters to a young life.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-22-punch.jpg" width="1000" height="750" alt="A small baby Japanese macaque monkey hugs a soft orangutan plush toy on straw bedding inside a bright zoo enclosure while a kind zookeeper in a green uniform kneels nearby; white flowers and children’s drawings rest outside the glass." loading="lazy" decoding="async" />
+            <figcaption>Baby monkey Punch hugs his orangutan toy. Zookeepers gave it to him when his mother could not care for him.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Instinct</b> An <b>instinct</b> is a natural feeling that tells an animal what to do without being taught. A mother monkey’s instinct tells her to hold her baby close and keep it safe.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s1">
+        <h3>🇰🇷 한글 번역 · 기사 1</h3>
+        <p>일본 이치카와의 한 동물원에 비가 부슬부슬 내리는 가운데, 방문객들이 아기 원숭이 ‘펀치’에게 작별 인사를 하러 모였어요. 사람들은 유리창 옆에 흰 꽃을 놓고 눈물을 닦았죠. 일본원숭이 새끼인 펀치는 지난 11일 세상을 떠났어요. 펀치는 자기와 꼭 닮은 부드러운 오랑우탄 인형을 늘 안고 다녀 전 세계적으로 유명해졌답니다.</p>
+        <p>펀치는 작년 7월 이 동물원에서 태어났어요. 어미는 여름 폭염과 어려운 출산으로 지쳐, 갓 태어난 새끼를 돌보지 않았죠. 보통 어미의 본능은 새끼를 꼭 끌어안고 지켜 주라고 말해 주는데 말이에요. 어미는 새끼에게 밥 먹는 법을 가르치고, 젖을 먹여 힘을 길러 주고, 따뜻한 안정감도 주죠. 어미가 없으면 새끼는 천천히 자라거나 병에 걸리기 쉽고, 마음을 가라앉히기 어려워해요. 그래서 사육사들이 펀치를 직접 돌보며, 어미 대신 안을 수 있는 오랑우탄 인형을 건넸답니다.</p>
+        <p>펀치는 인형을 안고 있으면 마음이 편안해졌고, 작은 손으로 인형을 꽉 쥐는 연습도 했어요. 하지만 어미 없이 자란 펀치는 다른 원숭이 무리에 좀처럼 섞이지 못했고, 자주 쫓겨나곤 했죠. 그런 날이면 펀치는 인형을 더욱 꼭 끌어안았어요. 2월에는 인형을 안고 있는 사진이 사회관계망(SNS)에 퍼지며 펀치는 단숨에 스타가 됐답니다. 동물원을 찾는 사람은 두 배로 늘었고, 오랑우탄 인형은 다 팔렸으며, 첫 생일에는 세계 각국에서 축하 카드 2500장이 넘게 날아왔어요.</p>
+        <p>안타깝게도 펀치는 기력이 약해졌고, 몸에서 기생충이 발견됐죠. 사육사들은 펀치가 세상을 떠난 날 곁에 인형을 조심스레 놓아 주었어요. 펀치는 16개월이란 짧은 시간 머물렀지만, 어미의 보살핌이 어린 생명에게 얼마나 중요한지 보여 주었답니다.</p>
+        <p class="kr-note">「일본원숭이」는 일본에 사는 원숭이로, 추위에 강해 ‘눈 원숭이’라고도 불려요. 「기생충」은 다른 동물의 몸속에 살며 영양분을 빼앗는 작은 생물이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 2 ================= -->
+    <article class="story" id="s2">
+      <span class="cat teal">Math &amp; Nature</span>
+      <h1 class="headline">A Forest Under the Sea? It’s a Picture of Math!</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Rhee Da-in</p>
+      <div class="listen" data-story="s2">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s2">🇰🇷 한글 번역</button>
+        <span class="state">15문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Imagine you are a tiny ant exploring a thick forest.</span>
+            <span class="s">You look up and see white flowers shining between red branches.</span>
+            <span class="s">But this is not a forest on land. It is deep under the sea in North Sulawesi, Indonesia!</span>
+            <span class="s">The photo is called “Fractal Forest,” and it was chosen as one of Nature magazine’s 16 best science photos of 2026.</span>
+          </p>
+          <p>
+            <span class="s">How did the photographer take this amazing picture?</span>
+            <span class="s">They pushed a long, thin lens between the coral branches and turned on a bright light.</span>
+            <span class="s">The white “flowers” are actually tiny coral animals called <span class="kw" data-w="polyp">polyps</span>.</span>
+            <span class="s">The petal-like parts are <span class="kw" data-w="tentacle">tentacles</span> that catch food.</span>
+            <span class="s">Coral looks like a plant, but it is really an animal, and many polyps together make one big coral.</span>
+          </p>
+          <p>
+            <span class="s">The word “<span class="kw" data-w="fractal">fractal</span>” in the photo’s name is a math word.</span>
+            <span class="s">Think of a broccoli in your fridge: break off one piece, and it looks like a small broccoli.</span>
+            <span class="s">When the same <span class="kw" data-w="pattern">pattern</span> repeats at smaller and smaller sizes, we call it a fractal, and this <span class="kw" data-w="self-similarity">self-similarity</span> is its secret.</span>
+            <span class="s">Fractals are all around us, from blood vessels in your body to snowflakes and winding coastlines.</span>
+            <span class="s">They even help living things <span class="kw" data-w="survive">survive</span>: coral grows in many branches to touch more seawater and catch more food.</span>
+            <span class="s">Nature shows us the beauty of math in every corner of the world.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-22-coral.jpg" width="1000" height="750" alt="An ant’s-eye watercolor view of a coral reef: tiny white flower-like coral polyps bloom along branching red coral twigs like a snowy forest, a small ant stands on a branch, and a diver with a long slim camera lens floats in blue sunlit water above." loading="lazy" decoding="async" />
+            <figcaption>From a tiny ant’s point of view, white coral polyps look like flowers in a red forest under the sea.</figcaption>
+          </figure>
+          <div class="callout" style="background:#fff8e8; border-left-color:#d08a17; color:#6b4404;"><b>Did You Know?</b> A fractal is a <b>pattern</b> that looks the same when you zoom in or out. Broccoli, snowflakes, and coral branches are all fractals — math hiding in nature!</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s2">
+        <h3>🇰🇷 한글 번역 · 기사 2</h3>
+        <p>당신이 아주 작은 개미가 되어 울창한 숲을 탐험한다고 상상해 보세요. 고개를 들어 보니 붉은 나뭇가지 사이로 하얀 꽃들이 반짝이고 있네요. 하지만 여기는 땅 위의 숲이 아니라, 인도네시아 북술라웨시의 깊은 바닷속이에요. 이 사진의 제목은 ‘프랙털 숲’으로, 국제 학술지 『네이처』가 뽑은 ‘2026년 최고의 과학 사진’ 16점 중 하나랍니다.</p>
+        <p>사진가는 어떻게 이 놀라운 장면을 찍었을까요? 길고 가느다란 렌즈를 산호 가지 사이로 쏙 밀어 넣고 밝은 조명을 비췄어요. 하얀 ‘꽃’은 사실 ‘폴립’이라는 아주 작은 산호 동물이에요. 꽃잎처럼 보이는 부분은 먹이를 잡는 촉수이고요. 산호는 식물처럼 보이지만 사실 동물이며, 수많은 폴립이 모여 하나의 커다란 산호를 이룬답니다.</p>
+        <p>사진 제목에 나오는 ‘프랙털’은 수학 용어예요. 냉장고 속 브로콜리를 떠올려 보세요. 한 송이를 떼어 내면 작은 브로콜리처럼 생겼죠. 이렇게 같은 무늬가 점점 작은 크기에서도 반복되는 구조를 프랙털이라고 하고, 이를 ‘자기 유사성’이라고 불러요. 프랙털은 몸속 혈관부터 눈송이, 구불구불한 해안선까지 우리 주변 곳곳에 숨어 있어요. 살아남는 데도 도움이 돼요. 산호는 가지를 여러 갈래로 뻗어 바닷물과 닿는 면적을 넓혀, 먹이를 잡기에 유리하답니다. 자연은 이렇게 세상 곳곳에서 수학의 아름다움을 보여 주고 있어요.</p>
+        <p class="kr-note">「폴립」은 산호를 이루는 작은 동물 하나하나이고, 「촉수」는 먹이를 잡으려고 뻗는 가느다란 기관이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 3 ================= -->
+    <article class="story" id="s3">
+      <span class="cat blue">Economy &amp; Money</span>
+      <h1 class="headline">Gold on Sale! Why Did Korea’s Central Bank Buy 350 kg?</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Ji-sun</p>
+      <div class="listen" data-story="s3">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s3">🇰🇷 한글 번역</button>
+        <span class="state">19문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Shiny gold bars are getting ready to enter a dark bank <span class="kw" data-w="vault">vault</span>.</span>
+            <span class="s">On December 14, the Bank of Korea bought 350 kilograms of gold made in Korea.</span>
+            <span class="s">It was the first time in 13 years that the Bank of Korea bought gold and stored it itself.</span>
+            <span class="s">But Korea cannot mine gold anymore, because its last gold mine closed in 1998.</span>
+            <span class="s">So where did all this gold come from?</span>
+          </p>
+          <p>
+            <span class="s">The gold came from <span class="kw" data-w="smelt">smelting</span> copper and zinc.</span>
+            <span class="s">Copper is used in smartphones, computers, and power lines, and zinc is used in cars and metal fences.</span>
+            <span class="s">Korea brings copper and zinc <span class="kw" data-w="ore">ore</span> from other countries, and that ore holds tiny bits of gold.</span>
+            <span class="s">When factories crush the ore and heat it to pull out copper and zinc, the gold comes out too.</span>
+          </p>
+          <p>
+            <span class="s">This year, the price of gold in Korea has fallen a lot.</span>
+            <span class="s">In January, one don (3.75 grams) cost more than 1 million won, but now it costs about 580,000 won.</span>
+            <span class="s">One reason is that central banks around the world raised <span class="kw" data-w="interest rate">interest rates</span> to slow down prices.</span>
+            <span class="s"><span class="kw" data-w="investor">Investors</span> moved their money to bank products that pay interest, so gold became less popular.</span>
+            <span class="s">The <span class="kw" data-w="exchange rate">exchange rate</span> also fell: gold is traded in U.S. dollars, so when the won became stronger, each gram of gold cost fewer won.</span>
+          </p>
+          <p>
+            <span class="s">So why did the Bank of Korea buy gold when its price was falling?</span>
+            <span class="s">The bank believed it was a good time to buy, like shopping during a sale.</span>
+            <span class="s">Also, some people worry that someday AI could break every secret code, and bitcoin prices have fallen.</span>
+            <span class="s">Gold, on the other hand, can be held in your hand and sold quickly when a country needs money in an emergency.</span>
+            <span class="s">That is why gold is called a <span class="kw" data-w="safe asset">safe asset</span>, and the Bank of Korea wanted to keep more of it.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-22-gold.jpg" width="1000" height="750" alt="A friendly bank worker in a navy suit pushes a cart stacked with shiny gold bars into a round vault door; beside it sits a pile of copper and zinc ore rocks with sparkling gold flecks, and a glowing thought bubble shows copper wires, a smartphone, and a car." loading="lazy" decoding="async" />
+            <figcaption>The Bank of Korea bought 350 kg of gold for the first time in 13 years. The gold was pulled from imported copper and zinc ore.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Safe Asset</b> A <b>safe asset</b> is something that keeps its value even in hard times, like gold or silver. A country can sell it quickly when it needs money in an emergency.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s3">
+        <h3>🇰🇷 한글 번역 · 기사 3</h3>
+        <p>반짝반짝 빛나는 금괴들이 어두운 은행 금고로 들어갈 준비를 하고 있어요. 지난 14일, 한국은행이 국내에서 생산된 금 350kg을 샀어요. 한국은행이 금을 사서 직접 보관하는 것은 13년 만이었죠. 그런데 우리나라는 1998년 마지막 금광이 문을 닫아 더 이상 금을 캘 수 없어요. 그렇다면 이 많은 금은 어디서 온 걸까요?</p>
+        <p>이 금은 구리와 아연을 제련해서 얻은 거예요. 구리는 스마트폰과 컴퓨터, 전깃줄에 쓰이고, 아연은 자동차와 철제 울타리에 쓰이죠. 우리나라는 해외에서 구리와 아연이 든 광석을 들여오는데, 그 광석에는 금도 아주 조금씩 섞여 있답니다. 공장에서 광석을 잘게 부수고 뜨겁게 가열해 구리와 아연을 뽑아낼 때, 금도 함께 나오는 거예요.</p>
+        <p>올해 한국의 금값은 많이 떨어졌어요. 1월에는 한 돈(3.75g)이 100만 원이 넘었지만, 지금은 58만 원 정도예요. 세계 중앙은행들이 물가를 잡으려고 금리를 올린 것이 한 원인이에요. 투자자들은 이자를 주는 금융 상품으로 돈을 옮겼고, 금은 덜 인기를 끌게 됐죠. 환율도 내렸어요. 금은 미국 달러로 거래되는데, 원화 가치가 올라 달러가 싸지면서 금 한 그램을 사는 데 필요한 원화가 줄어든 거예요.</p>
+        <p>그렇다면 한국은행은 왜 금값이 떨어질 때 금을 샀을까요? 마치 세일 기간에 장을 보듯, 지금이 사기 좋은 때라고 본 거예요. 또 언젠가 인공지능(AI)이 모든 비밀번호를 풀어 버릴 수 있다는 걱정이 커지며 비트코인 가격이 떨어지기도 했죠. 반면 금은 손에 쥘 수 있고, 나라에 급한 일이 생겼을 때 빨리 팔아 돈을 마련할 수 있어요. 그래서 금을 ‘안전 자산’이라고 부르며, 한국은행은 금을 더 많이 챙겨 두려 한 거랍니다.</p>
+        <p class="kr-note">「제련」은 광석을 높은 온도로 녹여 순수한 금속을 뽑아내는 일이에요. 「안전 자산」은 전쟁이나 경제 위기 때도 가치가 잘 떨어지지 않는 자산으로, 금과 은이 대표적이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 4 ================= -->
+    <article class="story" id="s4">
+      <span class="cat amber">History &amp; Literature</span>
+      <h1 class="headline">A Dream of Nine Clouds: A Son’s Gift for His Mother</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Seo-young</p>
+      <div class="listen" data-story="s4">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s4">🇰🇷 한글 번역</button>
+        <span class="state">17문장</span>
+      </div>
+      <div class="layout single">
+        <div class="text">
+          <p>
+            <span class="s">Clear water flows under a stone bridge at a mountain temple on a spring day.</span>
+            <span class="s">A young monk named Seongjin stops on the bridge.</span>
+            <span class="s">Through the thick mist, eight fairies walk toward him, waving their soft sleeves.</span>
+            <span class="s">This is the opening of “The Cloud Dream of the Nine,” a famous Korean novel written by Kim Man-jung in the Joseon Dynasty.</span>
+          </p>
+          <p>
+            <span class="s">Kim Man-jung wrote the story in 1687, when he was sent into <span class="kw" data-w="exile">exile</span> far from home.</span>
+            <span class="s">His mother was left alone in the lonely countryside, so he wrote the novel in Hangul, the Korean <span class="kw" data-w="alphabet">alphabet</span>, so that she could read it easily.</span>
+            <span class="s">People then usually wrote books in Chinese characters, which were hard for many women and common people to read.</span>
+            <span class="s">“The Cloud Dream of the Nine” was his gift to cheer her up.</span>
+          </p>
+          <p>
+            <span class="s">In the story, Seongjin meets the eight fairies and is scolded by his teacher for losing his focus.</span>
+            <span class="s">He is sent to the human world and is born as a man named Yang Soyu.</span>
+            <span class="s">Yang Soyu passes the state exam with the highest score, wins battles, becomes prime minister, and meets the eight fairies again.</span>
+            <span class="s">He enjoys great fame and <span class="kw" data-w="glory">glory</span>, but at his happiest moment, he feels that nothing lasts forever.</span>
+            <span class="s">Then he wakes up: all of it was a dream he had in a single night.</span>
+          </p>
+          <p>
+            <span class="s">After the dream, Seongjin understands that a <span class="kw" data-w="splendid">splendid</span> life is like a spring dream, here for a moment and then gone.</span>
+            <span class="s">On December 8, an artist named Ryu O-hyeong won a top award for a folding screen covered with <span class="kw" data-w="embroidery">embroidery</span> of the novel’s 100 characters.</span>
+            <span class="s">She spent more than six years sewing every <span class="kw" data-w="stitch">stitch</span> by hand.</span>
+            <span class="s">The work is on display until December 24, so visitors can still see the dream with their own eyes.</span>
+          </p>
+        </div>
+
+      </div>
+      <div class="callout" style="margin-top:12px;"><b>Word Box · Exile</b> <b>Exile</b> means being forced to live far away from your home. Kim Man-jung wrote this novel in <b>exile</b> to comfort his mother, who was left alone at home.</div>
+      <div class="kr-box" data-kr="s4">
+        <h3>🇰🇷 한글 번역 · 기사 4</h3>
+        <p>봄날, 산사의 돌다리 아래로 맑은 물이 졸졸 흐르고, 젊은 승려 성진이 다리 위에서 걸음을 멈춰요. 자욱한 안개 사이로 선녀 여덟 명이 고운 소매를 흔들며 걸어오죠. 이 장면은 조선 시대 김만중이 쓴 유명한 소설 『구운몽』의 첫 부분이에요.</p>
+        <p>김만중은 1687년 유배를 떠나 있을 때 이 이야기를 썼어요. 고향에 홀로 남은 어머니가 외로워하셔서, 어머니도 쉽게 읽을 수 있도록 한글로 쓴 거예요. 당시에는 주로 한자를 써서 책을 썼는데, 많은 여성과 평민이 읽기 어려웠거든요. 『구운몽』은 어머니를 위로해 드리려고 쓴 선물이었답니다.</p>
+        <p>이야기 속에서 성진은 팔선녀를 만나고, 마음이 흔들린 벌로 스승에게 꾸지람을 들어요. 그는 인간 세상으로 보내져 양소유라는 사람으로 태어나죠. 양소유는 과거 시험에서 장원급제하고 전쟁에서 공을 세워 승상이 되며, 팔선녀를 다시 만나요. 그는 큰 영화를 누리지만, 가장 행복한 순간에 무엇도 영원하지 않다는 걸 느껴요. 그 순간 그는 깨어나요. 모든 것이 하룻밤 꾼 꿈이었던 거예요.</p>
+        <p>꿈에서 깬 성진은 화려한 삶이 봄날의 꿈처럼 잠깐 머물다 사라진다는 것을 깨달아요. 현실에서 꿈으로 들어갔다가 다시 현실로 돌아오는 이 독특한 이야기 구조를 ‘환몽 구조’라고 해요. 지난 8일에는 류오형 작가가 소설 속 인물 100명을 수놓은 병풍으로 대한민국전승공예대전에서 대통령상을 받았어요. 작가는 6년이 넘는 시간 동안 바늘로 한 땀 한 땀 정성을 들였죠. 이 작품은 24일까지 전시되어 직접 볼 수 있답니다.</p>
+        <p class="kr-note">「유배」는 죄를 지어 먼 곳으로 쫓겨나 살게 하는 벌이에요. 「환몽 구조」는 현실과 꿈을 오가며 깨달음을 얻는 이야기 구조를 말해요.</p>
+      </div>
+    </article>
+
+    <!-- ================= THINK & TALK ================= -->
+    <section class="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Think &amp; Talk · Today’s Reading Check</h2>
+      <p class="lead">영어로 답해 보거나, 가족과 함께 이야기해 보세요. 정답 예시는 버튼을 누르면 볼 수 있어요.</p>
+
+      <div class="q">
+        <p><span class="no">Q1.</span>Why did baby monkey Punch carry an orangutan toy, and what does his story teach us?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">아기 원숭이 펀치는 왜 오랑우탄 인형을 안고 다녔고, 그 이야기는 우리에게 무엇을 가르쳐 주나요?</div>
+        <div class="answer"><span class="en">Punch’s mother was too tired after a difficult birth to care for him, so zookeepers gave him the orangutan plush toy in place of his mother. It gave him a feeling of comfort and helped him practice gripping. Because he grew up without his mother, he had trouble joining the troop. His story shows how important a mother’s care is for a young animal’s body and heart.</span><br />→ 펀치의 어미는 어려운 출산 뒤 너무 지쳐 펀치를 돌보지 못했고, 사육사들이 어미 대신 오랑우탄 인형을 주었어요. 인형은 펀치에게 안정감을 주고 손으로 쥐는 연습을 도왔죠. 어미 없이 자란 펀치는 무리에 섞이기 어려워했어요. 이 이야기는 어미의 보살핌이 어린 동물의 몸과 마음에 얼마나 중요한지 보여 줍니다.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q2.</span>What does the word “fractal” mean, and how does coral use a fractal shape to survive?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">‘프랙털’은 무슨 뜻이고, 산호는 프랙털 모양을 어떻게 살아남는 데 이용하나요?</div>
+        <div class="answer"><span class="en">A fractal is a structure in which the same pattern repeats in smaller parts, like a piece of broccoli that looks like a tiny broccoli. Coral grows in many branches, which gives it more area to touch seawater. That makes it easier for coral to catch food. Fractals also appear in blood vessels, snowflakes, and coastlines.</span><br />→ 프랙털은 작은 부분에서도 전체와 닮은 무늬가 반복되는 구조예요. 브로콜리 한 송이를 떼면 작은 브로콜리처럼 생긴 것과 같죠. 산호는 가지를 여러 갈래로 뻗어 바닷물과 닿는 면적을 넓혀요. 그래서 먹이를 잡기 쉬워집니다. 프랙털은 혈관이나 눈송이, 해안선에도 나타나요.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q3.</span>Where did the Bank of Korea get 350 kg of gold, and why did it buy gold while the price was falling?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">한국은행은 350kg의 금을 어디에서 얻었고, 왜 금값이 떨어질 때 금을 샀나요?</div>
+        <div class="answer"><span class="en">The gold came from smelting imported copper and zinc ore, which holds tiny bits of gold. Gold prices in Korea fell because central banks raised interest rates and the exchange rate dropped. The Bank of Korea thought it was a good time to buy, like shopping during a sale. Gold is a safe asset that can be sold quickly when a country needs money in an emergency.</span><br />→ 금은 해외에서 들여온 구리와 아연 광석을 제련하는 과정에서 얻어졌어요. 광석에는 금이 아주 조금씩 섞여 있죠. 금값은 중앙은행이 금리를 올리고 환율이 내리면서 떨어졌어요. 한국은행은 세일 때 장을 보듯 지금이 사기 좋은 때라고 봤어요. 금은 나라에 급한 일이 생겼을 때 빨리 팔 수 있는 안전 자산이랍니다.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q4.</span>Why did Kim Man-jung write “The Cloud Dream of the Nine” in Hangul, and what does Seongjin learn at the end?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">김만중은 왜 『구운몽』을 한글로 썼고, 성진은 마지막에 무엇을 깨닫나요?</div>
+        <div class="answer"><span class="en">Kim Man-jung wrote the novel while in exile, so his lonely mother could read it easily; most books were written in Chinese characters then. In the story, Seongjin becomes Yang Soyu and enjoys great success in a dream. When he wakes up, he learns that a splendid life is like a spring dream — beautiful, but not forever.</span><br />→ 김만중은 유배지에서 홀로 계신 어머니가 쉽게 읽으실 수 있도록 한글로 소설을 썼어요. 당시 책은 주로 한자로 쓰였죠. 이야기 속에서 성진은 양소유가 되어 꿈속에서 큰 성공을 누려요. 깨어난 그는 화려한 삶이 봄날의 꿈처럼 영원하지 않다는 것을 깨닫습니다.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 3-LINE WRITING ================= -->
+  <section class="writing" aria-labelledby="writing-title">
+    <h2 id="writing-title">✍️ Today’s 3-Line Writing</h2>
+    <p class="wlead">오늘 기사 중 하나를 골라 영어로 세 줄을 써 보세요. 시작 문장을 그대로 써도 좋아요.</p>
+
+    <div class="wrow">
+      <span class="wnum">1</span>
+      <div class="wbody">
+        <span class="starter">Topic: Today I read about ______.</span>
+        <input class="winput" id="w1" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="오늘 읽은 기사를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">2</span>
+      <div class="wbody">
+        <span class="starter">Opinion: I think ______ because ______.</span>
+        <input class="winput" id="w2" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="내 생각과 그 이유를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">3</span>
+      <div class="wbody">
+        <span class="starter">My Idea / Example: For example, ______.</span>
+        <input class="winput" id="w3" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="예시나 내 아이디어를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="wtip">💡 오늘의 표현을 하나 꼭 넣어 보세요: <b>instinct</b> · <b>comfort</b> · <b>pattern</b> · <b>tentacle</b> · <b>ore</b> · <b>interest rate</b> · <b>exile</b> · <b>embroidery</b><br />
+      2번 줄은 <b>I think … because …</b>, 3번 줄은 <b>For example, …</b>로 이어 쓰면 쉬워요.</p>
+    <button class="wclear" type="button">✏️ 입력 지우기</button>
+  </section>
+
+  <footer class="paper-foot">
+    <span><b>으노은호의 어린이 신문</b> · KIDS ENGLISH NEWSPAPER</span>
+    <span>December 22, 2026 · Grade 4 · AR 4.5–5.5 · Adapted from Kid Chosun Ilbo</span>
+  </footer>
+</div>
+
+<!-- ================= WORD POPUP ================= -->
+<div id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-word" aria-hidden="true">
+  <div class="pop-top">
+    <div>
+      <div class="pop-word" id="pop-word"><span class="w"></span><span class="pos"></span></div>
+      <div class="pop-ko"></div>
+    </div>
+    <button class="pop-close" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="pop-ex"><span class="en"></span><div class="pop-exko"></div></div>
+  <div class="pop-actions">
+    <button type="button" class="primary" data-speak="1"><span aria-hidden="true">🔊</span> 다시 듣기 1.0x</button>
+    <button type="button" data-speak="0.8"><span aria-hidden="true">🐢</span> 천천히 0.8x</button>
+  </div>
+  <div class="pop-tag">단어를 다시 누르거나 바깥을 누르면 닫혀요</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- dictionary ---------------- */
+  var WORDS = {
+  "instinct": {
+    "word": "instinct",
+    "pos": "n.",
+    "ko": "본능",
+    "ex": "A mother monkey’s instinct tells her to hold her baby.",
+    "exko": "어미 원숭이의 본능은 새끼를 꼭 안아 주라고 말해요."
+  },
+  "comfort": {
+    "word": "comfort",
+    "pos": "n.",
+    "ko": "안정감, 위로",
+    "ex": "The plush toy gave Punch a warm feeling of comfort.",
+    "exko": "인형은 펀치에게 따뜻한 안정감을 주었어요."
+  },
+  "pattern": {
+    "word": "pattern",
+    "pos": "n.",
+    "ko": "무늬, 반복되는 모양",
+    "ex": "The same pattern repeats in smaller parts of a broccoli.",
+    "exko": "브로콜리의 작은 부분에서도 같은 무늬가 반복돼요."
+  },
+  "tentacle": {
+    "word": "tentacle",
+    "pos": "n.",
+    "ko": "촉수",
+    "ex": "The coral uses its tentacles to catch food.",
+    "exko": "산호는 촉수로 먹이를 잡아요."
+  },
+  "ore": {
+    "word": "ore",
+    "pos": "n.",
+    "ko": "광석",
+    "ex": "The ore holds tiny bits of gold.",
+    "exko": "그 광석에는 금이 아주 조금씩 들어 있어요."
+  },
+  "interest rate": {
+    "word": "interest rate",
+    "pos": "n.",
+    "ko": "금리",
+    "ex": "Central banks raised interest rates around the world.",
+    "exko": "세계의 중앙은행들이 금리를 올렸어요."
+  },
+  "exile": {
+    "word": "exile",
+    "pos": "n.",
+    "ko": "유배",
+    "ex": "Kim Man-jung wrote the novel while he was in exile.",
+    "exko": "김만중은 유배 중에 이 소설을 썼어요."
+  },
+  "embroidery": {
+    "word": "embroidery",
+    "pos": "n.",
+    "ko": "자수",
+    "ex": "The folding screen is covered with embroidery of 100 characters.",
+    "exko": "그 병풍은 인물 100명을 수놓은 자수로 덮여 있어요."
+  },
+  "newborn": {
+    "word": "newborn",
+    "pos": "n.",
+    "ko": "갓 태어난 아기, 신생아",
+    "ex": "His mother was too tired to care for her newborn.",
+    "exko": "어미는 너무 지쳐서 갓 태어난 새끼를 돌보지 못했어요."
+  },
+  "grip": {
+    "word": "grip",
+    "pos": "v.",
+    "ko": "꽉 쥐다, 움켜잡다",
+    "ex": "Punch practiced using his small hands to grip the toy.",
+    "exko": "펀치는 작은 손으로 인형을 꽉 쥐는 연습을 했어요."
+  },
+  "troop": {
+    "word": "troop",
+    "pos": "n.",
+    "ko": "(원숭이 등의) 무리",
+    "ex": "Punch could not join the other monkeys in his troop.",
+    "exko": "펀치는 자기 무리의 다른 원숭이들에게 섞이지 못했어요."
+  },
+  "parasite": {
+    "word": "parasite",
+    "pos": "n.",
+    "ko": "기생충",
+    "ex": "Doctors found a parasite in Punch’s body.",
+    "exko": "의사들은 펀치의 몸에서 기생충을 발견했어요."
+  },
+  "fractal": {
+    "word": "fractal",
+    "pos": "n.",
+    "ko": "프랙털 (전체와 닮은 모양이 작은 부분에서도 반복되는 구조)",
+    "ex": "The photo of the coral is called “Fractal Forest.”",
+    "exko": "그 산호 사진의 제목은 ‘프랙털 숲’이에요."
+  },
+  "polyp": {
+    "word": "polyp",
+    "pos": "n.",
+    "ko": "폴립 (산호를 이루는 작은 동물)",
+    "ex": "The white flowers in the photo are actually tiny polyps.",
+    "exko": "사진 속 하얀 꽃은 사실 아주 작은 폴립이에요."
+  },
+  "self-similarity": {
+    "word": "self-similarity",
+    "pos": "n.",
+    "ko": "자기 유사성 (부분이 전체와 닮은 성질)",
+    "ex": "The parts of a fractal look like the whole; this is called self-similarity.",
+    "exko": "프랙털의 부분은 전체와 닮았는데, 이를 자기 유사성이라고 해요."
+  },
+  "survive": {
+    "word": "survive",
+    "pos": "v.",
+    "ko": "살아남다",
+    "ex": "Coral uses its shape to survive in the sea.",
+    "exko": "산호는 그 모양을 이용해 바다에서 살아남아요."
+  },
+  "vault": {
+    "word": "vault",
+    "pos": "n.",
+    "ko": "금고",
+    "ex": "The shiny gold bars are going into a dark bank vault.",
+    "exko": "반짝이는 금괴들이 어두운 은행 금고로 들어가고 있어요."
+  },
+  "smelt": {
+    "word": "smelt",
+    "pos": "v.",
+    "ko": "제련하다 (광석을 녹여 금속을 뽑다)",
+    "ex": "Factories smelt ore to pull out copper and zinc.",
+    "exko": "공장에서는 광석을 제련해 구리와 아연을 뽑아내요."
+  },
+  "investor": {
+    "word": "investor",
+    "pos": "n.",
+    "ko": "투자자",
+    "ex": "Investors moved their money to products that pay interest.",
+    "exko": "투자자들은 이자를 주는 상품으로 돈을 옮겼어요."
+  },
+  "exchange rate": {
+    "word": "exchange rate",
+    "pos": "n.",
+    "ko": "환율",
+    "ex": "When the exchange rate falls, gold costs fewer won.",
+    "exko": "환율이 내리면 금을 사는 데 필요한 원화가 줄어요."
+  },
+  "safe asset": {
+    "word": "safe asset",
+    "pos": "n.",
+    "ko": "안전 자산",
+    "ex": "Gold is called a safe asset because it keeps its value in hard times.",
+    "exko": "금은 어려운 때에도 가치를 지켜서 안전 자산이라고 불려요."
+  },
+  "alphabet": {
+    "word": "alphabet",
+    "pos": "n.",
+    "ko": "글자, 알파벳",
+    "ex": "Kim Man-jung wrote the novel in Hangul, the Korean alphabet.",
+    "exko": "김만중은 한글, 즉 우리 글자로 소설을 썼어요."
+  },
+  "glory": {
+    "word": "glory",
+    "pos": "n.",
+    "ko": "영광, 영화",
+    "ex": "Yang Soyu enjoys great glory in his dream.",
+    "exko": "양소유는 꿈속에서 큰 영화를 누려요."
+  },
+  "splendid": {
+    "word": "splendid",
+    "pos": "adj.",
+    "ko": "화려한, 훌륭한",
+    "ex": "Seongjin learns that a splendid life is like a spring dream.",
+    "exko": "성진은 화려한 삶이 봄날의 꿈과 같다는 걸 깨달아요."
+  },
+  "stitch": {
+    "word": "stitch",
+    "pos": "n.",
+    "ko": "한 땀, 바느질 땀",
+    "ex": "She spent six years sewing every stitch by hand.",
+    "exko": "그녀는 6년 넘게 한 땀 한 땀 손으로 바느질했어요."
+  }
+};
+
+  var CORE = [
+  "instinct",
+  "comfort",
+  "pattern",
+  "tentacle",
+  "ore",
+  "interest rate",
+  "exile",
+  "embroidery"
+];
+
+  var SHORT = {
+  "instinct": "본능",
+  "comfort": "안정감",
+  "pattern": "무늬·반복",
+  "tentacle": "촉수",
+  "ore": "광석",
+  "interest rate": "금리",
+  "exile": "유배",
+  "embroidery": "자수"
+};
+
+  /* ---------------- build key-word cards ---------------- */
+  var grid = document.getElementById("kw-grid");
+  CORE.forEach(function (key) {
+    var d = WORDS[key];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "kw-item";
+    b.setAttribute("data-w", key);
+    b.innerHTML =
+      '<span class="w"><span class="ear" aria-hidden="true">🔊</span>' + d.word +
+      ' <span class="pos">' + d.pos + '</span></span>' +
+      '<span class="k">' + (SHORT[key] || d.ko) + '</span>';
+    grid.appendChild(b);
+  });
+
+  /* ---------------- speech ---------------- */
+  var synth = window.speechSynthesis || null;
+  var voices = [];
+
+  function refreshVoices() {
+    if (!synth) return;
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+  }
+  refreshVoices();
+  if (synth) {
+    if (typeof synth.addEventListener === "function") {
+      synth.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      synth.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function pickVoice() {
+    if (!voices.length) refreshVoices();
+    var us = voices.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+    var preferred = us.filter(function (v) {
+      return /samantha|ava|allison|alex|google us english|aria|jenny|zira|natural/i.test(v.name);
+    });
+    if (preferred.length) return preferred[0];
+    if (us.length) return us[0];
+    var anyEn = voices.filter(function (v) { return /^en/i.test(v.lang); });
+    return anyEn[0] || null;
+  }
+
+  function makeUtterance(text, rate) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = rate || 1;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if (v) { u.voice = v; }
+    return u;
+  }
+
+  /* ---------------- article player ---------------- */
+  var player = {
+    section: null,       // <article> element
+    bar: null,
+    sents: [],
+    i: 0,
+    rate: 1,
+    playing: false,
+    utter: null,
+    tick: null
+  };
+
+  function setBarState(bar, on) {
+    if (!bar) return;
+    bar.classList.toggle("playing", !!on);
+    var play = bar.querySelector('[data-act="play"]');
+    var stop = bar.querySelector('[data-act="stop"]');
+    var state = bar.querySelector(".state");
+    if (play) {
+      play.querySelector(".lbl").textContent = on ? "일시정지" : "기사 듣기";
+    }
+    if (stop) stop.disabled = !on;
+    if (state && on) { state.classList.add("live"); }
+    else if (state) { state.classList.remove("live"); }
+  }
+
+  function clearSpeaking() {
+    document.querySelectorAll(".s.speaking").forEach(function (el) {
+      el.classList.remove("speaking");
+    });
+  }
+
+  function reveal(el) {
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || 640;
+    if (r.top < 90 || r.bottom > vh - 40) {
+      try { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      catch (e) { el.scrollIntoView(); }
+    }
+  }
+
+  function halt(clearPos) {
+    player.playing = false;
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (player.bar) setBarState(player.bar, false);
+    clearSpeaking();
+    if (clearPos) { player.i = 0; player.sents = []; player.section = null; player.bar = null; }
+  }
+
+  function speakCurrent(retry) {
+    if (!player.playing || !synth) return;
+    if (player.i >= player.sents.length) {
+      // finished
+      player.playing = false;
+      setBarState(player.bar, false);
+      clearSpeaking();
+      var st = player.bar && player.bar.querySelector(".state");
+      if (st) { st.textContent = "읽기 끝! ✔"; st.classList.remove("live"); }
+      return;
+    }
+    var el = player.sents[player.i];
+    clearSpeaking();
+    el.classList.add("speaking");
+    reveal(el);
+
+    var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!text) { player.i += 1; speakCurrent(); return; }
+
+    var u = makeUtterance(text, player.rate);
+    var started = false;
+    u.onstart = function () { started = true; };
+    u.onend = function () {
+      started = true;
+      if (!player.playing) return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    u.onerror = function (ev) {
+      started = true;
+      var err = ev && ev.error ? ev.error : "";
+      if (err === "interrupted" || err === "canceled") return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    player.utter = u;
+    try { synth.speak(u); } catch (e) {}
+
+    // watchdog: Safari sometimes drops the very first speak() after cancel()
+    setTimeout(function () {
+      if (!player.playing || started) return;
+      var busy = false;
+      try { busy = synth.speaking || synth.pending; } catch (e) { busy = false; }
+      if (busy) return;
+      var retryU = makeUtterance(text, player.rate);
+      retryU.onstart = function () { started = true; };
+      retryU.onend = u.onend;
+      retryU.onerror = u.onerror;
+      player.utter = retryU;
+      try { synth.speak(retryU); } catch (e) {}
+    }, 400);
+  }
+
+  function startStory(section, bar, resume) {
+    if (!synth) {
+      alert("이 브라우저에서는 소리 읽기를 지원하지 않아요. 사파리나 크롬에서 열어 주세요.");
+      return;
+    }
+    var wasSame = (player.section === section);
+
+    // stop any other article first
+    if (!wasSame) {
+      halt(true);
+      player.section = section;
+      player.bar = bar;
+      player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      player.i = 0;
+      player.rate = currentRate(bar);
+      setBarState(bar, false);
+    } else {
+      player.bar = bar;
+      player.rate = currentRate(bar);
+      if (!player.sents.length) {
+        player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      }
+    }
+    if (!resume) { player.i = 0; }
+
+    // iOS Safari: cancel() then speak() from inside the user gesture
+    try { synth.cancel(); } catch (e) {}
+    player.playing = true;
+    setBarState(bar, true);
+    var st = bar.querySelector(".state");
+    if (st) { st.textContent = "읽는 중…"; }
+
+    speakCurrent();
+  }
+
+  function currentRate(bar) {
+    var on = bar.querySelector(".speed button.on");
+    return on ? parseFloat(on.getAttribute("data-rate")) : 1;
+  }
+
+  /* ---------------- listen bar wiring ---------------- */
+  document.querySelectorAll(".listen").forEach(function (bar) {
+    var section = document.getElementById(bar.getAttribute("data-story"));
+    if (!section) return;
+    if (!synth) { bar.style.display = "none"; return; }
+
+    bar.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest("button") : null;
+      if (!btn) return;
+
+      if (btn.hasAttribute("data-rate")) {
+        bar.querySelectorAll(".speed button").forEach(function (b) { b.classList.remove("on"); });
+        btn.classList.add("on");
+        var rate = parseFloat(btn.getAttribute("data-rate"));
+        if (player.playing && player.section === section) {
+          player.rate = rate;
+          // restart the current sentence at the new speed
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setTimeout(function () { if (player.playing) speakCurrent(); }, 40);
+        }
+        return;
+      }
+
+      var act = btn.getAttribute("data-act");
+      if (act === "stop") {
+        halt(true);
+        var st = bar.querySelector(".state");
+        if (st) st.textContent = bar.getAttribute("data-count") || "정지됨";
+        return;
+      }
+      if (act === "play") {
+        var sameSection = (player.section === section);
+        if (sameSection && player.playing) {
+          // pause: keep position, so resume re-reads the current sentence
+          player.playing = false;
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setBarState(bar, false);
+          var s2 = bar.querySelector(".state");
+          if (s2) { s2.textContent = "일시정지"; s2.classList.remove("live"); }
+          return;
+        }
+        // resume only in the middle of an article; a finished article starts over
+        var midArticle = sameSection && player.i > 0 && player.sents.length > 0 &&
+                         player.i < player.sents.length;
+        startStory(section, bar, midArticle);
+      }
+    });
+  });
+
+  /* ---------------- word popup ---------------- */
+  var pop = document.getElementById("pop");
+  var popWord = pop.querySelector("#pop-word .w");
+  var popPos = pop.querySelector("#pop-word .pos");
+  var popKo = pop.querySelector(".pop-ko");
+  var popExEn = pop.querySelector(".pop-ex .en");
+  var popExKo = pop.querySelector(".pop-ex .pop-exko");
+  var popKey = null;
+
+  function speakWord(key, rate) {
+    if (!synth) return;
+    var d = WORDS[key];
+    if (!d) return;
+    try { synth.cancel(); } catch (e) {}
+    var u = makeUtterance(d.word, rate || 0.95);
+    u.pitch = 1.0;
+    setTimeout(function () {
+      try { synth.speak(u); } catch (e) {}
+    }, 60);
+  }
+
+  function openPop(el) {
+    var key = el.getAttribute("data-w");
+    var d = WORDS[key];
+    if (!d) return;
+
+    // if narration is running, pause it so the word can be heard
+    if (player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+      if (player.bar) {
+        var st = player.bar.querySelector(".state");
+        if (st) { st.textContent = "일시정지"; st.classList.remove("live"); }
+      }
+    }
+
+    popKey = key;
+    popWord.textContent = d.word;
+    popPos.textContent = d.pos;
+    popKo.textContent = d.ko;
+    popExEn.textContent = "“" + d.ex + "”";
+    popExKo.textContent = d.exko;
+    pop.classList.add("show");
+    pop.setAttribute("aria-hidden", "false");
+
+    placePop(el);
+    speakWord(key, 0.95);
+
+    el.classList.add("kw-visited");
+  }
+
+  function placePop(el) {
+    var r = el.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    if (vw < 700) {
+      pop.style.left = "12px";
+      pop.style.right = "12px";
+      pop.style.width = "auto";
+      pop.style.top = "auto";
+      pop.style.bottom = "calc(12px + env(safe-area-inset-bottom, 0px))";
+    } else {
+      pop.style.width = "";
+      pop.style.right = "auto";
+      pop.style.bottom = "auto";
+      var w = pop.offsetWidth || 360;
+      var h = pop.offsetHeight || 220;
+      var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+      var top = r.bottom + 10;
+      if (top + h > vh - 12) { top = Math.max(12, r.top - h - 10); }
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+  }
+
+  function closePop() {
+    pop.classList.remove("show");
+    pop.setAttribute("aria-hidden", "true");
+    popKey = null;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var kw = t.closest ? t.closest(".kw, .kw-item") : null;
+    if (kw) {
+      ev.preventDefault();
+      openPop(kw);
+      return;
+    }
+    if (pop.classList.contains("show")) {
+      if (t.closest && t.closest("#pop")) {
+        if (t.closest(".pop-close")) closePop();
+        var sp = t.closest("[data-speak]");
+        if (sp && popKey) speakWord(popKey, parseFloat(sp.getAttribute("data-speak")));
+        return;
+      }
+      closePop();
+    }
+  }, false);
+
+  // keyboard support
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && pop.classList.contains("show")) closePop();
+  });
+
+  document.querySelectorAll(".kw").forEach(function (el) {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPop(el); }
+    });
+  });
+
+  /* stop narration when the tab is hidden, so it does not talk alone */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+    }
+  });
+
+  /* ---------------- quiz hints ---------------- */
+  document.querySelectorAll(".quiz .hintbtn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ans = btn.parentNode.querySelector(".answer");
+      if (!ans) return;
+      var open = ans.classList.toggle("show");
+      btn.textContent = open ? "힌트 · 예시 답 숨기기" : "힌트 · 예시 답 보기";
+    });
+  });
+
+  /* ---------------- Korean translation toggles ---------------- */
+  function krBox(id) {
+    return document.querySelector('.kr-box[data-kr="' + id + '"]');
+  }
+  function krButtons(id) {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('[data-act="kr"][data-for="' + id + '"]')
+    );
+  }
+  function syncKrAll() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+    var g = document.getElementById('kr-all');
+    if (!g || !boxes.length) return;
+    var allOpen = boxes.every(function (b) { return b.classList.contains('open'); });
+    if (allOpen) { g.classList.add('on'); g.textContent = '🇰🇷 전체 번역 숨기기'; }
+    else { g.classList.remove('on'); g.textContent = '🇰🇷 전체 번역 보기'; }
+  }
+  function setKr(id, on) {
+    var box = krBox(id);
+    if (!box) return;
+    box.classList.toggle('open', !!on);
+    krButtons(id).forEach(function (b) {
+      b.classList.toggle('on', !!on);
+      b.textContent = on ? '🇰🇷 한글 번역 닫기' : '🇰🇷 한글 번역';
+    });
+    syncKrAll();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    var krBtn = t.closest('[data-act="kr"]');
+    if (krBtn) {
+      var id = krBtn.getAttribute('data-for');
+      var box = krBox(id);
+      setKr(id, box ? !box.classList.contains('open') : true);
+      return;
+    }
+
+    if (t.closest('#kr-all')) {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+      var openAll = !boxes.every(function (b) { return b.classList.contains('open'); });
+      boxes.forEach(function (b) { setKr(b.getAttribute('data-kr'), openAll); });
+      return;
+    }
+
+    var qbtn = t.closest('.krq-btn');
+    if (qbtn) {
+      var q = qbtn.closest('.q');
+      var kq = q ? q.querySelector('.krq') : null;
+      if (!kq) return;
+      var opened = kq.classList.toggle('open');
+      qbtn.textContent = opened ? '🇰🇷 문제 뜻 숨기기' : '🇰🇷 문제 뜻 보기';
+      return;
+    }
+
+    if (t.closest('#print-btn')) {
+      try { window.print(); } catch (e) {}
+    }
+  }, false);
+
+  /* ---------------- 3-line writing: save + print mirror ---------------- */
+  var WKEY = "kidchosun-writing-2026-12-22";
+  var winputs = Array.prototype.slice.call(document.querySelectorAll(".winput"));
+  function mirrorWriting() {
+    winputs.forEach(function (inp) {
+      var p = inp.parentNode.querySelector(".wprint");
+      if (p) p.textContent = (inp.value || "").trim();
+    });
+  }
+  function saveWriting() {
+    try { localStorage.setItem(WKEY, JSON.stringify(winputs.map(function (i) { return i.value; }))); } catch (e) {}
+  }
+  try {
+    var savedW = JSON.parse(localStorage.getItem(WKEY) || "null");
+    if (savedW && savedW.length) {
+      winputs.forEach(function (inp, i) { if (typeof savedW[i] === "string") inp.value = savedW[i]; });
+    }
+  } catch (e) {}
+  mirrorWriting();
+  var wTimer = null;
+  winputs.forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      mirrorWriting();
+      clearTimeout(wTimer);
+      wTimer = setTimeout(saveWriting, 500);
+    });
+  });
+  window.addEventListener("beforeprint", mirrorWriting);
+  var clearW = document.querySelector(".writing .wclear");
+  if (clearW) {
+    clearW.addEventListener("click", function () {
+      winputs.forEach(function (i) { i.value = ""; });
+      mirrorWriting(); saveWriting();
+    });
+  }
+
+  /* count sentences per article into the bar label */
+  document.querySelectorAll(".story").forEach(function (sec) {
+    var bar = sec.querySelector(".listen");
+    if (!bar) return;
+    var n = sec.querySelectorAll(".s").length;
+    bar.setAttribute("data-count", n + "문장");
+    var st = bar.querySelector(".state");
+    if (st && !bar.classList.contains("playing")) st.textContent = n + "문장";
+  });
+})();
+</script>
+<script id="kid-news-archive" type="application/json">{"latest":"2026-12-22","editions":[{"date":"2026-12-17","file":"kid-chosun-2026-12-17.html","title":"가성비 ‘미니멀 트리’ 유행 · 대방어 가격 차이 · 올해의 사자성어 ‘무치지치’ · 재키 량 추모 행진","headline":"“Minimal Trees” Become a Holiday Hit as Prices Rise"},{"date":"2026-12-18","file":"kid-chosun-2026-12-18.html","title":"아틀라스 로봇 공장 투입 · AI 가짜 사진 ‘블랙 컨슈머’ · 1914년 크리스마스 휴전 · 올림픽 종목 인기도 개편","headline":"Oops! This Robot Picks Up Its Own Mistake — Atlas Is Heading to the Factory"},{"date":"2026-12-19","file":"kid-chosun-2026-12-19.html","title":"먹을 수 있는 로봇 · Q데이와 양자컴퓨터 · 루이바오·후이바오 중국 반환 · 겨울 길거리 간식","headline":"Crash! Rubble! Then a Cookie Rolls In — Meet the Edible Robot"},{"date":"2026-12-20","file":"kid-chosun-2026-12-20.html","title":"모두의 AI · 다람쥐와 부엉이 니콘 사진전 · 유물 굿즈 ‘유물Z’ · 도쿄 염소 제초","headline":"“AI for Everyone” Is Here — Korea’s New Helper Can Call, Text, and Plan for You"},{"date":"2026-12-21","file":"kid-chosun-2026-12-21.html","title":"치이카와 열풍 · 12월 반바지와 포근한 겨울 · 블랙베리 자동차 소프트웨어 · 모네와 인상주의","headline":"Move Over, Hamburgers! People Are Lining Up for the Chiikawa Toy"},{"date":"2026-12-22","file":"kid-chosun-2026-12-22.html","title":"펀치와 오랑우탄 인형 · 바닷속 프랙털 산호 · 금값 하락과 한국은행의 금 매입 · 김만중과 구운몽","headline":"Why Did Little Monkey Punch Hug an Orangutan Toy?"}],"updated":"2026-12-22"}</script>
+<script defer src="assets/kid-news/sentence-tts.js"></script>
+<script src="assets/kid-news/calendar.js" defer></script>
+</body>
+</html>
