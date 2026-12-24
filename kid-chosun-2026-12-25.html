@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>으노은호의 어린이 신문 | KIDS ENGLISH NEWSPAPER — December 25, 2026</title>
+<meta name="description" content="으노은호의 어린이 신문 영문판 — Friday, December 25, 2026. Grade 4 · AR 4.5–5.5. 단어를 누르면 발음과 뜻이 들려주는 인터랙티브 영문 신문." />
+<meta name="theme-color" content="#122c4a" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif:wght@600;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf8;
+    --ink:#1b232e;
+    --ink-soft:#3d4652;
+    --muted:#7b7568;
+    --crimson:#c8102e;
+    --navy:#122c4a;
+    --rule:#ddd6c6;
+    --rule-strong:#122c4a;
+    --hl:#ffe98a;
+    --hl-under:#c98a06;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif", Georgia, "Times New Roman", "Noto Serif KR", serif;
+    --body: Georgia, "Noto Serif", "Times New Roman", serif;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:#f2ecdf;
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.65;
+  }
+  .page{
+    max-width:1120px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 10px 40px rgba(30,25,10,.10);
+    padding:22px 18px 40px;
+  }
+  @media (min-width:760px){ .page{ padding:34px 44px 56px; } }
+
+  /* ---------- Toolbar (print / translate) ---------- */
+  .toolbar{
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,253,248,.95);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    padding:9px 0; margin:0 0 4px; border-bottom:1px solid var(--rule);
+  }
+  .tool-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--ui); font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:40px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tool-btn.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .tool-btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .tool-btn:active{ transform:scale(.98); }
+  .toolbar .spacer{ margin-left:auto; }
+  .toolbar .tool-note{ font-family:var(--ui); font-size:11px; color:var(--muted); }
+  @media (max-width:520px){ .toolbar .tool-note{ display:none; } }
+
+  /* ---------- Korean translation boxes ---------- */
+  .kr-box{
+    display:none; margin-top:16px;
+    border:1px solid #d7e3d0; border-radius:11px;
+    background:#f7faf3; padding:13px 14px 4px;
+    font-family:"Noto Sans KR", var(--ui);
+  }
+  .kr-box.open{ display:block; }
+  .kr-box h3{
+    margin:0 0 9px; font-size:11.5px; font-weight:900; letter-spacing:.08em;
+    color:#356b43; text-transform:uppercase;
+  }
+  .kr-box p{ margin:0 0 10px; font-size:14.5px; line-height:1.75; color:#28302c; }
+  .kr-box .kr-note{ font-size:11.5px; color:#7d8b7e; line-height:1.55; margin:0 0 10px; }
+
+  @media (min-width:900px){
+    .kr-box{ column-count:1; }
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead{ border-top:5px double var(--crimson); padding-top:10px; }
+  .mast-top{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    font-family:var(--ui); font-size:11px; font-weight:700; letter-spacing:.02em;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .mast-top .date{ letter-spacing:.06em; }
+  .badge-level{
+    background:var(--navy); color:#fff; border-radius:999px;
+    padding:4px 10px; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .brand{ text-align:center; margin:6px 0 8px; }
+  .brand-kr{
+    display:block;
+    font-family:"Noto Serif KR","Noto Serif",var(--serif);
+    font-weight:900; color:var(--crimson);
+    font-size:clamp(27px, 8.2vw, 52px);
+    line-height:1.1; letter-spacing:-.01em;
+  }
+  .brand-en{
+    display:block; margin-top:6px;
+    font-family:var(--ui); font-weight:800; color:var(--navy);
+    font-size:clamp(10px, 2.7vw, 13.5px);
+    letter-spacing:.34em; text-transform:uppercase;
+    padding-left:.34em;
+  }
+  .brand-rule{ height:3px; background:var(--navy); margin-top:10px; }
+  .brand-sub{
+    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    border-bottom:1px solid var(--rule); padding:7px 0 8px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+  }
+  .brand-sub b{ color:var(--navy); }
+
+  /* ---------- How to use / tips ---------- */
+  .tips{
+    display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0;
+    font-family:var(--ui); font-size:12px; line-height:1.5;
+  }
+  .tip{
+    display:flex; align-items:center; gap:6px;
+    background:#f7f2e4; border:1px solid #e7dfc9; border-radius:9px;
+    padding:6px 10px; color:#5c5546;
+  }
+  .tip .dot{ width:8px; height:8px; border-radius:50%; flex:0 0 auto; }
+  .tip .dot.y{ background:var(--hl); box-shadow:0 0 0 1px var(--hl-under) inset; }
+
+  /* ---------- Key words ---------- */
+  .kwbox{
+    margin:18px 0 6px; border:1.5px solid #2b6cb0; border-radius:12px;
+    background:#f1f6fd; padding:12px 12px 14px;
+  }
+  .kwbox h2{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    margin:0 0 10px; font-family:var(--ui);
+    font-size:14px; font-weight:900; letter-spacing:.1em; color:#123c6b; text-transform:uppercase;
+  }
+  .kwbox h2 span{ font-size:11px; font-weight:700; letter-spacing:0; color:#3b5d88; text-transform:none; }
+  .kw-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  @media (min-width:760px){ .kw-grid{ grid-template-columns:repeat(4,1fr); } }
+  .kw-item{
+    text-align:left; cursor:pointer; font-family:var(--ui);
+    background:#fff; border:1px solid #c9dbf0; border-radius:9px;
+    padding:8px 10px; min-height:56px; display:flex; flex-direction:column; gap:3px;
+    transition:transform .08s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .kw-item:active{ transform:scale(.98); }
+  .kw-item:hover{ border-color:#2b6cb0; box-shadow:0 2px 8px rgba(43,108,176,.16); }
+  .kw-item .w{ font-weight:800; color:#17408b; font-size:13.5px; line-height:1.25; }
+  .kw-item .w .pos{ font-weight:600; font-size:10.5px; color:#7a8798; margin-left:4px; font-style:italic; }
+  .kw-item .k{ font-size:12px; color:#3f4652; line-height:1.35; }
+  .kw-item .ear{ float:right; font-size:12px; color:#2b6cb0; }
+
+  /* ---------- Stories ---------- */
+  main{ margin-top:8px; }
+  .story{ border-top:2.5px solid var(--navy); padding-top:12px; margin-top:26px; }
+  .story:first-of-type{ margin-top:20px; }
+  .cat{
+    display:inline-block; font-family:var(--ui); font-size:10px; font-weight:900;
+    letter-spacing:.12em; text-transform:uppercase; color:#fff;
+    padding:4px 9px; border-radius:3px; margin-bottom:8px;
+  }
+  .cat.teal{ background:#0d7d72; }
+  .cat.amber{ background:#a25b06; }
+  .cat.purple{ background:#5b3ea8; }
+  .cat.blue{ background:#1f4fa8; }
+  .headline{
+    font-family:var(--serif); font-weight:900; color:#10161f;
+    font-size:clamp(21px, 5.6vw, 33px); line-height:1.16; margin:0 0 6px;
+    letter-spacing:-.01em;
+  }
+  .byline{
+    font-family:var(--ui); font-size:11px; color:var(--muted); margin:0;
+  }
+  .byline b{ color:#4b5563; }
+
+  /* listen bar */
+  .listen{
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+    background:#f6f2e6; border:1px solid #e4dcc8; border-radius:11px;
+    padding:7px 8px; margin:11px 0 15px;
+    font-family:var(--ui);
+  }
+  .listen .btn{
+    display:inline-flex; align-items:center; gap:5px;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:8px; padding:0 11px; height:38px; min-width:44px;
+    font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .listen .btn.play{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .listen .btn.stop{ background:#fff; }
+  .listen .btn[disabled]{ opacity:.4; pointer-events:none; }
+  .listen .btn.kr{ font-size:12px; padding:0 9px; }
+  .listen .btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .listen .btn:active{ transform:scale(.97); }
+  .speed{ display:inline-flex; border:1px solid #cfc6ae; border-radius:8px; overflow:hidden; background:#fff; }
+  .speed button{
+    border:0; background:transparent; font-family:inherit; font-weight:800; font-size:12px;
+    color:#6b6455; padding:0 9px; height:38px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .speed button + button{ border-left:1px solid #e4dcc8; }
+  .speed button.on{ background:#ffe9a6; color:#5a4300; }
+  .listen .state{ font-size:11.5px; color:#7b7568; margin-left:auto; font-weight:700; }
+  .listen .state.live{ color:#a1470b; }
+  .eq{ display:inline-flex; align-items:flex-end; gap:2px; height:11px; margin-right:2px; }
+  .eq i{ width:2.5px; background:#c8102e; border-radius:1px; height:3px; display:block; }
+  .listen.playing .eq i{ animation:eq .9s ease-in-out infinite; }
+  .listen.playing .eq i:nth-child(2){ animation-delay:.15s; }
+  .listen.playing .eq i:nth-child(3){ animation-delay:.3s; }
+  @keyframes eq{ 0%,100%{ height:3px } 50%{ height:11px } }
+
+  /* layout */
+  .layout{ }
+  .text{ column-gap:24px; }
+  .text p{ margin:0 0 12px; font-size:17px; line-height:1.78; text-align:left; }
+  .text p:last-child{ margin-bottom:0; }
+  .figure{ margin:0 0 12px; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:#fff; }
+  .figure img{ display:block; width:100%; height:auto; }
+  .figure figcaption{
+    font-family:var(--ui); font-size:11.5px; line-height:1.5; color:#5b5548;
+    padding:7px 9px; background:#faf7ef; border-top:1px solid #eee7d7;
+  }
+  .callout{
+    font-family:"Noto Sans KR", var(--ui); font-size:12.5px; line-height:1.6;
+    color:#1f4d38; background:#eaf7f0; border-left:4px solid #0f9d69;
+    border-radius:6px; padding:9px 11px; margin:12px 0 0;
+  }
+  .callout b{ color:#0b5c40; }
+  .callout.idiom{ background:#f5f2ff; border-left-color:#7c5ce0; color:#332a5e; }
+  .callout.idiom b{ color:#4b2fa8; }
+  .callout.idiom .zh{ font-family:var(--serif); font-size:14px; }
+
+  @media (min-width:900px){
+    .layout{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:26px; align-items:start; }
+    .layout .text{ column-count:2; }
+    .layout.single{ grid-template-columns:minmax(0,1fr); }
+    .layout.single .text{ column-count:2; }
+    .layout .side{ }
+  }
+
+  /* highlight words */
+  .kw{
+    background:var(--hl);
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+    border-bottom:2px dashed var(--hl-under);
+    border-radius:3px; padding:0 2px;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .kw:hover, .kw:focus{ background:#ffe259; outline:none; }
+
+  /* sentence highlight while reading */
+  .s{ -webkit-box-decoration-break:clone; box-decoration-break:clone; border-radius:3px; transition:background .18s ease; }
+  .s.speaking{ background:#fff1b8; box-shadow:0 0 0 2px #fff1b8; }
+
+  /* ---------- Think & Talk ---------- */
+  .quiz{
+    margin-top:30px; border:1.5px solid #c8102e; border-radius:12px;
+    background:#fdf3f3; padding:14px 14px 16px;
+  }
+  .quiz h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.1em; color:#8f0b1c; text-transform:uppercase;
+  }
+  .quiz .lead{ font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a5a60; margin:0 0 12px; }
+  .q{ background:#fff; border:1px solid #f0cdd0; border-radius:9px; padding:10px 12px; margin-bottom:9px; }
+  .q p{ margin:0; font-size:16.5px; line-height:1.7; }
+  .q .no{ font-family:var(--ui); font-weight:900; color:#c8102e; margin-right:5px; }
+  .q .hintbtn{
+    margin-top:8px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #e5b6bb; background:#fff7f7; color:#a0122a; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .answer{
+    display:none; margin-top:8px; font-family:"Noto Sans KR", var(--ui);
+    font-size:12.5px; line-height:1.65; color:#3c3a44;
+    background:#fbf7ee; border-left:3px solid #e0c67a; border-radius:5px; padding:8px 10px;
+  }
+  .q .answer.show{ display:block; }
+  .q .answer .en{ font-family:var(--body); font-size:15px; }
+  .q .krq-btn{
+    margin-top:8px; margin-left:6px;
+    font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #b9c9d8; background:#f4f8fc; color:#20456b; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .krq{
+    display:none; margin-top:8px;
+    font-family:"Noto Sans KR", var(--ui); font-size:13px; line-height:1.65; color:#2b3a48;
+    background:#f2f7fb; border-left:3px solid #6f9dc4; border-radius:5px; padding:8px 10px;
+  }
+  .q .krq.open{ display:block; }
+
+  /* ---------- Today's 3-line writing ---------- */
+  .writing{
+    margin-top:26px; border:1.5px dashed #b58a00; border-radius:12px;
+    background:#fffdf0; padding:15px 14px 16px;
+  }
+  .writing h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.08em; color:#7a5300; text-transform:uppercase;
+  }
+  .writing .wlead{ margin:0 0 4px; font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a7a4e; line-height:1.55; }
+  .wrow{ display:flex; gap:9px; align-items:flex-start; margin-top:13px; }
+  .wnum{
+    flex:0 0 auto; width:24px; height:24px; margin-top:1px; border-radius:50%;
+    background:var(--navy); color:#fff; font-family:var(--ui); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .wbody{ flex:1; min-width:0; }
+  .starter{
+    display:block; font-family:var(--ui); font-size:11.5px; color:#93864f;
+    line-height:1.4; margin-bottom:2px;
+  }
+  .winput{
+    width:100%; border:0; border-bottom:1.5px solid #cdb977; background:transparent;
+    font-family:var(--body); font-size:16.5px; color:#1b232e;
+    padding:5px 2px 6px; outline:none; border-radius:0;
+    -webkit-appearance:none; appearance:none;
+  }
+  .winput:focus{ border-bottom-color:var(--crimson); background:#fffbe4; }
+  .winput::placeholder{ color:#bdb08a; font-style:italic; font-size:14px; }
+  .wprint{ display:none; }
+  .wrule{ display:none; }
+  .writing .wtip{
+    margin:14px 0 0; font-family:"Noto Sans KR", var(--ui); font-size:11.5px;
+    line-height:1.6; color:#7a6c42; background:#fff8dc; border-radius:8px; padding:8px 10px;
+  }
+  .writing .wtip b{ color:#6b4d00; }
+  .writing .wclear{
+    margin-top:10px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #d9c98d; background:#fff; color:#7a6c42; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+
+  /* ---------- Footer ---------- */
+  .paper-foot{
+    margin-top:28px; border-top:1px solid var(--rule); padding-top:12px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+    display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .paper-foot b{ color:var(--navy); }
+
+  /* ---------- Word popup ---------- */
+  #pop{
+    position:fixed; z-index:80; width:min(360px, calc(100vw - 24px));
+    background:#fff; border:1.5px solid var(--navy); border-radius:14px;
+    box-shadow:0 18px 44px rgba(16,26,40,.28);
+    padding:13px 14px 12px;
+    font-family:var(--ui);
+    opacity:0; transform:translateY(6px); pointer-events:none;
+    transition:opacity .16s ease, transform .16s ease;
+  }
+  #pop.show{ opacity:1; transform:none; pointer-events:auto; }
+  #pop .pop-top{ display:flex; align-items:flex-start; gap:8px; justify-content:space-between; }
+  #pop .pop-word{ font-family:var(--serif); font-weight:900; font-size:22px; line-height:1.2; color:#122c4a; }
+  #pop .pop-word .pos{ font-family:var(--ui); font-size:11px; font-weight:700; font-style:italic; color:#8a8478; margin-left:6px; }
+  #pop .pop-close{
+    border:0; background:#f1ede2; color:#544e42; width:30px; height:30px; border-radius:50%;
+    font-size:15px; line-height:1; cursor:pointer; flex:0 0 auto; font-weight:900;
+  }
+  #pop .pop-ko{ margin-top:6px; font-family:"Noto Sans KR", var(--ui); font-size:14px; font-weight:700; color:#1b232e; line-height:1.45; }
+  #pop .pop-ex{ margin-top:8px; font-family:var(--body); font-size:14.5px; line-height:1.6; color:#31394a; border-top:1px dashed #e3ddcd; padding-top:8px; }
+  #pop .pop-exko{ font-family:"Noto Sans KR", var(--ui); font-size:11.5px; color:#7b7568; margin-top:3px; }
+  #pop .pop-actions{ display:flex; gap:7px; margin-top:11px; flex-wrap:wrap; }
+  #pop .pop-actions button{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:inherit; font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fbf8f0; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:38px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #pop .pop-actions button.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  #pop .pop-actions button:active{ transform:scale(.97); }
+  #pop .pop-tag{ margin-top:9px; font-family:"Noto Sans KR", var(--ui); font-size:10.5px; color:#938d80; }
+
+  /* ---------- Print (A4 · 1~2 pages) ---------- */
+  @page{ size:A4; margin:10mm 12mm; }
+  @media print{
+    html, body{ background:#fff !important; }
+    body{
+      font-size:9.4pt; line-height:1.45;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .page{ box-shadow:none; max-width:none; width:auto; padding:0; margin:0; background:#fff; }
+
+    /* hide every piece of interactive UI */
+    .toolbar, .listen, #pop, .tips,
+    .q .hintbtn, .krq-btn, .speed, .pop-close{ display:none !important; }
+
+    /* translations print only when they were opened */
+    .kr-box{ display:none !important; }
+    .kr-box.open{
+      display:block !important; column-count:1;
+      break-inside:avoid; page-break-inside:avoid;
+      margin-top:5mm; padding:3mm 3.5mm 1mm; border-color:#cfdcc6;
+    }
+    .kr-box h3{ font-size:7.6pt; margin-bottom:2mm; }
+    .kr-box p{ font-size:8.6pt; line-height:1.55; margin-bottom:2mm; }
+    .krq{ display:none !important; }
+    .krq.open{ display:block !important; }
+
+    /* masthead */
+    .masthead{ border-top-width:4px; padding-top:1.6mm; }
+    .mast-top{ font-size:6.8pt; }
+    .badge-level{ border:1px solid #122c4a; background:#122c4a; color:#fff; font-size:6.4pt; padding:.7mm 2.2mm; }
+    .brand{ margin:1mm 0 1.4mm; }
+    .brand-kr{ font-size:22pt; }
+    .brand-en{ font-size:7.2pt; letter-spacing:.3em; margin-top:.8mm; }
+    .brand-rule{ height:1.6px; margin-top:1.4mm; }
+    .brand-sub{ font-size:6.6pt; padding:.8mm 0; }
+
+    /* key words */
+    .kwbox{ margin:2.2mm 0 1mm; padding:2.2mm 2.4mm 2.6mm; break-inside:avoid; page-break-inside:avoid; }
+    .kwbox h2{ font-size:7.8pt; margin-bottom:1.4mm; }
+    .kwbox h2 span{ display:none; }
+    .kw-grid{ grid-template-columns:repeat(4,1fr); gap:1.2mm; }
+    .kw-item{ min-height:0; padding:1.1mm 1.6mm; border-color:#c9dbf0; gap:0; }
+    .kw-item .w{ font-size:7.6pt; }
+    .kw-item .w .pos{ font-size:5.8pt; }
+    .kw-item .k{ font-size:6.4pt; line-height:1.3; }
+    .kw-item .ear{ display:none; }
+
+    /* stories */
+    main{ margin-top:0; }
+    .story{
+      break-inside:auto; page-break-inside:auto;
+      margin-top:2.2mm; padding-top:1.5mm; border-top-width:2px;
+    }
+    .story#s3{ break-before:page; page-break-before:always; margin-top:0; }
+    .story#s3 .headline{ font-size:15.5pt; }
+    .cat{ font-size:6.2pt; padding:.6mm 1.8mm; margin-bottom:1mm; break-after:avoid; page-break-after:avoid; }
+    .headline{ font-size:14.5pt; line-height:1.12; margin-bottom:.9mm; break-after:avoid; page-break-after:avoid; }
+    .story#s2 .headline, .story#s4 .headline{ font-size:12pt; }
+    .byline{ font-size:6.2pt; margin-bottom:1.6mm; break-after:avoid; page-break-after:avoid; }
+    .layout{ display:grid; grid-template-columns:minmax(0,1.72fr) minmax(0,1fr); gap:4mm; align-items:start; }
+    .layout .text{ column-count:2; column-gap:4mm; }
+    .layout.single{ grid-template-columns:1fr; }
+    .layout.single .text{ column-count:2; }
+    .text p{ font-size:7.95pt; line-height:1.35; margin-bottom:1.2mm; orphans:2; widows:2; }
+    .figure{ margin-bottom:1.5mm; border-color:#e2dbcb; break-inside:avoid; page-break-inside:avoid; }
+    .figure figcaption{ font-size:6pt; line-height:1.35; padding:1mm 1.6mm; }
+    .callout{
+      font-size:6.6pt; line-height:1.45; padding:1.5mm 1.8mm; margin-top:1.5mm;
+      break-inside:avoid; page-break-inside:avoid;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+
+    /* highlights keep their look on paper */
+    .kw{
+      background:#ffe98a !important;
+      border-bottom:1px dashed #b07800 !important;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .s.speaking{ background:transparent !important; box-shadow:none !important; }
+
+    /* quiz */
+    .quiz{ margin-top:3mm; padding:2.2mm 2.8mm 2.8mm; break-inside:avoid; page-break-inside:avoid; }
+    .quiz h2{ font-size:8.2pt; }
+    .quiz .lead{ font-size:6.4pt; margin-bottom:1.6mm; }
+    .q{ padding:1.2mm 2mm; margin-bottom:1.1mm; }
+    .q p{ font-size:8.3pt; line-height:1.4; }
+
+    /* today's 3-line writing: blank ruled lines for handwriting */
+    .writing{
+      margin-top:2.2mm; padding:1.8mm 2.4mm 1.6mm;
+      background:#fff !important; border:1px solid #b58a00;
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .writing h2{ font-size:7.8pt; margin-bottom:.5mm; }
+    .writing .wlead{ font-size:6.2pt; line-height:1.3; margin-bottom:0; }
+    .wrow{ margin-top:1mm; gap:1.6mm; }
+    .wnum{ width:3.4mm; height:3.4mm; font-size:5.6pt; margin-top:.2mm; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .starter{ font-size:6pt; margin-bottom:.2mm; }
+    .winput{ display:none !important; }
+    .wprint{
+      display:block; min-height:0; padding:0;
+      font-size:7.8pt; line-height:1.25; color:#1b232e;
+      white-space:pre-wrap; word-break:break-word;
+    }
+    .wprint:empty{ display:none; }
+    .wrule{
+      display:block; height:5.8mm; border-bottom:.28mm solid #b0a077;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .writing .wtip{ font-size:5.9pt; padding:.9mm 1.6mm; margin-top:1mm; line-height:1.32; background:#fdf7e2 !important; }
+    .writing .wclear{ display:none !important; }
+
+    /* footer */
+    .paper-foot{
+      margin-top:2mm; padding-top:1.4mm; font-size:6.6pt;
+      break-before:avoid; page-break-before:avoid;
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .listen.playing .eq i{ animation:none; height:9px; }
+  }
+</style>
+<style id="print-tune">
+  @media print{
+    .text p{ font-size:7.5pt; line-height:1.28; }
+    .story#s3 .headline{ font-size:14pt; }
+    .quiz{ margin-top:2mm; padding:1.6mm 2.6mm 2mm; }
+    .q{ padding:0.7mm 1.8mm; margin-bottom:0.6mm; }
+    .q p{ font-size:7.8pt; line-height:1.32; }
+    .writing{ margin-top:1.4mm; padding:1.3mm 2.2mm 1.2mm; }
+    .wrow{ margin-top:0.5mm; }
+    .wrule{ height:4.8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= TOOLBAR ================= -->
+  <div class="toolbar" role="toolbar" aria-label="읽기 도구">
+    <button class="tool-btn primary" id="print-btn" type="button">🖨️ 인쇄하기 (A4)</button>
+    <button class="tool-btn" id="kr-all" type="button">🇰🇷 전체 번역 보기</button>
+    <button class="tool-btn kncal-btn" id="kid-cal-btn" type="button" aria-haspopup="dialog" aria-controls="kncal-modal" aria-expanded="false" aria-label="발행된 날짜 달력 열기" title="발행된 날짜 달력">
+      <svg class="kncal-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="7.5" y="13.2" width="3" height="3" rx=".7" fill="currentColor"/></svg>
+      <span>날짜</span>
+    </button>
+    <span class="spacer"></span>
+    <span class="tool-note">인쇄하면 재생 버튼·팝업은 빠지고 A4 1~2장으로 나와요</span>
+  </div>
+
+  <!-- ================= MASTHEAD ================= -->
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="date">Friday, December 25, 2026</span>
+      <span class="badge-level">Grade 4 · AR 4.5–5.5</span>
+    </div>
+    <div class="brand">
+      <span class="brand-kr">으노은호의 어린이 신문</span>
+      <span class="brand-en">KIDS ENGLISH NEWSPAPER</span>
+    </div>
+    <div class="brand-rule"></div>
+    <div class="brand-sub">
+      <span><b>Today's 4 stories</b> · Weather · History · Animals · Economy</span>
+      <span>Adapted from Kid Chosun Ilbo (Dec. 24 Edition)</span>
+    </div>
+    <div class="tips">
+      <span class="tip"><span class="dot y"></span>노란 단어를 누르면 발음과 뜻이 나와요</span>
+      <span class="tip"><span class="dot" style="background:#122c4a"></span>🔊 기사 듣기 로 문장마다 따라 읽어 보세요</span>
+      <span class="tip"><span class="dot" style="background:#2f7a4f"></span>🇰🇷 막히면 한글 번역 · 필요하면 🖨️ A4 인쇄</span>
+    </div>
+  </header>
+
+  <!-- ================= KEY WORDS ================= -->
+  <section class="kwbox" aria-labelledby="kw-title">
+    <h2 id="kw-title">Key Words &amp; Expressions <span>단어를 눌러 발음을 들어 보세요</span></h2>
+    <div class="kw-grid" id="kw-grid"></div>
+  </section>
+
+  <main>
+
+    <!-- ================= STORY 1 ================= -->
+    <article class="story" id="s1">
+      <span class="cat purple">Science &amp; Weather</span>
+      <h1 class="headline">Heavy Snow! Why Wet Snow Weighs Twice as Much as Dry Snow</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Seo-young</p>
+      <div class="listen" data-story="s1">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s1">🇰🇷 한글 번역</button>
+        <span class="state">21문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Thick white snow fell all over the mountains of Gangwon Province.</span>
+            <span class="s">Near the top of Seoraksan, snow piled up to three meters high and buried a shelter.</span>
+            <span class="s">The snowy mountains looked like a picture, but many villagers sighed when they looked up at their <span class="kw" data-w="roof">roofs</span> and <span class="kw" data-w="greenhouse">greenhouses</span>.</span>
+            <span class="s">Why? Because this snow was wet snow, full of water.</span>
+          </p>
+          <p>
+            <span class="s">Snow is divided into two kinds: dry snow and wet snow.</span>
+            <span class="s">If the air is below minus 5 degrees Celsius when snow falls, each <span class="kw" data-w="snowflake">snowflake</span> stays frozen as an ice <span class="kw" data-w="crystal">crystal</span> and does not <span class="kw" data-w="stick">stick</span> to others.</span>
+            <span class="s">But when the <span class="kw" data-w="temperature">temperature</span> is around 0 degrees, snowflakes <span class="kw" data-w="melt">melt</span> just a little and <span class="kw" data-w="stick">stick</span> together.</span>
+            <span class="s">This is wet snow, and it is 1.5 to 2 times heavier than dry snow.</span>
+            <span class="s">So when a lot of wet snow piles up, greenhouses and old roofs can <span class="kw" data-w="collapse">collapse</span>, and tree <span class="kw" data-w="branch">branches</span> and <span class="kw" data-w="powerline">power lines</span> can break.</span>
+          </p>
+          <p>
+            <span class="s">This year, much more wet snow than usual has fallen in Gangwon Province.</span>
+            <span class="s">The east coast normally gets a lot of snow, because wet northeast <span class="kw" data-w="wind">winds</span> from the East Sea hit the mountains and drop snow.</span>
+            <span class="s">That heavy snow usually comes in February, but this year it started in December.</span>
+            <span class="s">Scientists point to a strong Super El Niño.</span>
+            <span class="s">El Niño happens when the sea near the <span class="kw" data-w="equator">equator</span> in the eastern <span class="kw" data-w="pacific">Pacific Ocean</span> becomes warmer than usual.</span>
+            <span class="s">Then warm, wet air comes to Korea more often, so winter temperatures stay higher and more snow clouds grow.</span>
+            <span class="s">The air is warm enough to melt the edges of snowflakes, so they stick together into heavy wet snow.</span>
+          </p>
+          <p>
+            <span class="s">Will wet snow fall in other parts of Korea, too?</span>
+            <span class="s">The Korea Meteorological Administration says this winter will be warmer than usual, with more <span class="kw" data-w="precipitation">precipitation</span> and big changes in temperature.</span>
+            <span class="s">In November 2024, heavy wet snow fell in Gyeonggi Province.</span>
+            <span class="s">A parking lot roof at an apartment in Suwon caved in under the <span class="kw" data-w="weight">weight</span>.</span>
+            <span class="s">So the next time you see thick snow, remember: wet snow is the heavy one.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-25-snow.jpg" width="1000" height="750" alt="A storybook watercolor illustration of a snowy Korean mountain village: thick wet snow piles on an old tiled roof and bends a plastic greenhouse, heavy wet snowflakes clump together as they fall, a snow-covered stone Buddha statue sits on the hillside, and a child in a red padded coat looks up at the snow." loading="lazy" decoding="async" />
+            <figcaption>Wet snow is full of water. It sticks together and becomes 1.5 to 2 times heavier than dry snow.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Wet Snow</b> <b>Wet snow</b> forms when the air is around 0 degrees. The snowflakes melt a little and stick together, so the same amount of wet snow is 1.5 to 2 times heavier than dry snow — heavy enough to bend a greenhouse or a roof.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s1">
+        <h3>🇰🇷 한글 번역 · 기사 1</h3>
+        <p>해발 1000m 높이 강원 홍천군 구룡령 일대에 흰 눈이 펑펑 쏟아졌어요. 설악산 대청봉 일대에는 3m 높이의 눈이 쌓여 대피소가 파묻히기도 했답니다. 눈 덮인 산은 그림 같았지만, 마을 주민들은 지붕과 비닐하우스를 올려다보며 한숨부터 내쉬었어요. 왜냐하면 이번에 내린 눈은 물기를 가득 머금은 ‘습설’이었기 때문이에요.</p>
+        <p>눈은 ‘건설(마른 눈)’과 ‘습설(젖은 눈)’로 나뉘어요. 눈이 내리는 순간 기온이 영하 5도 아래면 눈송이가 얼음 결정 그대로 얼어서 서로 달라붙지 않고 흩어지는 건설이 돼요. 반대로 기온이 0도 안팎이면 눈송이가 살짝 녹아 서로 엉겨 붙는 습설이 되죠. 같은 높이로 쌓여도 습설은 건설보다 1.5~2배 무거워요. 그래서 습설이 많이 쌓이면 비닐하우스나 오래된 지붕이 눌려 주저앉기도 하고, 나뭇가지와 전선이 끊기기도 해요.</p>
+        <p>올해 강원도에 유독 습설이 많이 내리고 있어요. 동해안은 원래 눈이 많이 내리는 곳이에요. 동해에서 불어온 습한 북동풍이 산에 부딪히면서 눈을 뿌리거든요. 이런 폭설은 보통 가장 추운 2월에 집중되는데, 올해는 12월부터 폭설이 이어졌어요. 올해 발달한 ‘수퍼 엘니뇨’가 원인으로 꼽히죠. 엘니뇨는 적도 동태평양의 바닷물 온도가 평년보다 높아지는 현상이에요. 엘니뇨가 발생하면 우리나라로 따뜻하고 습한 공기가 평소보다 많이 들어와 겨울 기온이 높아지고 눈구름도 크게 자라요. 기온이 0도 언저리로 따뜻하니 눈송이가 서로 찰싹 엉겨 붙어 무거운 습설이 되는 겁니다.</p>
+        <p>강원도가 아닌 다른 지역에도 습설이 내릴까요? 기상청은 올겨울이 평년보다 따뜻하고 강수량이 많되, 기온 변동이 클 것으로 전망했어요. 실제로 2024년 11월 경기 지역에 쏟아진 눈은 습설이라 피해가 컸답니다. 수원의 한 아파트에서는 주차장 입구 지붕이 눈의 무게를 이기지 못하고 무너졌어요. 다음에 두꺼운 눈이 내리면 기억해요. 습설이 바로 무거운 눈이에요.</p>
+        <p class="kr-note">「습설」은 물기를 많이 머금어 무거운 눈이고, 「건설」은 마른 눈이에요. 「엘니뇨」는 적도 동태평양의 바닷물이 평년보다 따뜻해지는 현상이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 2 ================= -->
+    <article class="story" id="s2">
+      <span class="cat teal">History &amp; Culture</span>
+      <h1 class="headline">Senet, Go, and Chess: Board Games Have Been Around for 5,000 Years</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Jang Se-in</p>
+      <div class="listen" data-story="s2">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s2">🇰🇷 한글 번역</button>
+        <span class="state">19문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">A boy pushes through a jungle, running from a jaguar and a rhinoceros as he searches for a <span class="kw" data-w="villain">villain</span>.</span>
+            <span class="s">But this is not a real jungle — it is a world inside a game from the 2018 movie Jumanji: Welcome to the Jungle.</span>
+            <span class="s">The Jumanji series began in 1995 and tells the story of people pulled into a <span class="kw" data-w="boardgame">board game</span>.</span>
+            <span class="s">Where did the very first board game come from?</span>
+          </p>
+          <p>
+            <span class="s">The oldest board game in the world is Senet from <span class="kw" data-w="ancient">ancient</span> Egypt.</span>
+            <span class="s">Players throw sticks to move their <span class="kw" data-w="piece">pieces</span> across a board of 30 <span class="kw" data-w="square">squares</span>.</span>
+            <span class="s">Ancient Egyptians believed that a person’s <span class="kw" data-w="spirit">spirit</span> travels through many dangers after death, and Senet was a picture of that <span class="kw" data-w="journey">journey</span>.</span>
+            <span class="s">In about 2600 B.C., people in ancient Mesopotamia played the Royal Game of Ur.</span>
+            <span class="s">It was a race game, a little like Korea’s Yutnori: you <span class="kw" data-w="roll">roll</span> <span class="kw" data-w="dice">dice</span> and move your pieces out first.</span>
+            <span class="s">A Senet board was even found in the <span class="kw" data-w="tomb">tomb</span> of King Tutankhamun.</span>
+          </p>
+          <p>
+            <span class="s">In East Asia, the best-known board game is Go, which began in ancient China.</span>
+            <span class="s">Two players take turns placing black and white stones to fight over <span class="kw" data-w="territory">territory</span>, and Go taught them to think ahead and plan.</span>
+            <span class="s">Go came to Korea during the <span class="kw" data-w="kingdoms">Three Kingdoms</span> period and is still loved today.</span>
+            <span class="s">From India came Chaturanga.</span>
+            <span class="s">On an 8 by 8 board, players move different pieces to <span class="kw" data-w="capture">capture</span> the enemy king.</span>
+            <span class="s">Chaturanga became the parent of western chess and eastern janggi.</span>
+          </p>
+          <p>
+            <span class="s">These old games became less <span class="kw" data-w="popular">popular</span> when <span class="kw" data-w="digital">digital</span> games appeared.</span>
+            <span class="s">On January 13 next year, Jumanji: Open World will open in Korea.</span>
+            <span class="s">In it, characters from a video game pour out into the real world.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-25-boardgames.jpg" width="1000" height="750" alt="A storybook watercolor illustration of a cozy ancient room: an Egyptian queen in a white dress sits at a low table playing Senet on a 30-square board with a throwing stick; beside her are a Royal Game of Ur board with dice, a wooden Go board with black and white stones, and small chess pieces; papyrus scrolls and clay tablets on shelves." loading="lazy" decoding="async" />
+            <figcaption>Long ago, people played board games like Senet in ancient Egypt, the Royal Game of Ur in Mesopotamia, Go in China, and Chaturanga in India.</figcaption>
+          </figure>
+          <div class="callout" style="background:#eefbf7; border-left-color:#1f8a7a; color:#0f4a41;"><b>Word Box · Board Game</b> A <b>board game</b> is played with a board, cards, dice, or pieces following set rules. The world’s oldest board game is Senet from ancient Egypt — a Senet board was even found in King Tutankhamun’s tomb.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s2">
+        <h3>🇰🇷 한글 번역 · 기사 2</h3>
+        <p>한 소년이 정글 숲을 헤치며 재규어와 코뿔소를 피해 악당을 찾아 나서요. 이곳은 실제 정글이 아니라 2018년 개봉한 영화 ‘쥬만지: 새로운 세계’ 속 게임 세상이에요. 1995년 첫 작품이 개봉한 쥬만지는 보드게임 속으로 빨려 들어간 인물들의 이야기를 그려요. 인류 최초의 보드게임은 어디에서 시작됐을까요?</p>
+        <p>인류 최초의 보드게임은 고대 이집트의 ‘세네트’예요. 총 30칸이 그려진 판 위에서 막대기를 던져 말을 움직이는 게임이죠. 고대 이집트인들은 죽은 사람의 영혼이 사후 세계에서 여러 위험을 거친다고 믿었어요. 그 여정을 그림으로 표현한 것이 바로 세네트 게임이었어요. 기원전 2600년경 고대 메소포타미아 문명에서는 경주형 보드게임인 ‘우르의 왕실 게임’을 즐겼어요. 우리나라의 윷놀이와 비슷하게 주사위를 굴려 말을 먼저 빼내는 방식이죠. 투탕카멘 왕의 무덤에서 세네트 게임판이 발견되기도 했답니다.</p>
+        <p>동아시아에서는 고대 중국에서 시작된 ‘바둑’이 대표적이에요. 두 사람이 흑과 백의 돌을 번갈아 두며 영역을 다투는 구조 덕분에, 단순한 놀이를 넘어 전략적 사고와 승부 문화를 배우는 도구가 됐죠. 우리나라에도 삼국시대부터 전해져 지금까지 이어지고 있어요. 인도에서 시작된 ‘차투랑가’는 8×8 크기의 격자판 위에서 여러 기물을 움직여 상대방의 왕을 잡는 게임인데요. 이는 서양 체스와 동양 장기의 뿌리가 됐답니다.</p>
+        <p>이렇게 오랜 역사를 가진 보드게임은 디지털 게임이 등장하며 인기가 줄어들었어요. 내년 1월 13일에는 영화 ‘쥬만지: 오픈 월드’가 개봉해요. 이 영화에서는 비디오게임 속 캐릭터들이 현실 세계로 쏟아져 나온답니다.</p>
+        <p class="kr-note">「보드게임」은 놀이판과 카드, 주사위, 말 같은 물리적인 도구를 이용해 정해진 규칙에 따라 즐기는 놀이예요. 「세네트」는 고대 이집트의 보드게임이고, 「차투랑가」는 인도에서 시작돼 체스와 장기의 뿌리가 된 게임이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 3 ================= -->
+    <article class="story" id="s3">
+      <span class="cat blue">Animals &amp; Nature</span>
+      <h1 class="headline">Why Half of the World’s Black-Necked Cranes Spend Winter in Suncheon</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Jang Se-in</p>
+      <div class="listen" data-story="s3">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s3">🇰🇷 한글 번역</button>
+        <span class="state">15문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Gray birds with long white necks have arrived at Suncheon Bay in Jeollanam-do.</span>
+            <span class="s">They are black-necked <span class="kw" data-w="crane">cranes</span>.</span>
+            <span class="s">Only about 15,000 of them remain in the whole world, so they are an <span class="kw" data-w="endangered">endangered</span> <span class="kw" data-w="species">species</span>.</span>
+            <span class="s">Every winter, they fly here from Siberia to <span class="kw" data-w="escape">escape</span> the biting cold.</span>
+            <span class="s">Here is the surprising part: more than half of all black-necked cranes in the world <span class="kw" data-w="gather">gather</span> in Suncheon Bay.</span>
+            <span class="s">The first ones were seen on October 20, and by now about 7,300 are staying there.</span>
+          </p>
+          <p>
+            <span class="s">Why do they all come to Suncheon Bay?</span>
+            <span class="s">It is thanks to the hard work of local <span class="kw" data-w="resident">residents</span>.</span>
+            <span class="s">To make a safe home for the cranes, they expanded <span class="kw" data-w="ecofriendly">eco-friendly</span> farmland and even pulled out hundreds of electric <span class="kw" data-w="pole">poles</span> around the fields.</span>
+            <span class="s">A <span class="kw" data-w="wetland">wetland</span> is land that stays wet, like a <span class="kw" data-w="tidalflat">tidal flat</span>.</span>
+            <span class="s">It is full of small creatures such as <span class="kw" data-w="lugworm">lugworms</span>, and natural <span class="kw" data-w="enemy">enemies</span> cannot easily come near.</span>
+            <span class="s">Its wide tidal flats and <span class="kw" data-w="reed">reed</span> beds have been kept safe from <span class="kw" data-w="damage">damage</span>, so the cranes come back to Suncheon Bay every year to spend the winter.</span>
+          </p>
+          <p>
+            <span class="s">The black-necked crane is a large winter bird with a white head and neck and a dark gray body.</span>
+            <span class="s">In Korea, it is protected as <span class="kw" data-w="monument">Natural Monument</span> No. 228 and as an endangered wild species of Grade 2.</span>
+            <span class="s">The cranes <span class="kw" data-w="breed">breed</span> in wetlands and grasslands in Siberia, Mongolia, and northeastern China, and in winter they fly to Korea, Japan, and China.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-25-cranes.jpg" width="1000" height="750" alt="A storybook watercolor illustration of Suncheon Bay in winter at golden sunset: a flock of large black-necked cranes with white necks and dark gray bodies stands in shallow water among tall golden reeds, one crane spreading its wings; wide tidal flats and a winding river meeting the sea, gentle green hills and a soft pink-orange sky." loading="lazy" decoding="async" />
+            <figcaption>More than half of the world’s black-necked cranes spend the winter at Suncheon Bay, where a river meets the sea.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Wetland</b> A <b>wetland</b> is land that stays wet, like a tidal flat. Suncheon Bay is a wetland where a river meets the sea, with plenty of lugworms and safe reed beds — a perfect winter home for black-necked cranes.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s3">
+        <h3>🇰🇷 한글 번역 · 기사 3</h3>
+        <p>전남 순천만에 잿빛 몸에 하얗고 긴 목을 가진 흑두루미 떼가 나타났어요. 전 세계에 약 1만 5000마리만 남은 멸종 위기종 흑두루미는 겨울이 되면 시베리아의 혹독한 추위를 피해 이곳으로 날아와요. 재밌는 점은 전 세계 흑두루미의 절반 이상이 순천만에 모인다는 거예요. 올해는 지난 10월 20일 처음 관찰된 이후 현재 7300여 마리까지 불어났답니다.</p>
+        <p>왜 모두 순천만으로 올까요? 순천만이 흑두루미의 보금자리로 자리 잡을 수 있었던 건 주민들의 꾸준한 노력 덕분이에요. 순천만 주민들은 흑두루미의 서식지를 확보하기 위해 친환경 농경지를 늘리고, 농경지 주변에 있던 전봇대 수백 개를 뽑아냈어요. 습지는 갯벌처럼 늘 물기가 있는 땅인데요. 이곳엔 갯지렁이 같은 작은 생물이 풍부하고, 흑두루미의 천적이 접근하기 어려워요. 강과 바다가 만나는 곳에 자리한 순천만은 드넓은 갯벌과 갈대밭이 훼손되지 않고 지켜지고 있어서, 흑두루미는 해마다 이곳을 찾아 겨울을 보낸답니다.</p>
+        <p>흑두루미는 흰 머리와 목, 짙은 회흑색 몸통이 대비를 이루는 대형 겨울 철새예요. 우리나라에서는 천연기념물 제228호이자 멸종위기 야생생물 2급으로 보호받고 있죠. 시베리아·몽골·중국 동북부 등의 습지와 초원에서 번식하고, 겨울에는 한국·일본·중국 등으로 내려와 월동한답니다.</p>
+        <p class="kr-note">「흑두루미」는 흰 머리와 목, 짙은 회흑색 몸통을 가진 큰 겨울 철새예요. 「습지」는 습기가 많은 축축한 땅이고, 「천적」은 잡아먹는 동물을 잡아먹히는 동물에 상대하여 이르는 말이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 4 ================= -->
+    <article class="story" id="s4">
+      <span class="cat amber">Economy</span>
+      <h1 class="headline">Where Did the Christmas Carols Go? A Quiet Holiday on the Streets</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Jang Se-in</p>
+      <div class="listen" data-story="s4">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s4">🇰🇷 한글 번역</button>
+        <span class="state">19문장</span>
+      </div>
+      <div class="layout single">
+        <div class="text">
+          <p>
+            <span class="s">When you think of Christmas, what do you picture?</span>
+            <span class="s">Bright lights on the streets, happy <span class="kw" data-w="carol">carols</span>, and busy restaurants full of families and friends.</span>
+            <span class="s">But this year, signs in many alleys said ‘Store Closing’ and ‘Sale,’ and carols were hard to hear.</span>
+            <span class="s">Where did the warm Christmas feeling go?</span>
+          </p>
+          <p>
+            <span class="s">The answer is simple: people are not opening their <span class="kw" data-w="wallet">wallets</span>.</span>
+            <span class="s"><span class="kw" data-w="interestrate">Interest rates</span> have gone up, so <span class="kw" data-w="loan">loan</span> payments are heavier.</span>
+            <span class="s">Prices keep rising, and <span class="kw" data-w="stock">stock</span> prices have fallen.</span>
+            <span class="s">In December, the Consumer <span class="kw" data-w="sentiment">Sentiment</span> Index (CCSI) fell to 102.0, the lowest in eight months.</span>
+            <span class="s">A lower index means people expect the <span class="kw" data-w="economy">economy</span> to get worse, so they spend less on things they do not need.</span>
+            <span class="s"><span class="kw" data-w="household">Household</span> <span class="kw" data-w="spending">spending</span> in the third <span class="kw" data-w="quarter">quarter</span> of this year fell 0.2 percent, the biggest drop in four and a half years.</span>
+          </p>
+          <p>
+            <span class="s">The first to feel it are shop owners: restaurants, convenience stores, and clothing shops.</span>
+            <span class="s"><span class="kw" data-w="sales">Sales</span> drop, and more <span class="kw" data-w="selfemployed">self-employed</span> people close their businesses.</span>
+            <span class="s">In the first half of this year, 624,000 self-employed people shut their doors, the most for any half-year since 1990.</span>
+            <span class="s">And more than 9 percent had no money left after paying <span class="kw" data-w="rent">rent</span> and workers, or were even in the red.</span>
+          </p>
+          <p>
+            <span class="s">Still, some shop owners did not give up.</span>
+            <span class="s">In Gujwa-eup, Jeju, shop owners opened the ‘Omong Christmas Village’ on their own, without any <span class="kw" data-w="government">government</span> <span class="kw" data-w="support">support</span>.</span>
+            <span class="s">Cafes, restaurants, and little shops were <span class="kw" data-w="decorate">decorated</span> with Christmas lights.</span>
+            <span class="s">They held <span class="kw" data-w="discount">discounts</span> and events, and a Santa gave gifts to children.</span>
+            <span class="s">The village runs until December 31.</span>
+          </p>
+        </div>
+
+      </div>
+      <div class="callout" style="margin-top:12px;"><b>Word Box · Consumer Sentiment</b> <b>Consumer sentiment</b> is how people feel about the economy and their own money. In December, Korea’s Consumer Sentiment Index fell to 102.0 — the lowest in eight months.</div>
+      <div class="kr-box" data-kr="s4">
+        <h3>🇰🇷 한글 번역 · 기사 4</h3>
+        <p>‘크리스마스’ 하면 알록달록한 전구가 달린 거리에 신나는 크리스마스 캐럴이 울려 퍼지고, 가족이나 친구와 함께 저녁을 먹는 사람들로 북적북적한 식당이 떠오를 거예요. 하지만 올해 크리스마스 풍경은 조금 달랐어요. 골목 곳곳에는 ‘점포 정리’ ‘할인 판매’ 같은 안내문이 붙어 있고, 신나는 캐럴도 좀처럼 들을 수 없었죠. 따뜻하고 밝은 크리스마스 분위기가 사라진 거예요. 어떻게 된 일일까요?</p>
+        <p>크리스마스 시즌에도 분위기가 예전 같지 않은 건, 팍팍해진 살림살이 때문에 소비자들이 지갑을 열지 않고 있기 때문이에요. 금리가 오르며 대출 이자 부담이 커졌고, 물가는 계속 오르고 있으며, 주가는 뚝 떨어졌죠. 실제로 12월 소비자심리지수(CCSI)는 102.0으로 8개월 만에 가장 낮은 수준으로 떨어졌어요. 소비자심리지수가 떨어졌다는 건 소비자들이 앞으로 경기가 더 나빠질 것이라고 생각해 꼭 필요하지 않은 지출을 줄이는 것을 뜻해요. 한국은행에 따르면 올해 3분기 가계 소비는 지난 분기보다 0.2% 감소했는데, 2022년 이후 4년 6개월 만에 가장 큰 폭으로 줄어든 값이죠.</p>
+        <p>이렇게 소비자가 지갑을 닫으면 바로 피해를 보는 건 음식점이나 편의점, 옷 가게 등을 운영하는 가게 사장님들이에요. 소비자들이 돈을 쓰지 않으면서 가게 매출이 줄고, 결국 문을 닫는 자영업자도 빠르게 늘고 있죠. 국세청에 따르면 올해 상반기 자영업자의 폐업 건수는 62만 4000건으로 1990년 이후 반기 기준 최대를 기록했어요. 자영업자 9% 이상은 임대료와 인건비 등을 빼고 나면 남는 소득이 없거나 오히려 적자를 보는 상황이죠.</p>
+        <p>그래도 포기하지 않은 가게 사장님들도 있어요. 제주시 구좌읍에서는 상인들이 나라 지원 없이 자발적으로 ‘오몽 크리스마스 마을’을 열었어요. 크리스마스 장식으로 꾸민 카페와 식당, 소품 가게 등이 문을 열고, 할인 행사와 산타 선물 나눔 같은 특별한 이벤트도 열리죠. 이 마을은 12월 31일까지 이어지고, 상인들이 힘을 모아 차가워진 골목 상권에 다시 활기를 불어넣은 셈이죠.</p>
+        <p class="kr-note">「소비자심리지수」는 가계가 현재 경기와 앞으로의 생활·소득·소비를 어떻게 느끼는지 조사해 만든 지표예요. 100을 넘으면 낙관적, 100 미만이면 비관적이라는 뜻이에요. 「자영업자」는 가게를 직접 운영하며 매출로 돈을 버는 사람이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= THINK & TALK ================= -->
+    <section class="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Think &amp; Talk · Today’s Reading Check</h2>
+      <p class="lead">영어로 답해 보거나, 가족과 함께 이야기해 보세요. 정답 예시는 버튼을 누르면 볼 수 있어요.</p>
+
+      <div class="q">
+        <p><span class="no">Q1.</span>How are dry snow and wet snow different, and why has Gangwon Province had so much wet snow this year?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">건설과 습설은 어떻게 다르고, 올해 강원도에 습설이 유독 많이 내린 까닭은 무엇인가요?</div>
+        <div class="answer"><span class="en">Dry snow forms when the air is below minus 5 degrees Celsius: each snowflake stays a frozen crystal and does not stick to others. Wet snow forms when the temperature is around 0 degrees, so snowflakes melt a little and stick together. It is 1.5 to 2 times heavier than dry snow. This year, a strong Super El Niño brought lots of warm, wet air to Korea, so snow clouds grew big and dropped heavy wet snow from December. That kind of heavy snow usually comes in February.</span><br />→ 건설은 기온이 영하 5도 아래일 때 눈송이가 얼음 결정 그대로 얼어 서로 달라붙지 않는 마른 눈이에요. 습설은 기온이 0도 안팎일 때 눈송이가 살짝 녹아 서로 엉겨 붙어 만들어지고, 건설보다 1.5~2배 무거워요. 올해는 발달한 ‘수퍼 엘니뇨’의 영향으로 따뜻하고 습한 공기가 많이 들어와 눈구름이 크게 자랐고, 12월부터 무거운 습설이 많이 내렸어요. 이런 폭설은 보통 2월에 집중되죠.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q2.</span>What are Senet, the Royal Game of Ur, Go, and Chaturanga, and where did each one begin?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">세네트, 우르의 왕실 게임, 바둑, 차투랑가는 각각 어떤 게임이고 어디에서 시작되었나요?</div>
+        <div class="answer"><span class="en">They are all old board games. Senet is the world’s oldest board game, from ancient Egypt; players throw sticks to move pieces across 30 squares. The Royal Game of Ur is a race game from ancient Mesopotamia, a little like Yutnori. Go began in ancient China and came to Korea during the Three Kingdoms period; two players place black and white stones to fight over territory. Chaturanga began in India and became the parent of western chess and eastern janggi.</span><br />→ 네 가지 모두 오래된 보드게임이에요. 세네트는 고대 이집트의 인류 최초 보드게임으로, 막대기를 던져 30칸 판 위에서 말을 움직여요. 우르의 왕실 게임은 고대 메소포타미아의 경주형 게임으로 윷놀이와 비슷해요. 바둑은 고대 중국에서 시작해 삼국시대에 우리나라에 전해졌고, 흑과 백의 돌로 영역을 다투죠. 차투랑가는 인도에서 시작해 서양 체스와 동양 장기의 뿌리가 됐어요.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q3.</span>Why do more than half of the world’s black-necked cranes spend the winter at Suncheon Bay?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">전 세계 흑두루미의 절반 이상이 순천만에서 겨울을 보내는 이유는 무엇인가요?</div>
+        <div class="answer"><span class="en">Suncheon Bay lies where a river meets the sea, and its wide tidal flats and reed beds have been kept clean and safe. Local residents expanded eco-friendly farmland and pulled out hundreds of electric poles to protect the wetland. It has plenty of small creatures such as lugworms, and natural enemies cannot easily come near. So it is a perfect winter home for cranes escaping the cold Siberian winter.</span><br />→ 순천만은 강과 바다가 만나는 곳으로, 드넓은 갯벌과 갈대밭이 훼손되지 않고 지켜지고 있어요. 주민들은 친환경 농경지를 늘리고 전봇대 수백 개를 뽑아 습지를 지켰죠. 갯지렁이 같은 작은 생물이 풍부하고 천적이 접근하기 어려워서, 시베리아의 추위를 피해 온 흑두루미가 겨울을 나기에 딱 알맞답니다.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q4.</span>Why are people spending less this Christmas, and how did the shop owners of Jeju’s Omong Christmas Village help their street?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">올해 크리스마스에 사람들이 소비를 줄인 이유는 무엇이고, 제주 오몽 크리스마스 마을 상인들은 어떻게 골목을 살렸나요?</div>
+        <div class="answer"><span class="en">Interest rates, prices, and loan payments have gone up, and stock prices have fallen, so people have less money to spend and feel less sure about the economy. In December the Consumer Sentiment Index fell to 102.0, the lowest in eight months, and many self-employed people are closing their shops. In Gujwa-eup, Jeju, shop owners opened the Omong Christmas Village on their own without government support. They decorated their shops, held discounts and events, and a Santa gave gifts to children. The village runs until December 31 and visitors keep coming.</span><br />→ 금리와 물가, 대출 이자 부담이 커지고 주가가 떨어지면서 쓸 돈이 줄고 경기에 대한 불안이 커졌어요. 12월 소비자심리지수는 102.0으로 8개월 만에 최저로 떨어졌고, 문을 닫는 자영업자도 늘고 있죠. 제주 구좌읍 상인들은 정부 지원 없이 자발적으로 ‘오몽 크리스마스 마을’을 열었어요. 가게를 크리스마스 장식으로 꾸미고 할인 행사와 산타 선물 나눔을 열었죠. 이 마을은 12월 31일까지 이어지며 관광객이 계속 찾고 있답니다.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 3-LINE WRITING ================= -->
+  <section class="writing" aria-labelledby="writing-title">
+    <h2 id="writing-title">✍️ Today’s 3-Line Writing</h2>
+    <p class="wlead">오늘 기사 중 하나를 골라 영어로 세 줄을 써 보세요. 시작 문장을 그대로 써도 좋아요.</p>
+
+    <div class="wrow">
+      <span class="wnum">1</span>
+      <div class="wbody">
+        <span class="starter">Topic: Today I read about ______.</span>
+        <input class="winput" id="w1" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="오늘 읽은 기사를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">2</span>
+      <div class="wbody">
+        <span class="starter">Opinion: I think ______ because ______.</span>
+        <input class="winput" id="w2" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="내 생각과 그 이유를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">3</span>
+      <div class="wbody">
+        <span class="starter">My Idea / Example: For example, ______.</span>
+        <input class="winput" id="w3" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="예시나 내 아이디어를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="wtip">💡 오늘의 표현을 하나 꼭 넣어 보세요: <b>snowflake</b> · <b>greenhouse</b> · <b>boardgame</b> · <b>ancient</b> · <b>crane</b> · <b>wetland</b> · <b>carol</b> · <b>wallet</b><br />
+      2번 줄은 <b>I think … because …</b>, 3번 줄은 <b>For example, …</b>로 이어 쓰면 쉬워요.</p>
+    <button class="wclear" type="button">✏️ 입력 지우기</button>
+  </section>
+
+  <footer class="paper-foot">
+    <span><b>으노은호의 어린이 신문</b> · KIDS ENGLISH NEWSPAPER</span>
+    <span>December 25, 2026 · Grade 4 · AR 4.5–5.5 · Adapted from Kid Chosun Ilbo</span>
+  </footer>
+</div>
+
+<!-- ================= WORD POPUP ================= -->
+<div id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-word" aria-hidden="true">
+  <div class="pop-top">
+    <div>
+      <div class="pop-word" id="pop-word"><span class="w"></span><span class="pos"></span></div>
+      <div class="pop-ko"></div>
+    </div>
+    <button class="pop-close" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="pop-ex"><span class="en"></span><div class="pop-exko"></div></div>
+  <div class="pop-actions">
+    <button type="button" class="primary" data-speak="1"><span aria-hidden="true">🔊</span> 다시 듣기 1.0x</button>
+    <button type="button" data-speak="0.8"><span aria-hidden="true">🐢</span> 천천히 0.8x</button>
+  </div>
+  <div class="pop-tag">단어를 다시 누르거나 바깥을 누르면 닫혀요</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- dictionary ---------------- */
+  var WORDS = {
+  "snowflake": {
+    "word": "snowflake",
+    "pos": "n.",
+    "ko": "눈송이",
+    "ex": "If the air is below minus 5 degrees Celsius when snow falls, each snowflake stays frozen as an ice crystal and does not stick to others.",
+    "exko": "눈이 내릴 때 기온이 영하 5도 아래면 눈송이는 얼음 결정 그대로 얼어서 서로 달라붙지 않아요."
+  },
+  "melt": {
+    "word": "melt",
+    "pos": "v.",
+    "ko": "녹다",
+    "ex": "But when the temperature is around 0 degrees, snowflakes melt just a little and stick together.",
+    "exko": "하지만 기온이 0도 안팎이면 눈송이가 살짝 녹아 서로 엉겨 붙어요."
+  },
+  "stick": {
+    "word": "stick",
+    "pos": "v.",
+    "ko": "들러붙다, 엉겨 붙다",
+    "ex": "But when the temperature is around 0 degrees, snowflakes melt just a little and stick together.",
+    "exko": "하지만 기온이 0도 안팎이면 눈송이가 살짝 녹아 서로 엉겨 붙어요."
+  },
+  "temperature": {
+    "word": "temperature",
+    "pos": "n.",
+    "ko": "기온, 온도",
+    "ex": "But when the temperature is around 0 degrees, snowflakes melt just a little and stick together.",
+    "exko": "하지만 기온이 0도 안팎이면 눈송이가 살짝 녹아 서로 엉겨 붙어요."
+  },
+  "crystal": {
+    "word": "crystal",
+    "pos": "n.",
+    "ko": "결정",
+    "ex": "If the air is below minus 5 degrees Celsius when snow falls, each snowflake stays frozen as an ice crystal and does not stick to others.",
+    "exko": "눈이 내릴 때 기온이 영하 5도 아래면 눈송이는 얼음 결정 그대로 얼어서 서로 달라붙지 않아요."
+  },
+  "greenhouse": {
+    "word": "greenhouse",
+    "pos": "n.",
+    "ko": "비닐하우스, 온실",
+    "ex": "So when a lot of wet snow piles up, greenhouses and old roofs can collapse, and tree branches and power lines can break.",
+    "exko": "그래서 습설이 많이 쌓이면 비닐하우스나 오래된 지붕이 눌려 무너지고, 나뭇가지와 전선이 끊어지기도 해요."
+  },
+  "roof": {
+    "word": "roof",
+    "pos": "n.",
+    "ko": "지붕",
+    "ex": "The snowy mountains looked like a picture, but many villagers sighed when they looked up at their roofs and greenhouses.",
+    "exko": "눈 덮인 산은 그림 같았지만, 마을 주민들은 지붕과 비닐하우스를 올려다보며 한숨부터 내쉬었어요."
+  },
+  "collapse": {
+    "word": "collapse",
+    "pos": "v.",
+    "ko": "무너지다, 주저앉다",
+    "ex": "So when a lot of wet snow piles up, greenhouses and old roofs can collapse, and tree branches and power lines can break.",
+    "exko": "그래서 습설이 많이 쌓이면 비닐하우스나 오래된 지붕이 눌려 무너지고, 나뭇가지와 전선이 끊어지기도 해요."
+  },
+  "branch": {
+    "word": "branch",
+    "pos": "n.",
+    "ko": "나뭇가지",
+    "ex": "So when a lot of wet snow piles up, greenhouses and old roofs can collapse, and tree branches and power lines can break.",
+    "exko": "그래서 습설이 많이 쌓이면 비닐하우스나 오래된 지붕이 눌려 무너지고, 나뭇가지와 전선이 끊어지기도 해요."
+  },
+  "powerline": {
+    "word": "power line",
+    "pos": "n.",
+    "ko": "전선",
+    "ex": "So when a lot of wet snow piles up, greenhouses and old roofs can collapse, and tree branches and power lines can break.",
+    "exko": "그래서 습설이 많이 쌓이면 비닐하우스나 오래된 지붕이 눌려 무너지고, 나뭇가지와 전선이 끊어지기도 해요."
+  },
+  "wind": {
+    "word": "wind",
+    "pos": "n.",
+    "ko": "바람",
+    "ex": "The east coast normally gets a lot of snow, because wet northeast winds from the East Sea hit the mountains and drop snow.",
+    "exko": "동해안은 원래 눈이 많이 내리는 곳이에요. 동해에서 불어온 습한 북동풍이 산에 부딪히면서 눈을 뿌리거든요."
+  },
+  "equator": {
+    "word": "equator",
+    "pos": "n.",
+    "ko": "적도",
+    "ex": "El Niño happens when the sea near the equator in the eastern Pacific Ocean becomes warmer than usual.",
+    "exko": "엘니뇨는 적도 동태평양의 바닷물 온도가 평년보다 높아지는 현상이에요."
+  },
+  "pacific": {
+    "word": "Pacific Ocean",
+    "pos": "n.",
+    "ko": "태평양",
+    "ex": "El Niño happens when the sea near the equator in the eastern Pacific Ocean becomes warmer than usual.",
+    "exko": "엘니뇨는 적도 동태평양의 바닷물 온도가 평년보다 높아지는 현상이에요."
+  },
+  "precipitation": {
+    "word": "precipitation",
+    "pos": "n.",
+    "ko": "강수(량), 내리는 물",
+    "ex": "The Korea Meteorological Administration says this winter will be warmer than usual, with more precipitation and big changes in temperature.",
+    "exko": "기상청은 올겨울이 평년보다 따뜻하고 강수량이 많되, 기온 변동이 클 것으로 전망했어요."
+  },
+  "weight": {
+    "word": "weight",
+    "pos": "n.",
+    "ko": "무게",
+    "ex": "A parking lot roof at an apartment in Suwon caved in under the weight.",
+    "exko": "수원의 한 아파트에서는 주차장 입구 지붕이 습설의 무게를 못 이기고 무너졌어요."
+  },
+  "boardgame": {
+    "word": "board game",
+    "pos": "n.",
+    "ko": "보드게임",
+    "ex": "The Jumanji series began in 1995 and tells the story of people pulled into a board game.",
+    "exko": "1995년 첫 작품이 개봉한 쥬만지는 보드게임 속으로 빨려 들어간 인물들의 이야기를 그려요."
+  },
+  "villain": {
+    "word": "villain",
+    "pos": "n.",
+    "ko": "악당",
+    "ex": "A boy pushes through a jungle, running from a jaguar and a rhinoceros as he searches for a villain.",
+    "exko": "한 소년이 정글 숲을 헤치며 재규어와 코뿔소를 피해 악당을 찾아 나서요."
+  },
+  "ancient": {
+    "word": "ancient",
+    "pos": "adj.",
+    "ko": "고대의, 아주 먼 옛날의",
+    "ex": "The oldest board game in the world is Senet from ancient Egypt.",
+    "exko": "인류 최초의 보드게임은 고대 이집트의 ‘세네트’예요."
+  },
+  "spirit": {
+    "word": "spirit",
+    "pos": "n.",
+    "ko": "영혼",
+    "ex": "Ancient Egyptians believed that a person’s spirit travels through many dangers after death, and Senet was a picture of that journey.",
+    "exko": "고대 이집트인들은 죽은 사람의 영혼이 사후 세계에서 여러 위험을 거친다고 믿었어요."
+  },
+  "journey": {
+    "word": "journey",
+    "pos": "n.",
+    "ko": "여정, 모험의 길",
+    "ex": "Ancient Egyptians believed that a person’s spirit travels through many dangers after death, and Senet was a picture of that journey.",
+    "exko": "그 여정을 그림으로 표현한 것이 바로 세네트 게임이었어요."
+  },
+  "dice": {
+    "word": "dice",
+    "pos": "n.",
+    "ko": "주사위",
+    "ex": "It was a race game, a little like Korea’s Yutnori: you roll dice and move your pieces out first.",
+    "exko": "우리나라의 윷놀이와 비슷하게 주사위를 굴려 말을 먼저 빼내는 방식이죠."
+  },
+  "roll": {
+    "word": "roll",
+    "pos": "v.",
+    "ko": "굴리다",
+    "ex": "It was a race game, a little like Korea’s Yutnori: you roll dice and move your pieces out first.",
+    "exko": "우리나라의 윷놀이와 비슷하게 주사위를 굴려 말을 먼저 빼내는 방식이죠."
+  },
+  "piece": {
+    "word": "piece",
+    "pos": "n.",
+    "ko": "말, 게임 조각",
+    "ex": "Players throw sticks to move their pieces across a board of 30 squares.",
+    "exko": "총 30칸이 그려진 판 위에서 막대기를 던져 말을 움직이는 게임이죠."
+  },
+  "square": {
+    "word": "square",
+    "pos": "n.",
+    "ko": "칸, 네모",
+    "ex": "Players throw sticks to move their pieces across a board of 30 squares.",
+    "exko": "총 30칸이 그려진 판 위에서 막대기를 던져 말을 움직이는 게임이죠."
+  },
+  "tomb": {
+    "word": "tomb",
+    "pos": "n.",
+    "ko": "무덤",
+    "ex": "A Senet board was even found in the tomb of King Tutankhamun.",
+    "exko": "투탕카멘 왕의 무덤에서 세네트 게임판이 발견되기도 했답니다."
+  },
+  "territory": {
+    "word": "territory",
+    "pos": "n.",
+    "ko": "영역, 땅",
+    "ex": "Two players take turns placing black and white stones to fight over territory, and Go taught them to think ahead and plan.",
+    "exko": "두 사람이 흑과 백의 돌을 번갈아 두며 영역을 다투는 구조 덕분에, 단순한 놀이를 넘어 전략적 사고와 승부 문화를 배우는 도구가 됐죠."
+  },
+  "capture": {
+    "word": "capture",
+    "pos": "v.",
+    "ko": "잡다, 사로잡다",
+    "ex": "On an 8 by 8 board, players move different pieces to capture the enemy king.",
+    "exko": "8×8 크기의 격자판 위에서 여러 기물을 움직여 상대방의 왕을 잡는 게임이에요."
+  },
+  "popular": {
+    "word": "popular",
+    "pos": "adj.",
+    "ko": "인기 있는",
+    "ex": "These old games became less popular when digital games appeared.",
+    "exko": "이렇게 오랜 역사를 가진 보드게임은 디지털 게임이 등장하며 인기가 줄어들었어요."
+  },
+  "digital": {
+    "word": "digital",
+    "pos": "adj.",
+    "ko": "디지털의, 전자식의",
+    "ex": "These old games became less popular when digital games appeared.",
+    "exko": "이렇게 오랜 역사를 가진 보드게임은 디지털 게임이 등장하며 인기가 줄어들었어요."
+  },
+  "kingdoms": {
+    "word": "Three Kingdoms",
+    "pos": "n.",
+    "ko": "삼국시대",
+    "ex": "Go came to Korea during the Three Kingdoms period and is still loved today.",
+    "exko": "우리나라에도 삼국시대부터 전해져 지금까지 이어지고 있어요."
+  },
+  "crane": {
+    "word": "crane",
+    "pos": "n.",
+    "ko": "두루미",
+    "ex": "The black-necked crane is a large winter bird with a white head and neck and a dark gray body.",
+    "exko": "흑두루미는 흰 머리와 목, 짙은 회흑색 몸통을 가진 큰 겨울 철새예요."
+  },
+  "endangered": {
+    "word": "endangered",
+    "pos": "adj.",
+    "ko": "멸종 위기에 처한",
+    "ex": "Only about 15,000 of them remain in the whole world, so they are an endangered species.",
+    "exko": "전 세계에 약 1만 5000마리만 남은 멸종 위기종이에요."
+  },
+  "species": {
+    "word": "species",
+    "pos": "n.",
+    "ko": "종, 생물의 종류",
+    "ex": "Only about 15,000 of them remain in the whole world, so they are an endangered species.",
+    "exko": "전 세계에 약 1만 5000마리만 남은 멸종 위기종이에요."
+  },
+  "escape": {
+    "word": "escape",
+    "pos": "v.",
+    "ko": "피하다, 벗어나다",
+    "ex": "Every winter, they fly here from Siberia to escape the biting cold.",
+    "exko": "겨울이 되면 시베리아의 혹독한 추위를 피해 이곳으로 날아와요."
+  },
+  "gather": {
+    "word": "gather",
+    "pos": "v.",
+    "ko": "모이다",
+    "ex": "Here is the surprising part: more than half of all black-necked cranes in the world gather in Suncheon Bay.",
+    "exko": "재밌는 점은 전 세계 흑두루미의 절반 이상이 순천만에 모인다는 거예요."
+  },
+  "resident": {
+    "word": "resident",
+    "pos": "n.",
+    "ko": "주민",
+    "ex": "It is thanks to the hard work of local residents.",
+    "exko": "순천만 주민들의 꾸준한 노력 덕분이에요."
+  },
+  "ecofriendly": {
+    "word": "eco-friendly",
+    "pos": "adj.",
+    "ko": "친환경적인",
+    "ex": "To make a safe home for the cranes, they expanded eco-friendly farmland and even pulled out hundreds of electric poles around the fields.",
+    "exko": "순천만 주민들은 흑두루미의 서식지를 확보하기 위해 친환경 농경지를 늘리고, 농경지 주변에 있던 전봇대 수백 개를 뽑아냈어요."
+  },
+  "pole": {
+    "word": "electric pole",
+    "pos": "n.",
+    "ko": "전봇대",
+    "ex": "To make a safe home for the cranes, they expanded eco-friendly farmland and even pulled out hundreds of electric poles around the fields.",
+    "exko": "순천만 주민들은 흑두루미의 서식지를 확보하기 위해 친환경 농경지를 늘리고, 농경지 주변에 있던 전봇대 수백 개를 뽑아냈어요."
+  },
+  "wetland": {
+    "word": "wetland",
+    "pos": "n.",
+    "ko": "습지",
+    "ex": "A wetland is land that stays wet, like a tidal flat.",
+    "exko": "습지는 갯벌처럼 늘 물기가 있는 땅인데요."
+  },
+  "tidalflat": {
+    "word": "tidal flat",
+    "pos": "n.",
+    "ko": "갯벌",
+    "ex": "A wetland is land that stays wet, like a tidal flat.",
+    "exko": "습지는 갯벌처럼 늘 물기가 있는 땅인데요."
+  },
+  "lugworm": {
+    "word": "lugworm",
+    "pos": "n.",
+    "ko": "갯지렁이",
+    "ex": "It is full of small creatures such as lugworms, and natural enemies cannot easily come near.",
+    "exko": "이곳엔 갯지렁이 같은 작은 생물이 풍부하고, 흑두루미의 천적이 접근하기 어려워요."
+  },
+  "enemy": {
+    "word": "natural enemy",
+    "pos": "n.",
+    "ko": "천적",
+    "ex": "It is full of small creatures such as lugworms, and natural enemies cannot easily come near.",
+    "exko": "이곳엔 갯지렁이 같은 작은 생물이 풍부하고, 흑두루미의 천적이 접근하기 어려워요."
+  },
+  "reed": {
+    "word": "reed",
+    "pos": "n.",
+    "ko": "갈대",
+    "ex": "Its wide tidal flats and reed beds have been kept safe from damage, so the cranes come back to Suncheon Bay every year to spend the winter.",
+    "exko": "드넓은 갯벌과 갈대밭이 훼손되지 않고 지켜지고 있어서, 흑두루미는 해마다 이곳을 찾아 겨울을 보낸답니다."
+  },
+  "damage": {
+    "word": "damage",
+    "pos": "n.",
+    "ko": "피해, 훼손",
+    "ex": "Its wide tidal flats and reed beds have been kept safe from damage, so the cranes come back to Suncheon Bay every year to spend the winter.",
+    "exko": "드넓은 갯벌과 갈대밭이 훼손되지 않고 지켜지고 있어서, 흑두루미는 해마다 이곳을 찾아 겨울을 보낸답니다."
+  },
+  "monument": {
+    "word": "Natural Monument",
+    "pos": "n.",
+    "ko": "천연기념물",
+    "ex": "In Korea, it is protected as Natural Monument No. 228 and as an endangered wild species of Grade 2.",
+    "exko": "우리나라에서는 천연기념물 제228호이자 멸종위기 야생생물 2급으로 보호받고 있죠."
+  },
+  "breed": {
+    "word": "breed",
+    "pos": "v.",
+    "ko": "번식하다, 새끼를 낳다",
+    "ex": "The cranes breed in wetlands and grasslands in Siberia, Mongolia, and northeastern China, and in winter they fly to Korea, Japan, and China.",
+    "exko": "시베리아·몽골·중국 동북부 등의 습지와 초원에서 번식하고, 겨울에는 한국·일본·중국 등으로 내려와 월동한답니다."
+  },
+  "carol": {
+    "word": "carol",
+    "pos": "n.",
+    "ko": "캐럴, 크리스마스 노래",
+    "ex": "Bright lights on the streets, happy carols, and busy restaurants full of families and friends.",
+    "exko": "알록달록한 전구가 달린 거리에 신나는 캐럴이 울려 퍼지고, 가족이나 친구와 함께 저녁을 먹는 사람들로 북적북적한 식당이 떠오를 거예요."
+  },
+  "wallet": {
+    "word": "wallet",
+    "pos": "n.",
+    "ko": "지갑",
+    "ex": "The answer is simple: people are not opening their wallets.",
+    "exko": "답은 간단해요. 팍팍해진 살림살이 때문에 소비자들이 지갑을 열지 않고 있기 때문이에요."
+  },
+  "interestrate": {
+    "word": "interest rate",
+    "pos": "n.",
+    "ko": "금리",
+    "ex": "Interest rates have gone up, so loan payments are heavier.",
+    "exko": "금리가 오르며 대출 이자 부담이 커졌어요."
+  },
+  "loan": {
+    "word": "loan",
+    "pos": "n.",
+    "ko": "대출, 빌린 돈",
+    "ex": "Interest rates have gone up, so loan payments are heavier.",
+    "exko": "금리가 오르며 대출 이자 부담이 커졌어요."
+  },
+  "stock": {
+    "word": "stock",
+    "pos": "n.",
+    "ko": "주식",
+    "ex": "Prices keep rising, and stock prices have fallen.",
+    "exko": "물가는 계속 오르고 있고, 주가는 뚝 떨어져 소비 심리가 위축됐죠."
+  },
+  "sentiment": {
+    "word": "sentiment",
+    "pos": "n.",
+    "ko": "심리, 기분",
+    "ex": "In December, the Consumer Sentiment Index (CCSI) fell to 102.0, the lowest in eight months.",
+    "exko": "실제로 12월 소비자심리지수(CCSI)는 102.0으로 8개월 만에 가장 낮은 수준으로 떨어졌어요."
+  },
+  "economy": {
+    "word": "economy",
+    "pos": "n.",
+    "ko": "경기, 경제",
+    "ex": "A lower index means people expect the economy to get worse, so they spend less on things they do not need.",
+    "exko": "소비자심리지수가 떨어졌다는 건 소비자들이 앞으로 경기가 더 나빠질 것이라고 생각해 꼭 필요하지 않은 지출을 줄이는 것을 뜻해요."
+  },
+  "household": {
+    "word": "household",
+    "pos": "n.",
+    "ko": "가계, 가정",
+    "ex": "Household spending in the third quarter of this year fell 0.2 percent, the biggest drop in four and a half years.",
+    "exko": "한국은행에 따르면 올해 3분기 가계 소비는 지난 분기보다 0.2% 감소했는데, 2022년 이후 4년 6개월 만에 가장 큰 폭으로 줄어든 값이죠."
+  },
+  "spending": {
+    "word": "spending",
+    "pos": "n.",
+    "ko": "지출, 소비",
+    "ex": "Household spending in the third quarter of this year fell 0.2 percent, the biggest drop in four and a half years.",
+    "exko": "한국은행에 따르면 올해 3분기 가계 소비는 지난 분기보다 0.2% 감소했는데, 2022년 이후 4년 6개월 만에 가장 큰 폭으로 줄어든 값이죠."
+  },
+  "quarter": {
+    "word": "quarter",
+    "pos": "n.",
+    "ko": "분기 (1년을 넷으로 나눈 기간)",
+    "ex": "Household spending in the third quarter of this year fell 0.2 percent, the biggest drop in four and a half years.",
+    "exko": "한국은행에 따르면 올해 3분기 가계 소비는 지난 분기보다 0.2% 감소했는데, 2022년 이후 4년 6개월 만에 가장 큰 폭으로 줄어든 값이죠."
+  },
+  "selfemployed": {
+    "word": "self-employed",
+    "pos": "adj.",
+    "ko": "자영업의, 스스로 가게를 운영하는",
+    "ex": "Sales drop, and more self-employed people close their businesses.",
+    "exko": "소비자들이 돈을 쓰지 않으면서 가게 매출이 줄고, 결국 문을 닫는 자영업자도 빠르게 늘고 있죠."
+  },
+  "sales": {
+    "word": "sales",
+    "pos": "n.",
+    "ko": "매출",
+    "ex": "Sales drop, and more self-employed people close their businesses.",
+    "exko": "소비자들이 돈을 쓰지 않으면서 가게 매출이 줄고, 결국 문을 닫는 자영업자도 빠르게 늘고 있죠."
+  },
+  "rent": {
+    "word": "rent",
+    "pos": "n.",
+    "ko": "임대료, 집세",
+    "ex": "And more than 9 percent had no money left after paying rent and workers, or were even in the red.",
+    "exko": "자영업자 9% 이상이 임대료와 인건비 등을 빼고 나면 남는 소득이 없거나 오히려 적자를 보는 상황이죠."
+  },
+  "government": {
+    "word": "government",
+    "pos": "n.",
+    "ko": "정부, 나라",
+    "ex": "In Gujwa-eup, Jeju, shop owners opened the ‘Omong Christmas Village’ on their own, without any government support.",
+    "exko": "제주시 구좌읍에서는 상인들이 나라 지원 없이 자발적으로 ‘오몽 크리스마스 마을’을 열었어요."
+  },
+  "support": {
+    "word": "support",
+    "pos": "n.",
+    "ko": "지원, 도움",
+    "ex": "In Gujwa-eup, Jeju, shop owners opened the ‘Omong Christmas Village’ on their own, without any government support.",
+    "exko": "제주시 구좌읍에서는 상인들이 나라 지원 없이 자발적으로 ‘오몽 크리스마스 마을’을 열었어요."
+  },
+  "decorate": {
+    "word": "decorate",
+    "pos": "v.",
+    "ko": "꾸미다",
+    "ex": "Cafes, restaurants, and little shops were decorated with Christmas lights.",
+    "exko": "크리스마스 장식으로 꾸민 카페와 식당, 소품 가게 등을 만나볼 수 있답니다."
+  },
+  "discount": {
+    "word": "discount",
+    "pos": "n.",
+    "ko": "할인",
+    "ex": "They held discounts and events, and a Santa gave gifts to children.",
+    "exko": "할인 행사를 열거나, 산타가 어린이들에게 선물을 나눠주는 등 특별한 이벤트도 열리죠."
+  }
+};
+
+  var CORE = [
+  "snowflake",
+  "greenhouse",
+  "boardgame",
+  "ancient",
+  "crane",
+  "wetland",
+  "carol",
+  "wallet"
+];
+
+  var SHORT = {
+  "snowflake": "눈송이",
+  "greenhouse": "비닐하우스",
+  "boardgame": "보드게임",
+  "ancient": "고대의",
+  "crane": "두루미",
+  "wetland": "습지",
+  "carol": "캐럴",
+  "wallet": "지갑"
+};
+
+  /* ---------------- build key-word cards ---------------- */
+  var grid = document.getElementById("kw-grid");
+  CORE.forEach(function (key) {
+    var d = WORDS[key];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "kw-item";
+    b.setAttribute("data-w", key);
+    b.innerHTML =
+      '<span class="w"><span class="ear" aria-hidden="true">🔊</span>' + d.word +
+      ' <span class="pos">' + d.pos + '</span></span>' +
+      '<span class="k">' + (SHORT[key] || d.ko) + '</span>';
+    grid.appendChild(b);
+  });
+
+  /* ---------------- speech ---------------- */
+  var synth = window.speechSynthesis || null;
+  var voices = [];
+
+  function refreshVoices() {
+    if (!synth) return;
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+  }
+  refreshVoices();
+  if (synth) {
+    if (typeof synth.addEventListener === "function") {
+      synth.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      synth.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function pickVoice() {
+    if (!voices.length) refreshVoices();
+    var us = voices.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+    var preferred = us.filter(function (v) {
+      return /samantha|ava|allison|alex|google us english|aria|jenny|zira|natural/i.test(v.name);
+    });
+    if (preferred.length) return preferred[0];
+    if (us.length) return us[0];
+    var anyEn = voices.filter(function (v) { return /^en/i.test(v.lang); });
+    return anyEn[0] || null;
+  }
+
+  function makeUtterance(text, rate) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = rate || 1;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if (v) { u.voice = v; }
+    return u;
+  }
+
+  /* ---------------- article player ---------------- */
+  var player = {
+    section: null,       // <article> element
+    bar: null,
+    sents: [],
+    i: 0,
+    rate: 1,
+    playing: false,
+    utter: null,
+    tick: null
+  };
+
+  function setBarState(bar, on) {
+    if (!bar) return;
+    bar.classList.toggle("playing", !!on);
+    var play = bar.querySelector('[data-act="play"]');
+    var stop = bar.querySelector('[data-act="stop"]');
+    var state = bar.querySelector(".state");
+    if (play) {
+      play.querySelector(".lbl").textContent = on ? "일시정지" : "기사 듣기";
+    }
+    if (stop) stop.disabled = !on;
+    if (state && on) { state.classList.add("live"); }
+    else if (state) { state.classList.remove("live"); }
+  }
+
+  function clearSpeaking() {
+    document.querySelectorAll(".s.speaking").forEach(function (el) {
+      el.classList.remove("speaking");
+    });
+  }
+
+  function reveal(el) {
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || 640;
+    if (r.top < 90 || r.bottom > vh - 40) {
+      try { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      catch (e) { el.scrollIntoView(); }
+    }
+  }
+
+  function halt(clearPos) {
+    player.playing = false;
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (player.bar) setBarState(player.bar, false);
+    clearSpeaking();
+    if (clearPos) { player.i = 0; player.sents = []; player.section = null; player.bar = null; }
+  }
+
+  function speakCurrent(retry) {
+    if (!player.playing || !synth) return;
+    if (player.i >= player.sents.length) {
+      // finished
+      player.playing = false;
+      setBarState(player.bar, false);
+      clearSpeaking();
+      var st = player.bar && player.bar.querySelector(".state");
+      if (st) { st.textContent = "읽기 끝! ✔"; st.classList.remove("live"); }
+      return;
+    }
+    var el = player.sents[player.i];
+    clearSpeaking();
+    el.classList.add("speaking");
+    reveal(el);
+
+    var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!text) { player.i += 1; speakCurrent(); return; }
+
+    var u = makeUtterance(text, player.rate);
+    var started = false;
+    u.onstart = function () { started = true; };
+    u.onend = function () {
+      started = true;
+      if (!player.playing) return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    u.onerror = function (ev) {
+      started = true;
+      var err = ev && ev.error ? ev.error : "";
+      if (err === "interrupted" || err === "canceled") return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    player.utter = u;
+    try { synth.speak(u); } catch (e) {}
+
+    // watchdog: Safari sometimes drops the very first speak() after cancel()
+    setTimeout(function () {
+      if (!player.playing || started) return;
+      var busy = false;
+      try { busy = synth.speaking || synth.pending; } catch (e) { busy = false; }
+      if (busy) return;
+      var retryU = makeUtterance(text, player.rate);
+      retryU.onstart = function () { started = true; };
+      retryU.onend = u.onend;
+      retryU.onerror = u.onerror;
+      player.utter = retryU;
+      try { synth.speak(retryU); } catch (e) {}
+    }, 400);
+  }
+
+  function startStory(section, bar, resume) {
+    if (!synth) {
+      alert("이 브라우저에서는 소리 읽기를 지원하지 않아요. 사파리나 크롬에서 열어 주세요.");
+      return;
+    }
+    var wasSame = (player.section === section);
+
+    // stop any other article first
+    if (!wasSame) {
+      halt(true);
+      player.section = section;
+      player.bar = bar;
+      player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      player.i = 0;
+      player.rate = currentRate(bar);
+      setBarState(bar, false);
+    } else {
+      player.bar = bar;
+      player.rate = currentRate(bar);
+      if (!player.sents.length) {
+        player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      }
+    }
+    if (!resume) { player.i = 0; }
+
+    // iOS Safari: cancel() then speak() from inside the user gesture
+    try { synth.cancel(); } catch (e) {}
+    player.playing = true;
+    setBarState(bar, true);
+    var st = bar.querySelector(".state");
+    if (st) { st.textContent = "읽는 중…"; }
+
+    speakCurrent();
+  }
+
+  function currentRate(bar) {
+    var on = bar.querySelector(".speed button.on");
+    return on ? parseFloat(on.getAttribute("data-rate")) : 1;
+  }
+
+  /* ---------------- listen bar wiring ---------------- */
+  document.querySelectorAll(".listen").forEach(function (bar) {
+    var section = document.getElementById(bar.getAttribute("data-story"));
+    if (!section) return;
+    if (!synth) { bar.style.display = "none"; return; }
+
+    bar.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest("button") : null;
+      if (!btn) return;
+
+      if (btn.hasAttribute("data-rate")) {
+        bar.querySelectorAll(".speed button").forEach(function (b) { b.classList.remove("on"); });
+        btn.classList.add("on");
+        var rate = parseFloat(btn.getAttribute("data-rate"));
+        if (player.playing && player.section === section) {
+          player.rate = rate;
+          // restart the current sentence at the new speed
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setTimeout(function () { if (player.playing) speakCurrent(); }, 40);
+        }
+        return;
+      }
+
+      var act = btn.getAttribute("data-act");
+      if (act === "stop") {
+        halt(true);
+        var st = bar.querySelector(".state");
+        if (st) st.textContent = bar.getAttribute("data-count") || "정지됨";
+        return;
+      }
+      if (act === "play") {
+        var sameSection = (player.section === section);
+        if (sameSection && player.playing) {
+          // pause: keep position, so resume re-reads the current sentence
+          player.playing = false;
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setBarState(bar, false);
+          var s2 = bar.querySelector(".state");
+          if (s2) { s2.textContent = "일시정지"; s2.classList.remove("live"); }
+          return;
+        }
+        // resume only in the middle of an article; a finished article starts over
+        var midArticle = sameSection && player.i > 0 && player.sents.length > 0 &&
+                         player.i < player.sents.length;
+        startStory(section, bar, midArticle);
+      }
+    });
+  });
+
+  /* ---------------- word popup ---------------- */
+  var pop = document.getElementById("pop");
+  var popWord = pop.querySelector("#pop-word .w");
+  var popPos = pop.querySelector("#pop-word .pos");
+  var popKo = pop.querySelector(".pop-ko");
+  var popExEn = pop.querySelector(".pop-ex .en");
+  var popExKo = pop.querySelector(".pop-ex .pop-exko");
+  var popKey = null;
+
+  function speakWord(key, rate) {
+    if (!synth) return;
+    var d = WORDS[key];
+    if (!d) return;
+    try { synth.cancel(); } catch (e) {}
+    var u = makeUtterance(d.word, rate || 0.95);
+    u.pitch = 1.0;
+    setTimeout(function () {
+      try { synth.speak(u); } catch (e) {}
+    }, 60);
+  }
+
+  function openPop(el) {
+    var key = el.getAttribute("data-w");
+    var d = WORDS[key];
+    if (!d) return;
+
+    // if narration is running, pause it so the word can be heard
+    if (player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+      if (player.bar) {
+        var st = player.bar.querySelector(".state");
+        if (st) { st.textContent = "일시정지"; st.classList.remove("live"); }
+      }
+    }
+
+    popKey = key;
+    popWord.textContent = d.word;
+    popPos.textContent = d.pos;
+    popKo.textContent = d.ko;
+    popExEn.textContent = "“" + d.ex + "”";
+    popExKo.textContent = d.exko;
+    pop.classList.add("show");
+    pop.setAttribute("aria-hidden", "false");
+
+    placePop(el);
+    speakWord(key, 0.95);
+
+    el.classList.add("kw-visited");
+  }
+
+  function placePop(el) {
+    var r = el.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    if (vw < 700) {
+      pop.style.left = "12px";
+      pop.style.right = "12px";
+      pop.style.width = "auto";
+      pop.style.top = "auto";
+      pop.style.bottom = "calc(12px + env(safe-area-inset-bottom, 0px))";
+    } else {
+      pop.style.width = "";
+      pop.style.right = "auto";
+      pop.style.bottom = "auto";
+      var w = pop.offsetWidth || 360;
+      var h = pop.offsetHeight || 220;
+      var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+      var top = r.bottom + 10;
+      if (top + h > vh - 12) { top = Math.max(12, r.top - h - 10); }
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+  }
+
+  function closePop() {
+    pop.classList.remove("show");
+    pop.setAttribute("aria-hidden", "true");
+    popKey = null;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var kw = t.closest ? t.closest(".kw, .kw-item") : null;
+    if (kw) {
+      ev.preventDefault();
+      openPop(kw);
+      return;
+    }
+    if (pop.classList.contains("show")) {
+      if (t.closest && t.closest("#pop")) {
+        if (t.closest(".pop-close")) closePop();
+        var sp = t.closest("[data-speak]");
+        if (sp && popKey) speakWord(popKey, parseFloat(sp.getAttribute("data-speak")));
+        return;
+      }
+      closePop();
+    }
+  }, false);
+
+  // keyboard support
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && pop.classList.contains("show")) closePop();
+  });
+
+  document.querySelectorAll(".kw").forEach(function (el) {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPop(el); }
+    });
+  });
+
+  /* stop narration when the tab is hidden, so it does not talk alone */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+    }
+  });
+
+  /* ---------------- quiz hints ---------------- */
+  document.querySelectorAll(".quiz .hintbtn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ans = btn.parentNode.querySelector(".answer");
+      if (!ans) return;
+      var open = ans.classList.toggle("show");
+      btn.textContent = open ? "힌트 · 예시 답 숨기기" : "힌트 · 예시 답 보기";
+    });
+  });
+
+  /* ---------------- Korean translation toggles ---------------- */
+  function krBox(id) {
+    return document.querySelector('.kr-box[data-kr="' + id + '"]');
+  }
+  function krButtons(id) {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('[data-act="kr"][data-for="' + id + '"]')
+    );
+  }
+  function syncKrAll() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+    var g = document.getElementById('kr-all');
+    if (!g || !boxes.length) return;
+    var allOpen = boxes.every(function (b) { return b.classList.contains('open'); });
+    if (allOpen) { g.classList.add('on'); g.textContent = '🇰🇷 전체 번역 숨기기'; }
+    else { g.classList.remove('on'); g.textContent = '🇰🇷 전체 번역 보기'; }
+  }
+  function setKr(id, on) {
+    var box = krBox(id);
+    if (!box) return;
+    box.classList.toggle('open', !!on);
+    krButtons(id).forEach(function (b) {
+      b.classList.toggle('on', !!on);
+      b.textContent = on ? '🇰🇷 한글 번역 닫기' : '🇰🇷 한글 번역';
+    });
+    syncKrAll();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    var krBtn = t.closest('[data-act="kr"]');
+    if (krBtn) {
+      var id = krBtn.getAttribute('data-for');
+      var box = krBox(id);
+      setKr(id, box ? !box.classList.contains('open') : true);
+      return;
+    }
+
+    if (t.closest('#kr-all')) {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+      var openAll = !boxes.every(function (b) { return b.classList.contains('open'); });
+      boxes.forEach(function (b) { setKr(b.getAttribute('data-kr'), openAll); });
+      return;
+    }
+
+    var qbtn = t.closest('.krq-btn');
+    if (qbtn) {
+      var q = qbtn.closest('.q');
+      var kq = q ? q.querySelector('.krq') : null;
+      if (!kq) return;
+      var opened = kq.classList.toggle('open');
+      qbtn.textContent = opened ? '🇰🇷 문제 뜻 숨기기' : '🇰🇷 문제 뜻 보기';
+      return;
+    }
+
+    if (t.closest('#print-btn')) {
+      try { window.print(); } catch (e) {}
+    }
+  }, false);
+
+  /* ---------------- 3-line writing: save + print mirror ---------------- */
+  var WKEY = "kidchosun-writing-2026-12-25";
+  var winputs = Array.prototype.slice.call(document.querySelectorAll(".winput"));
+  function mirrorWriting() {
+    winputs.forEach(function (inp) {
+      var p = inp.parentNode.querySelector(".wprint");
+      if (p) p.textContent = (inp.value || "").trim();
+    });
+  }
+  function saveWriting() {
+    try { localStorage.setItem(WKEY, JSON.stringify(winputs.map(function (i) { return i.value; }))); } catch (e) {}
+  }
+  try {
+    var savedW = JSON.parse(localStorage.getItem(WKEY) || "null");
+    if (savedW && savedW.length) {
+      winputs.forEach(function (inp, i) { if (typeof savedW[i] === "string") inp.value = savedW[i]; });
+    }
+  } catch (e) {}
+  mirrorWriting();
+  var wTimer = null;
+  winputs.forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      mirrorWriting();
+      clearTimeout(wTimer);
+      wTimer = setTimeout(saveWriting, 500);
+    });
+  });
+  window.addEventListener("beforeprint", mirrorWriting);
+  var clearW = document.querySelector(".writing .wclear");
+  if (clearW) {
+    clearW.addEventListener("click", function () {
+      winputs.forEach(function (i) { i.value = ""; });
+      mirrorWriting(); saveWriting();
+    });
+  }
+
+  /* count sentences per article into the bar label */
+  document.querySelectorAll(".story").forEach(function (sec) {
+    var bar = sec.querySelector(".listen");
+    if (!bar) return;
+    var n = sec.querySelectorAll(".s").length;
+    bar.setAttribute("data-count", n + "문장");
+    var st = bar.querySelector(".state");
+    if (st && !bar.classList.contains("playing")) st.textContent = n + "문장";
+  });
+})();
+</script>
+<script id="kid-news-archive" type="application/json">{"latest":"2026-12-25","editions":[{"date":"2026-12-17","file":"kid-chosun-2026-12-17.html","title":"가성비 ‘미니멀 트리’ 유행 · 대방어 가격 차이 · 올해의 사자성어 ‘무치지치’ · 재키 량 추모 행진","headline":"“Minimal Trees” Become a Holiday Hit as Prices Rise"},{"date":"2026-12-18","file":"kid-chosun-2026-12-18.html","title":"아틀라스 로봇 공장 투입 · AI 가짜 사진 ‘블랙 컨슈머’ · 1914년 크리스마스 휴전 · 올림픽 종목 인기도 개편","headline":"Oops! This Robot Picks Up Its Own Mistake — Atlas Is Heading to the Factory"},{"date":"2026-12-19","file":"kid-chosun-2026-12-19.html","title":"먹을 수 있는 로봇 · Q데이와 양자컴퓨터 · 루이바오·후이바오 중국 반환 · 겨울 길거리 간식","headline":"Crash! Rubble! Then a Cookie Rolls In — Meet the Edible Robot"},{"date":"2026-12-20","file":"kid-chosun-2026-12-20.html","title":"모두의 AI · 다람쥐와 부엉이 니콘 사진전 · 유물 굿즈 ‘유물Z’ · 도쿄 염소 제초","headline":"“AI for Everyone” Is Here — Korea’s New Helper Can Call, Text, and Plan for You"},{"date":"2026-12-21","file":"kid-chosun-2026-12-21.html","title":"치이카와 열풍 · 12월 반바지와 포근한 겨울 · 블랙베리 자동차 소프트웨어 · 모네와 인상주의","headline":"Move Over, Hamburgers! People Are Lining Up for the Chiikawa Toy"},{"date":"2026-12-22","file":"kid-chosun-2026-12-22.html","title":"펀치와 오랑우탄 인형 · 바닷속 프랙털 산호 · 금값 하락과 한국은행의 금 매입 · 김만중과 구운몽","headline":"Why Did Little Monkey Punch Hug an Orangutan Toy?"},{"date":"2026-12-23","file":"kid-chosun-2026-12-23.html","title":"불의 고리와 동시다발 지진 · 브라질 고함원숭이 신종 · 홍대 올리브영·무신사 뷰티 전쟁 · 아시아나항공 38년 만에 통합","headline":"Three Earthquakes in One Day: Is the Ring of Fire Waking Up?"},{"date":"2026-12-24","file":"kid-chosun-2026-12-24.html","title":"우주정거장 러닝머신 · 260만 년 전 코끼리 사냥 · AI 독순술 · 갤럭시 군용폰","headline":"Run, Float, Run! Why Astronauts Strap Themselves to a Treadmill"},{"date":"2026-12-25","file":"kid-chosun-2026-12-25.html","title":"습설과 수퍼 엘니뇨 · 5000년 전 보드게임 · 순천만 흑두루미 · 크리스마스 특수 실종","headline":"Heavy Snow! Why Wet Snow Weighs Twice as Much as Dry Snow"}],"updated":"2026-12-25"}</script>
+<script defer src="assets/kid-news/sentence-tts.js"></script>
+<script src="assets/kid-news/calendar.js" defer></script>
+</body>
+</html>
