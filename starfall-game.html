@@ -478,6 +478,19 @@
   .road-t .ver{font-family:'Press Start 2P',monospace; font-size:7px; font-weight:400; color:var(--muted); margin-left:4px; vertical-align:1px;}
   .road-tag{display:inline-block; margin-left:5px; padding:1px 5px; font-size:9.5px; font-weight:700; border-radius:5px; border:1.5px solid #BEE6CD; background:#E4F7EB; color:#0B6E3B; vertical-align:1px; white-space:nowrap;}
   .road-p{margin:3px 0 0; font-size:11.3px; line-height:1.6; color:var(--muted);}
+
+  /* 🎟️ 로벅스 상점 새 가격표 (업그레이드 곡선 · 한정 팩 · 보스 킬 패스) */
+  .rbchips{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; margin:10px 0 0;}
+  .rbchip{display:flex; align-items:center; justify-content:space-between; gap:5px; padding:5px 7px; background:#FFFDF7; border:2px solid var(--line); border-radius:9px; box-shadow:0 2px 0 var(--line); font-size:10.6px; font-weight:700; line-height:1.35; color:var(--ink);}
+  .rbchip .rb-step{flex:0 0 auto; padding:2px 5px; font-weight:700; color:#fff; background:#E8590C; border:1.5px solid var(--border); border-radius:6px; white-space:nowrap; line-height:1.3;}
+  .rbchip .rb-cost{font-weight:700; color:#B5175A; white-space:nowrap;}
+  .rbtab{margin:10px 0 0; border:2.5px solid var(--border); border-radius:13px; overflow:hidden; background:#FFFDF7; box-shadow:0 3px 0 var(--border);}
+  .rbtab-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:center; padding:8px 9px; border-bottom:2px dashed var(--line); font-size:10.8px; line-height:1.4; color:var(--ink);}
+  .rbtab-row:last-child{border-bottom:0;}
+  .rbtab-head{background:#F3F0E6; font-size:9.2px; font-weight:700; color:var(--muted); border-bottom:2px solid var(--border);}
+  .rbtab-row .rb-pack{font-weight:700; min-width:0;}
+  .rbtab-row .rb-pack small{display:block; font-size:10px; font-weight:700; color:var(--muted); line-height:1.45;}
+  .rbtab-row .rb-cost{font-weight:700; color:#B5175A; white-space:nowrap;}
 </style>
 </head>
 <body data-tone="xmas" data-occasion="xmas" data-season="winter">
@@ -667,6 +680,9 @@
       <div class="sk-list"><div class="sk"><i style="background:#F5CD30"></i><span class="sk-name">기본 <span class="sw" style="background:#0D69AC; display:inline-block; vertical-align:-2px"></span><small>처음 모습 그대로! 언제든 돌아올 수 있어요</small></span><span class="sk-price coin">무료</span></div><div class="sk"><i style="background:#82B9FF"></i><span class="sk-name">별빛 블루 <span class="sw" style="background:#285FC8; display:inline-block; vertical-align:-2px"></span><small>별빛처럼 파란 몸 + 하늘색 반짝 발자국</small></span><span class="sk-price coin">120코인</span></div><div class="sk"><i style="background:#FFAFD7"></i><span class="sk-name">벚꽃 핑크 <span class="sw" style="background:#E15FA5; display:inline-block; vertical-align:-2px"></span><small>봄 벚꽃처럼 분홍분홍</small></span><span class="sk-price coin">250코인</span></div><div class="sk"><i style="background:#D7E1F5"></i><span class="sk-name">달빛 실버 <span class="sw" style="background:#7887B4; display:inline-block; vertical-align:-2px"></span><small>달빛처럼 은은한 은색</small></span><span class="sk-price coin">400코인</span></div><div class="sk"><i style="background:#FF875F"></i><span class="sk-name">화성 레드 <span class="sw" style="background:#AF372D; display:inline-block; vertical-align:-2px"></span><small>화성의 뜨거운 빨강</small></span><span class="sk-price coin">600코인</span></div><div class="sk"><i style="background:#B487FF"></i><span class="sk-name">우주 퍼플 <span class="sw" style="background:#5F37B9; display:inline-block; vertical-align:-2px"></span><small>우주 한가운데 보라빛</small></span><span class="sk-price coin">900코인</span></div><div class="sk"><i style="background:#FF9BE6"></i><span class="sk-name">밀키웨이 <span class="sw" style="background:#914BB9; display:inline-block; vertical-align:-2px"></span><small>은하수처럼 분홍·보라</small></span><span class="sk-price coin">1,500코인</span></div><div class="sk"><i style="background:#FF7878"></i><span class="sk-name">무지개 <span class="sw" style="background:#7878FF; display:inline-block; vertical-align:-2px"></span><small>무지개빛 몸 + 무지개 반짝 발자국 (로벅스 전용!)</small></span><span class="sk-price robux">5 로벅스</span></div><div class="sk"><i style="background:#FFD73C"></i><span class="sk-name">골드 <span class="sw" style="background:#B99119; display:inline-block; vertical-align:-2px"></span><small>반짝반짝 황금 (로벅스 전용!)</small></span><span class="sk-price robux">10 로벅스</span></div></div>
       <h3>⑦ 🎟️ 로벅스 — 게임 안에서 많이 버는 재화</h3>
       <div class="plan" role="table" aria-label="게임 안 로벅스 버는 법과 쓰는 곳"><div class="plan-row"><span class="plan-k">부화할 때마다</span><span class="plan-v">팩 1개가 부화하면 <b>🎟️ 로벅스 +1</b></span></div><div class="plan-row"><span class="plan-k">일일 보상</span><span class="plan-v">5분마다 <b>🎟️ 로벅스 +10</b> (홈 베이스 서쪽 🎁 일일 보상 진열대)</span></div><div class="plan-row"><span class="plan-k">도전 과제</span><span class="plan-v">첫 별똥별 줍기(1) → +2 · 별똥별 10개 줍기(10) → +5 · 첫 팩 부화(1) → +3 · 합성 1번(1) → +3 · 러닝머신 5번 강화(5) → +5 · 첫 지역 클리어(1) → +15 — 홈 베이스 게시판에 진행 상황이 보여요!</span></div><div class="plan-row"><span class="plan-k">로벅스 쓰기</span><span class="plan-v">무지개 스킨 5 로벅스 · 골드 스킨 10 로벅스 · <b>로벅스 에그 15 로벅스</b> (전용 펫 3종 중 1마리!)</span></div></div>
+      <h3>⑦-b 🛒 로벅스 상점 가격표 — 업그레이드 100~1,000 · 한정 팩 · 보스 킬 패스 1,100</h3>
+      <div class="plan" role="table" aria-label="v0.3 로벅스 상점 가격표 — 업그레이드 100~1,000 · 한정 팩 · 보스 킬 패스 1,100"><div class="plan-row"><span class="plan-k">업그레이드</span><span class="plan-v">러닝머신·팩 업그레이드(로벅스) — <b>1단계 100 로벅스 → 10단계 1,000 로벅스</b> (100 · 200 · 300 · 400 · 500 · 600 · 700 · 800 · 900 · 1,000) · 1단계마다 러닝 레벨 +1 · 팩 코인 +10%</span></div><div class="plan-row"><span class="plan-k">한정 팩</span><span class="plan-v"><b>10알 700</b> · <b>25알 1,600</b> · <b>50알 3,000</b> · <b>100알 5,000</b> 로벅스 — 알 1개 = 로벅스 전용 펫 1마리!</span></div><div class="plan-row"><span class="plan-k">게임패스</span><span class="plan-v">👑 <b>보스 킬 패스 — 1,100 로벅스</b> · 보스가 나타나면 한 방에 처치! 보스 보상 2배</span></div></div>
+      <div class="note small">새 진열대는 홈 베이스 <b>남쪽 줄 6개</b> — 🎟️ 로벅스 업그레이드 · 🎁 한정 팩 4종(10알·25알·50알·100알) · 👑 보스 킬 패스. 가까이 가서 <b>E</b>를 누르면 게임 안 로벅스로 사요! 표와 설명은 <a href="#robux">로벅스 섹션</a>에 있어요.</div>
       <h3>⑧ 📖 도감(인덱스) — 별똥별 6종 + 로벅스 에그 전용 3종 = 9칸</h3>
       <div class="dtab" role="table" aria-label="별똥별 도감 9칸"><div class="dtab-row dtab-head"><span></span><span>칸</span><span>부화 · 코인</span><span>얻는 법</span></div><div class="dtab-row"><i style="background:#F0F0F5"></i><span>1. 보통</span><span>30초 · 1코인</span><span>별똥별 부화</span></div><div class="dtab-row"><i style="background:#50A0FF"></i><span>2. 희귀</span><span>10분 · 5코인</span><span>별똥별 부화</span></div><div class="dtab-row"><i style="background:#AA6EFF"></i><span>3. 영웅</span><span>6시간 · 20코인</span><span>별똥별 부화</span></div><div class="dtab-row"><i style="background:#FFC828"></i><span>4. 전설</span><span>1일 · 100코인</span><span>별똥별 부화</span></div><div class="dtab-row"><i style="background:#FF5AC8"></i><span>5. 신화(디바인)</span><span>3일 · 500코인</span><span>별똥별 부화</span></div><div class="dtab-row"><i style="background:#00E5C0"></i><span>6. 비밀(시크릿)</span><span>10일 · 2,000코인</span><span>별똥별 부화</span></div><div class="dtab-row robux"><i style="background:#FF5A6E"></i><span>7. 루비 별똥별</span><span>로벅스 에그 전용</span><span>로벅스 에그 (15 로벅스)</span></div><div class="dtab-row robux"><i style="background:#5AAAFF"></i><span>8. 사파이어 별똥별</span><span>로벅스 에그 전용</span><span>로벅스 에그 (15 로벅스)</span></div><div class="dtab-row robux"><i style="background:#FFD73C"></i><span>9. 골든 로벅스 별똥별</span><span>로벅스 에그 전용</span><span>로벅스 에그 (15 로벅스)</span></div></div>
       <div class="note small"><b>여는 법</b> — 홈 베이스 <b>📖 도감 발판</b> 위에 서면 화면 가운데에 도감이 열리고, 내려오면 저절로 닫혀요. 부화한 별똥별은 「등록 ✓ · N마리」로 바뀌고, 아직 못 만난 칸은 「???」로 보여요.</div>
@@ -681,7 +697,7 @@
       <div class="warn"><b>음악(BGM)은 Studio에서 오디오 id를 넣어야 합니다.</b> 확실한 공개 음원 id를 검증할 수 없어 <code>MUSIC_SOUND_ID = ""</code>로 비워 뒀어요 (외부 에셋 id를 하드코딩하지 않았어요). Studio → Toolbox → Audio에서 노래를 골라 AudioId를 <code>MUSIC_SOUND_ID</code>에 붙여 넣으면 홈 베이스의 <b>🎵 음악 상자</b>에서 켜고 끌 수 있어요. 효과음은 로블록스 공식 Core-Scripts에 들어 있는 엔진 기본 소리(<code>rbxasset://sounds/...</code>)만 사용해서 어느 기기에서든 나요.</div>
 
       <h3>v0.3에서 추가된 것 · 아직 안 된 것</h3>
-      <div class="chk"><div class="chk-item"><span class="ck">추가 ✓</span><span>일자 길 맵 — Baseplate 제거 · 길 678스터드 · 폭 60→20 · 장애물 3→15개 · 지역별 바닥·하늘·배경 행성</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>홈 베이스(파란 안전지대 96×96) — 상점 진열대 12개 · 부화 자리 6개 · 러닝머신 · 도감 발판 · 게시판 · 음악/급성장/꾸미기/일일 보상/방망이 진열대</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 한정 속도 — 러닝머신 속도가 한정 이상이면 한정+4, 못 미치면 미달 속도</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>상점 — 러닝머신 강화 · 방망이 강화 · 스킨 9종 · 로벅스 에그 / ⚡ 급성장 / 🏠 베이스 꾸미기 4종</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 러닝머신 — 위에서 10초 뛰면 레벨 +1(최고 20) · 뛰는 동안 속도 +4 · 부화 ×2</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🥚 부화 자리 6개 — 남은 시간 표시 · 줄 서기 · 펫 따라다니기 · 📖 도감 9칸(로벅스 에그 전용 3종 포함)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 팩 목표(8/16개) → 보상 방망이 실제 잠금 해제 + 특수 효과(달빛 밤 쿨 절반 · 화성 불꽃 범위 · 코스믹 슬로우 · 블랙홀 끌어당김)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>아우라 업그레이드 — 맥동하는 빛구 + 회전 고리 1~3개 + 궤도 위성 2~6개 + 소용돌이</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>✨ 별빛 조각 — 홈 베이스 근처에 빛기둥(높이 70) · 표지 · 반짝임과 함께</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>★ 별 모양 — WedgePart 10개 + 원반 1개 (외부 메시 없음, 어느 기기에서든 보임)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎟️ 로벅스(게임 안 재화) — 부화 +1 · 일일 보상 +10 · 도전 과제 6개 · 로벅스 스킨 2종 · 로벅스 에그 15</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>효과음 7종(엔진 기본 소리) + 🎵 음악 상자(배경음악 id는 Studio에서) · HUD 3줄 + 상태줄 + 알림</span></div><div class="chk-item no"><span class="ck">다음에</span><span>🎄 크리스마스 월드 포탈·이벤트 미션 — 눈 내리기와 한정 돌연변이 숫자(상수)는 들어 있어요</span></div><div class="chk-item no"><span class="ck">다음에</span><span>데이터 저장(DataStore) — 나갔다 들어오면 코인·도감·스킨이 초기화돼요 (다음 업데이트 추천)</span></div><div class="chk-item no"><span class="ck">다음에</span><span>진짜 로벅스 게임패스·개발자 상품 — 로블록스 정책·조건이 필요해 결제 코드는 넣지 않았어요</span></div><div class="chk-item no"><span class="ck">다음에</span><span>배경음악(BGM) 오디오 id — Studio Toolbox → Audio에서 골라 MUSIC_SOUND_ID에 붙여넣기</span></div><div class="chk-item no"><span class="ck">다음에</span><span>Roblox Studio 실제 실행 — 파싱·숫자 대조·페이지 일치만 검증했어요 (▶ Play에서 한 번 확인해 주세요!)</span></div></div>
+      <div class="chk"><div class="chk-item"><span class="ck">추가 ✓</span><span>일자 길 맵 — Baseplate 제거 · 길 678스터드 · 폭 60→20 · 장애물 3→15개 · 지역별 바닥·하늘·배경 행성</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>홈 베이스(파란 안전지대 96×96) — 상점 진열대 12개 · 부화 자리 6개 · 러닝머신 · 도감 발판 · 게시판 · 음악/급성장/꾸미기/일일 보상/방망이 진열대</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 한정 속도 — 러닝머신 속도가 한정 이상이면 한정+4, 못 미치면 미달 속도</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>상점 — 러닝머신 강화 · 방망이 강화 · 스킨 9종 · 로벅스 에그 / ⚡ 급성장 / 🏠 베이스 꾸미기 4종</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 러닝머신 — 위에서 10초 뛰면 레벨 +1(최고 20) · 뛰는 동안 속도 +4 · 부화 ×2</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🥚 부화 자리 6개 — 남은 시간 표시 · 줄 서기 · 펫 따라다니기 · 📖 도감 9칸(로벅스 에그 전용 3종 포함)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 팩 목표(8/16개) → 보상 방망이 실제 잠금 해제 + 특수 효과(달빛 밤 쿨 절반 · 화성 불꽃 범위 · 코스믹 슬로우 · 블랙홀 끌어당김)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>아우라 업그레이드 — 맥동하는 빛구 + 회전 고리 1~3개 + 궤도 위성 2~6개 + 소용돌이</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>✨ 별빛 조각 — 홈 베이스 근처에 빛기둥(높이 70) · 표지 · 반짝임과 함께</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>★ 별 모양 — WedgePart 10개 + 원반 1개 (외부 메시 없음, 어느 기기에서든 보임)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎟️ 로벅스(게임 안 재화) — 부화 +1 · 일일 보상 +10 · 도전 과제 6개 · 로벅스 스킨 2종 · 로벅스 에그 15</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎟️ 로벅스 상점 가격표 (새!) — 업그레이드 1단계 100 → 10단계 1,000 로벅스 · 한정 팩 10/25/50/100알(700·1,600·3,000·5,000) · 보스 킬 패스 1,100 로벅스</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>효과음 7종(엔진 기본 소리) + 🎵 음악 상자(배경음악 id는 Studio에서) · HUD 3줄 + 상태줄 + 알림</span></div><div class="chk-item no"><span class="ck">다음에</span><span>🎄 크리스마스 월드 포탈·이벤트 미션 — 눈 내리기와 한정 돌연변이 숫자(상수)는 들어 있어요</span></div><div class="chk-item no"><span class="ck">다음에</span><span>데이터 저장(DataStore) — 나갔다 들어오면 코인·도감·스킨이 초기화돼요 (다음 업데이트 추천)</span></div><div class="chk-item no"><span class="ck">다음에</span><span>진짜 로벅스 게임패스·개발자 상품 — 로블록스 정책·조건이 필요해 결제 코드는 넣지 않았어요</span></div><div class="chk-item no"><span class="ck">다음에</span><span>보스 출현 — 보스 킬 패스는 지금 살 수 있고, 보스는 다음 업데이트에서 등장해요!</span></div><div class="chk-item no"><span class="ck">다음에</span><span>배경음악(BGM) 오디오 id — Studio Toolbox → Audio에서 골라 MUSIC_SOUND_ID에 붙여넣기</span></div><div class="chk-item no"><span class="ck">다음에</span><span>Roblox Studio 실제 실행 — 파싱·숫자 대조·페이지 일치만 검증했어요 (▶ Play에서 한 번 확인해 주세요!)</span></div></div>
     </div>
   </section>
 
@@ -801,9 +817,13 @@
       </div>
     </div>
     <div class="step-body">
-      <p>아드님 요청대로 게임 안에서 <b>'로벅스'라는 이름의 재화</b>를 벌 수 있어요 (HUD <b>🎟️ 로벅스</b>). <b>진짜 Robux를 주는 건 Roblox 정책상 스크립트로 불가능</b>하고, 실제 결제(<code>DeveloperProduct</code>·게임패스) 코드도 넣지 않았어요 — 이 로벅스는 <b>게임 안에서만 쓰는 재화</b>예요.</p>
+      <p>아드님 요청대로 게임 안에서 <b>'로벅스'라는 이름의 재화</b>를 벌 수 있어요 (HUD <b>🎟️ 로벅스</b>). <b>진짜 Robux를 주는 건 Roblox 정책상 스크립트로 불가능</b>하고, 실제 결제(<code>DeveloperProduct</code>·진짜 Robux 게임패스) 코드도 넣지 않았어요 — 이 로벅스는 <b>게임 안에서만 쓰는 재화</b>예요. 아래 새 가격표(업그레이드·한정 팩·보스 킬 패스)도 전부 <b>게임 안 로벅스</b>로 사는 거예요!</p>
       <div class="plan" role="table" aria-label="게임 안 로벅스 버는 법과 쓰는 곳"><div class="plan-row"><span class="plan-k">부화할 때마다</span><span class="plan-v">팩 1개가 부화하면 <b>🎟️ 로벅스 +1</b></span></div><div class="plan-row"><span class="plan-k">일일 보상</span><span class="plan-v">5분마다 <b>🎟️ 로벅스 +10</b> (홈 베이스 서쪽 🎁 일일 보상 진열대)</span></div><div class="plan-row"><span class="plan-k">도전 과제</span><span class="plan-v">첫 별똥별 줍기(1) → +2 · 별똥별 10개 줍기(10) → +5 · 첫 팩 부화(1) → +3 · 합성 1번(1) → +3 · 러닝머신 5번 강화(5) → +5 · 첫 지역 클리어(1) → +15 — 홈 베이스 게시판에 진행 상황이 보여요!</span></div><div class="plan-row"><span class="plan-k">로벅스 쓰기</span><span class="plan-v">무지개 스킨 5 로벅스 · 골드 스킨 10 로벅스 · <b>로벅스 에그 15 로벅스</b> (전용 펫 3종 중 1마리!)</span></div></div>
       <div class="tip"><b>로벅스 많이 벌기 추천</b> — 일일 보상(5분마다 +10)을 자주 받고, 도전 과제(첫 지역 클리어 +15 등)를 깨고, 별똥별을 계속 부화(+1씩)하면 금방 모여요!</div>
+      <h3 id="robux-shop">🛒 로벅스 상점 — 새 가격표 (업그레이드 · 한정 팩 · 보스 킬 패스)</h3>
+      <p>아드님이 말한 가격 그대로예요 — 러닝머신·팩 업그레이드는 <b>1단계 100 로벅스 → 10단계 1,000 로벅스</b>, 한정 팩은 <b>50알 3,000 로벅스 · 100알 5,000 로벅스</b>, 게임패스는 <b>보스 킬 패스 1,100 로벅스</b>! 전부 게임 안 로벅스(🎟️)로 사요 — 홈 베이스 <b>남쪽 줄 새 진열대 6개</b>에서 E.</p>
+      <div class="note small"><b>① 러닝머신·팩 업그레이드 — 로벅스 가격 곡선</b> · 1단계 100 → 10단계 1,000 로벅스 · 1단계마다 러닝 레벨 +1 · 팩 코인 +10%</div><div class="rbchips" role="table" aria-label="로벅스 업그레이드 가격표 — 1단계 100 로벅스 → 10단계 1,000 로벅스"><div class="rbchip" role="row"><span class="rb-step">1단계</span><span class="rb-cost">100 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">2단계</span><span class="rb-cost">200 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">3단계</span><span class="rb-cost">300 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">4단계</span><span class="rb-cost">400 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">5단계</span><span class="rb-cost">500 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">6단계</span><span class="rb-cost">600 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">7단계</span><span class="rb-cost">700 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">8단계</span><span class="rb-cost">800 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">9단계</span><span class="rb-cost">900 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">10단계</span><span class="rb-cost">1,000 로벅스</span></div></div><div class="note small"><b>② 한정 팩(알 묶음) — 로벅스 가격표</b> · 알 1개 = 로벅스 전용 펫 1마리 (50알 3,000 · 100알 5,000은 아드님 숫자 그대로!)</div><div class="rbtab" role="table" aria-label="한정 팩(알 묶음) 로벅스 가격표"><div class="rbtab-row rbtab-head" role="row"><span>한정 팩</span><span>로벅스 가격</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 10알 한정 팩</span><span class="rb-cost">700 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 25알 한정 팩</span><span class="rb-cost">1,600 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 50알 한정 팩</span><span class="rb-cost">3,000 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 100알 한정 팩</span><span class="rb-cost">5,000 로벅스</span></div></div><div class="rbtab" role="table" aria-label="③ 게임패스 — 보스 킬 패스 1,100 로벅스"><div class="rbtab-row rbtab-head" role="row"><span>③ 게임패스</span><span>로벅스 가격</span></div><div class="rbtab-row" role="row"><span class="rb-pack">👑 보스 킬 패스<small>보스가 나타나면 한 방에 처치! 보스 보상 2배</small></span><span class="rb-cost">1,100 로벅스</span></div></div>
+      <div class="note small">가격 숫자는 <b>제안값</b>이에요 — 아이가 "이건 비싸!" 하면 <code>UPGRADE_ROBUX_COSTS</code> · <code>LIMITED_PACK_BUNDLES</code> · <code>BOSS_KILL_PASS_PRICE</code> 상수만 바꾸면 돼요.</div>
       <h3>나중에 진짜 로블록스에 올린 뒤에 팔 수 있는 것 (아이디어 · 지금 코드에는 없어요)</h3>
       <div class="rx-list">
         <div class="rx"><div class="rx-name">⚡ 스피드 영구 업<small>시작부터 빠르게! 러닝머신으로 오르는 속도에 +4 (최고 60)</small></div><div class="rx-side"><span class="rx-type pass">게임패스</span><span class="rx-price">49 R$</span></div></div>
@@ -1066,6 +1086,22 @@ local CHALLENGES = {
 	{ name = "첫 지역 클리어", key = "bat", goal = 1, reward = 15 },
 }
 
+-- ⑫ v0.3.x 로벅스 상점 가격표 — 게임 안 재화 '로벅스'로 사는 것 (진짜 Robux 결제 코드 아님!)
+--    러닝머신·팩 업그레이드: 로벅스로 한 단계씩 (1단계 100 → 10단계 1,000 로벅스)
+local UPGRADE_ROBUX_COSTS = { 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000 }
+local UPGRADE_ROBUX_PACK_BONUS = 0.1  -- 업그레이드 1단계마다 부화 팩 코인 +10%
+-- 한정 팩(알 묶음) — 50알 3,000 · 100알 5,000은 아드님이 말한 숫자 그대로!
+local LIMITED_PACK_BUNDLES = {
+	{ name = "10알 한정 팩", eggs = 10, price = 700 },
+	{ name = "25알 한정 팩", eggs = 25, price = 1600 },
+	{ name = "50알 한정 팩", eggs = 50, price = 3000 },
+	{ name = "100알 한정 팩", eggs = 100, price = 5000 },
+}
+-- 게임패스 — 보스 킬 패스 (게임 안 로벅스로 사요!)
+local BOSS_KILL_PASS_NAME = "보스 킬 패스"
+local BOSS_KILL_PASS_PRICE = 1100
+local BOSS_KILL_PASS_EFFECT = "보스가 나타나면 한 방에 처치! 보스 보상 2배"
+
 -- 확률표가 꼭 100% 인지 스스로 검사해요
 for _, region in ipairs(REGIONS) do
 	local daySum, nightSum = 0, 0
@@ -1127,6 +1163,8 @@ local activeBat = {}         -- [player] = 지금 손에 든 방망이 번호 (0
 local skinOwned = {}         -- [player][스킨 번호] = 가지고 있나?
 local skinEquipped = {}      -- [player] = 지금 입은 스킨 번호
 local robuxDailyAt = {}      -- [player] = 다음 일일 보상을 받을 수 있는 시각
+local robuxUpgradeLevel = {} -- [player] = 로벅스 업그레이드 단계 (0~10, 로벅스로 사는 러닝머신·팩 업그레이드)
+local bossKillPass = {}      -- [player] = 보스 킬 패스(1,100 로벅스) 가지고 있나?
 local decorOwned = {}        -- [player][꾸미기 번호] = 베이스에 설치했나?
 local currentRegion = {}     -- [player] = 지금 서 있는 지역 (0 = 안전지대)
 local lastRegion = {}        -- [player] = 마지막으로 걸어간 지역 (1~7, 안전지대에서 넣은 팩은 이 지역!)
@@ -1699,6 +1737,23 @@ local function buildWorld()
 	end
 	st = makeStand("로벅스 에그", standX, nextStandZ(), Color3.fromRGB(255, 90, 140), "🥚 로벅스 에그\n" .. ROBUX_EGG_PRICE .. " 로벅스 (전용 펫 3종!)", "에그 열기")
 	table.insert(shopStands, { kind = "robuxegg", stand = st })
+
+	-- 🎟️ 로벅스 상점 (남쪽 줄 6개) — 게임 안 로벅스로 사는 업그레이드 · 한정 팩 · 보스 킬 패스
+	local rbOrder = 0
+	local function nextRobuxX()
+		local x = safeCenter.X - 20 + rbOrder * 8
+		rbOrder = rbOrder + 1
+		return x
+	end
+	local rbZ = safeCenter.Z + 38
+	st = makeStand("로벅스 업그레이드", nextRobuxX(), rbZ, Color3.fromRGB(255, 190, 60), "🎟️ 로벅스 업그레이드\n1단계 " .. UPGRADE_ROBUX_COSTS[1] .. " 로벅스", "업그레이드")
+	table.insert(shopStands, { kind = "robuxupgrade", stand = st })
+	for i, bundle in ipairs(LIMITED_PACK_BUNDLES) do
+		local packStand = makeStand(bundle.name, nextRobuxX(), rbZ, Color3.fromRGB(255, 110, 170), "🎁 " .. bundle.name .. "\n" .. bundle.price .. " 로벅스 · 알 " .. bundle.eggs .. "개", "한정 팩 열기")
+		table.insert(shopStands, { kind = "limitedpack", index = i, stand = packStand })
+	end
+	st = makeStand("보스 킬 패스", nextRobuxX(), rbZ, Color3.fromRGB(150, 90, 255), "👑 " .. BOSS_KILL_PASS_NAME .. "\n" .. BOSS_KILL_PASS_PRICE .. " 로벅스 · 보스 한 방 처치!", "패스 사기")
+	table.insert(shopStands, { kind = "bosspass", stand = st })
 
 	-- 🎁 일일 보상 · ⚔️ 방망이 진열대 · 🎵 음악 상자 · ⚡ 급성장 · 🏠 베이스 꾸미기 (서쪽)
 	dailyStand = makeStand("일일 보상", safeCenter.X - 36, safeCenter.Z + 16, Color3.fromRGB(255, 90, 160), "🎁 일일 보상\n로벅스 +" .. ROBUX_DAILY_REWARD .. " 받기", "받기")
@@ -2319,6 +2374,11 @@ local function completeNest(slot)
 		usedMutation = true
 		price = math.floor(price * MUTATION_MULTIPLIER)   -- 돌연변이를 붙인 팩은 수익 2.5배!
 	end
+	-- 🎟️ 로벅스 업그레이드: 단계마다 부화 팩 코인 +10%!
+	local upLv = robuxUpgradeLevel[owner] or 0
+	if upLv &gt; 0 then
+		price = math.floor(price * (1 + UPGRADE_ROBUX_PACK_BONUS * upLv))
+	end
 	if packs then
 		packs.Value = packs.Value + 1
 	end
@@ -2563,6 +2623,34 @@ local function refreshShopLabels()
 			end
 			label.Text = "🥚 로벅스 에그 · " .. ROBUX_EGG_PRICE .. " 로벅스\n전용 펫 3종 중 1마리! (내 로벅스: " .. robux .. ")"
 			prompt.ActionText = "에그 열기 (" .. ROBUX_EGG_PRICE .. " 로벅스)"
+		elseif entry.kind == "robuxupgrade" then
+			local lv = 0
+			if first then
+				lv = robuxUpgradeLevel[first] or 0
+			end
+			if lv &gt;= #UPGRADE_ROBUX_COSTS then
+				label.Text = "🎟️ 로벅스 업그레이드\n최고 단계! (" .. lv .. "/" .. #UPGRADE_ROBUX_COSTS .. "단계)"
+				prompt.ActionText = "최고 단계"
+			else
+				label.Text = "🎟️ 로벅스 업그레이드\n" .. lv .. " → " .. (lv + 1) .. "단계 · " .. UPGRADE_ROBUX_COSTS[lv + 1] .. " 로벅스"
+				prompt.ActionText = "업그레이드 (" .. UPGRADE_ROBUX_COSTS[lv + 1] .. " 로벅스)"
+			end
+		elseif entry.kind == "limitedpack" then
+			local bundle = LIMITED_PACK_BUNDLES[entry.index]
+			label.Text = "🎁 " .. bundle.name .. "\n" .. bundle.price .. " 로벅스"
+			prompt.ActionText = "한정 팩 열기 (" .. bundle.price .. " 로벅스)"
+		elseif entry.kind == "bosspass" then
+			local owned = false
+			if first then
+				owned = bossKillPass[first] or false
+			end
+			if owned then
+				label.Text = "👑 " .. BOSS_KILL_PASS_NAME .. "\n가지고 있음 ✓"
+				prompt.ActionText = "가지고 있음"
+			else
+				label.Text = "👑 " .. BOSS_KILL_PASS_NAME .. "\n" .. BOSS_KILL_PASS_PRICE .. " 로벅스"
+				prompt.ActionText = "패스 사기 (" .. BOSS_KILL_PASS_PRICE .. " 로벅스)"
+			end
 		end
 	end
 	if rushStand and first then
@@ -2676,6 +2764,73 @@ local function onShopPrompt(player, entry)
 		showToast(player, "🥚 로벅스 에그 열기! → ★ " .. petInfo.name .. " 펫! 도감 등록!", 5)
 		print("[로벅스 에그] " .. player.Name .. " → " .. petInfo.name)
 		refreshDexPanel(player)
+	elseif entry.kind == "robuxupgrade" then
+		local lv = robuxUpgradeLevel[player] or 0
+		if lv &gt;= #UPGRADE_ROBUX_COSTS then
+			showToast(player, "🎟️ 로벅스 업그레이드는 이미 최고 단계!", 3)
+			return
+		end
+		local cost = UPGRADE_ROBUX_COSTS[lv + 1]
+		local robux = getStat(player, "로벅스")
+		if not robux or robux.Value &lt; cost then
+			showToast(player, "🎟️ 로벅스가 부족해요! 필요: " .. cost .. " 로벅스 (가지고 있는 로벅스: " .. (robux and robux.Value or 0) .. ")", 3)
+			return
+		end
+		robux.Value = robux.Value - cost
+		robuxUpgradeLevel[player] = lv + 1
+		if (treadmillLevel[player] or 0) &lt; TREADMILL_MAX_LEVEL then
+			treadmillLevel[player] = (treadmillLevel[player] or 0) + 1
+			applySpeed(player)
+		end
+		playSfx("buy")
+		showToast(player, "🎟️ 로벅스 업그레이드 " .. (lv + 1) .. "단계! 러닝 레벨 +1 · 부화 팩 코인 +" .. math.floor(UPGRADE_ROBUX_PACK_BONUS * 100 * (lv + 1)) .. "%", 4)
+		print("[로벅스 업그레이드] " .. player.Name .. " → " .. (lv + 1) .. "단계 (" .. cost .. " 로벅스)")
+		checkChallenges(player)
+	elseif entry.kind == "limitedpack" then
+		local bundle = LIMITED_PACK_BUNDLES[entry.index]
+		local robux = getStat(player, "로벅스")
+		if not robux or robux.Value &lt; bundle.price then
+			showToast(player, "🎟️ 로벅스가 부족해요! 필요: " .. bundle.price .. " 로벅스 (가지고 있는 로벅스: " .. (robux and robux.Value or 0) .. ")", 3)
+			return
+		end
+		robux.Value = robux.Value - bundle.price
+		-- 알 묶음 열기: 알 1개 = 로벅스 에그 전용 펫(루비·사파이어·골든 별똥별) 중 1마리!
+		dex[player] = dex[player] or {}
+		local counts = {}
+		for _ = 1, bundle.eggs do
+			local pick = math.random(1, #ROBUX_PETS)
+			counts[pick] = (counts[pick] or 0) + 1
+			local dexIndex = #STAR_TYPES + pick
+			dex[player][dexIndex] = (dex[player][dexIndex] or 0) + 1
+		end
+		local parts = {}
+		for pick = 1, #ROBUX_PETS do
+			local n = counts[pick] or 0
+			if n &gt; 0 then
+				local petInfo = ROBUX_PETS[pick]
+				table.insert(parts, petInfo.name .. " ×" .. n)
+				addPet(player, { name = petInfo.name, color = petInfo.color, aura = 2 })
+			end
+		end
+		playSfx("hatch")
+		showToast(player, "🎁 " .. bundle.name .. " 열기! " .. table.concat(parts, " · ") .. " (도감 등록!)", 5)
+		print("[한정 팩] " .. player.Name .. " → " .. bundle.name .. " (알 " .. bundle.eggs .. "개)")
+		refreshDexPanel(player)
+	elseif entry.kind == "bosspass" then
+		if bossKillPass[player] then
+			showToast(player, "👑 보스 킬 패스는 이미 가지고 있어요!", 3)
+			return
+		end
+		local robux = getStat(player, "로벅스")
+		if not robux or robux.Value &lt; BOSS_KILL_PASS_PRICE then
+			showToast(player, "🎟️ 로벅스가 부족해요! 필요: " .. BOSS_KILL_PASS_PRICE .. " 로벅스 (가지고 있는 로벅스: " .. (robux and robux.Value or 0) .. ")", 3)
+			return
+		end
+		robux.Value = robux.Value - BOSS_KILL_PASS_PRICE
+		bossKillPass[player] = true
+		playSfx("buy")
+		showToast(player, "👑 " .. BOSS_KILL_PASS_NAME .. " 구매 완료! " .. BOSS_KILL_PASS_EFFECT, 5)
+		print("[보스 킬 패스] " .. player.Name .. " 구매 완료 (" .. BOSS_KILL_PASS_PRICE .. " 로벅스)")
 	end
 end
 
@@ -3972,6 +4127,8 @@ local function onPlayerAdded(player)
 	chStats[player] = { picked = 0, hatched = 0, fused = 0, bat = 0 }
 	chDone[player] = {}
 	decorOwned[player] = {}
+	robuxUpgradeLevel[player] = 0
+	bossKillPass[player] = false
 
 	-- 접속할 때마다 UserId를 Output에 찍어 줘요 (ADMIN_USER_IDS에 넣을 내 번호 확인용!)
 	print("[접속] " .. player.Name .. "  UserId = " .. player.UserId)
@@ -4029,6 +4186,8 @@ Players.PlayerRemoving:Connect(function(player)
 	chStats[player] = nil
 	chDone[player] = nil
 	decorOwned[player] = nil
+	robuxUpgradeLevel[player] = nil
+	bossKillPass[player] = nil
 	toastLabel[player] = nil
 	statusLabel[player] = nil
 	dexPanels[player] = nil
@@ -4060,7 +4219,7 @@ print("🌠 별똥별 줍기 대작전 v0.3 준비 완료! — 일자 길 " .. #
       <div class="note small"><b>코드가 길면</b> 코드 칸을 손가락으로 좌우로 밀어서 볼 수 있어요. 숫자를 바꾸고 싶으면 맨 위 <b>①~⑪번</b> 상수만 고치면 돼요 (예: <code>NORMAL_SPEED</code> · <code>DAY_DURATION</code> · <code>TREADMILL_RUN_SECONDS</code> · <code>ROBUX_EGG_PRICE</code> · <code>MUSIC_SOUND_ID</code>).</div>
       <div class="warn"><b>실제 Roblox Studio 실행은 아직 확인하지 못했어요</b> — 구문 파싱(luaparser), 모든 상수·표 대조, 페이지 코드 상자 바이트 일치까지만 검증했어요. ▶ Play 했을 때 Output 창에 빨간 오류가 뜨면 알려 주세요! (아래 「로블록스에 올리기 전 체크리스트」도 같이 봐요.)</div>
 
-      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.3 준비 완료!」</b> 가 보이고 빨간 오류가 없어요. 기본 Baseplate는 사라지고 <b>파란 홈 베이스(96×96)</b>와 <b>일자 길</b>이 생겨요.</li><li>길로 나가면 <b>★ 별 모양 별똥별</b>(WedgePart 조합 · 외부 메시 없음)이 지금 지역 길 위로 떨어져요 — 낮엔 기본 확률, 밤 15초엔 피버 확률!</li><li>홈 베이스에 들어오면 별똥별이 <b>부화 자리(둥지 6개)</b>로 올라가고, 둥지 위에 <b>남은 시간</b>이 보여요. 부화하면 <b>펫</b>이 따라오고 <b>📖 도감</b>에 등록, <b>🎟️ 로벅스 +1</b>.</li><li>상점 진열대에서 <b>E</b>: 러닝머신 강화(30코인~) · 방망이 강화(150코인~) · 스킨 9종 · <b>로벅스 에그(15 로벅스)</b>. 왼쪽 <b>🎁 일일 보상</b>으로 로벅스 +10.</li><li><b>🏃 러닝머신</b> 위에서 10초 뛰면 레벨 +1 · 뛰는 동안 속도 +4 · 부화 ×2. 레벨이 오르면 지역 <b>한정 속도</b>에 맞춰 빨라져요 (들판: 레벨 2부터 24!).</li><li><b>📖 도감 발판</b> 위에 서면 9칸 도감이 열려요. <b>⚡ 급성장</b>으로 코인을 내 부화를 바로 끝낼 수 있어요.</li><li>지역에서 팩 <b>8/16개</b>를 부화하면 <b>보상 방망이</b>가 실제로 잠금 해제되고, 오른손에 드는 방망이 색·성능이 바뀌어요! 하늘에 ❄️ 눈이 내리고, 별빛 조각은 <b>빛기둥</b>과 함께 보여요.</li><li>HUD 왼쪽 위에 <b>💰 코인 · ⭐ 별똥별 · 📦 팩 · ✨ 별빛조각 · 🧬 돌연변이 · 🎟️ 로벅스 · 🏃 러닝</b>과 상태줄이 뜨고, 별똥별을 주우면 효과음이 나요.</li></ul></div>
+      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.3 준비 완료!」</b> 가 보이고 빨간 오류가 없어요. 기본 Baseplate는 사라지고 <b>파란 홈 베이스(96×96)</b>와 <b>일자 길</b>이 생겨요.</li><li>길로 나가면 <b>★ 별 모양 별똥별</b>(WedgePart 조합 · 외부 메시 없음)이 지금 지역 길 위로 떨어져요 — 낮엔 기본 확률, 밤 15초엔 피버 확률!</li><li>홈 베이스에 들어오면 별똥별이 <b>부화 자리(둥지 6개)</b>로 올라가고, 둥지 위에 <b>남은 시간</b>이 보여요. 부화하면 <b>펫</b>이 따라오고 <b>📖 도감</b>에 등록, <b>🎟️ 로벅스 +1</b>.</li><li>상점 진열대에서 <b>E</b>: 러닝머신 강화(30코인~) · 방망이 강화(150코인~) · 스킨 9종 · <b>로벅스 에그(15 로벅스)</b>. 왼쪽 <b>🎁 일일 보상</b>으로 로벅스 +10.</li><li><b>🏃 러닝머신</b> 위에서 10초 뛰면 레벨 +1 · 뛰는 동안 속도 +4 · 부화 ×2. 레벨이 오르면 지역 <b>한정 속도</b>에 맞춰 빨라져요 (들판: 레벨 2부터 24!).</li><li><b>📖 도감 발판</b> 위에 서면 9칸 도감이 열려요. <b>⚡ 급성장</b>으로 코인을 내 부화를 바로 끝낼 수 있어요.</li><li>지역에서 팩 <b>8/16개</b>를 부화하면 <b>보상 방망이</b>가 실제로 잠금 해제되고, 오른손에 드는 방망이 색·성능이 바뀌어요! 하늘에 ❄️ 눈이 내리고, 별빛 조각은 <b>빛기둥</b>과 함께 보여요.</li><li>HUD 왼쪽 위에 <b>💰 코인 · ⭐ 별똥별 · 📦 팩 · ✨ 별빛조각 · 🧬 돌연변이 · 🎟️ 로벅스 · 🏃 러닝</b>과 상태줄이 뜨고, 별똥별을 주우면 효과음이 나요.</li><li>홈 베이스 <b>남쪽 줄 🎟️ 로벅스 상점</b>에서 게임 안 로벅스로 <b>업그레이드(1단계 100 → 10단계 1,000 로벅스) · 한정 팩(50알 3,000 · 100알 5,000 로벅스) · 보스 킬 패스(1,100 로벅스)</b>를 살 수 있어요!</li></ul></div>
 
       <h3>이 스타트 코드에 들어 있는 것</h3>
       <ul class="bullet">
@@ -4076,6 +4235,7 @@ print("🌠 별똥별 줍기 대작전 v0.3 준비 완료! — 일자 길 " .. #
         <li><b>아우라</b> — <code>addAura</code>: PointLight + 반짝 + 소용돌이(전설 이상) + 맥동하는 빛구 + 회전 고리(전설 1·신화 2·비밀 3) + 궤도 위성(희귀 2…비밀 6).</li>
         <li><b>✨ 별빛 조각</b> — <code>dropStarShard</code>: 홈 베이스 근처(반지름 26)에 <b>빛기둥(70)</b>·표지·반짝임과 함께. 10개 → 돌연변이(×2.5).</li>
         <li><b>🎟️ 로벅스</b> — 부화 +1 · 일일 보상 +10(5분) · 도전 과제 6개. 쓰는 곳: 무지개/골드 스킨, <b>로벅스 에그(15)</b> → 전용 펫 3종. 진짜 결제 코드는 없어요.</li>
+        <li><b>🎟️ 로벅스 상점 가격표 (새!)</b> — 🎟️ 로벅스 업그레이드(<code>UPGRADE_ROBUX_COSTS</code>: 1단계 100 → 10단계 1,000 로벅스 · 단계마다 러닝 레벨 +1 · 팩 코인 +10%) · 🎁 한정 팩 4종(<code>LIMITED_PACK_BUNDLES</code>: 10알 700 · 25알 1,600 · 50알 3,000 · 100알 5,000 로벅스) · 👑 보스 킬 패스(<code>BOSS_KILL_PASS_PRICE</code> = 1,100 로벅스 · 보스가 나오면 한 방에 처치 · 보상 2배). 홈 베이스 남쪽 줄 진열대 6개에서 게임 안 로벅스로 사요!</li>
         <li><b>🎵 효과음</b> — <code>makeSfx</code>: 로블록스 공식 Core-Scripts의 엔진 기본 소리(<code>rbxasset://sounds/...</code>) 7종. <b>배경음악</b>은 <code>MUSIC_SOUND_ID</code>에 오디오 id를 넣으면 🎵 음악 상자에서 켜고 끌 수 있어요.</li>
         <li><b>기존 v0.2 규칙 전부</b> — 낮 240초/밤 15초 · 별빛 조각 10→×2.5 · 합성 5/4/3/3/3 · 부화 30초~10일 · 어드민 명령(!legend !night !shard !speed) · 눈 내리기.</li>
       </ul>
@@ -4096,6 +4256,7 @@ print("🌠 별똥별 줍기 대작전 v0.3 준비 완료! — 일자 길 " .. #
         <li>데이터 저장(DataStore)은 아직 없어요 — 나갔다 들어오면 코인·도감·스킨이 초기화돼요.</li>
         <li>배경음악(BGM)은 <code>MUSIC_SOUND_ID</code>가 비어 있어요 (Studio에서 오디오 id를 넣어요).</li>
         <li>진짜 로벅스 결제(게임패스·개발자 상품) 코드는 정책상 넣지 않았어요.</li>
+        <li>보스 출현은 아직 없어요 — 보스 킬 패스는 지금 사 두면 보스가 나왔을 때 바로 효과가 나요!</li>
       </ul>
     </div>
   </section>
