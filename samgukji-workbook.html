@@ -483,6 +483,7 @@
   var BACKUP_PREFIX = "POLPOL_BACKUP:";
   var BACKUP_SERIES = "samgukji";
   var REC_FIELD = "parts";
+  var STATE_FIELD = "parts";
   var COUNT_UNIT = "편";
   var SCORE_UNIT = "문제";
 
@@ -526,8 +527,8 @@
   }
 
   function sanitizeState(obj) {
-    if (!isObj(obj) || !isObj(obj.parts)) { return null; }
-    var src = obj.parts;
+    if (!isObj(obj) || !isObj(obj[STATE_FIELD])) { return null; }
+    var src = obj[STATE_FIELD];
     var out = {};
     var n = 0;
     for (var id in src) {
@@ -549,7 +550,9 @@
       n++;
     }
     if (!n) { return null; }
-    return { parts: out };
+    var res = {};
+    res[STATE_FIELD] = out;
+    return res;
   }
 
   function summarize(scores, state) {
@@ -565,7 +568,7 @@
       correct += Math.max(0, Math.min(t, c));
       total += t;
     }
-    var st = state && isObj(state.parts) ? state.parts : {};
+    var st = state && isObj(state[STATE_FIELD]) ? state[STATE_FIELD] : {};
     var answered = 0;
     for (var pid in st) {
       if (!Object.prototype.hasOwnProperty.call(st, pid)) { continue; }
