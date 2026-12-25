@@ -120,6 +120,63 @@
   .abtn.sm{min-height:40px; padding:0 10px; font-size:12px;}
   .fc-hint{text-align:center; font-size:11px; color:var(--mute); margin-top:8px;}
 
+  /* ── pronunciation: syllable stress, record, score, envelope graph ── */
+  .sylrow{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center; gap:1px 8px; margin-top:1px;}
+  .syl{font-size:15.5px; font-weight:700; letter-spacing:.01em; color:var(--sub); line-height:1.3;}
+  .syl .st{color:var(--purple); font-weight:900;}
+  .syl .ac{display:inline-block; font-size:10px; font-weight:900; color:var(--purple); transform:translateY(-.42em); margin-right:1px; line-height:1;}
+  .syl .sep{color:#B7C4DD; font-weight:600; margin:0 1px;}
+  .ipa{font-size:12.5px; color:var(--mute); font-weight:600; letter-spacing:.01em; line-height:1.35; overflow-wrap:anywhere;}
+  .lpron{display:flex; flex-wrap:wrap; align-items:baseline; gap:0 7px; margin-top:1px;}
+  .lpron .syl{font-size:12px;}
+  .lpron .syl .ac{font-size:8px;}
+  .lpron .ipa{font-size:10.5px;}
+
+  .pron-box{margin-top:10px; border:2px solid var(--line); border-radius:16px; background:linear-gradient(180deg,#F8FBFF 0%,#EEF6FF 100%); padding:9px 10px 8px; text-align:left;}
+  .pron-head{display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px; font-size:11px; font-weight:800; color:var(--sub);}
+  .pr-best{font-size:10.5px; font-weight:800; color:#9A6A00; background:var(--yellow-soft); border-radius:999px; padding:2px 7px; white-space:nowrap;}
+  .pron-btns{display:grid; grid-template-columns:1fr 1fr; gap:7px;}
+  .pbtn{min-height:46px; border-radius:13px; border:2px solid var(--line); background:#fff; font-size:13px; font-weight:800; color:var(--ink); display:flex; align-items:center; justify-content:center; gap:4px; padding:0 6px; white-space:nowrap;}
+  .pbtn:active{transform:translateY(2px);}
+  .pbtn.rec{border-color:#FFC9C4; background:var(--red-soft); color:var(--red-d);}
+  .pbtn.rec.recording{border-color:var(--red-d); background:var(--red); color:#fff; animation:recPulse 1s ease-in-out infinite;}
+  .pbtn.play{border-color:#BBD4FF; background:var(--blue-soft); color:var(--blue-d);}
+  .pbtn:disabled{opacity:.42; background:#fff; border-color:var(--line); color:var(--mute); animation:none;}
+  @keyframes recPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,78,78,.45);} 50%{box-shadow:0 0 0 7px rgba(239,78,78,0);}}
+  .rec-live{display:flex; align-items:center; justify-content:center; gap:6px; margin-top:6px; font-size:12px; font-weight:800; color:var(--red-d);}
+  .rec-dot{width:9px; height:9px; border-radius:50%; background:var(--red); animation:blink .8s infinite;}
+  @keyframes blink{50%{opacity:.25;}}
+  .pron-msg{margin-top:6px; font-size:11.5px; color:var(--sub); text-align:center; line-height:1.45;}
+  .pron-msg.err{color:var(--red-d); font-weight:700;}
+  .pron-res{margin-top:8px; border-top:1px dashed var(--line); padding-top:8px;}
+  .pr-top{display:flex; align-items:center; gap:9px;}
+  .pr-score{font-size:31px; font-weight:900; letter-spacing:-.03em; line-height:1; min-width:76px; font-variant-numeric:tabular-nums;}
+  .pr-score small{font-size:15px; font-weight:800; margin-left:1px;}
+  .pr-score.hi{color:var(--mint-d);} .pr-score.mid{color:var(--blue-d);} .pr-score.low{color:#D97706;}
+  .pr-side{flex:1; min-width:0;}
+  .pr-stars{font-size:12px; letter-spacing:1px; color:#F5A300; line-height:1.1;}
+  .pr-stars .off{color:#CFDAEC;}
+  .pr-gauge{height:10px; border-radius:99px; background:#DCE8FB; overflow:hidden; margin-top:4px;}
+  .pr-gauge i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#5FA8FF,#2F7CF6);}
+  .pr-gauge.hi i{background:linear-gradient(90deg,#34D399,#10B981);}
+  .pr-gauge.low i{background:linear-gradient(90deg,#FBBF24,#F59E0B);}
+  .pr-said{margin-top:7px; font-size:12px; color:var(--sub); line-height:1.45; overflow-wrap:anywhere;}
+  .pr-said b{color:var(--ink);}
+  .pr-kind{display:inline-block; font-size:10px; font-weight:800; border-radius:6px; padding:1px 5px; background:var(--yellow-soft); color:#9A6A00; margin-right:3px; vertical-align:1px;}
+  .pr-fb{margin-top:5px; font-size:12.5px; font-weight:800; line-height:1.4;}
+  .pr-fb.hi{color:var(--mint-d);} .pr-fb.mid{color:var(--blue-d);} .pr-fb.low{color:#B45309;}
+  .pr-new{font-size:10px; font-weight:800; color:#9A6A00; background:var(--yellow-soft); border-radius:6px; padding:1px 5px; margin-left:5px; vertical-align:1px;}
+
+  .envwrap{margin-top:9px;}
+  .envlegend{display:flex; align-items:center; justify-content:center; gap:12px; font-size:10.5px; font-weight:800; color:var(--sub);}
+  .envlegend .lg{display:inline-flex; align-items:center; gap:4px;}
+  .envlegend .dot{width:8px; height:8px; border-radius:50%; display:inline-block;}
+  .envlegend .dot.native{background:var(--blue);}
+  .envlegend .dot.mine{background:var(--mint);}
+  .envcanvas{display:block; width:100%; height:78px; margin-top:2px;}
+  .env-hint{text-align:center; font-size:10.5px; color:var(--mute); margin-top:1px; line-height:1.4;}
+  .pr-note{margin-top:6px; text-align:center; font-size:10px; color:var(--mute); line-height:1.4;}
+
   .ans-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;}
   .ans-btn{min-height:58px; border-radius:18px; border:0; font-size:17px; font-weight:800; color:#fff; box-shadow:0 4px 0 rgba(0,0,0,.18);}
   .ans-btn:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.18);}
@@ -229,6 +286,10 @@
   .lb.on{color:#F5A300; border-color:#FFD98A; background:var(--yellow-soft);}
   .lb.on.k{color:var(--mint-d); border-color:#A8E7D1; background:var(--mint-soft);}
   .lb:active{transform:translateY(1px);}
+  .lb.wide{width:auto; grid-column:span 2; height:34px; font-size:11px; font-weight:800; color:var(--sub); display:flex; align-items:center; justify-content:center; gap:3px;}
+  .lb.wide.on{border-color:var(--purple); background:var(--purple-soft); color:#5B3FD6;}
+  .lpron-box{grid-column:1 / -1; min-width:0; margin-top:2px;}
+  .lpron-box .pron-box{margin-top:2px;}
 
   /* ── backup ── */
   .backup{margin-top:20px; background:#fff; border:2px solid var(--line); border-radius:16px; padding:0 12px;}
@@ -287,13 +348,13 @@
     <div class="bk-msg" id="backupMsg" role="status"></div>
   </details>
 
-  <footer class="foot">POLPOL · 청담 Par Lesson 04 · 단어 60 · 클래스카드 스타일 학습</footer>
+  <footer class="foot">POLPOL · 청담 Par Lesson 04 · 단어 60 · 클래스카드 스타일 학습<br>발음 점수는 기기 음성 인식과 말의 리듬으로 계산한 참고 점수예요</footer>
 </div>
 <noscript><p style="text-align:center">이 단어장은 자바스크립트가 켜져 있어야 동작해요.</p></noscript>
 
 <!-- ★ 새 레슨 추가 방법: 아래 JSON의 "lessons" 배열에 항목을 하나 더 넣으면 레슨 탭이 자동으로 생깁니다.
      {"id":"lesson-05","title":"Lesson 05","subtitle":"60단어 · Par 레벨","words":[{"num":1,"phrase":"...","word":"...","pos":"n","enDef":"...","ko":"...","syn":"...","audio":{"us":"assets/par-vocab/audio/w01-us.mp3","uk":"...","a":"us","src":"dict-us","p":"assets/par-vocab/audio/p01.mp3"}}]} -->
-<script id="vocab-data" type="application/json">{"version":1,"source":"청담어학원 Par 레벨 LESSON 04 단어장 사진 3장","lessons":[{"id":"lesson-04","title":"Lesson 04","subtitle":"60단어 · Par 레벨","words":[{"num":1,"phrase":"entrepreneur spirit","word":"entrepreneur","pos":"n","enDef":"someone who starts their own business","ko":"기업가","syn":"businessperson","audio":{"us":"assets/par-vocab/audio/w01-us.mp3","uk":"assets/par-vocab/audio/w01-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p01.mp3","psrc":"tts"}},{"num":2,"phrase":"nationwide census","word":"nationwide","pos":"a","enDef":"existing or happening in all parts of a particular country","ko":"전국적인","syn":"countrywide","audio":{"us":"assets/par-vocab/audio/w02.mp3","uk":"assets/par-vocab/audio/w02.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p02.mp3","psrc":"tts"}},{"num":3,"phrase":"contribution to world peace","word":"contribution","pos":"n","enDef":"something that is done to cause something to happen","ko":"공헌","syn":"","audio":{"us":"assets/par-vocab/audio/w03-us.mp3","uk":"assets/par-vocab/audio/w03-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p03.mp3","psrc":"tts"}},{"num":4,"phrase":"innovative technology","word":"innovative","pos":"a","enDef":"new, original, and advanced","ko":"혁신적인","syn":"revolutionary","audio":{"us":"assets/par-vocab/audio/w04-us.mp3","uk":"assets/par-vocab/audio/w04-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p04.mp3","psrc":"tts"}},{"num":5,"phrase":"come up with a solution","word":"come up with","pos":"p","enDef":"to think of something that is needed or wanted","ko":"생각해내다","syn":"think of","audio":{"us":"assets/par-vocab/audio/w05-au.mp3","uk":"assets/par-vocab/audio/w05-au.mp3","usSrc":"dict-au","ukSrc":"dict-au","a":"au","p":"assets/par-vocab/audio/p05.mp3","psrc":"tts"}},{"num":6,"phrase":"suffer from poverty","word":"poverty","pos":"n","enDef":"the state of being poor","ko":"빈곤","syn":"penury","audio":{"us":"assets/par-vocab/audio/w06-us.mp3","uk":"assets/par-vocab/audio/w06-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p06.mp3","psrc":"tts"}},{"num":7,"phrase":"career guidance","word":"guidance","pos":"n","enDef":"help or advice that tells you what to do","ko":"지도","syn":"counsel","audio":{"us":"assets/par-vocab/audio/w07.mp3","uk":"assets/par-vocab/audio/w07.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p07.mp3","psrc":"tts"}},{"num":8,"phrase":"natural resources","word":"resources","pos":"n","enDef":"a supply of something that a country, an organization, or a person has and can use, especially to increase their wealth","ko":"자원","syn":"","audio":{"us":"assets/par-vocab/audio/w08-us.mp3","uk":"assets/par-vocab/audio/w08-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p08.mp3","psrc":"tts"}},{"num":9,"phrase":"environmental impact","word":"impact","pos":"n","enDef":"a strong effect or influence","ko":"영향","syn":"influence","audio":{"us":"assets/par-vocab/audio/w09-uk.mp3","uk":"assets/par-vocab/audio/w09-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p09.mp3","psrc":"tts"}},{"num":10,"phrase":"waste paper recycling","word":"recycling","pos":"n","enDef":"the action or process of converting waste into reusable material","ko":"재활용","syn":"","audio":{"us":"assets/par-vocab/audio/w10-us.mp3","uk":"assets/par-vocab/audio/w10-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p10.mp3","psrc":"tts"}},{"num":11,"phrase":"growth potential","word":"potential","pos":"n","enDef":"an ability to develop, achieve, or succeed","ko":"잠재력","syn":"","audio":{"us":"assets/par-vocab/audio/w11-us.mp3","uk":"assets/par-vocab/audio/w11-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p11.mp3","psrc":"tts"}},{"num":12,"phrase":"assist the poor","word":"assist","pos":"v","enDef":"to give support or help","ko":"돕다","syn":"help","audio":{"us":"assets/par-vocab/audio/w12-us.mp3","uk":"assets/par-vocab/audio/w12-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p12.mp3","psrc":"tts"}},{"num":13,"phrase":"corporate headquarters","word":"headquarters","pos":"n","enDef":"a place from which something, such as a business or a military action, is controlled or directed","ko":"본부","syn":"head office","audio":{"us":"assets/par-vocab/audio/w13.mp3","uk":"assets/par-vocab/audio/w13.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p13.mp3","psrc":"tts"}},{"num":14,"phrase":"expand business","word":"expand","pos":"v","enDef":"to increase in size, number, or importance","ko":"확장하다","syn":"extend","audio":{"us":"assets/par-vocab/audio/w14-uk.mp3","uk":"assets/par-vocab/audio/w14-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p14.mp3","psrc":"tts"}},{"num":15,"phrase":"well-known actor","word":"well-known","pos":"a","enDef":"known by many people","ko":"유명한","syn":"famous","audio":{"us":"assets/par-vocab/audio/w15.mp3","uk":"assets/par-vocab/audio/w15.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p15.mp3","psrc":"tts"}},{"num":16,"phrase":"on behalf of the school","word":"on behalf of","pos":"p","enDef":"as a representative of someone or something; for the benefit of someone or something","ko":"대표하여","syn":"","audio":{"us":"assets/par-vocab/audio/w16.mp3","uk":"assets/par-vocab/audio/w16.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p16.mp3","psrc":"tts"}},{"num":17,"phrase":"charity fundraiser","word":"fundraiser","pos":"n","enDef":"an event held in order to collect money for a charity or an organization","ko":"모금 행사","syn":"","audio":{"us":"assets/par-vocab/audio/w17-uk.mp3","uk":"assets/par-vocab/audio/w17-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p17.mp3","psrc":"tts"}},{"num":18,"phrase":"art auction","word":"auction","pos":"n","enDef":"a public sale at which things are sold to the people who offer to pay the most","ko":"경매","syn":"","audio":{"us":"assets/par-vocab/audio/w18-us.mp3","uk":"assets/par-vocab/audio/w18-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p18.mp3","psrc":"tts"}},{"num":19,"phrase":"bid at an auction","word":"bid","pos":"v","enDef":"to offer to pay a particular price for something that is being sold, especially at an auction","ko":"가격을 부르다","syn":"","audio":{"us":"assets/par-vocab/audio/w19-us.mp3","uk":"assets/par-vocab/audio/w19-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p19.mp3","psrc":"tts"}},{"num":20,"phrase":"donate an organ","word":"donate","pos":"v","enDef":"to give something away for free, often to help someone out","ko":"기증하다","syn":"","audio":{"us":"assets/par-vocab/audio/w20-us.mp3","uk":"assets/par-vocab/audio/w20-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p20.mp3","psrc":"tts"}},{"num":21,"phrase":"enormous wealth","word":"enormous","pos":"a","enDef":"very great in size or amount","ko":"막대한","syn":"tremendous","audio":{"us":"assets/par-vocab/audio/w21-us.mp3","uk":"assets/par-vocab/audio/w21-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p21.mp3","psrc":"tts"}},{"num":22,"phrase":"generosity and kindness","word":"generosity","pos":"n","enDef":"the quality of being kind, understanding, and not selfish","ko":"인자함","syn":"compassion","audio":{"us":"assets/par-vocab/audio/w22.mp3","uk":"assets/par-vocab/audio/w22.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p22.mp3","psrc":"tts"}},{"num":23,"phrase":"estimate the cost","word":"estimate","pos":"v","enDef":"to roughly calculate or judge the value of something","ko":"추정하다","syn":"guess","audio":{"us":"assets/par-vocab/audio/w23-us.mp3","uk":"assets/par-vocab/audio/w23-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p23.mp3","psrc":"tts"}},{"num":24,"phrase":"defense budget","word":"budget","pos":"n","enDef":"the amount of money that is available for a particular purpose","ko":"예산","syn":"allocation","audio":{"us":"assets/par-vocab/audio/w24-us.mp3","uk":"assets/par-vocab/audio/w24-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p24.mp3","psrc":"tts"}},{"num":25,"phrase":"give away coupons","word":"give away","pos":"p","enDef":"to give something as a gift or for free","ko":"무료로 주다","syn":"","audio":{"us":"assets/par-vocab/audio/w25.mp3","uk":"assets/par-vocab/audio/w25.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p25.mp3","psrc":"tts"}},{"num":26,"phrase":"one-on-one tutoring","word":"one-on-one","pos":"a","enDef":"happening between only two people","ko":"일대일의","syn":"","audio":{"us":"assets/par-vocab/audio/w26.mp3","uk":"assets/par-vocab/audio/w26.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p26.mp3","psrc":"tts"}},{"num":27,"phrase":"astonished and speechless","word":"astonished","pos":"a","enDef":"feeling or showing great surprise or wonder","ko":"깜짝 놀란","syn":"amazed","audio":{"us":"assets/par-vocab/audio/w27-us.mp3","uk":"assets/par-vocab/audio/w27-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p27.mp3","psrc":"tts"}},{"num":28,"phrase":"unlock the secret of the universe","word":"unlock","pos":"v","enDef":"to find out about something that was secret or unknown","ko":"풀다","syn":"unveil","audio":{"us":"assets/par-vocab/audio/w28.mp3","uk":"assets/par-vocab/audio/w28.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p28.mp3","psrc":"tts"}},{"num":29,"phrase":"research findings","word":"findings","pos":"n","enDef":"information that is discovered as the result of research into something","ko":"(조사·연구) 결과","syn":"outcomes","audio":{"us":"assets/par-vocab/audio/w29.mp3","uk":"assets/par-vocab/audio/w29.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p29.mp3","psrc":"tts"}},{"num":30,"phrase":"flexibility of the body","word":"flexibility","pos":"n","enDef":"the quality of bending easily without breaking; the ability to be easily modified","ko":"유연성","syn":"pliability","audio":{"us":"assets/par-vocab/audio/w30-us.mp3","uk":"assets/par-vocab/audio/w30-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p30.mp3","psrc":"tts"}},{"num":31,"phrase":"interfere in others' business","word":"interfere","pos":"v","enDef":"to become involved in the activities and concerns of other people when your involvement is not wanted","ko":"간섭하다","syn":"butt into","audio":{"us":"assets/par-vocab/audio/w31-us.mp3","uk":"assets/par-vocab/audio/w31-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p31.mp3","psrc":"tts"}},{"num":32,"phrase":"proponent and opponent","word":"proponent","pos":"n","enDef":"a person who supports an idea or course of action","ko":"지지자","syn":"supporter","audio":{"us":"assets/par-vocab/audio/w32-us.mp3","uk":"assets/par-vocab/audio/w32-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p32.mp3","psrc":"tts"}},{"num":33,"phrase":"academic research","word":"academic","pos":"a","enDef":"relating to education, especially education in colleges and universities","ko":"학문의","syn":"educational","audio":{"us":"assets/par-vocab/audio/w33-us.mp3","uk":"assets/par-vocab/audio/w33-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p33.mp3","psrc":"tts"}},{"num":34,"phrase":"antibiotics like penicillin","word":"antibiotics","pos":"n","enDef":"a drug that is used to kill harmful bacteria and to cure infections","ko":"항생제","syn":"","audio":{"us":"assets/par-vocab/audio/w34.mp3","uk":"assets/par-vocab/audio/w34.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p34.mp3","psrc":"tts"}},{"num":35,"phrase":"technological advance","word":"advance","pos":"n","enDef":"progress in the development or improvement of something","ko":"발전","syn":"progress","audio":{"us":"assets/par-vocab/audio/w35-us.mp3","uk":"assets/par-vocab/audio/w35-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p35.mp3","psrc":"tts"}},{"num":36,"phrase":"drug overuse","word":"overuse","pos":"n","enDef":"too much use","ko":"과용","syn":"","audio":{"us":"assets/par-vocab/audio/w36-uk.mp3","uk":"assets/par-vocab/audio/w36-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p36.mp3","psrc":"tts"}},{"num":37,"phrase":"pressing matters to deal with","word":"pressing","pos":"a","enDef":"very important and needing immediate attention","ko":"긴급한","syn":"urgent","audio":{"us":"assets/par-vocab/audio/w37-us.mp3","uk":"assets/par-vocab/audio/w37-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p37.mp3","psrc":"tts"}},{"num":38,"phrase":"virus infection","word":"infection","pos":"n","enDef":"the process of causing or getting a disease","ko":"감염","syn":"contagion","audio":{"us":"assets/par-vocab/audio/w38.mp3","uk":"assets/par-vocab/audio/w38.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p38.mp3","psrc":"tts"}},{"num":39,"phrase":"property of life","word":"property","pos":"n","enDef":"a special quality or characteristic of something","ko":"특성","syn":"attribute","audio":{"us":"assets/par-vocab/audio/w39-us.mp3","uk":"assets/par-vocab/audio/w39-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p39.mp3","psrc":"tts"}},{"num":40,"phrase":"synthetic material","word":"synthetic","pos":"a","enDef":"artificial; made by combining chemical substances","ko":"합성의","syn":"man-made","audio":{"us":"assets/par-vocab/audio/w40-us.mp3","uk":"assets/par-vocab/audio/w40-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p40.mp3","psrc":"tts"}},{"num":41,"phrase":"derive sugar from sugarcane","word":"derive","pos":"v","enDef":"to take or get something from something else","ko":"얻다","syn":"obtain","audio":{"us":"assets/par-vocab/audio/w41-us.mp3","uk":"assets/par-vocab/audio/w41-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p41.mp3","psrc":"tts"}},{"num":42,"phrase":"breakthrough in cancer treatment","word":"breakthrough","pos":"n","enDef":"a discovery that comes after a lot of hard work","ko":"돌파구","syn":"discovery","audio":{"us":"assets/par-vocab/audio/w42-us.mp3","uk":"assets/par-vocab/audio/w42-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p42.mp3","psrc":"tts"}},{"num":43,"phrase":"prescribe a drug","word":"prescribe","pos":"v","enDef":"to tell somebody to take a particular medicine or have a particular treatment","ko":"처방하다","syn":"","audio":{"us":"assets/par-vocab/audio/w43-uk.mp3","uk":"assets/par-vocab/audio/w43-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p43.mp3","psrc":"tts"}},{"num":44,"phrase":"insist on a full refund","word":"insist on","pos":"p","enDef":"to demand something forcefully and refuse to take no as an answer","ko":"요구하다","syn":"demand","audio":{"us":"assets/par-vocab/audio/w44.mp3","uk":"assets/par-vocab/audio/w44.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p44.mp3","psrc":"tts"}},{"num":45,"phrase":"assume the suspect to be guilty","word":"assume","pos":"v","enDef":"to think that something is true without having proof of it","ko":"추정하다","syn":"presume","audio":{"us":"assets/par-vocab/audio/w45-us.mp3","uk":"assets/par-vocab/audio/w45-uk.mp3","usSrc":"dict-us","ukSrc":"dict-uk","a":"us","p":"assets/par-vocab/audio/p45.mp3","psrc":"tts"}},{"num":46,"phrase":"household chores","word":"household","pos":"a","enDef":"of or relating to a house or to the people living in a house","ko":"가정의","syn":"","audio":{"us":"assets/par-vocab/audio/w46-us.mp3","uk":"assets/par-vocab/audio/w46-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p46.mp3","psrc":"tts"}},{"num":47,"phrase":"beneficial insect","word":"beneficial","pos":"a","enDef":"producing good or helpful results or effects","ko":"이로운","syn":"advantageous","audio":{"us":"assets/par-vocab/audio/w47.mp3","uk":"assets/par-vocab/audio/w47.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p47.mp3","psrc":"tts"}},{"num":48,"phrase":"resistant to diseases","word":"resistant","pos":"a","enDef":"able to resist something","ko":"잘 견디는","syn":"","audio":{"us":"assets/par-vocab/audio/w48.mp3","uk":"assets/par-vocab/audio/w48.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p48.mp3","psrc":"tts"}},{"num":49,"phrase":"eligible for the award","word":"eligible","pos":"a","enDef":"having the right qualifications to do or have something","ko":"자격이 있는","syn":"qualified","audio":{"us":"assets/par-vocab/audio/w49.mp3","uk":"assets/par-vocab/audio/w49.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p49.mp3","psrc":"tts"}},{"num":50,"phrase":"government policy","word":"policy","pos":"n","enDef":"a plan of action agreed by a political party, a business, etc.","ko":"정책","syn":"plan","audio":{"us":"assets/par-vocab/audio/w50-us.mp3","uk":"assets/par-vocab/audio/w50-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p50.mp3","psrc":"tts"}},{"num":51,"phrase":"absence of proof","word":"absence","pos":"n","enDef":"the state of someone or something not existing or not being available","ko":"부재","syn":"","audio":{"us":"assets/par-vocab/audio/w51-us.mp3","uk":"assets/par-vocab/audio/w51-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p51.mp3","psrc":"tts"}},{"num":52,"phrase":"attendance book","word":"attendance","pos":"n","enDef":"the act of being present at a place","ko":"출석","syn":"presence","audio":{"us":"assets/par-vocab/audio/w52.mp3","uk":"assets/par-vocab/audio/w52.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p52.mp3","psrc":"tts"}},{"num":53,"phrase":"call me at your earliest convenience","word":"at your earliest convenience","pos":"p","enDef":"as soon as possible","ko":"가급적 빨리","syn":"","audio":{"us":"assets/par-vocab/audio/w53.mp3","uk":"assets/par-vocab/audio/w53.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p53.mp3","psrc":"tts"}},{"num":54,"phrase":"confirm a hotel reservation","word":"confirm","pos":"v","enDef":"to make something definite or official","ko":"확정하다","syn":"","audio":{"us":"assets/par-vocab/audio/w54-us.mp3","uk":"assets/par-vocab/audio/w54-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p54.mp3","psrc":"tts"}},{"num":55,"phrase":"recommend useful websites","word":"recommend","pos":"v","enDef":"to say that someone or something is good and deserves to be chosen","ko":"추천하다","syn":"suggest","audio":{"us":"assets/par-vocab/audio/w55-us.mp3","uk":"assets/par-vocab/audio/w55-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p55.mp3","psrc":"tts"}},{"num":56,"phrase":"reference book","word":"reference","pos":"n","enDef":"the act of looking at something for information","ko":"참고","syn":"","audio":{"us":"assets/par-vocab/audio/w56-us.mp3","uk":"assets/par-vocab/audio/w56-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p56.mp3","psrc":"tts"}},{"num":57,"phrase":"freed from slavery","word":"slavery","pos":"n","enDef":"the state of being a person who is legally owned by another person","ko":"노예 신분","syn":"bondage","audio":{"us":"assets/par-vocab/audio/w57-us.mp3","uk":"assets/par-vocab/audio/w57-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p57.mp3","psrc":"tts"}},{"num":58,"phrase":"elective subject","word":"elective","pos":"a","enDef":"able to be chosen","ko":"선택의","syn":"optional","audio":{"us":"assets/par-vocab/audio/w58-uk.mp3","uk":"assets/par-vocab/audio/w58-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p58.mp3","psrc":"tts"}},{"num":59,"phrase":"applicants on a wait list","word":"wait list","pos":"p","enDef":"a list of people who are waiting for something that is not yet available","ko":"대기자 명단","syn":"waiting list","audio":{"us":"assets/par-vocab/audio/w59.mp3","uk":"assets/par-vocab/audio/w59.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p59.mp3","psrc":"tts"}},{"num":60,"phrase":"fall semester","word":"semester","pos":"n","enDef":"one of the two periods that the school or college year is divided into","ko":"학기","syn":"term","audio":{"us":"assets/par-vocab/audio/w60.mp3","uk":"assets/par-vocab/audio/w60.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p60.mp3","psrc":"tts"}}]}]}</script>
+<script id="vocab-data" type="application/json">{"version":1,"source":"청담어학원 Par 레벨 LESSON 04 단어장 사진 3장","lessons":[{"id":"lesson-04","title":"Lesson 04","subtitle":"60단어 · Par 레벨","words":[{"num":1,"phrase":"entrepreneur spirit","word":"entrepreneur","pos":"n","enDef":"someone who starts their own business","ko":"기업가","syn":"businessperson","audio":{"us":"assets/par-vocab/audio/w01-us.mp3","uk":"assets/par-vocab/audio/w01-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p01.mp3","psrc":"tts"},"syllables":"en·tre·pre·**NEUR**","ipa":"/ˌɑːn.trə.prəˈnɜːr/"},{"num":2,"phrase":"nationwide census","word":"nationwide","pos":"a","enDef":"existing or happening in all parts of a particular country","ko":"전국적인","syn":"countrywide","audio":{"us":"assets/par-vocab/audio/w02.mp3","uk":"assets/par-vocab/audio/w02.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p02.mp3","psrc":"tts"},"syllables":"na·tion·**WIDE**","ipa":"/ˌneɪ.ʃənˈwaɪd/"},{"num":3,"phrase":"contribution to world peace","word":"contribution","pos":"n","enDef":"something that is done to cause something to happen","ko":"공헌","syn":"","audio":{"us":"assets/par-vocab/audio/w03-us.mp3","uk":"assets/par-vocab/audio/w03-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p03.mp3","psrc":"tts"},"syllables":"con·tri·**BU**·tion","ipa":"/ˌkɑːn.trəˈbjuː.ʃən/"},{"num":4,"phrase":"innovative technology","word":"innovative","pos":"a","enDef":"new, original, and advanced","ko":"혁신적인","syn":"revolutionary","audio":{"us":"assets/par-vocab/audio/w04-us.mp3","uk":"assets/par-vocab/audio/w04-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p04.mp3","psrc":"tts"},"syllables":"**IN**·no·va·tive","ipa":"/ˈɪn.ə.veɪ.tɪv/"},{"num":5,"phrase":"come up with a solution","word":"come up with","pos":"p","enDef":"to think of something that is needed or wanted","ko":"생각해내다","syn":"think of","audio":{"us":"assets/par-vocab/audio/w05-au.mp3","uk":"assets/par-vocab/audio/w05-au.mp3","usSrc":"dict-au","ukSrc":"dict-au","a":"au","p":"assets/par-vocab/audio/p05.mp3","psrc":"tts"},"syllables":"come·**UP**·with","ipa":"/ˌkʌm ˈʌp wɪð/"},{"num":6,"phrase":"suffer from poverty","word":"poverty","pos":"n","enDef":"the state of being poor","ko":"빈곤","syn":"penury","audio":{"us":"assets/par-vocab/audio/w06-us.mp3","uk":"assets/par-vocab/audio/w06-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p06.mp3","psrc":"tts"},"syllables":"**POV**·er·ty","ipa":"/ˈpɑː.vɚ.ti/"},{"num":7,"phrase":"career guidance","word":"guidance","pos":"n","enDef":"help or advice that tells you what to do","ko":"지도","syn":"counsel","audio":{"us":"assets/par-vocab/audio/w07.mp3","uk":"assets/par-vocab/audio/w07.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p07.mp3","psrc":"tts"},"syllables":"**GUI**·dance","ipa":"/ˈɡaɪ.dəns/"},{"num":8,"phrase":"natural resources","word":"resources","pos":"n","enDef":"a supply of something that a country, an organization, or a person has and can use, especially to increase their wealth","ko":"자원","syn":"","audio":{"us":"assets/par-vocab/audio/w08-us.mp3","uk":"assets/par-vocab/audio/w08-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p08.mp3","psrc":"tts"},"syllables":"**RE**·sour·ces","ipa":"/ˈriː.sɔːr.sɪz/"},{"num":9,"phrase":"environmental impact","word":"impact","pos":"n","enDef":"a strong effect or influence","ko":"영향","syn":"influence","audio":{"us":"assets/par-vocab/audio/w09-uk.mp3","uk":"assets/par-vocab/audio/w09-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p09.mp3","psrc":"tts"},"syllables":"**IM**·pact","ipa":"/ˈɪm.pækt/"},{"num":10,"phrase":"waste paper recycling","word":"recycling","pos":"n","enDef":"the action or process of converting waste into reusable material","ko":"재활용","syn":"","audio":{"us":"assets/par-vocab/audio/w10-us.mp3","uk":"assets/par-vocab/audio/w10-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p10.mp3","psrc":"tts"},"syllables":"re·**CY**·cling","ipa":"/ˌriːˈsaɪ.klɪŋ/"},{"num":11,"phrase":"growth potential","word":"potential","pos":"n","enDef":"an ability to develop, achieve, or succeed","ko":"잠재력","syn":"","audio":{"us":"assets/par-vocab/audio/w11-us.mp3","uk":"assets/par-vocab/audio/w11-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p11.mp3","psrc":"tts"},"syllables":"po·**TEN**·tial","ipa":"/pəˈten.ʃəl/"},{"num":12,"phrase":"assist the poor","word":"assist","pos":"v","enDef":"to give support or help","ko":"돕다","syn":"help","audio":{"us":"assets/par-vocab/audio/w12-us.mp3","uk":"assets/par-vocab/audio/w12-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p12.mp3","psrc":"tts"},"syllables":"as·**SIST**","ipa":"/əˈsɪst/"},{"num":13,"phrase":"corporate headquarters","word":"headquarters","pos":"n","enDef":"a place from which something, such as a business or a military action, is controlled or directed","ko":"본부","syn":"head office","audio":{"us":"assets/par-vocab/audio/w13.mp3","uk":"assets/par-vocab/audio/w13.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p13.mp3","psrc":"tts"},"syllables":"**HEAD**·quar·ters","ipa":"/ˈhedˌkwɔːr.tɚz/"},{"num":14,"phrase":"expand business","word":"expand","pos":"v","enDef":"to increase in size, number, or importance","ko":"확장하다","syn":"extend","audio":{"us":"assets/par-vocab/audio/w14-uk.mp3","uk":"assets/par-vocab/audio/w14-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p14.mp3","psrc":"tts"},"syllables":"ex·**PAND**","ipa":"/ɪkˈspænd/"},{"num":15,"phrase":"well-known actor","word":"well-known","pos":"a","enDef":"known by many people","ko":"유명한","syn":"famous","audio":{"us":"assets/par-vocab/audio/w15.mp3","uk":"assets/par-vocab/audio/w15.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p15.mp3","psrc":"tts"},"syllables":"well·**KNOWN**","ipa":"/ˌwelˈnoʊn/"},{"num":16,"phrase":"on behalf of the school","word":"on behalf of","pos":"p","enDef":"as a representative of someone or something; for the benefit of someone or something","ko":"대표하여","syn":"","audio":{"us":"assets/par-vocab/audio/w16.mp3","uk":"assets/par-vocab/audio/w16.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p16.mp3","psrc":"tts"},"syllables":"on·be·**HALF**·of","ipa":"/ˌɑːn bɪˈhæf əv/"},{"num":17,"phrase":"charity fundraiser","word":"fundraiser","pos":"n","enDef":"an event held in order to collect money for a charity or an organization","ko":"모금 행사","syn":"","audio":{"us":"assets/par-vocab/audio/w17-uk.mp3","uk":"assets/par-vocab/audio/w17-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p17.mp3","psrc":"tts"},"syllables":"**FUND**·rai·ser","ipa":"/ˈfʌndˌreɪ.zɚ/"},{"num":18,"phrase":"art auction","word":"auction","pos":"n","enDef":"a public sale at which things are sold to the people who offer to pay the most","ko":"경매","syn":"","audio":{"us":"assets/par-vocab/audio/w18-us.mp3","uk":"assets/par-vocab/audio/w18-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p18.mp3","psrc":"tts"},"syllables":"**AUC**·tion","ipa":"/ˈɑːk.ʃən/"},{"num":19,"phrase":"bid at an auction","word":"bid","pos":"v","enDef":"to offer to pay a particular price for something that is being sold, especially at an auction","ko":"가격을 부르다","syn":"","audio":{"us":"assets/par-vocab/audio/w19-us.mp3","uk":"assets/par-vocab/audio/w19-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p19.mp3","psrc":"tts"},"syllables":"**BID**","ipa":"/ˈbɪd/"},{"num":20,"phrase":"donate an organ","word":"donate","pos":"v","enDef":"to give something away for free, often to help someone out","ko":"기증하다","syn":"","audio":{"us":"assets/par-vocab/audio/w20-us.mp3","uk":"assets/par-vocab/audio/w20-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p20.mp3","psrc":"tts"},"syllables":"do·**NATE**","ipa":"/ˈdoʊ.neɪt/"},{"num":21,"phrase":"enormous wealth","word":"enormous","pos":"a","enDef":"very great in size or amount","ko":"막대한","syn":"tremendous","audio":{"us":"assets/par-vocab/audio/w21-us.mp3","uk":"assets/par-vocab/audio/w21-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p21.mp3","psrc":"tts"},"syllables":"e·**NOR**·mous","ipa":"/ɪˈnɔːr.məs/"},{"num":22,"phrase":"generosity and kindness","word":"generosity","pos":"n","enDef":"the quality of being kind, understanding, and not selfish","ko":"인자함","syn":"compassion","audio":{"us":"assets/par-vocab/audio/w22.mp3","uk":"assets/par-vocab/audio/w22.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p22.mp3","psrc":"tts"},"syllables":"gen·er·**OS**·i·ty","ipa":"/ˌdʒen.əˈrɑː.sə.ti/"},{"num":23,"phrase":"estimate the cost","word":"estimate","pos":"v","enDef":"to roughly calculate or judge the value of something","ko":"추정하다","syn":"guess","audio":{"us":"assets/par-vocab/audio/w23-us.mp3","uk":"assets/par-vocab/audio/w23-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p23.mp3","psrc":"tts"},"syllables":"**ES**·ti·mate","ipa":"/ˈes.tə.meɪt/"},{"num":24,"phrase":"defense budget","word":"budget","pos":"n","enDef":"the amount of money that is available for a particular purpose","ko":"예산","syn":"allocation","audio":{"us":"assets/par-vocab/audio/w24-us.mp3","uk":"assets/par-vocab/audio/w24-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p24.mp3","psrc":"tts"},"syllables":"**BUD**·get","ipa":"/ˈbʌdʒ.ɪt/"},{"num":25,"phrase":"give away coupons","word":"give away","pos":"p","enDef":"to give something as a gift or for free","ko":"무료로 주다","syn":"","audio":{"us":"assets/par-vocab/audio/w25.mp3","uk":"assets/par-vocab/audio/w25.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p25.mp3","psrc":"tts"},"syllables":"give·a·**WAY**","ipa":"/ˌɡɪv əˈweɪ/"},{"num":26,"phrase":"one-on-one tutoring","word":"one-on-one","pos":"a","enDef":"happening between only two people","ko":"일대일의","syn":"","audio":{"us":"assets/par-vocab/audio/w26.mp3","uk":"assets/par-vocab/audio/w26.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p26.mp3","psrc":"tts"},"syllables":"one·on·**ONE**","ipa":"/ˌwʌn.ɑːnˈwʌn/"},{"num":27,"phrase":"astonished and speechless","word":"astonished","pos":"a","enDef":"feeling or showing great surprise or wonder","ko":"깜짝 놀란","syn":"amazed","audio":{"us":"assets/par-vocab/audio/w27-us.mp3","uk":"assets/par-vocab/audio/w27-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p27.mp3","psrc":"tts"},"syllables":"as·**TON**·ished","ipa":"/əˈstɑː.nɪʃt/"},{"num":28,"phrase":"unlock the secret of the universe","word":"unlock","pos":"v","enDef":"to find out about something that was secret or unknown","ko":"풀다","syn":"unveil","audio":{"us":"assets/par-vocab/audio/w28.mp3","uk":"assets/par-vocab/audio/w28.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p28.mp3","psrc":"tts"},"syllables":"un·**LOCK**","ipa":"/ˌʌnˈlɑːk/"},{"num":29,"phrase":"research findings","word":"findings","pos":"n","enDef":"information that is discovered as the result of research into something","ko":"(조사·연구) 결과","syn":"outcomes","audio":{"us":"assets/par-vocab/audio/w29.mp3","uk":"assets/par-vocab/audio/w29.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p29.mp3","psrc":"tts"},"syllables":"**FIND**·ings","ipa":"/ˈfaɪn.dɪŋz/"},{"num":30,"phrase":"flexibility of the body","word":"flexibility","pos":"n","enDef":"the quality of bending easily without breaking; the ability to be easily modified","ko":"유연성","syn":"pliability","audio":{"us":"assets/par-vocab/audio/w30-us.mp3","uk":"assets/par-vocab/audio/w30-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p30.mp3","psrc":"tts"},"syllables":"flex·i·**BIL**·i·ty","ipa":"/ˌflek.səˈbɪl.ə.ti/"},{"num":31,"phrase":"interfere in others' business","word":"interfere","pos":"v","enDef":"to become involved in the activities and concerns of other people when your involvement is not wanted","ko":"간섭하다","syn":"butt into","audio":{"us":"assets/par-vocab/audio/w31-us.mp3","uk":"assets/par-vocab/audio/w31-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p31.mp3","psrc":"tts"},"syllables":"in·ter·**FERE**","ipa":"/ˌɪn.tɚˈfɪr/"},{"num":32,"phrase":"proponent and opponent","word":"proponent","pos":"n","enDef":"a person who supports an idea or course of action","ko":"지지자","syn":"supporter","audio":{"us":"assets/par-vocab/audio/w32-us.mp3","uk":"assets/par-vocab/audio/w32-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p32.mp3","psrc":"tts"},"syllables":"pro·**PO**·nent","ipa":"/prəˈpoʊ.nənt/"},{"num":33,"phrase":"academic research","word":"academic","pos":"a","enDef":"relating to education, especially education in colleges and universities","ko":"학문의","syn":"educational","audio":{"us":"assets/par-vocab/audio/w33-us.mp3","uk":"assets/par-vocab/audio/w33-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p33.mp3","psrc":"tts"},"syllables":"ac·a·**DEM**·ic","ipa":"/ˌæk.əˈdem.ɪk/"},{"num":34,"phrase":"antibiotics like penicillin","word":"antibiotics","pos":"n","enDef":"a drug that is used to kill harmful bacteria and to cure infections","ko":"항생제","syn":"","audio":{"us":"assets/par-vocab/audio/w34.mp3","uk":"assets/par-vocab/audio/w34.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p34.mp3","psrc":"tts"},"syllables":"an·ti·bi·**OT**·ics","ipa":"/ˌæn.ti.baɪˈɑː.tɪks/"},{"num":35,"phrase":"technological advance","word":"advance","pos":"n","enDef":"progress in the development or improvement of something","ko":"발전","syn":"progress","audio":{"us":"assets/par-vocab/audio/w35-us.mp3","uk":"assets/par-vocab/audio/w35-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p35.mp3","psrc":"tts"},"syllables":"ad·**VANCE**","ipa":"/ədˈvæns/"},{"num":36,"phrase":"drug overuse","word":"overuse","pos":"n","enDef":"too much use","ko":"과용","syn":"","audio":{"us":"assets/par-vocab/audio/w36-uk.mp3","uk":"assets/par-vocab/audio/w36-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p36.mp3","psrc":"tts"},"syllables":"o·ver·**USE**","ipa":"/ˌoʊ.vɚˈjuːs/"},{"num":37,"phrase":"pressing matters to deal with","word":"pressing","pos":"a","enDef":"very important and needing immediate attention","ko":"긴급한","syn":"urgent","audio":{"us":"assets/par-vocab/audio/w37-us.mp3","uk":"assets/par-vocab/audio/w37-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p37.mp3","psrc":"tts"},"syllables":"**PRESS**·ing","ipa":"/ˈpres.ɪŋ/"},{"num":38,"phrase":"virus infection","word":"infection","pos":"n","enDef":"the process of causing or getting a disease","ko":"감염","syn":"contagion","audio":{"us":"assets/par-vocab/audio/w38.mp3","uk":"assets/par-vocab/audio/w38.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p38.mp3","psrc":"tts"},"syllables":"in·**FEC**·tion","ipa":"/ɪnˈfek.ʃən/"},{"num":39,"phrase":"property of life","word":"property","pos":"n","enDef":"a special quality or characteristic of something","ko":"특성","syn":"attribute","audio":{"us":"assets/par-vocab/audio/w39-us.mp3","uk":"assets/par-vocab/audio/w39-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p39.mp3","psrc":"tts"},"syllables":"**PROP**·er·ty","ipa":"/ˈprɑː.pɚ.t̬i/"},{"num":40,"phrase":"synthetic material","word":"synthetic","pos":"a","enDef":"artificial; made by combining chemical substances","ko":"합성의","syn":"man-made","audio":{"us":"assets/par-vocab/audio/w40-us.mp3","uk":"assets/par-vocab/audio/w40-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p40.mp3","psrc":"tts"},"syllables":"syn·**THET**·ic","ipa":"/sɪnˈθet̬.ɪk/"},{"num":41,"phrase":"derive sugar from sugarcane","word":"derive","pos":"v","enDef":"to take or get something from something else","ko":"얻다","syn":"obtain","audio":{"us":"assets/par-vocab/audio/w41-us.mp3","uk":"assets/par-vocab/audio/w41-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p41.mp3","psrc":"tts"},"syllables":"de·**RIVE**","ipa":"/dɪˈraɪv/"},{"num":42,"phrase":"breakthrough in cancer treatment","word":"breakthrough","pos":"n","enDef":"a discovery that comes after a lot of hard work","ko":"돌파구","syn":"discovery","audio":{"us":"assets/par-vocab/audio/w42-us.mp3","uk":"assets/par-vocab/audio/w42-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p42.mp3","psrc":"tts"},"syllables":"**BREAK**·through","ipa":"/ˈbreɪk.θruː/"},{"num":43,"phrase":"prescribe a drug","word":"prescribe","pos":"v","enDef":"to tell somebody to take a particular medicine or have a particular treatment","ko":"처방하다","syn":"","audio":{"us":"assets/par-vocab/audio/w43-uk.mp3","uk":"assets/par-vocab/audio/w43-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p43.mp3","psrc":"tts"},"syllables":"pre·**SCRIBE**","ipa":"/prɪˈskraɪb/"},{"num":44,"phrase":"insist on a full refund","word":"insist on","pos":"p","enDef":"to demand something forcefully and refuse to take no as an answer","ko":"요구하다","syn":"demand","audio":{"us":"assets/par-vocab/audio/w44.mp3","uk":"assets/par-vocab/audio/w44.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p44.mp3","psrc":"tts"},"syllables":"in·**SIST**·on","ipa":"/ɪnˈsɪst ɑːn/"},{"num":45,"phrase":"assume the suspect to be guilty","word":"assume","pos":"v","enDef":"to think that something is true without having proof of it","ko":"추정하다","syn":"presume","audio":{"us":"assets/par-vocab/audio/w45-us.mp3","uk":"assets/par-vocab/audio/w45-uk.mp3","usSrc":"dict-us","ukSrc":"dict-uk","a":"us","p":"assets/par-vocab/audio/p45.mp3","psrc":"tts"},"syllables":"as·**SUME**","ipa":"/əˈsuːm/"},{"num":46,"phrase":"household chores","word":"household","pos":"a","enDef":"of or relating to a house or to the people living in a house","ko":"가정의","syn":"","audio":{"us":"assets/par-vocab/audio/w46-us.mp3","uk":"assets/par-vocab/audio/w46-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p46.mp3","psrc":"tts"},"syllables":"**HOUSE**·hold","ipa":"/ˈhaʊs.hoʊld/"},{"num":47,"phrase":"beneficial insect","word":"beneficial","pos":"a","enDef":"producing good or helpful results or effects","ko":"이로운","syn":"advantageous","audio":{"us":"assets/par-vocab/audio/w47.mp3","uk":"assets/par-vocab/audio/w47.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p47.mp3","psrc":"tts"},"syllables":"ben·e·**FI**·cial","ipa":"/ˌben.əˈfɪʃ.əl/"},{"num":48,"phrase":"resistant to diseases","word":"resistant","pos":"a","enDef":"able to resist something","ko":"잘 견디는","syn":"","audio":{"us":"assets/par-vocab/audio/w48.mp3","uk":"assets/par-vocab/audio/w48.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p48.mp3","psrc":"tts"},"syllables":"re·**SIS**·tant","ipa":"/rɪˈzɪs.tənt/"},{"num":49,"phrase":"eligible for the award","word":"eligible","pos":"a","enDef":"having the right qualifications to do or have something","ko":"자격이 있는","syn":"qualified","audio":{"us":"assets/par-vocab/audio/w49.mp3","uk":"assets/par-vocab/audio/w49.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p49.mp3","psrc":"tts"},"syllables":"**EL**·i·gi·ble","ipa":"/ˈel.ə.dʒə.bəl/"},{"num":50,"phrase":"government policy","word":"policy","pos":"n","enDef":"a plan of action agreed by a political party, a business, etc.","ko":"정책","syn":"plan","audio":{"us":"assets/par-vocab/audio/w50-us.mp3","uk":"assets/par-vocab/audio/w50-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p50.mp3","psrc":"tts"},"syllables":"**POL**·i·cy","ipa":"/ˈpɑː.lə.si/"},{"num":51,"phrase":"absence of proof","word":"absence","pos":"n","enDef":"the state of someone or something not existing or not being available","ko":"부재","syn":"","audio":{"us":"assets/par-vocab/audio/w51-us.mp3","uk":"assets/par-vocab/audio/w51-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p51.mp3","psrc":"tts"},"syllables":"**AB**·sence","ipa":"/ˈæb.səns/"},{"num":52,"phrase":"attendance book","word":"attendance","pos":"n","enDef":"the act of being present at a place","ko":"출석","syn":"presence","audio":{"us":"assets/par-vocab/audio/w52.mp3","uk":"assets/par-vocab/audio/w52.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p52.mp3","psrc":"tts"},"syllables":"at·**TEN**·dance","ipa":"/əˈten.dəns/"},{"num":53,"phrase":"call me at your earliest convenience","word":"at your earliest convenience","pos":"p","enDef":"as soon as possible","ko":"가급적 빨리","syn":"","audio":{"us":"assets/par-vocab/audio/w53.mp3","uk":"assets/par-vocab/audio/w53.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p53.mp3","psrc":"tts"},"syllables":"at·your·**EAR**·li·est·con·**VE**·nience","ipa":"/ət jʊr ˌɝː.li.əst kənˈviːn.jəns/"},{"num":54,"phrase":"confirm a hotel reservation","word":"confirm","pos":"v","enDef":"to make something definite or official","ko":"확정하다","syn":"","audio":{"us":"assets/par-vocab/audio/w54-us.mp3","uk":"assets/par-vocab/audio/w54-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p54.mp3","psrc":"tts"},"syllables":"con·**FIRM**","ipa":"/kənˈfɝːm/"},{"num":55,"phrase":"recommend useful websites","word":"recommend","pos":"v","enDef":"to say that someone or something is good and deserves to be chosen","ko":"추천하다","syn":"suggest","audio":{"us":"assets/par-vocab/audio/w55-us.mp3","uk":"assets/par-vocab/audio/w55-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p55.mp3","psrc":"tts"},"syllables":"rec·om·**MEND**","ipa":"/ˌrek.əˈmend/"},{"num":56,"phrase":"reference book","word":"reference","pos":"n","enDef":"the act of looking at something for information","ko":"참고","syn":"","audio":{"us":"assets/par-vocab/audio/w56-us.mp3","uk":"assets/par-vocab/audio/w56-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p56.mp3","psrc":"tts"},"syllables":"**REF**·er·ence","ipa":"/ˈref.ɚ.əns/"},{"num":57,"phrase":"freed from slavery","word":"slavery","pos":"n","enDef":"the state of being a person who is legally owned by another person","ko":"노예 신분","syn":"bondage","audio":{"us":"assets/par-vocab/audio/w57-us.mp3","uk":"assets/par-vocab/audio/w57-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p57.mp3","psrc":"tts"},"syllables":"**SLAV**·er·y","ipa":"/ˈsleɪ.vɚ.i/"},{"num":58,"phrase":"elective subject","word":"elective","pos":"a","enDef":"able to be chosen","ko":"선택의","syn":"optional","audio":{"us":"assets/par-vocab/audio/w58-uk.mp3","uk":"assets/par-vocab/audio/w58-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p58.mp3","psrc":"tts"},"syllables":"e·**LEC**·tive","ipa":"/ɪˈlek.tɪv/"},{"num":59,"phrase":"applicants on a wait list","word":"wait list","pos":"p","enDef":"a list of people who are waiting for something that is not yet available","ko":"대기자 명단","syn":"waiting list","audio":{"us":"assets/par-vocab/audio/w59.mp3","uk":"assets/par-vocab/audio/w59.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p59.mp3","psrc":"tts"},"syllables":"**WAIT**·list","ipa":"/ˈweɪt lɪst/"},{"num":60,"phrase":"fall semester","word":"semester","pos":"n","enDef":"one of the two periods that the school or college year is divided into","ko":"학기","syn":"term","audio":{"us":"assets/par-vocab/audio/w60.mp3","uk":"assets/par-vocab/audio/w60.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p60.mp3","psrc":"tts"},"syllables":"se·**MES**·ter","ipa":"/sɪˈmes.tɚ/"}]}]}</script>
 <script>
 (function () {
   'use strict';
@@ -322,7 +383,7 @@
 
   /* ───────────── state ───────────── */
   function defaultState() {
-    return { v: 1, known: {}, wrong: {}, starred: {}, bestMatch: {}, settings: { accent: 'us', autoPlay: false } };
+    return { v: 1, known: {}, wrong: {}, starred: {}, bestMatch: {}, bestPron: {}, settings: { accent: 'us', autoPlay: false } };
   }
   var state = defaultState();
   try {
@@ -335,7 +396,7 @@
     }
   } catch (e) {}
   state.settings = Object.assign({ accent: 'us', autoPlay: false }, state.settings || {});
-  ['known', 'wrong', 'starred', 'bestMatch'].forEach(function (k) {
+  ['known', 'wrong', 'starred', 'bestMatch', 'bestPron'].forEach(function (k) {
     if (!state[k] || typeof state[k] !== 'object') state[k] = {};
   });
 
@@ -405,7 +466,7 @@
     recall: { inited: false, queue: [], i: 0, dir: 'e2k', opts: [], chosen: null, ok: null, correctCount: 0, wrongNums: [], finished: false },
     spell: { inited: false, queue: [], i: 0, answered: null, ok: null, hint: 0, showSyn: false, correctCount: 0, wrongNums: [], finished: false },
     match: { inited: false, nums: [], en: [], ko: [], matched: {}, sel: null, lock: false, started: false, startTs: 0, elapsed: 0, timerId: null, finished: false, wrongCount: 0, wrongPair: null, isRecord: false },
-    list: { q: '', hideKo: false, hideEn: false, peek: {} }
+    list: { q: '', hideKo: false, hideEn: false, peek: {}, pronOpen: {} }
   };
 
   function clearMatchTimer() {
@@ -413,8 +474,9 @@
   }
   function resetAllModes() {
     clearMatchTimer();
+    abortPron();
     S.card.inited = false; S.recall.inited = false; S.spell.inited = false; S.match.inited = false;
-    S.list.q = ''; S.list.peek = {};
+    S.list.q = ''; S.list.peek = {}; S.list.pronOpen = {};
   }
 
   /* ───────────── audio ───────────── */
@@ -481,6 +543,587 @@
   function playPhraseNum(num, rate) {
     var it = byNum[num]; if (!it) return;
     playUrl(phraseUrl(it), rate || 1, it.phrase);
+  }
+
+  /* ───────────── pronunciation: syllable stress + IPA ───────────── */
+  function sylHtml(it) {
+    var s = it.syllables || '';
+    if (!s) return '';
+    var parts = s.split('·');
+    var out = '';
+    for (var i = 0; i < parts.length; i++) {
+      if (i > 0) out += '<span class="sep">·</span>';
+      var m = /^\*\*(.+)\*\*$/.exec(parts[i]);
+      if (m) out += '<span class="ac" aria-hidden="true">ˈ</span><b class="st">' + esc(m[1]) + '</b>';
+      else out += '<span>' + esc(parts[i]) + '</span>';
+    }
+    return out;
+  }
+  function pronLineHtml(it, small) {
+    if (!it.syllables && !it.ipa) return '';
+    return '<div class="' + (small ? 'lpron' : 'sylrow') + '"><span class="syl">' + sylHtml(it) + '</span>' +
+      (it.ipa ? '<span class="ipa">' + esc(it.ipa) + '</span>' : '') + '</div>';
+  }
+
+  /* ───────────── pronunciation: envelope + scoring + recorder ───────────── */
+  var ENV_BUCKETS = 48;
+  var ENV_NEUTRAL = 0.6;
+  var NATIVE_ENV = {};
+  var nativeLoading = {};
+  var decodeCtx = null;
+
+  function getDecodeCtx() {
+    if (decodeCtx) return decodeCtx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { decodeCtx = new AC(); } catch (e) { decodeCtx = null; }
+    return decodeCtx;
+  }
+  function decodeArrayBuffer(ab) {
+    return new Promise(function (resolve, reject) {
+      var ctx = getDecodeCtx();
+      if (!ctx || !ab) { reject(new Error('no-audio-context')); return; }
+      var settled = false;
+      function ok(buf) { if (!settled) { settled = true; resolve(buf); } }
+      function no(err) { if (!settled) { settled = true; reject(err || new Error('decode-failed')); } }
+      try {
+        var pr = ctx.decodeAudioData(ab, ok, no);
+        if (pr && pr.then) pr.then(ok, no);
+      } catch (e) { no(e); }
+    });
+  }
+  // 48-bucket RMS envelope (0..1) after trimming silence from both ends
+  function envelopeFromBuffer(buf) {
+    try {
+      if (!buf || !buf.length) return null;
+      var sr = buf.sampleRate || 44100;
+      var chs = buf.numberOfChannels || 1;
+      var len = buf.length;
+      var frame = Math.max(1, Math.round(sr * 0.02));
+      var nf = Math.max(1, Math.floor(len / frame));
+      var rms = new Float32Array(nf);
+      for (var c = 0; c < chs; c++) {
+        var d = buf.getChannelData(c);
+        for (var f = 0; f < nf; f++) {
+          var s = 0, st = f * frame, en = Math.min(len, st + frame);
+          for (var i = st; i < en; i++) { var v = d[i]; s += v * v; }
+          rms[f] += s / Math.max(1, en - st);
+        }
+      }
+      for (var f2 = 0; f2 < nf; f2++) rms[f2] = Math.sqrt(rms[f2] / chs);
+      var peak = 0;
+      for (var f3 = 0; f3 < nf; f3++) if (rms[f3] > peak) peak = rms[f3];
+      if (peak < 0.0008) return null;
+      var th = peak * 0.06;
+      var a = 0; while (a < nf - 1 && rms[a] < th) a++;
+      var b = nf - 1; while (b > a && rms[b] < th) b--;
+      var seg = [];
+      for (var k = a; k <= b; k++) seg.push(rms[k]);
+      if (!seg.length) return null;
+      var env = new Float32Array(ENV_BUCKETS);
+      for (var q = 0; q < ENV_BUCKETS; q++) {
+        var s0 = Math.floor(q * seg.length / ENV_BUCKETS);
+        var s1 = Math.max(s0 + 1, Math.floor((q + 1) * seg.length / ENV_BUCKETS));
+        var acc = 0, cnt = 0;
+        for (var j = s0; j < s1 && j < seg.length; j++) { acc += seg[j] * seg[j]; cnt++; }
+        env[q] = cnt ? Math.sqrt(acc / cnt) : 0;
+      }
+      var mx = 0;
+      for (var z = 0; z < ENV_BUCKETS; z++) if (env[z] > mx) mx = env[z];
+      if (mx <= 0) return null;
+      for (var z2 = 0; z2 < ENV_BUCKETS; z2++) env[z2] = Math.max(0, Math.min(1, env[z2] / mx));
+      return { env: env, dur: seg.length * frame / sr };
+    } catch (e) { return null; }
+  }
+  function ensureNativeEnv(it) {
+    var url = wordUrl(it);
+    if (!url) return Promise.resolve(null);
+    if (NATIVE_ENV[url]) return Promise.resolve(NATIVE_ENV[url]);
+    if (nativeLoading[url]) return nativeLoading[url];
+    if (typeof fetch !== 'function') return Promise.resolve(null);
+    nativeLoading[url] = fetch(url).then(function (r) { return r.arrayBuffer(); }).then(decodeArrayBuffer).then(function (buf) {
+      var e = envelopeFromBuffer(buf);
+      if (e) NATIVE_ENV[url] = e;
+      return e || null;
+    }).catch(function () { return null; }).then(function (e) {
+      try { delete nativeLoading[url]; } catch (err) { nativeLoading[url] = null; }
+      return e;
+    });
+    return nativeLoading[url];
+  }
+  function analyzeBlob(blob) {
+    if (!blob || !blob.size) return Promise.resolve(null);
+    try {
+      if (blob.arrayBuffer) return blob.arrayBuffer().then(decodeArrayBuffer).then(envelopeFromBuffer).catch(function () { return null; });
+      return new Promise(function (resolve) {
+        var fr = new FileReader();
+        fr.onload = function () { decodeArrayBuffer(fr.result).then(envelopeFromBuffer).then(resolve, function () { resolve(null); }); };
+        fr.onerror = function () { resolve(null); };
+        fr.readAsArrayBuffer(blob);
+      });
+    } catch (e) { return Promise.resolve(null); }
+  }
+
+  function levDistance(a, b) {
+    var m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    var prev = new Array(n + 1), cur = new Array(n + 1);
+    for (var j = 0; j <= n; j++) prev[j] = j;
+    for (var i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (var j2 = 1; j2 <= n; j2++) {
+        var cost = a.charAt(i - 1) === b.charAt(j2 - 1) ? 0 : 1;
+        cur[j2] = Math.min(prev[j2] + 1, cur[j2 - 1] + 1, prev[j2 - 1] + cost);
+      }
+      var t = prev; prev = cur; cur = t;
+    }
+    return prev[n];
+  }
+  function cleanSpeak(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function textSimilarity(target, said) {
+    var t = cleanSpeak(target), s = cleanSpeak(said);
+    if (!t || !s) return 0;
+    if (s === t) return 1;
+    if ((' ' + s + ' ').indexOf(' ' + t + ' ') >= 0) return 0.94;
+    return Math.max(0, 1 - levDistance(t, s) / Math.max(t.length, s.length));
+  }
+  function recogErrLabel(e) {
+    switch (e) {
+      case 'not-allowed': case 'service-not-allowed': return '음성인식 권한 없음';
+      case 'no-speech': return '말소리 인식 안 됨';
+      case 'audio-capture': return '마이크 인식 실패';
+      case 'network': return '음성인식 서버 연결 안 됨';
+      case 'unsupported': case 'start-failed': return '이 브라우저는 음성인식 미지원';
+      case 'aborted': return '음성인식 중단됨';
+      default: return '음성인식 실패';
+    }
+  }
+  function scoreClass(score) { return score >= 90 ? 'hi' : score >= 70 ? 'mid' : 'low'; }
+  function pronFeedback(score) {
+    if (score >= 90) return '완벽해요! 원어민처럼 들려요!';
+    if (score >= 70) return '좋아요! 강세 부분에 힘줘 보세요';
+    return '0.75×로 한 번 더 듣고 따라 해 보세요';
+  }
+  function starsHtml(score) {
+    var n = score >= 90 ? 3 : score >= 70 ? 2 : score >= 50 ? 1 : 0;
+    var h = '';
+    for (var i = 0; i < 3; i++) h += i < n ? '★' : '<span class="off">★</span>';
+    return h;
+  }
+  function bestPronOf(num) {
+    var p = state.bestPron[lessonId];
+    return p && p[num] ? p[num] : null;
+  }
+  function recordBestPron(num, score, kind) {
+    if (!state.bestPron[lessonId] || typeof state.bestPron[lessonId] !== 'object') state.bestPron[lessonId] = {};
+    var cur = state.bestPron[lessonId][num];
+    if (!cur || score > (cur.score || 0)) {
+      state.bestPron[lessonId][num] = { score: score, kind: kind, at: Date.now() };
+      saveState();
+      return true;
+    }
+    return false;
+  }
+
+  var PRON = {
+    num: 0, status: 'idle', session: 0,
+    blobUrl: '', blob: null, recStarted: 0, recElapsed: 0,
+    recorder: null, stream: null, chunks: [], mime: '',
+    autoStopId: null, recog: null,
+    transcript: '', confidence: null, recogErr: '', recogSettled: false,
+    result: null, recEnv: null, msg: '', warn: false
+  };
+
+  function clearPronTimers() {
+    if (PRON.autoStopId) { clearTimeout(PRON.autoStopId); PRON.autoStopId = null; }
+  }
+  function stopStream() {
+    if (PRON.stream) {
+      try { PRON.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+      PRON.stream = null;
+    }
+  }
+  function abortRecog() {
+    if (PRON.recog) {
+      try { PRON.recog.onresult = null; PRON.recog.onerror = null; PRON.recog.onend = null; PRON.recog.abort(); } catch (e) {}
+      PRON.recog = null;
+    }
+  }
+  function abortPron() {
+    PRON.session++;
+    clearPronTimers();
+    abortRecog();
+    try {
+      if (PRON.recorder && PRON.recorder.state !== 'inactive') {
+        PRON.recorder.onstop = null; PRON.recorder.ondataavailable = null; PRON.recorder.stop();
+      }
+    } catch (e) {}
+    PRON.recorder = null;
+    stopStream();
+    if (PRON.blobUrl) { try { URL.revokeObjectURL(PRON.blobUrl); } catch (e) {} }
+    PRON.blobUrl = ''; PRON.blob = null; PRON.chunks = [];
+    PRON.recEnv = null; PRON.result = null; PRON.transcript = ''; PRON.confidence = null;
+    PRON.recogErr = ''; PRON.recogSettled = false; PRON.msg = ''; PRON.warn = false;
+    PRON.status = 'idle'; PRON.num = 0; PRON.recElapsed = 0; PRON.recStarted = 0;
+  }
+  function resetPronForCard(it) {
+    if (PRON.num === it.num) return;
+    abortPron();
+    PRON.num = it.num;
+  }
+
+  function startRecognition(it, session) {
+    PRON.transcript = ''; PRON.confidence = null; PRON.recogErr = ''; PRON.recogSettled = false; PRON.recog = null;
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { PRON.recogErr = 'unsupported'; PRON.recogSettled = true; return; }
+    try {
+      var r = new SR();
+      r.lang = state.settings.accent === 'uk' ? 'en-GB' : 'en-US';
+      r.continuous = false; r.interimResults = false; r.maxAlternatives = 1;
+      r.onresult = function (ev) {
+        if (session !== PRON.session) return;
+        try {
+          var res = ev && ev.results && ev.results[0];
+          var alt = res && res[0];
+          if (alt && alt.transcript) {
+            PRON.transcript = String(alt.transcript).trim();
+            PRON.confidence = (typeof alt.confidence === 'number' && alt.confidence > 0) ? alt.confidence : null;
+          }
+        } catch (e) {}
+        PRON.recogSettled = true;
+      };
+      r.onerror = function (ev) {
+        if (session !== PRON.session) return;
+        PRON.recogErr = (ev && ev.error) || 'error';
+        PRON.recogSettled = true;
+      };
+      r.onend = function () { if (session === PRON.session) PRON.recogSettled = true; };
+      PRON.recog = r;
+      r.start();
+    } catch (e) {
+      PRON.recogErr = 'start-failed'; PRON.recogSettled = true; PRON.recog = null;
+    }
+  }
+
+  function startRecording(num) {
+    var it = byNum[num]; if (!it) return;
+    if (PRON.num !== it.num) { abortPron(); PRON.num = it.num; }
+    if (PRON.status === 'recording') { stopRecording(); return; }
+    if (PRON.status === 'starting' || PRON.status === 'scoring') return;
+    clearPronTimers(); abortRecog();
+    if (PRON.blobUrl) { try { URL.revokeObjectURL(PRON.blobUrl); } catch (e) {} }
+    PRON.blobUrl = ''; PRON.blob = null; PRON.result = null; PRON.recEnv = null;
+    PRON.transcript = ''; PRON.confidence = null; PRON.recogErr = ''; PRON.recogSettled = false;
+    PRON.msg = ''; PRON.warn = false; PRON.chunks = [];
+    PRON.session++;
+    var session = PRON.session;
+    var hasGUM = navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function';
+    if (!hasGUM || typeof window.MediaRecorder === 'undefined') {
+      PRON.status = 'idle';
+      PRON.msg = (window.isSecureContext === false)
+        ? '녹음은 https 주소에서만 돼요. 사파리 주소(https)로 열어 주세요.'
+        : '이 브라우저는 마이크 녹음을 지원하지 않아요. 아이폰 사파리(https)에서 열어 주세요.';
+      PRON.warn = true;
+      refreshPron();
+      return;
+    }
+    PRON.status = 'starting'; PRON.warn = false; PRON.msg = '';
+    refreshPron();
+    ensureNativeEnv(it).then(function () { drawAllEnvelopes(); });
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      if (session !== PRON.session) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return; }
+      PRON.stream = stream;
+      var mr = null, mime = '';
+      var types = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'];
+      for (var i = 0; i < types.length; i++) {
+        try { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])) { mime = types[i]; break; } } catch (e) {}
+      }
+      try { mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+      catch (e1) { try { mr = new MediaRecorder(stream); mime = ''; } catch (e2) { mr = null; } }
+      if (!mr) {
+        stopStream();
+        PRON.status = 'idle'; PRON.msg = '이 기기에서는 녹음 형식을 지원하지 않아요.'; PRON.warn = true; refreshPron();
+        return;
+      }
+      PRON.recorder = mr;
+      PRON.mime = mr.mimeType || mime || 'audio/webm';
+      mr.ondataavailable = function (ev) { if (ev && ev.data && ev.data.size) PRON.chunks.push(ev.data); };
+      mr.onstop = function () { if (session === PRON.session) onRecorderStop(session); };
+      mr.onerror = function () { if (session === PRON.session) { PRON.msg = '녹음 중 문제가 생겼어요. 다시 시도해 주세요.'; PRON.warn = true; } };
+      startRecognition(it, session);
+      try { mr.start(); }
+      catch (e3) {
+        stopStream(); PRON.recorder = null;
+        PRON.status = 'idle'; PRON.msg = '녹음을 시작하지 못했어요. 다시 시도해 주세요.'; PRON.warn = true; refreshPron(); return;
+      }
+      PRON.status = 'recording';
+      PRON.recStarted = Date.now();
+      PRON.recElapsed = 0;
+      PRON.autoStopId = setTimeout(function () {
+        if (PRON.session === session && PRON.status === 'recording') stopRecording();
+      }, 6000);
+      refreshPron();
+    }).catch(function (err) {
+      if (session !== PRON.session) return;
+      PRON.status = 'idle';
+      var nm = err && err.name;
+      if (nm === 'NotAllowedError' || nm === 'PermissionDeniedError' || nm === 'SecurityError') PRON.msg = '마이크 권한이 필요해요. 사파리 주소창의 aA → 웹사이트 설정에서 마이크를 허용해 주세요.';
+      else if (nm === 'NotFoundError' || nm === 'DevicesNotFoundError') PRON.msg = '마이크를 찾지 못했어요. 기기 마이크나 이어폰 마이크를 확인해 주세요.';
+      else if (nm === 'NotReadableError' || nm === 'TrackStartError') PRON.msg = '다른 앱이 마이크를 쓰고 있어요. 잠시 뒤 다시 시도해 주세요.';
+      else PRON.msg = '마이크를 켤 수 없어요. 브라우저 권한 설정을 확인해 주세요.';
+      PRON.warn = true;
+      refreshPron();
+    });
+  }
+
+  function stopRecording() {
+    if (PRON.status !== 'recording') return;
+    clearPronTimers();
+    PRON.status = 'scoring';
+    PRON.recElapsed = Date.now() - PRON.recStarted;
+    try { if (PRON.recog) PRON.recog.stop(); } catch (e) {}
+    try {
+      if (PRON.recorder && PRON.recorder.state !== 'inactive') PRON.recorder.stop();
+    } catch (e) { onRecorderStop(PRON.session); }
+    refreshPron();
+  }
+  function waitForRecog(session, maxMs) {
+    return new Promise(function (resolve) {
+      var start = Date.now(), done = false;
+      function fin() { if (done) return; done = true; clearInterval(iv); resolve(); }
+      var iv = setInterval(function () {
+        if (session !== PRON.session) fin();
+        else if (PRON.recogSettled) fin();
+        else if (Date.now() - start >= maxMs) fin();
+      }, 60);
+    });
+  }
+  function onRecorderStop(session) {
+    if (session !== PRON.session) return;
+    clearPronTimers();
+    stopStream();
+    PRON.recorder = null;
+    var blob = null;
+    try { blob = new Blob(PRON.chunks, { type: PRON.mime || 'audio/webm' }); } catch (e) {}
+    if (PRON.blobUrl) { try { URL.revokeObjectURL(PRON.blobUrl); } catch (e) {} }
+    PRON.blobUrl = '';
+    if (blob && blob.size) { try { PRON.blobUrl = URL.createObjectURL(blob); } catch (e) {} }
+    if (!PRON.blobUrl) {
+      PRON.status = 'idle';
+      PRON.msg = '녹음이 비어 있어요. 🎙 녹음 버튼을 누르고 단어를 따라 말해 보세요.';
+      PRON.warn = true;
+      refreshPron();
+      return;
+    }
+    PRON.blob = blob;
+    PRON.status = 'scoring';
+    refreshPron();
+    var envPromise = analyzeBlob(blob).then(function (env) { if (session === PRON.session) PRON.recEnv = (env && env.env) ? env.env : null; });
+    var recogPromise = waitForRecog(session, 2500);
+    Promise.all([envPromise, recogPromise]).then(function () {
+      if (session === PRON.session) finalizePron(session);
+    });
+    setTimeout(function () {
+      if (session === PRON.session && PRON.status === 'scoring') finalizePron(session);
+    }, 4500);
+  }
+  function finalizePron(session) {
+    if (session !== PRON.session) return;
+    if (PRON.status !== 'scoring') return;
+    var it = byNum[PRON.num];
+    if (!it) { PRON.status = 'idle'; return; }
+    var native = NATIVE_ENV[wordUrl(it)] || null;
+    var recEnv = PRON.recEnv;
+    var durSim = ENV_NEUTRAL, energySim = ENV_NEUTRAL;
+    if (native && native.dur && PRON.recElapsed > 100) {
+      var rd = PRON.recElapsed / 1000;
+      durSim = 1 - Math.min(1, Math.abs(rd - native.dur) / Math.max(native.dur, 0.6));
+      durSim = Math.max(0, Math.min(1, durSim));
+    }
+    if (native && native.env && recEnv && recEnv.length === ENV_BUCKETS) {
+      var mad = 0;
+      for (var i = 0; i < ENV_BUCKETS; i++) mad += Math.abs(recEnv[i] - native.env[i]);
+      mad /= ENV_BUCKETS;
+      energySim = Math.max(0, Math.min(1, 1 - mad));
+    }
+    var said = (PRON.transcript || '').trim();
+    var res;
+    if (said) {
+      var textSim = textSimilarity(it.word, said);
+      var conf = (PRON.confidence != null) ? PRON.confidence : 0.8;
+      var rhythm = 0.34 * conf + 0.33 * durSim + 0.33 * energySim;
+      var score = Math.round(100 * Math.max(0, Math.min(1, 0.70 * textSim + 0.30 * rhythm)));
+      res = { score: score, kind: 'voice', textSim: textSim, rhythm: rhythm, conf: conf, durSim: durSim, energySim: energySim, transcript: said, recogErr: '', feedback: pronFeedback(score) };
+    } else {
+      var rhythm2 = 0.5 * durSim + 0.5 * energySim;
+      var score2 = Math.round(100 * Math.max(0, Math.min(1, rhythm2)));
+      res = { score: score2, kind: 'rhythm', textSim: 0, rhythm: rhythm2, conf: null, durSim: durSim, energySim: energySim, transcript: '', recogErr: PRON.recogErr || '', feedback: pronFeedback(score2) };
+    }
+    res.at = Date.now();
+    res.newBest = recordBestPron(it.num, res.score, res.kind) && res.score >= 50;
+    PRON.result = res;
+    PRON.status = 'done';
+    refreshPron();
+  }
+  function playMyPron(num) {
+    if (PRON.num !== num || !PRON.blobUrl) return;
+    stopAudio();
+    var a;
+    try { a = new Audio(PRON.blobUrl); } catch (e) { return; }
+    curAudio = a;
+    try { a.playbackRate = 1; } catch (e) {}
+    try { var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+  }
+
+  function pronBoxInner(it, withGraph) {
+    var active = PRON.num === it.num;
+    var status = active ? PRON.status : 'idle';
+    var result = (active && status === 'done') ? PRON.result : null;
+    var hasBlob = active && !!PRON.blobUrl;
+    var msg = active ? PRON.msg : '';
+    var best = bestPronOf(it.num);
+    var h = '<div class="pron-head"><span>🗣 따라 말해 보기</span>' +
+      (best ? '<span class="pr-best">🏆 최고 ' + best.score + '%' + (best.kind === 'rhythm' ? ' · 리듬' : '') + '</span>' : '') + '</div>';
+    h += '<div class="pron-btns">';
+    if (status === 'recording') {
+      h += '<button type="button" class="pbtn rec recording" data-act="pron-rec" data-num="' + it.num + '" aria-pressed="true">⏹ 멈추기</button>';
+    } else if (status === 'starting') {
+      h += '<button type="button" class="pbtn rec" data-act="pron-rec" data-num="' + it.num + '" disabled>🎙 준비 중…</button>';
+    } else if (status === 'scoring') {
+      h += '<button type="button" class="pbtn rec" disabled>🎙 점수 계산 중…</button>';
+    } else {
+      h += '<button type="button" class="pbtn rec" data-act="pron-rec" data-num="' + it.num + '">🎙 녹음</button>';
+    }
+    h += '<button type="button" class="pbtn play" data-act="pron-play" data-num="' + it.num + '"' + (hasBlob ? '' : ' disabled') + '>▶ 내 발음</button>';
+    h += '</div>';
+    if (status === 'recording') h += '<div class="rec-live"><span class="rec-dot"></span>듣고 있어요… 다시 탭하면 멈춰요</div>';
+    else if (status === 'starting') h += '<div class="rec-live" style="color:var(--sub)">마이크 권한을 허용해 주세요…</div>';
+    else if (status === 'scoring') h += '<div class="pron-msg">발음 분석 중… 🔎</div>';
+    if (msg) h += '<div class="pron-msg' + (active && PRON.warn ? ' err' : '') + '" role="status">' + esc(msg) + '</div>';
+    if (result) {
+      var c = scoreClass(result.score);
+      h += '<div class="pron-res" data-act="noop">';
+      h += '<div class="pr-top"><div class="pr-score ' + c + '">' + result.score + '<small>%</small></div>';
+      h += '<div class="pr-side"><div class="pr-stars">' + starsHtml(result.score) + '</div><div class="pr-gauge ' + c + '"><i style="width:' + Math.max(2, Math.min(100, result.score)) + '%"></i></div></div></div>';
+      h += '<div class="pr-said">';
+      if (result.kind === 'voice') {
+        h += '내가 말한 것: <b>“' + esc(result.transcript) + '”</b>' + (result.conf != null ? ' <span style="color:var(--mute)">· 인식 신뢰도 ' + Math.round(result.conf * 100) + '%</span>' : '');
+      } else {
+        h += '<span class="pr-kind">인식 텍스트 없음</span> 리듬 참고 점수' + (result.recogErr ? ' <span style="color:var(--mute)">(' + esc(recogErrLabel(result.recogErr)) + ')</span>' : '');
+      }
+      h += '</div>';
+      h += '<div class="pr-fb ' + c + '">' + esc(result.feedback) + (result.newBest ? '<span class="pr-new">새 최고!</span>' : '') + '</div>';
+      h += '</div>';
+    }
+    if (withGraph) {
+      var hasMine = active && !!PRON.recEnv;
+      h += '<div class="envwrap" data-act="noop">';
+      h += '<div class="envlegend"><span class="lg"><i class="dot native"></i>원어민</span><span class="lg"><i class="dot mine"></i>나</span></div>';
+      h += '<canvas class="envcanvas" data-num="' + it.num + '" role="img" aria-label="원어민과 내 발음의 음량·강세 곡선 비교"></canvas>';
+      if (hasMine) h += '<div class="env-hint">파란 선 원어민 · 초록 선 내 발음 · 높은 곳 = 강세</div>';
+      else if (result) h += '<div class="env-hint">녹음 소리를 곡선으로 분석하지 못했어요</div>';
+      else h += '<div class="env-hint">녹음하면 내 발음 선이 겹쳐 그려져요!</div>';
+      h += '</div>';
+    }
+    h += '<div class="pr-note">참고 점수예요 — 기기 음성 인식과 말의 리듬으로 계산해요.</div>';
+    return h;
+  }
+  function pronBoxHtml(it, withGraph) {
+    return '<div class="pron-box" data-pronbox="' + it.num + '" data-graph="' + (withGraph ? '1' : '0') + '">' + pronBoxInner(it, withGraph) + '</div>';
+  }
+  function refreshPron() {
+    var boxes = document.querySelectorAll('[data-pronbox]');
+    for (var i = 0; i < boxes.length; i++) {
+      var box = boxes[i];
+      var num = parseInt(box.getAttribute('data-pronbox'), 10);
+      var it = byNum[num];
+      if (!it) continue;
+      box.innerHTML = pronBoxInner(it, box.getAttribute('data-graph') !== '0');
+    }
+    drawAllEnvelopes();
+  }
+
+  // ── envelope graph (48 pts, smooth Catmull-Rom → cubic Bezier) ──
+  function smoothCurve(ctx, pts) {
+    if (!pts.length) return;
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[i - 1] || pts[i];
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var p3 = pts[i + 2] || p2;
+      var cp1x = p1.x + (p2.x - p0.x) / 6;
+      var cp1y = p1.y + (p2.y - p0.y) / 6;
+      var cp2x = p2.x - (p3.x - p1.x) / 6;
+      var cp2y = p2.y - (p3.y - p1.y) / 6;
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, p2.x, p2.y);
+    }
+  }
+  function drawEnvelope(canvas, it) {
+    var W = canvas.clientWidth, H = canvas.clientHeight || 78;
+    if (!W) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var pw = Math.round(W * dpr), ph = Math.round(H * dpr);
+    if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var padL = 6, padR = 6, padT = 10, padB = 8;
+    var baseY = H - padB, topY = padT;
+    ctx.strokeStyle = '#D9E5F8'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, baseY + 0.5); ctx.lineTo(W - padR, baseY + 0.5); ctx.stroke();
+    var native = NATIVE_ENV[wordUrl(it)] || null;
+    var mine = (PRON.num === it.num && PRON.recEnv) ? PRON.recEnv : null;
+    function ptsFor(env) {
+      var arr = [];
+      for (var k = 0; k < ENV_BUCKETS; k++) {
+        var x = padL + (W - padL - padR) * (k / (ENV_BUCKETS - 1));
+        var y = baseY - (baseY - topY) * Math.max(0, Math.min(1, env[k]));
+        arr.push({ x: x, y: y });
+      }
+      return arr;
+    }
+    if (native && native.env) {
+      var pn = ptsFor(native.env);
+      ctx.beginPath(); smoothCurve(ctx, pn); ctx.lineTo(W - padR, baseY); ctx.lineTo(padL, baseY); ctx.closePath();
+      var g = ctx.createLinearGradient(0, topY, 0, baseY);
+      g.addColorStop(0, 'rgba(47,124,246,.16)'); g.addColorStop(1, 'rgba(47,124,246,0)');
+      ctx.fillStyle = g; ctx.fill();
+      ctx.beginPath(); smoothCurve(ctx, pn);
+      ctx.strokeStyle = '#2F7CF6'; ctx.lineWidth = 2.4; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+      // soft dots at local peaks (strong stress) — subtle
+      ctx.fillStyle = 'rgba(47,124,246,.9)';
+      var pk = 0; for (var q = 1; q < ENV_BUCKETS; q++) if (native.env[q] > native.env[pk]) pk = q;
+      ctx.beginPath(); ctx.arc(pn[pk].x, pn[pk].y, 2.6, 0, Math.PI * 2); ctx.fill();
+    }
+    if (mine) {
+      var pm = ptsFor(mine);
+      ctx.beginPath(); smoothCurve(ctx, pm);
+      ctx.strokeStyle = '#10B981'; ctx.lineWidth = 2.4; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.fillStyle = 'rgba(16,185,129,.95)';
+      var pmk = 0; for (var q2 = 1; q2 < ENV_BUCKETS; q2++) if (mine[q2] > mine[pmk]) pmk = q2;
+      ctx.beginPath(); ctx.arc(pm[pmk].x, pm[pmk].y, 2.6, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!native && !mine) {
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#C3D4EE'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padL, baseY - 3); ctx.lineTo(W - padR, baseY - 3); ctx.stroke(); ctx.restore();
+    }
+    canvas.setAttribute('data-drawn', (native ? '1' : '0') + (mine ? '1' : '0'));
+  }
+  function drawAllEnvelopes() {
+    var cs = document.querySelectorAll('canvas.envcanvas');
+    for (var i = 0; i < cs.length; i++) {
+      var c = cs[i];
+      if (!c.clientWidth) continue;
+      var num = parseInt(c.getAttribute('data-num'), 10);
+      var it = byNum[num];
+      if (!it) continue;
+      drawEnvelope(c, it);
+    }
   }
 
   /* ───────────── helpers ───────────── */
@@ -567,6 +1210,7 @@
 
   /* ───────────── mode: CARD ───────────── */
   function initCard(shuffleOrder) {
+    abortPron();
     var items = scopeItems();
     var nums = items.map(function (w) { return w.num; });
     if (shuffleOrder) shuffle(nums);
@@ -590,6 +1234,7 @@
     if (!S.card.order.length) initCard(false);
     var len = S.card.order.length;
     if (S.card.finished) {
+      abortPron();
       var h = '<div class="summary"><div class="em">🎉</div><h3>' + esc(scopeLabel()) + ' ' + len + '장 끝!</h3>';
       h += '<div class="sm-stats"><span class="sm-pill ok">🙂 알아요 ' + S.card.sKnown.length + '</span><span class="sm-pill no">😵 몰라요 ' + S.card.sWrong.length + '</span></div>';
       h += '<div class="sm-btns">';
@@ -601,6 +1246,7 @@
       return;
     }
     var it = cardCurrent(); if (!it) { initCard(false); return renderCard(); }
+    resetPronForCard(it);
     var pct = Math.round(((S.card.i + 1) / len) * 100);
     var h2 = '<div class="qhead"><div class="qcount">카드 ' + (S.card.i + 1) + ' <span>/ ' + len + ' · ' + esc(scopeLabel()) + '</span></div><div class="qscore">🙂 ' + S.card.sKnown.length + ' · 😵 ' + S.card.sWrong.length + '</div></div>';
     h2 += '<div class="bar' + (S.card.flipped ? ' mint' : '') + '"><i style="width:' + pct + '%"></i></div>';
@@ -610,8 +1256,10 @@
     h2 += '<div class="fc-face fc-front">';
     h2 += '<div class="fc-meta">' + posBadge(it) + '<span class="fc-num">#' + (it.num < 10 ? '0' + it.num : it.num) + '</span>' + starBtn(it) + '</div>';
     h2 += '<div class="fc-main"><div class="fc-word' + (it.word.length > 14 ? ' sm' : '') + '">' + esc(it.word) + '</div>';
+    h2 += pronLineHtml(it, false);
     h2 += '<div class="fc-phrase">' + phraseHtml(it) + '</div></div>';
     h2 += audioBtns(it);
+    h2 += pronBoxHtml(it, true);
     h2 += '<div class="fc-hint">카드를 탭하면 뜻이 보여요</div>';
     h2 += '</div>';
     // back
@@ -628,6 +1276,8 @@
     h2 += '<div class="ans-row"><button type="button" class="ans-btn red" data-act="card-dunno">😵 몰라요</button><button type="button" class="ans-btn green" data-act="card-know">🙂 알아요</button></div>';
     h2 += '<div class="nav-row"><button type="button" class="nbtn" data-act="card-prev"' + (S.card.i === 0 ? ' disabled' : '') + '>◀ 이전</button><button type="button" class="nbtn" data-act="card-shuffle">🔀 섞기</button><button type="button" class="nbtn" data-act="card-next"' + (S.card.i >= len - 1 ? ' disabled' : '') + '>다음 ▶</button></div>';
     el.innerHTML = h2;
+    drawAllEnvelopes();
+    ensureNativeEnv(it).then(function () { if (mode === 'card') drawAllEnvelopes(); });
   }
 
   /* ───────────── mode: RECALL ───────────── */
@@ -920,16 +1570,20 @@
     h += '</div>';
     h += '<div class="list-count" id="listCount"></div>';
     h += '<div class="list" id="listRows">';
+    var openNums = [];
     items.forEach(function (it) {
       var st = hasIn('starred', it.num);
       var kn = hasIn('known', it.num);
       var wh = hasIn('wrong', it.num);
       var hideKo = S.list.hideKo && !S.list.peek['k' + it.num];
       var hideEn = S.list.hideEn && !S.list.peek['e' + it.num];
+      var pOpen = !!S.list.pronOpen[it.num];
+      if (pOpen) openNums.push(it.num);
       h += '<div class="lrow" data-num="' + it.num + '">';
       h += '<div class="lnum">' + (it.num < 10 ? '0' + it.num : it.num) + '</div>';
       h += '<div class="lbody">';
       h += '<div class="len' + (hideEn ? ' masked' : '') + '" data-act="list-peek" data-kind="en" data-num="' + it.num + '"><span class="ltxt">' + phraseHtml(it) + '</span>' + posBadge(it) + '</div>';
+      h += pronLineHtml(it, true);
       h += '<div class="lko' + (hideKo ? ' masked' : '') + '" data-act="list-peek" data-kind="ko" data-num="' + it.num + '"><span class="ltxt">' + esc(it.ko) + '</span></div>';
       var meta = [];
       if (it.syn) meta.push('유의어 ' + esc(it.syn));
@@ -941,12 +1595,16 @@
       h += '<button type="button" class="lb" data-act="play-word" data-num="' + it.num + '" data-rate="0.75" aria-label="느리게 발음">🐢</button>';
       h += '<button type="button" class="lb' + (st ? ' on' : '') + '" data-act="star" data-num="' + it.num + '" aria-label="별표" aria-pressed="' + (st ? 'true' : 'false') + '">' + (st ? '★' : '☆') + '</button>';
       h += '<button type="button" class="lb' + (kn ? ' on k' : '') + '" data-act="known-toggle" data-num="' + it.num + '" aria-label="암기완료" aria-pressed="' + (kn ? 'true' : 'false') + '">' + (kn ? '✓' : '○') + '</button>';
+      h += '<button type="button" class="lb wide' + (pOpen ? ' on' : '') + '" data-act="list-pron" data-num="' + it.num + '" aria-expanded="' + (pOpen ? 'true' : 'false') + '">🎙 발음 연습</button>';
       h += '</div>';
+      if (pOpen) h += '<div class="lpron-box">' + pronBoxHtml(it, true) + '</div>';
       h += '</div>';
     });
     h += '</div>';
     el.innerHTML = h;
     filterList();
+    drawAllEnvelopes();
+    openNums.forEach(function (n) { ensureNativeEnv(byNum[n]).then(function () { if (mode === 'list') drawAllEnvelopes(); }); });
   }
   function filterList() {
     var rows = document.querySelectorAll('#listRows .lrow');
@@ -1012,6 +1670,7 @@
         var nm = el.getAttribute('data-mode');
         if (nm === mode) break;
         if (mode === 'match' && !S.match.finished) { clearMatchTimer(); S.match.inited = false; }
+        abortPron();
         mode = nm;
         showPanel();
         break;
@@ -1047,8 +1706,21 @@
       case 'play-phrase':
         playPhraseNum(num, rate);
         break;
+      case 'pron-rec':
+        startRecording(num);
+        break;
+      case 'pron-play':
+        playMyPron(num);
+        break;
+      case 'list-pron':
+        S.list.pronOpen[num] = !S.list.pronOpen[num];
+        renderList();
+        break;
+      case 'noop':
+        break;
       case 'flip':
         if (S.card.finished) break;
+        if (PRON.status === 'recording' || PRON.status === 'starting') break;
         S.card.flipped = !S.card.flipped;
         renderCard();
         break;
@@ -1218,7 +1890,7 @@
       if (!obj || typeof obj !== 'object') throw new Error('bad');
       state = Object.assign(defaultState(), obj);
       state.settings = Object.assign({ accent: 'us', autoPlay: false }, state.settings || {});
-      ['known', 'wrong', 'starred', 'bestMatch'].forEach(function (k) {
+      ['known', 'wrong', 'starred', 'bestMatch', 'bestPron'].forEach(function (k) {
         if (!state[k] || typeof state[k] !== 'object') state[k] = {};
       });
       saveState();
@@ -1266,7 +1938,7 @@
   try { if ('speechSynthesis' in window) window.speechSynthesis.getVoices(); } catch (e) {}
 
   renderAll();
-  window.POLPOL_PAR_VOCAB = { get state() { return state; }, get mode() { return mode; }, get scope() { return scope; } };
+  window.POLPOL_PAR_VOCAB = { get state() { return state; }, get mode() { return mode; }, get scope() { return scope; }, get pron() { return PRON; }, get nativeEnv() { return NATIVE_ENV; } };
 })();
 </script>
 </body>
