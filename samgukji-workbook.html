@@ -133,6 +133,32 @@
     color:#ffd9cd; background:rgba(190,80,55,.22); border:1px solid rgba(210,110,80,.45); cursor:pointer;
     -webkit-appearance:none; appearance:none;}
   .danger-btn:active{transform:scale(.99);}
+
+  /* 기록 백업 · 불러오기 */
+  .backup{margin:22px 0 0; border-radius:20px; overflow:hidden;
+    background:linear-gradient(160deg,#141c3c,#0e1531); border:1px solid rgba(229,173,85,.28);}
+  .backup > summary{display:flex; align-items:center; gap:8px; padding:16px 16px; cursor:pointer; list-style:none;
+    font-size:14px; font-weight:900; color:#f6dcaa; -webkit-tap-highlight-color:transparent;}
+  .backup > summary::-webkit-details-marker{display:none;}
+  .backup > summary::after{content:"▾"; margin-left:auto; font-size:12px; color:rgba(246,226,187,.55); transition:transform .2s ease;}
+  .backup[open] > summary::after{transform:rotate(180deg);}
+  .backup-body{padding:0 15px 15px;}
+  .backup-guide{margin:0 0 12px; font-size:11.5px; line-height:1.65; color:rgba(246,226,187,.72); word-break:keep-all;}
+  .backup-area{display:block; width:100%; min-height:96px; margin-top:9px; padding:10px; border-radius:12px; resize:vertical;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; line-height:1.45;
+    color:#f4e8cf; background:rgba(255,255,255,.05); border:1px solid rgba(229,173,85,.30); -webkit-appearance:none; appearance:none;}
+  .backup-area::placeholder{color:rgba(246,226,187,.42);}
+  .backup-area:focus{outline:3px solid rgba(229,173,85,.22); outline-offset:1px; border-color:#e5ad55;}
+  .backup-row{display:flex; gap:8px; margin-top:9px; flex-wrap:wrap;}
+  .backup-btn{flex:1 1 auto; min-height:44px; padding:0 14px; border-radius:12px; font:inherit; font-size:12.5px; font-weight:800;
+    color:#f6dcaa; background:rgba(255,255,255,.06); border:1px solid rgba(229,173,85,.38); cursor:pointer;
+    -webkit-appearance:none; appearance:none;}
+  .backup-btn:active{transform:scale(.99);}
+  .backup-btn.primary{color:#3a2506; background:linear-gradient(145deg,#f6d79c,#dfa848); border-color:#e8b45a;
+    box-shadow:0 6px 16px rgba(229,173,85,.2);}
+  .backup-msg{margin:9px 0 0; min-height:16px; font-size:11.5px; font-weight:800; line-height:1.5; color:#f3d79b;}
+  .backup-msg.is-err{color:#ffb7a3;}
+  .backup-note{margin:8px 0 0; font-size:10.5px; line-height:1.6; color:rgba(246,226,187,.5);}
   footer{position:relative; z-index:1; max-width:860px; margin:24px auto 0; padding:0 20px 30px; text-align:center;
     font-size:11px; line-height:1.8; color:rgba(246,226,187,.42);}
   footer b{color:rgba(246,226,187,.62); font-weight:700;}
@@ -201,6 +227,22 @@
     1권 전반 1~150쪽(15문제) · 1권 후반 151~244쪽(10문제) · 2권 1~100쪽(10문제) · 2권 후반 101~244쪽(15문제) · 3권 1~248쪽(25문제) · 4권 1~240쪽(25문제) · 5권 1~232쪽(25문제) · 6권 1~216쪽(25문제) · 7권 1~220쪽(25문제) · 8권 1~224쪽(25문제) · 9권 1~232쪽(25문제) · 10권 1~208쪽(25문제).<br>
     열두 편을 모두 채우면 250문제 전체 정답률이 돼요.
   </p>
+
+  <details class="backup" id="backup">
+    <summary>💾 기록 백업 · 불러오기</summary>
+    <div class="backup-body">
+      <p class="backup-guide">사파리 · 홈 화면 아이콘 · 앱 안 브라우저는 저장소가 달라요. 기록이 안 보이면 원래 풀던 곳에서 복사해 여기에 붙여 넣으세요!</p>
+      <div class="backup-row">
+        <button type="button" class="backup-btn primary" id="backupCopyBtn">📤 기록 복사하기</button>
+      </div>
+      <textarea class="backup-area" id="backupArea" rows="3" spellcheck="false" autocomplete="off" placeholder="여기에 백업 코드를 붙여넣으세요." aria-label="백업 코드 붙여넣기"></textarea>
+      <div class="backup-row">
+        <button type="button" class="backup-btn primary" id="backupRestoreBtn">📥 기록 불러오기</button>
+      </div>
+      <p class="backup-msg" id="backupMsg" role="status" aria-live="polite"></p>
+      <p class="backup-note">복사한 글은 메모나 카카오톡 '나에게 보내기'에 붙여 두면 안전해요. 불러오면 이 브라우저의 기록이 백업한 기록으로 바뀌어요.</p>
+    </div>
+  </details>
 </div>
 
 <footer>
@@ -222,6 +264,15 @@
   var TOTAL_Q = 250;
   var currentVolume = 0;
   var toastTimer = null;
+
+  function toast(msg) {
+    var box = document.getElementById("toast");
+    if (!box) { return; }
+    box.textContent = msg;
+    box.classList.add("show");
+    if (toastTimer) { window.clearTimeout(toastTimer); }
+    toastTimer = window.setTimeout(function () { box.classList.remove("show"); }, 2400);
+  }
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -428,8 +479,221 @@
     renderTabs();
   }
 
+  /* ================= 기록 백업 · 불러오기 ================= */
+  var BACKUP_PREFIX = "POLPOL_BACKUP:";
+  var BACKUP_SERIES = "samgukji";
+  var REC_FIELD = "parts";
+  var COUNT_UNIT = "편";
+  var SCORE_UNIT = "문제";
+
+  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
+
+  function readRaw(key) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function sanitizeScores(obj) {
+    if (!isObj(obj) || !isObj(obj[REC_FIELD])) { return null; }
+    var src = obj[REC_FIELD];
+    var out = {};
+    var n = 0;
+    for (var id in src) {
+      if (!Object.prototype.hasOwnProperty.call(src, id)) { continue; }
+      var r = src[id];
+      if (!isObj(r)) { continue; }
+      var c = Number(r.correct), t = Math.round(Number(r.total));
+      if (!isFinite(c) || !isFinite(t) || t < 1 || t > 1000 || c < 0) { continue; }
+      var clean = {};
+      if (typeof r.id === "string") { clean.id = r.id; }
+      if (isFinite(Number(r.volume))) { clean.volume = Number(r.volume); }
+      if (isFinite(Number(r.bookNum))) { clean.bookNum = Number(r.bookNum); }
+      if (typeof r.label === "string") { clean.label = r.label; }
+      if (typeof r.title === "string") { clean.title = r.title; }
+      if (typeof r.range === "string") { clean.range = r.range; }
+      clean.correct = Math.max(0, Math.min(t, Math.round(c)));
+      clean.total = t;
+      if (typeof r.updatedAt === "string") { clean.updatedAt = r.updatedAt; }
+      out[id] = clean;
+      n++;
+    }
+    if (!n) { return null; }
+    var res = {};
+    res[REC_FIELD] = out;
+    return res;
+  }
+
+  function sanitizeState(obj) {
+    if (!isObj(obj) || !isObj(obj.parts)) { return null; }
+    var src = obj.parts;
+    var out = {};
+    var n = 0;
+    for (var id in src) {
+      if (!Object.prototype.hasOwnProperty.call(src, id)) { continue; }
+      var s = src[id];
+      if (!isObj(s) || !s.answers || typeof s.answers.length !== "number" || s.answers.length > 200) { continue; }
+      var answers = [];
+      for (var i = 0; i < s.answers.length; i++) {
+        var v = s.answers[i];
+        answers.push(typeof v === "number" && Math.floor(v) === v && v >= 0 && v < 3 ? v : null);
+      }
+      var sc = (s.score === null || s.score === undefined) ? null : Number(s.score);
+      var clean = { answers: answers, graded: !!s.graded, score: (sc !== null && isFinite(sc)) ? sc : null };
+      if (isFinite(Number(s.bookNum))) { clean.bookNum = Number(s.bookNum); }
+      if (typeof s.title === "string") { clean.title = s.title; }
+      if (s.reset) { clean.reset = true; }
+      if (typeof s.updatedAt === "string") { clean.updatedAt = s.updatedAt; }
+      out[id] = clean;
+      n++;
+    }
+    if (!n) { return null; }
+    return { parts: out };
+  }
+
+  function summarize(scores, state) {
+    var recs = scores && isObj(scores[REC_FIELD]) ? scores[REC_FIELD] : {};
+    var count = 0, correct = 0, total = 0;
+    for (var id in recs) {
+      if (!Object.prototype.hasOwnProperty.call(recs, id)) { continue; }
+      var r = recs[id];
+      if (!isObj(r)) { continue; }
+      var c = Number(r.correct), t = Number(r.total);
+      if (!isFinite(c) || !isFinite(t) || t <= 0 || c < 0) { continue; }
+      count++;
+      correct += Math.max(0, Math.min(t, c));
+      total += t;
+    }
+    var st = state && isObj(state.parts) ? state.parts : {};
+    var answered = 0;
+    for (var pid in st) {
+      if (!Object.prototype.hasOwnProperty.call(st, pid)) { continue; }
+      if (isObj(st[pid]) && st[pid].answers && st[pid].answers.length) { answered++; }
+    }
+    return { count: count, correct: correct, total: total, answered: answered };
+  }
+
+  function buildBackup() {
+    var payload = {
+      format: "POLPOL_BACKUP",
+      version: 1,
+      series: BACKUP_SERIES,
+      exportedAt: new Date().toISOString(),
+      scores: readRaw(SCORES_KEY),
+      state: readRaw(STATE_KEY)
+    };
+    return BACKUP_PREFIX + JSON.stringify(payload);
+  }
+
+  function backupMsg(text, isError) {
+    var box = document.getElementById("backupMsg");
+    if (!box) { return; }
+    box.textContent = text;
+    box.classList.toggle("is-err", !!isError);
+  }
+
+  function fallbackCopy(text) {
+    var area = document.getElementById("backupArea");
+    if (!area) { return; }
+    try {
+      area.value = text;
+      area.focus();
+      area.select();
+      area.setSelectionRange(0, text.length);
+      var done = document.execCommand && document.execCommand("copy");
+      backupMsg(done ? "복사했어요. 다른 브라우저에서 '📥 기록 불러오기'에 붙여 넣으세요." : "복사가 안 되면 글을 길게 눌러 직접 복사해 주세요.", !done);
+    } catch (e) {
+      backupMsg("복사가 안 되면 글을 길게 눌러 직접 복사해 주세요.", true);
+    }
+  }
+
+  function copyBackup() {
+    var area = document.getElementById("backupArea");
+    var current = summarize(readRaw(SCORES_KEY), readRaw(STATE_KEY));
+    if (!current.count && !current.answered) {
+      backupMsg("이 브라우저에는 아직 복사할 기록이 없어요. 기록이 있는 곳에서 복사해 주세요.", true);
+      return;
+    }
+    if (area) { area.value = ""; }
+    var text = buildBackup();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        backupMsg("복사했어요. 다른 브라우저에서 '📥 기록 불러오기'에 붙여 넣으세요.", false);
+      }, function () { fallbackCopy(text); });
+      return;
+    }
+    fallbackCopy(text);
+  }
+
+  function parseBackup(text) {
+    var raw = String(text || "").trim();
+    if (!raw) { return { error: "empty" }; }
+    if (raw.indexOf(BACKUP_PREFIX) === 0) { raw = raw.slice(BACKUP_PREFIX.length).trim(); }
+    var obj = null;
+    try { obj = JSON.parse(raw); } catch (e) { return { error: "parse" }; }
+    if (!isObj(obj) || obj.format !== "POLPOL_BACKUP") { return { error: "parse" }; }
+    if (obj.series !== BACKUP_SERIES) { return { error: "series", series: obj.series }; }
+    var scores = sanitizeScores(obj.scores);
+    var state = sanitizeState(obj.state);
+    if (!scores && !state) { return { error: "invalid" }; }
+    return { scores: scores, state: state };
+  }
+
+  function restoreBackup() {
+    var area = document.getElementById("backupArea");
+    var parsed = parseBackup(area ? area.value : "");
+    if (parsed.error === "empty") {
+      backupMsg("붙여 넣은 내용이 없어요. 원래 풀던 곳에서 복사한 백업 코드를 붙여 넣어 주세요.", true);
+      return;
+    }
+    if (parsed.error === "series") {
+      if (parsed.series === "history") { backupMsg("이 백업은 용선생 한국사 기록이에요. 용선생 한국사 워크북에서 불러와 주세요.", true); }
+      else if (parsed.series === "samgukji") { backupMsg("이 백업은 삼국지 기록이에요. 삼국지 워크북에서 불러와 주세요.", true); }
+      else { backupMsg("다른 워크북의 백업이에요. 이 워크북에서 복사한 기록을 붙여 넣어 주세요.", true); }
+      return;
+    }
+    if (parsed.error) {
+      backupMsg("붙여 넣은 내용을 알아볼 수 없어요. '📤 기록 복사하기'로 복사한 글을 그대로 다시 붙여 넣어 주세요.", true);
+      return;
+    }
+
+    var current = summarize(readRaw(SCORES_KEY), readRaw(STATE_KEY));
+    if (current.count || current.answered) {
+      var okToOverwrite = window.confirm("이 브라우저에 이미 기록이 있어요. 불러온 기록으로 바꾸면 지금 기록은 덮어써져요. 계속할까요?");
+      if (!okToOverwrite) { backupMsg("그대로 두었어요.", false); return; }
+    }
+
+    try {
+      if (parsed.scores) { window.localStorage.setItem(SCORES_KEY, JSON.stringify(parsed.scores)); }
+      else { window.localStorage.removeItem(SCORES_KEY); }
+      if (parsed.state) { window.localStorage.setItem(STATE_KEY, JSON.stringify(parsed.state)); }
+      else { window.localStorage.removeItem(STATE_KEY); }
+    } catch (e) {
+      backupMsg("저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.", true);
+      return;
+    }
+
+    if (area) { area.value = ""; }
+    var got = summarize(parsed.scores, parsed.state);
+    var bits = [];
+    if (got.count) { bits.push(got.count + COUNT_UNIT + " · " + got.correct + "/" + got.total + SCORE_UNIT); }
+    if (got.answered) { bits.push("답안 " + got.answered + COUNT_UNIT); }
+    render();
+    backupMsg("기록을 불러왔어요 — " + bits.join(" · "), false);
+    toast("기록을 불러왔어요");
+  }
+
+  function initBackup() {
+    var copyBtn = document.getElementById("backupCopyBtn");
+    var restoreBtn = document.getElementById("backupRestoreBtn");
+    if (copyBtn) { copyBtn.addEventListener("click", copyBackup); }
+    if (restoreBtn) { restoreBtn.addEventListener("click", restoreBackup); }
+  }
+
   function init() {
     render();
+    initBackup();
     window.addEventListener("pageshow", render);
     window.addEventListener("focus", render);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) { render(); } });
