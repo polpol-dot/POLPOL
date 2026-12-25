@@ -154,13 +154,14 @@
   .updated b{color:var(--head-ink); font-weight:700;}
 
   /* filter tabs */
-  .tabs{position:sticky; top:0; z-index:30; display:flex; gap:7px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  .tabs{position:sticky; top:0; z-index:30; display:flex; gap:5px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
     margin:14px -14px 0; padding:9px 14px 11px; background:rgba(255,251,242,.88);
     -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
   .tabs::-webkit-scrollbar{display:none;}
-  .tab{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; line-height:1.1;
-    padding:8px 11px; border-radius:10px; border:2px solid var(--border); background:var(--panel); color:var(--ink);
+  .tab{flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; line-height:1.1;
+    padding:8px 9px; border-radius:10px; border:2px solid var(--border); background:var(--panel); color:var(--ink);
     box-shadow:0 3px 0 var(--border); white-space:nowrap; -webkit-tap-highlight-color:transparent;}
+  .tab .cnt{min-width:16px;}
   .tab:active{transform:translateY(2px); box-shadow:0 1px 0 var(--border);}
   .tab .cnt{display:inline-block; font-family:'Press Start 2P',monospace; font-size:8px; padding:1px 4px; border-radius:5px; background:#F1EDE2; color:#6A6688; min-width:18px; text-align:center;}
   .tab[aria-pressed="true"]{background:var(--accent); color:#fff;}
@@ -203,6 +204,44 @@
   .t-teal{--soft:#E2F5F2; --softline:#C0E7E1;}
   .t-gold{--soft:#FBF1D6; --softline:#ECDBA8;}
 
+  /* done summary meter */
+  .done-meter{margin:10px 0 2px; padding:9px 11px 10px; background:var(--panel); border:2px solid var(--border); border-radius:11px; box-shadow:0 3px 0 var(--border);}
+  .dm-row{display:flex; align-items:center; flex-wrap:wrap; gap:4px 6px; font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.2;}
+  .dm-item{display:inline-flex; align-items:center; gap:4px; white-space:nowrap;}
+  .dm-item b{font-family:'Press Start 2P',monospace; font-weight:400; font-size:10px; color:var(--ink);}
+  .dm-item.dm-done{color:#1E7A4B;}
+  .dm-item.dm-done b{color:#1E7A4B;}
+  .dm-item.dm-done svg{width:14px; height:14px; flex:0 0 14px; display:block;}
+  .dm-sep{color:var(--faint);}
+  .dm-bar{display:block; height:10px; margin-top:8px; border:2px solid var(--border); border-radius:5px; background:#EFEADF; overflow:hidden;}
+  .dm-fill{display:block; width:0; height:100%; background:repeating-linear-gradient(90deg,#4CAF5A 0 7px,#2FA866 7px 9px); transition:width .25s ease;}
+
+  /* completion check: toggle + done card */
+  .card-actions{display:flex; align-items:stretch; gap:8px; margin-top:11px;}
+  .card-actions .cta{margin-top:0; flex:1 1 auto; min-width:0; white-space:nowrap;}
+  .done-toggle{flex:0 0 auto; min-height:46px; display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:0 10px;
+    border-radius:11px; border:2px solid var(--border); background:#FFFFFF; color:var(--ink); box-shadow:0 4px 0 var(--border);
+    font:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.01em; line-height:1.1; white-space:nowrap; cursor:pointer;
+    -webkit-tap-highlight-color:transparent; transition:transform .08s ease, box-shadow .08s ease;}
+  .done-toggle svg{width:17px; height:17px; flex:0 0 17px; display:block;}
+  .done-toggle:active{transform:translateY(3px); box-shadow:0 1px 0 var(--border);}
+  .done-toggle:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
+  .done-toggle[aria-pressed="true"]{background:#2FA866; border-color:#1E6B40; color:#fff; box-shadow:0 4px 0 #1E6B40;}
+  .done-toggle[aria-pressed="true"]:active{box-shadow:0 1px 0 #1E6B40;}
+  .done-toggle:only-child{flex:1 1 auto;}
+  .done-badge{flex:0 0 auto; margin-left:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
+    font-size:12px; font-weight:700; line-height:1.1; padding:5px 8px 5px 6px; border-radius:7px; background:#2FA866; color:#fff;
+    border:2px solid #1E6B40; box-shadow:0 2px 0 #1E6B40;}
+  .done-badge svg{width:14px; height:14px; flex:0 0 14px; display:block;}
+  .card.is-done{background:#EDF3EF; border-color:#86AE97; box-shadow:0 4px 0 #86AE97;}
+  .card.is-done .badge{filter:grayscale(.7); opacity:.72;}
+  .card.is-done .org{color:#6C8478;}
+  .card.is-done .due{color:#8AA096;}
+  .card.is-done .title{color:#6C8478; text-decoration:line-through; text-decoration-thickness:2px; text-decoration-color:#57A97B;}
+  .card.is-done .chips{opacity:.72;}
+  .card.is-done .cta{background:#FFFFFF; color:#4C6458; border-color:#86AE97; box-shadow:0 4px 0 #86AE97;}
+  .card.is-done .cta:active{box-shadow:0 1px 0 #86AE97;}
+
   .empty{padding:26px 10px; text-align:center; font-size:12.5px; color:var(--muted); line-height:1.6;}
   .expired-box{margin-top:18px; border:2px dashed #B3A7C6; border-radius:12px; background:rgba(255,255,255,.5); padding:0 12px;}
   .expired-box summary{cursor:pointer; padding:11px 0; font-size:11.5px; font-weight:700; color:var(--muted); list-style:none; -webkit-tap-highlight-color:transparent;}
@@ -241,10 +280,20 @@
     <p class="updated">최종 업데이트: <b id="updated">2026-12-25</b> · 매일 오전 7시 자동 갱신</p>
   </header>
 
-  <div class="tabs" role="group" aria-label="마감 기간 필터">
+  <div class="tabs" role="group" aria-label="이벤트 필터">
     <button type="button" class="tab" data-filter="all" aria-pressed="true">전체 <span class="cnt" data-cnt="all">0</span></button>
-    <button type="button" class="tab" data-filter="week" aria-pressed="false" title="오늘부터 이번 주 일요일까지 마감">오늘·이번 주 <span class="cnt" data-cnt="week">0</span></button>
-    <button type="button" class="tab" data-filter="late" aria-pressed="false" title="다음 주부터 12월 31일까지 마감">12월 말 <span class="cnt" data-cnt="late">0</span></button>
+    <button type="button" class="tab" data-filter="todo" aria-pressed="false" title="아직 완료 표시하지 않은 이벤트">미완료 <span class="cnt" data-cnt="todo">0</span></button>
+    <button type="button" class="tab" data-filter="week" aria-pressed="false" title="오늘부터 이번 주 일요일까지 마감">이번 주 <span class="cnt" data-cnt="week">0</span></button>
+    <button type="button" class="tab" data-filter="done" aria-pressed="false" title="완료 표시한 이벤트">완료 <span class="cnt" data-cnt="done">0</span></button>
+  </div>
+
+  <div class="done-meter" id="doneMeter" aria-live="polite" aria-label="남은 이벤트 0개, 완료 0개">
+    <div class="dm-row">
+      <span class="dm-item dm-left">남은 이벤트 <b data-ds="left">0</b></span>
+      <span class="dm-sep" aria-hidden="true">·</span>
+      <span class="dm-item dm-done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#4CAF5A" d="M1 1h10v1h-10zM1 2h10v1h-10zM1 3h7v1h-7zM10 3h1v1h-1zM1 4h6v1h-6zM9 4h2v1h-2zM1 5h1v1h-1zM4 5h2v1h-2zM8 5h3v1h-3zM1 6h2v1h-2zM7 6h4v1h-4zM1 7h3v1h-3zM6 7h5v1h-5zM1 8h10v1h-10zM1 9h10v1h-10z"/><path fill="#FFFFFF" d="M8 3h2v1h-2zM7 4h2v1h-2zM2 5h2v1h-2zM6 5h2v1h-2zM3 6h4v1h-4zM4 7h2v1h-2z"/><path fill="#2C7F49" d="M1 10h10v1h-10z"/></svg><span>완료 <b data-ds="done">0</b></span></span>
+    </div>
+    <span class="dm-bar" aria-hidden="true"><i class="dm-fill" id="dmFill"></i></span>
   </div>
 
   <section id="active-section" aria-label="진행 중인 이벤트">
@@ -718,11 +767,15 @@
 </script>
 <script>
 
+
 (function () {
   'use strict';
   var KST = 'Asia/Seoul';
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
   var CARD_ICONS = {"📚": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#E63946\" d=\"M1 2h10v1h-10zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h10v1h-10z\"/><path fill=\"#FFFFFF\" d=\"M2 3h8v1h-8zM2 6h8v1h-8zM2 9h8v1h-8z\"/><path fill=\"#4CAF5A\" d=\"M1 5h10v1h-10zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h10v1h-10z\"/><path fill=\"#FFD23F\" d=\"M1 8h10v1h-10zM1 9h1v1h-1zM10 9h1v1h-1z\"/></svg>", "🌿": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#4CAF5A\" d=\"M5 1h2v1h-2zM4 2h4v1h-4zM3 3h6v1h-6zM2 4h4v1h-4zM7 4h3v1h-3zM2 5h2v1h-2zM5 5h5v1h-5zM2 6h6v1h-6zM9 6h1v1h-1zM3 7h6v1h-6zM4 8h4v1h-4zM5 9h2v1h-2z\"/><path fill=\"#2C7F49\" d=\"M6 4h1v1h-1zM4 5h1v1h-1zM8 6h1v1h-1z\"/><path fill=\"#8B5A2B\" d=\"M5 10h2v1h-2zM5 11h2v1h-2z\"/></svg>", "☕": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#D9E4F2\" d=\"M3 1h1v1h-1zM6 1h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1z\"/><path fill=\"#8B5A2B\" d=\"M2 4h8v1h-8zM2 5h1v1h-1zM9 5h2v1h-2zM2 6h1v1h-1zM9 6h1v1h-1zM2 7h1v1h-1zM9 7h2v1h-2zM2 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM3 9h1v1h-1zM8 9h2v1h-2z\"/><path fill=\"#3B8FD0\" d=\"M3 5h6v1h-6z\"/><path fill=\"#FFF0C9\" d=\"M3 6h6v1h-6zM3 7h6v1h-6zM3 8h6v1h-6zM4 9h4v1h-4z\"/><path fill=\"#FFFFFF\" d=\"M2 10h9v1h-9z\"/></svg>", "🏛️": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#2B2547\" d=\"M5 1h2v1h-2zM4 2h4v1h-4zM2 3h8v1h-8zM1 4h10v1h-10zM1 5h2v1h-2zM4 5h2v1h-2zM7 5h4v1h-4zM1 6h2v1h-2zM5 6h2v1h-2zM8 6h3v1h-3zM1 7h2v1h-2zM5 7h2v1h-2zM8 7h3v1h-3zM1 8h2v1h-2zM5 8h2v1h-2zM8 8h3v1h-3zM1 9h10v1h-10zM1 10h10v1h-10z\"/></svg>", "🎟️": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#2B2547\" d=\"M1 2h10v1h-10zM0 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM11 8h1v1h-1zM1 9h10v1h-10z\"/><path fill=\"#FFD23F\" d=\"M1 3h10v1h-10zM1 4h2v1h-2zM7 4h3v1h-3zM1 5h10v1h-10zM1 6h2v1h-2zM9 6h2v1h-2zM1 7h10v1h-10zM1 8h10v1h-10z\"/><path fill=\"#E63946\" d=\"M3 4h4v1h-4zM10 4h1v1h-1zM3 6h6v1h-6z\"/></svg>", "📰": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFFFFF\" d=\"M1 1h10v1h-10zM1 3h10v1h-10zM1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h10v1h-10z\"/><path fill=\"#E63946\" d=\"M1 2h10v1h-10z\"/><path fill=\"#2B2547\" d=\"M1 4h10v1h-10zM5 5h5v1h-5zM5 6h5v1h-5zM1 8h10v1h-10zM1 9h10v1h-10z\"/><path fill=\"#4CAF5A\" d=\"M2 5h3v1h-3zM2 6h3v1h-3z\"/><path fill=\"#D9E4F2\" d=\"M1 10h10v1h-10z\"/></svg>", "💊": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#2B2547\" d=\"M3 2h6v1h-6zM2 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM3 9h6v1h-6z\"/><path fill=\"#E63946\" d=\"M3 3h6v1h-6zM2 4h4v1h-4zM2 5h3v1h-3zM2 6h3v1h-3zM2 7h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M6 4h4v1h-4zM5 5h5v1h-5zM5 6h5v1h-5zM4 7h6v1h-6zM3 8h6v1h-6z\"/></svg>", "🐟": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#6EC6F2\" d=\"M8 2h2v1h-2zM7 3h3v1h-3zM2 4h9v1h-9zM1 5h2v1h-2zM4 5h7v1h-7zM1 6h10v1h-10zM2 7h9v1h-9zM7 8h3v1h-3zM8 9h2v1h-2z\"/><path fill=\"#2B2547\" d=\"M3 5h1v1h-1z\"/></svg>", "📺": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#2B2547\" d=\"M2 1h1v1h-1zM9 1h1v1h-1zM3 2h1v1h-1zM8 2h1v1h-1zM1 3h10v1h-10zM1 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h10v1h-10zM4 8h4v1h-4zM3 9h6v1h-6z\"/><path fill=\"#6EC6F2\" d=\"M2 4h8v1h-8zM2 5h1v1h-1zM4 5h6v1h-6zM2 6h8v1h-8z\"/><path fill=\"#FFFFFF\" d=\"M3 5h1v1h-1z\"/></svg>", "🏪": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#E63946\" d=\"M1 2h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM0 3h2v1h-2zM4 3h2v1h-2zM8 3h2v1h-2zM0 4h2v1h-2zM4 4h2v1h-2zM8 4h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M3 2h2v1h-2zM7 2h2v1h-2zM2 3h2v1h-2zM6 3h2v1h-2zM10 3h2v1h-2zM2 4h2v1h-2zM6 4h2v1h-2zM10 4h2v1h-2z\"/><path fill=\"#2B2547\" d=\"M1 5h10v1h-10zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM5 8h2v1h-2zM10 8h1v1h-1zM1 9h1v1h-1zM5 9h2v1h-2zM10 9h1v1h-1zM1 10h10v1h-10z\"/><path fill=\"#FFF0C9\" d=\"M2 6h8v1h-8zM2 7h8v1h-8zM2 8h3v1h-3zM7 8h3v1h-3zM2 9h3v1h-3zM7 9h3v1h-3z\"/></svg>", "🚆": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#6EC6F2\" d=\"M1 2h10v1h-10zM0 3h2v1h-2zM10 3h2v1h-2zM0 4h2v1h-2zM3 4h6v1h-6zM10 4h2v1h-2zM0 5h2v1h-2zM3 5h6v1h-6zM10 5h2v1h-2zM0 6h12v1h-12zM0 7h2v1h-2zM4 7h4v1h-4zM10 7h2v1h-2zM0 8h12v1h-12z\"/><path fill=\"#FFFFFF\" d=\"M2 3h8v1h-8zM2 4h1v1h-1zM9 4h1v1h-1zM2 5h1v1h-1zM9 5h1v1h-1z\"/><path fill=\"#FFD23F\" d=\"M2 7h2v1h-2zM8 7h2v1h-2z\"/><path fill=\"#2B2547\" d=\"M1 9h4v1h-4zM7 9h4v1h-4zM2 10h2v1h-2zM8 10h2v1h-2z\"/></svg>", "🌾": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFD23F\" d=\"M5 1h2v1h-2zM4 2h4v1h-4zM5 3h2v1h-2zM4 4h4v1h-4zM5 5h2v1h-2zM4 6h4v1h-4z\"/><path fill=\"#4CAF5A\" d=\"M5 7h2v1h-2zM4 8h2v1h-2zM3 9h2v1h-2zM2 10h2v1h-2z\"/></svg>", "🏭": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#D9E4F2\" d=\"M9 1h2v1h-2zM8 2h2v1h-2z\"/><path fill=\"#2B2547\" d=\"M2 2h2v1h-2zM2 3h2v1h-2zM7 3h2v1h-2zM2 4h2v1h-2zM7 4h2v1h-2zM2 5h2v1h-2zM7 5h2v1h-2zM0 6h12v1h-12zM0 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM11 8h1v1h-1zM0 9h1v1h-1zM11 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM0 11h12v1h-12z\"/><path fill=\"#7C87A0\" d=\"M1 7h10v1h-10zM1 8h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM1 9h2v1h-2zM5 9h2v1h-2zM9 9h2v1h-2zM1 10h10v1h-10z\"/><path fill=\"#FFD23F\" d=\"M3 8h2v1h-2zM7 8h2v1h-2zM3 9h2v1h-2zM7 9h2v1h-2z\"/></svg>", "🚄": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFFFFF\" d=\"M2 2h8v1h-8zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM3 4h6v1h-6zM10 4h1v1h-1zM1 5h1v1h-1zM3 5h6v1h-6zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h10v1h-10zM1 8h1v1h-1zM3 8h2v1h-2zM7 8h2v1h-2zM10 8h1v1h-1z\"/><path fill=\"#3B8FD0\" d=\"M2 3h8v1h-8zM2 4h1v1h-1zM9 4h1v1h-1zM2 5h1v1h-1zM9 5h1v1h-1zM2 6h8v1h-8z\"/><path fill=\"#6EC6F2\" d=\"M2 8h1v1h-1zM5 8h2v1h-2zM9 8h1v1h-1z\"/><path fill=\"#2B2547\" d=\"M1 9h4v1h-4zM7 9h4v1h-4zM2 10h2v1h-2zM8 10h2v1h-2z\"/></svg>", "⚡": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFD23F\" d=\"M5 1h4v1h-4zM4 2h4v1h-4zM3 3h4v1h-4zM2 4h8v1h-8zM2 5h8v1h-8zM5 6h4v1h-4zM4 7h4v1h-4zM3 8h4v1h-4zM2 9h3v1h-3zM2 10h2v1h-2z\"/></svg>", "🌍": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#6EC6F2\" d=\"M3 1h6v1h-6zM2 2h2v1h-2zM6 2h4v1h-4zM1 3h2v1h-2zM6 3h2v1h-2zM9 3h2v1h-2zM1 4h2v1h-2zM5 4h4v1h-4zM10 4h1v1h-1zM1 5h2v1h-2zM5 5h3v1h-3zM10 5h1v1h-1zM1 6h3v1h-3zM6 6h2v1h-2zM10 6h1v1h-1zM1 7h3v1h-3zM5 7h3v1h-3zM10 7h1v1h-1zM1 8h4v1h-4zM6 8h1v1h-1zM9 8h2v1h-2zM2 9h8v1h-8zM3 10h6v1h-6z\"/><path fill=\"#4CAF5A\" d=\"M4 2h2v1h-2zM4 3h2v1h-2zM8 3h1v1h-1zM3 4h2v1h-2zM9 4h1v1h-1zM3 5h2v1h-2zM8 5h2v1h-2zM4 6h2v1h-2zM8 6h2v1h-2zM4 7h1v1h-1zM8 7h2v1h-2zM5 8h1v1h-1zM7 8h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M3 3h1v1h-1z\"/></svg>", "🚢": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#E63946\" d=\"M5 2h2v1h-2zM5 3h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M2 4h8v1h-8z\"/><path fill=\"#3B8FD0\" d=\"M1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM2 7h1v1h-1zM9 7h1v1h-1zM3 8h6v1h-6zM0 10h2v1h-2zM3 10h2v1h-2zM6 10h2v1h-2zM9 10h2v1h-2z\"/><path fill=\"#6EC6F2\" d=\"M2 5h8v1h-8zM2 6h8v1h-8zM3 7h6v1h-6z\"/></svg>", "🎁": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#4CAF5A\" d=\"M3 1h2v1h-2zM7 1h2v1h-2zM2 2h3v1h-3zM7 2h3v1h-3zM4 3h4v1h-4zM5 4h2v1h-2zM5 5h2v1h-2zM5 6h2v1h-2zM5 7h2v1h-2zM5 8h2v1h-2zM5 9h2v1h-2z\"/><path fill=\"#FFD23F\" d=\"M5 2h2v1h-2z\"/><path fill=\"#E63946\" d=\"M1 4h4v1h-4zM7 4h4v1h-4zM2 6h3v1h-3zM7 6h3v1h-3zM2 7h3v1h-3zM7 7h3v1h-3zM2 8h3v1h-3zM7 8h3v1h-3z\"/><path fill=\"#B32434\" d=\"M1 5h4v1h-4zM7 5h4v1h-4zM2 9h3v1h-3zM7 9h3v1h-3z\"/></svg>"};
+  var ICON_BOX = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#2B2547\" d=\"M1 1h10v1h-10zM1 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM1 9h10v1h-10z\"/><path fill=\"#FFFFFF\" d=\"M2 2h8v1h-8zM2 3h8v1h-8zM2 4h8v1h-8zM2 5h8v1h-8zM2 6h8v1h-8zM2 7h8v1h-8zM2 8h8v1h-8z\"/></svg>";
+  var ICON_CHECK = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#4CAF5A\" d=\"M1 1h10v1h-10zM1 2h10v1h-10zM1 3h7v1h-7zM10 3h1v1h-1zM1 4h6v1h-6zM9 4h2v1h-2zM1 5h1v1h-1zM4 5h2v1h-2zM8 5h3v1h-3zM1 6h2v1h-2zM7 6h4v1h-4zM1 7h3v1h-3zM6 7h5v1h-5zM1 8h10v1h-10zM1 9h10v1h-10z\"/><path fill=\"#FFFFFF\" d=\"M8 3h2v1h-2zM7 4h2v1h-2zM2 5h2v1h-2zM6 5h2v1h-2zM3 6h4v1h-4zM4 7h2v1h-2z\"/><path fill=\"#2C7F49\" d=\"M1 10h10v1h-10z\"/></svg>";
+  var DONE_KEY = 'polpol_events_done_v1';
 
   var events = [];
   var meta = { updated: '' };
@@ -742,12 +795,47 @@
     var y = +m[1], mo = +m[2], d = +m[3];
     return { y: y, m: mo, d: d, days: dayNumber(y, mo, d) };
   }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
   var now = new Date();
   var today = ymdParts(now);
   var todayDays = dayNumber(today.y, today.m, today.d);
+  var todayKey = today.y + '-' + pad2(today.m) + '-' + pad2(today.d);
   var dow = new Date(todayDays * 86400000).getUTCDay(); // 0=일요일
   var endOfWeekDays = todayDays + ((7 - dow) % 7);
+
+  // ── 완료 표시 저장소: localStorage['polpol_events_done_v1'] = { "<event.id 또는 url>": "YYYY-MM-DD" } ──
+  var done = {};
+  function loadDone() {
+    var raw = null;
+    try { raw = window.localStorage ? localStorage.getItem(DONE_KEY) : null; } catch (e) { raw = null; }
+    var obj = null;
+    try { obj = raw ? JSON.parse(raw) : null; } catch (e) { obj = null; }
+    var out = {};
+    if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+      Object.keys(obj).forEach(function (k) { if (typeof obj[k] === 'string' && obj[k]) out[k] = obj[k]; });
+    }
+    done = out;
+  }
+  function saveDone() {
+    try { if (window.localStorage) localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch (e) {}
+  }
+  function eventKey(item) { return String(item.id || item.url || ''); }
+  function isDone(item) { var k = eventKey(item); return !!(k && Object.prototype.hasOwnProperty.call(done, k)); }
+  function doneShort(item) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(done[eventKey(item)] || '');
+    if (!m) return '';
+    return (+m[2]) + '/' + (+m[3]);
+  }
+  function toggleDone(item) {
+    var k = eventKey(item);
+    if (!k) return;
+    if (Object.prototype.hasOwnProperty.call(done, k)) delete done[k];
+    else done[k] = todayKey;
+    saveDone();
+    render();
+  }
+  loadDone();
 
   if (meta && meta.updated) {
     var updEl = document.getElementById('updated');
@@ -766,6 +854,15 @@
   active.sort(function (a, b) { return a._days - b._days || a._order - b._order; });
   expired.sort(function (a, b) { return b._days - a._days; });
 
+  // 미완료 먼저 → 완료는 아래로 (같은 그룹 안은 마감일 오름차순)
+  function sortedActive() {
+    return active.slice().sort(function (a, b) {
+      var da = isDone(a) ? 1 : 0, db = isDone(b) ? 1 : 0;
+      if (da !== db) return da - db;
+      return a._days - b._days || a._order - b._order;
+    });
+  }
+
   function pixelIcon(emoji) { return CARD_ICONS[emoji] || CARD_ICONS['🎁']; }
   function diffOf(item) { return item._days - todayDays; }
   function ddayInfo(diff) {
@@ -782,6 +879,10 @@
     var nodes = document.querySelectorAll('[data-cnt="' + name + '"]');
     Array.prototype.forEach.call(nodes, function (el) { el.textContent = String(n); });
   }
+  function setDs(name, n) {
+    var nodes = document.querySelectorAll('[data-ds="' + name + '"]');
+    Array.prototype.forEach.call(nodes, function (el) { el.textContent = String(n); });
+  }
   function makeChip(kind, key, text) {
     var chip = document.createElement('span');
     chip.className = 'chip ' + kind;
@@ -794,8 +895,10 @@
   }
   function buildCard(item, isExpired) {
     var dd = ddayInfo(diffOf(item));
+    var doneNow = isDone(item);
     var card = document.createElement('article');
-    card.className = 'card' + (isExpired ? ' is-expired' : '');
+    card.className = 'card' + (isExpired ? ' is-expired' : '') + (doneNow ? ' is-done' : '');
+    card.setAttribute('data-event-id', eventKey(item));
 
     var head = document.createElement('div');
     head.className = 'card-head';
@@ -810,14 +913,25 @@
     var org = document.createElement('p');
     org.className = 'org'; org.textContent = item.org || '';
     var due = document.createElement('p');
-    due.className = 'due'; due.textContent = dateLabel(item);
+    due.className = 'due';
+    var dueTxt = dateLabel(item);
+    if (doneNow) { var ds = doneShort(item); if (ds) dueTxt += ' · ' + ds + ' 완료'; }
+    due.textContent = dueTxt;
     w.appendChild(org); w.appendChild(due);
 
-    var ddEl = document.createElement('span');
-    ddEl.className = 'dday ' + dd.cls;
-    ddEl.textContent = dd.label;
-
-    head.appendChild(badge); head.appendChild(w); head.appendChild(ddEl);
+    head.appendChild(badge); head.appendChild(w);
+    if (doneNow) {
+      var doneBadge = document.createElement('span');
+      doneBadge.className = 'done-badge';
+      doneBadge.setAttribute('title', '완료 표시한 이벤트');
+      doneBadge.innerHTML = ICON_CHECK + '<span>완료</span>';
+      head.appendChild(doneBadge);
+    } else {
+      var ddEl = document.createElement('span');
+      ddEl.className = 'dday ' + dd.cls;
+      ddEl.textContent = dd.label;
+      head.appendChild(ddEl);
+    }
     card.appendChild(head);
 
     var title = document.createElement('h3');
@@ -831,40 +945,84 @@
     if (item.method) chips.appendChild(makeChip('way', '방식', item.method));
     card.appendChild(chips);
 
+    var actions = document.createElement('div');
+    actions.className = 'card-actions';
+
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'done-toggle';
+    toggle.setAttribute('aria-pressed', doneNow ? 'true' : 'false');
+    toggle.setAttribute('aria-label', (doneNow ? '완료 해제' : '완료 표시') + ' — ' + (item.title || item.org || ''));
+    toggle.innerHTML = (doneNow ? ICON_CHECK : ICON_BOX) + '<span>' + (doneNow ? '완료됨' : '완료 체크') + '</span>';
+    toggle.addEventListener('click', function () { toggleDone(item); });
+    actions.appendChild(toggle);
+
     if (/^https?:\/\//i.test(item.url || '')) {
       var a = document.createElement('a');
       a.className = 'cta';
       a.href = item.url;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.setAttribute('aria-label', '바로 참여하기 — ' + (item.title || item.org || '') + ' (새 창)');
+      a.setAttribute('aria-label', (doneNow ? '다시 열기' : '바로 참여하기') + ' — ' + (item.title || item.org || '') + ' (새 창)');
       var txt = document.createElement('span');
-      txt.textContent = isExpired ? '참여 페이지 열기' : '바로 참여하기';
+      txt.textContent = isExpired ? '참여 페이지 열기' : (doneNow ? '다시 열기' : '바로 참여하기');
       var arrow = document.createElement('span');
       arrow.className = 'arrow'; arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '→';
       a.appendChild(txt); a.appendChild(arrow);
-      card.appendChild(a);
+      actions.appendChild(a);
     }
+    card.appendChild(actions);
     return card;
   }
 
   var state = 'all';
   var listEl = document.getElementById('list');
   var emptyEl = document.getElementById('empty');
+  var expBox = document.getElementById('expired-box');
+  var expList = document.getElementById('expired-list');
 
   function filtered() {
-    if (state === 'week') return active.filter(function (it) { return it._days <= endOfWeekDays; });
-    if (state === 'late') return active.filter(function (it) { return it._days > endOfWeekDays; });
-    return active;
+    var rows = sortedActive();
+    if (state === 'todo') return rows.filter(function (it) { return !isDone(it); });
+    if (state === 'done') return rows.filter(function (it) { return isDone(it); });
+    if (state === 'week') return rows.filter(function (it) { return it._days <= endOfWeekDays; });
+    return rows;
+  }
+  function emptyText() {
+    if (!active.length) return '지금은 진행 중인 이벤트가 없어요. 내일 아침 7시에 새로 정리해 올게요';
+    if (state === 'todo') return '남은 이벤트가 없어요 · 모두 완료했어요!';
+    if (state === 'done') return '아직 완료 표시한 이벤트가 없어요 · 참여한 이벤트의 완료 체크를 눌러 보세요';
+    if (state === 'week') return '이번 주에 마감하는 이벤트가 없어요';
+    return '이 조건에 맞는 진행 중 이벤트가 없어요';
+  }
+  function renderMeter() {
+    var total = active.length;
+    var doneN = active.filter(isDone).length;
+    var leftN = total - doneN;
+    setCnt('all', total);
+    setCnt('todo', leftN);
+    setCnt('week', active.filter(function (it) { return it._days <= endOfWeekDays; }).length);
+    setCnt('done', doneN);
+    setDs('left', leftN);
+    setDs('done', doneN);
+    var fill = document.getElementById('dmFill');
+    if (fill) fill.style.width = (total ? Math.round(doneN / total * 100) : 0) + '%';
+    var meter = document.getElementById('doneMeter');
+    if (meter) meter.setAttribute('aria-label', '남은 이벤트 ' + leftN + '개, 완료 ' + doneN + '개');
+  }
+  function renderExpired() {
+    if (!expired.length) return;
+    expList.textContent = '';
+    expired.forEach(function (it) { expList.appendChild(buildCard(it, true)); });
+    setCnt('expired', expired.length);
+    expBox.hidden = false;
   }
   function render() {
     listEl.textContent = '';
     var rows = filtered();
     rows.forEach(function (it) { listEl.appendChild(buildCard(it, false)); });
     if (!rows.length) {
-      emptyEl.textContent = active.length
-        ? '이 조건에 맞는 진행 중 이벤트가 없어요'
-        : '지금은 진행 중인 이벤트가 없어요. 내일 아침 7시에 새로 정리해 올게요';
+      emptyEl.textContent = emptyText();
       emptyEl.hidden = false;
     } else {
       emptyEl.hidden = true;
@@ -872,13 +1030,9 @@
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-filter') === state ? 'true' : 'false');
     });
+    renderMeter();
+    renderExpired();
   }
-
-  // 탭 개수
-  var inWeek = active.filter(function (it) { return it._days <= endOfWeekDays; }).length;
-  setCnt('all', active.length);
-  setCnt('week', inWeek);
-  setCnt('late', active.length - inWeek);
 
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
     b.addEventListener('click', function () {
@@ -886,15 +1040,6 @@
       render();
     });
   });
-
-  // 마감 지난 이벤트는 하단 접기 영역에
-  var expBox = document.getElementById('expired-box');
-  if (expired.length) {
-    var expList = document.getElementById('expired-list');
-    expired.forEach(function (it) { expList.appendChild(buildCard(it, true)); });
-    setCnt('expired', expired.length);
-    expBox.hidden = false;
-  }
 
   render();
 })();
