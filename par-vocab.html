@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>청담 Par 단어장 · Lesson 04</title>
+<meta name="description" content="청담어학원 Par 레벨 Lesson 04 단어 60개 — 클래스카드 스타일 암기·리콜·스펠·매칭·목록 학습 페이지">
+<meta name="theme-color" content="#EEF5FF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' rx='3' fill='%23EEF5FF'/%3E%3Cpath fill='%233B82F6' d='M5 1h9v1H5zM4 2h1v1H4zM14 2h1v1h-1zM4 3h1v1H4zM14 3h1v1h-1zM2 4h10v1H2zM14 4h1v1h-1zM1 5h1v1H1zM12 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1H1zM12 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1H1zM12 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1H1zM12 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1H1zM12 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1H1zM12 10h2v1h-2zM1 11h1v1H1zM12 11h1v1h-1zM1 12h1v1H1zM12 12h1v1h-1zM1 13h1v1H1zM12 13h1v1h-1zM2 14h10v1H2z'/%3E%3Cpath fill='%23FFFFFF' d='M2 5h8v1H2zM11 5h1v1h-1zM2 6h7v1H2zM2 7h4v1H2zM7 7h3v1H7zM11 7h1v1h-1zM2 8h3v1H2zM6 8h1v1h-1zM8 8h4v1H8zM2 9h2v1H2zM5 9h3v1H5zM9 9h3v1H9zM2 10h2v1H2zM9 10h3v1H9zM2 11h2v1H2zM5 11h3v1H5zM9 11h3v1H9zM2 12h2v1H2zM5 12h3v1H5zM9 12h3v1H9zM2 13h10v1H2z'/%3E%3Cpath fill='%232B2547' d='M6 7h1v1H6zM5 8h1v1H5zM7 8h1v1H7zM4 9h1v1H4zM8 9h1v1H8zM4 10h5v1H4zM4 11h1v1H4zM8 11h1v1H8zM4 12h1v1H4zM8 12h1v1H8z'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#EEF5FF; --panel:#FFFFFF; --ink:#1B2850; --sub:#5D6E92; --mute:#8A99B8;
+    --line:#D8E4F8; --line2:#E8F0FD;
+    --blue:#2F7CF6; --blue-d:#1C5FD4; --blue-soft:#E3EEFF;
+    --mint:#10B981; --mint-d:#0A8F66; --mint-soft:#D9F6EB;
+    --red:#EF4E4E; --red-d:#C93434; --red-soft:#FFE7E5;
+    --yellow:#FFC531; --yellow-soft:#FFF4CF;
+    --purple:#7C5CFC; --purple-soft:#EEE9FF;
+    --r:20px;
+    --sh:0 3px 0 rgba(27,40,80,.10);
+    --sh2:0 8px 24px rgba(47,124,246,.12);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:linear-gradient(180deg,#F1F7FF 0%,#E7F3FF 360px,#F7FBFF 720px,#F7FBFF 100%);
+    min-height:100vh; color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15px; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere;
+  }
+  button{font-family:inherit; color:inherit; cursor:pointer;}
+  button:disabled{opacity:.4; cursor:default;}
+  .app{max-width:480px; margin:0 auto; padding:10px 14px 28px;}
+
+  /* ── header ── */
+  .hdr{padding-top:2px;}
+  .hrow{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .brand{display:flex; align-items:center; gap:6px; font-weight:800; font-size:17px; letter-spacing:-.02em; white-space:nowrap;}
+  .brand .dot{width:10px; height:10px; border-radius:3px; background:var(--blue); box-shadow:4px 0 0 var(--mint), 8px 0 0 var(--yellow); margin-right:12px;}
+  .brand .tag{font-size:10px; font-weight:700; color:var(--blue-d); background:var(--blue-soft); padding:2px 6px; border-radius:6px;}
+  .pill{min-height:36px; padding:0 12px; border-radius:999px; border:2px solid var(--line); background:#fff; font-weight:700; font-size:12.5px; box-shadow:var(--sh);}
+  .pill:active{transform:translateY(2px); box-shadow:none;}
+  .lesson-bar{display:flex; gap:6px; margin-top:9px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none;}
+  .lesson-bar::-webkit-scrollbar{display:none;}
+  .ltab{flex:0 0 auto; min-height:38px; padding:0 13px; border-radius:12px; border:2px solid var(--line); background:#fff; font-weight:700; font-size:12.5px; color:var(--sub);}
+  .ltab.on{border-color:var(--blue); background:var(--blue); color:#fff; box-shadow:0 3px 0 var(--blue-d);}
+  .ltab .lcnt{opacity:.75; font-weight:600; margin-left:3px;}
+  .lmore{font-size:10.5px; color:var(--mute); margin-top:4px;}
+  .hrow2{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px;}
+  .sw{display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--sub); font-weight:600; min-height:32px;}
+  .sw input{position:absolute; opacity:0; width:1px; height:1px;}
+  .sw-ui{width:34px; height:20px; border-radius:999px; background:#CBD8EE; position:relative; transition:background .15s; flex:0 0 34px;}
+  .sw-ui::after{content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; transition:left .15s; box-shadow:0 1px 2px rgba(0,0,0,.2);}
+  .sw input:checked + .sw-ui{background:var(--mint);}
+  .sw input:checked + .sw-ui::after{left:16px;}
+  .stats{font-size:11px; color:var(--sub); font-weight:600; white-space:nowrap;}
+  .stats b{color:var(--ink);}
+  .ios-note{margin:6px 0 0; font-size:10.5px; color:var(--mute);}
+
+  /* ── sticky nav ── */
+  .sticky{position:sticky; top:0; z-index:30; margin:6px -14px 0; padding:6px 14px 5px;
+    background:rgba(241,247,255,.93); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(216,228,248,.8);}
+  .mode-tabs{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px;}
+  .mtab{min-height:46px; border-radius:13px; border:2px solid var(--line); background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; font-size:12px; font-weight:700; color:var(--sub); padding:2px 0;}
+  .mtab .mi{font-size:17px; line-height:1.1;}
+  .mtab.on{border-color:var(--blue-d); background:var(--blue); color:#fff; box-shadow:0 3px 0 var(--blue-d);}
+  .scope-bar{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;}
+  .chip{min-height:34px; padding:0 9px; border-radius:999px; border:2px solid var(--line); background:#fff; font-size:11px; font-weight:700; color:var(--sub); white-space:nowrap;}
+  .chip.on{border-color:var(--mint-d); background:var(--mint); color:#fff; box-shadow:0 2px 0 var(--mint-d);}
+  .chip.zero{opacity:.55;}
+
+  /* ── panels ── */
+  main{padding-top:12px;}
+  .panel{animation:fade .18s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
+  .empty{background:#fff; border:2px dashed var(--line); border-radius:var(--r); padding:26px 18px; text-align:center; color:var(--sub); font-size:13.5px;}
+  .empty .em{font-size:30px; display:block; margin-bottom:6px;}
+  .empty b{color:var(--ink);}
+
+  .qhead{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;}
+  .qcount{font-size:13px; font-weight:800; color:var(--ink);}
+  .qcount span{color:var(--mute); font-weight:600;}
+  .qscore{font-size:12px; font-weight:700; color:var(--mint-d);}
+  .bar{height:8px; border-radius:99px; background:#DCE8FB; overflow:hidden; margin-bottom:12px;}
+  .bar > i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--blue),#5FA8FF); transition:width .25s ease;}
+  .bar.mint > i{background:linear-gradient(90deg,var(--mint),#5ED9B4);}
+
+  .pos{display:inline-block; font-size:11px; font-weight:800; border-radius:6px; padding:1px 6px; letter-spacing:.02em;}
+  .pos.n{background:var(--blue-soft); color:var(--blue-d);}
+  .pos.a{background:var(--mint-soft); color:var(--mint-d);}
+  .pos.v{background:var(--yellow-soft); color:#9A6A00;}
+  .pos.p{background:var(--purple-soft); color:#5B3FD6;}
+
+  /* ── flashcard ── */
+  .fc{perspective:1200px; position:relative;}
+  .fc-inner{display:grid; transition:transform .45s cubic-bezier(.2,.85,.25,1); transform-style:preserve-3d;}
+  .fc.flipped .fc-inner{transform:rotateY(180deg);}
+  .fc-face{grid-area:1/1; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--panel); border:2.5px solid var(--line); border-radius:24px; box-shadow:var(--sh2); padding:16px 16px 14px; min-height:300px; display:flex; flex-direction:column;}
+  .fc-back{transform:rotateY(180deg);}
+  .fc-meta{display:flex; align-items:center; gap:6px; min-height:36px;}
+  .fc-num{font-size:11.5px; font-weight:700; color:var(--mute); margin-left:2px;}
+  .star{margin-left:auto; width:44px; height:44px; border-radius:12px; border:2px solid var(--line); background:#fff; font-size:20px; line-height:1; display:grid; place-items:center; color:#B7C4DD;}
+  .star.on{color:#F5A300; border-color:#FFD98A; background:var(--yellow-soft);}
+  .fc-main{flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:6px 0 4px; gap:6px;}
+  .fc-word{font-size:clamp(26px,7.8vw,34px); font-weight:800; letter-spacing:-.02em; line-height:1.15;}
+  .fc-word.sm{font-size:clamp(21px,6.2vw,27px);}
+  .fc-phrase{font-size:15px; color:var(--sub); font-weight:500;}
+  .fc-phrase .hl{color:var(--blue-d); font-weight:800;}
+  .fc-ko{font-size:clamp(28px,8.4vw,36px); font-weight:800; letter-spacing:-.02em; line-height:1.2;}
+  .fc-endef{font-size:14.5px; color:var(--ink); opacity:.88; line-height:1.5; margin-top:4px;}
+  .fc-syn{margin-top:8px; font-size:13px; color:var(--sub);}
+  .fc-syn b{color:var(--mint-d);}
+  .fc-phrase-sm{margin-top:8px; font-size:12px; color:var(--mute);}
+  .fc-audio{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px;}
+  .abtn{min-height:44px; padding:0 12px; border-radius:13px; border:2px solid var(--line); background:#fff; font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap;}
+  .abtn:active{transform:translateY(2px);}
+  .abtn.blue{background:var(--blue-soft); border-color:#BBD4FF; color:var(--blue-d);}
+  .abtn.mint{background:var(--mint-soft); border-color:#A8E7D1; color:var(--mint-d);}
+  .abtn.sm{min-height:40px; padding:0 10px; font-size:12px;}
+  .fc-hint{text-align:center; font-size:11px; color:var(--mute); margin-top:8px;}
+
+  .ans-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;}
+  .ans-btn{min-height:58px; border-radius:18px; border:0; font-size:17px; font-weight:800; color:#fff; box-shadow:0 4px 0 rgba(0,0,0,.18);}
+  .ans-btn:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.18);}
+  .ans-btn.red{background:var(--red);}
+  .ans-btn.green{background:var(--mint);}
+  .nav-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:10px;}
+  .nbtn{min-height:46px; border-radius:14px; border:2px solid var(--line); background:#fff; font-size:13px; font-weight:700; color:var(--sub);}
+  .nbtn:active{transform:translateY(2px);}
+
+  .summary{background:#fff; border:2.5px solid var(--line); border-radius:24px; box-shadow:var(--sh2); padding:22px 16px; text-align:center;}
+  .summary .em{font-size:42px; line-height:1;}
+  .summary h3{margin:6px 0 2px; font-size:20px;}
+  .sm-stats{display:flex; justify-content:center; gap:8px; margin:12px 0 14px; flex-wrap:wrap;}
+  .sm-pill{font-size:13px; font-weight:800; border-radius:999px; padding:6px 12px;}
+  .sm-pill.ok{background:var(--mint-soft); color:var(--mint-d);}
+  .sm-pill.no{background:var(--red-soft); color:var(--red-d);}
+  .sm-btns{display:grid; gap:8px;}
+  .btn{min-height:48px; border-radius:15px; border:2px solid var(--line); background:#fff; font-size:14px; font-weight:700; padding:0 14px;}
+  .btn.primary{background:var(--blue); border-color:var(--blue-d); color:#fff; box-shadow:0 3px 0 var(--blue-d);}
+  .btn.primary:active{transform:translateY(2px); box-shadow:none;}
+  .btn.mint{background:var(--mint); border-color:var(--mint-d); color:#fff; box-shadow:0 3px 0 var(--mint-d);}
+  .btn:active{transform:translateY(2px);}
+  .btn:disabled{box-shadow:none;}
+
+  /* ── quiz (recall & spell) ── */
+  .quiz-btns{display:flex; gap:6px; justify-content:flex-end; margin-bottom:8px;}
+  .seg{display:inline-flex; border:2px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;}
+  .seg button{min-height:38px; padding:0 11px; border:0; background:transparent; font-size:12px; font-weight:700; color:var(--sub);}
+  .seg button.on{background:var(--blue); color:#fff;}
+  .quiz-card{background:#fff; border:2.5px solid var(--line); border-radius:24px; box-shadow:var(--sh2); padding:16px 16px 14px;}
+  .q-prompt{text-align:center; padding:4px 0 6px;}
+  .q-word{font-size:clamp(25px,7.4vw,32px); font-weight:800; letter-spacing:-.02em; line-height:1.15;}
+  .q-ko{font-size:clamp(26px,7.6vw,33px); font-weight:800; line-height:1.2;}
+  .q-sub{font-size:13px; color:var(--sub); margin-top:4px;}
+  .q-audio{display:flex; gap:6px; justify-content:center; margin-top:8px; flex-wrap:wrap;}
+  .opts{display:grid; gap:8px; margin-top:12px;}
+  .opt{min-height:52px; border-radius:15px; border:2px solid var(--line); background:#fff; font-size:15px; font-weight:700; text-align:left; padding:8px 12px; display:flex; align-items:center; gap:8px; line-height:1.3;}
+  .opt .onum{flex:0 0 24px; height:24px; border-radius:8px; background:var(--line2); display:grid; place-items:center; font-size:11px; color:var(--sub);}
+  .opt.ok{border-color:var(--mint-d); background:var(--mint-soft); color:var(--mint-d);}
+  .opt.ok .onum{background:var(--mint); color:#fff;}
+  .opt.no{border-color:var(--red-d); background:var(--red-soft); color:var(--red-d);}
+  .opt.no .onum{background:var(--red); color:#fff;}
+  .opt.dim{opacity:.5;}
+  .opt:disabled{cursor:default; opacity:1;}
+  .opt.dim:disabled{opacity:.5;}
+  .fb{margin-top:12px; border-radius:16px; padding:11px 12px; font-size:13.5px;}
+  .fb.ok{background:var(--mint-soft); color:#065F46;}
+  .fb.no{background:var(--red-soft); color:#8E1F1F;}
+  .fb b{font-weight:800;}
+  .fb .fb-def{margin-top:4px; font-size:12.5px; opacity:.9;}
+  .fb .fb-extra{margin-top:3px; font-size:12px; opacity:.85;}
+  .next-row{margin-top:10px; display:flex; gap:8px;}
+  .next-row .btn{flex:1;}
+
+  .sp-pattern{margin-top:10px; text-align:center; font-size:20px; font-weight:800; letter-spacing:.08em; color:var(--blue-d); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; min-height:28px;}
+  .sp-form{display:flex; gap:8px; margin-top:10px;}
+  .sp-form input{flex:1; min-width:0; min-height:52px; border-radius:15px; border:2px solid var(--line); padding:0 14px; font-size:18px; font-weight:700; font-family:inherit; background:#fff; color:var(--ink); outline:none;}
+  .sp-form input:focus{border-color:var(--blue); box-shadow:0 0 0 3px var(--blue-soft);}
+  .sp-form input.ok{border-color:var(--mint-d); background:var(--mint-soft);}
+  .sp-form input.no{border-color:var(--red-d); background:var(--red-soft);}
+  .sp-form button{flex:0 0 auto; min-height:52px; padding:0 16px; border-radius:15px; border:0; background:var(--blue); color:#fff; font-size:15px; font-weight:800; box-shadow:0 3px 0 var(--blue-d);}
+  .sp-tools{display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;}
+  .sp-tools .abtn{flex:1;}
+  .sp-syn{margin-top:8px; font-size:13px; color:var(--sub); background:var(--line2); border-radius:12px; padding:8px 10px;}
+  .sp-syn[hidden]{display:none;}
+
+  /* ── matching ── */
+  .match-head{display:flex; align-items:center; gap:8px; margin-bottom:10px;}
+  .m-timer{font-size:17px; font-weight:800; font-variant-numeric:tabular-nums;}
+  .m-best{font-size:11.5px; color:var(--sub); font-weight:600;}
+  .match-head .btn{margin-left:auto; min-height:40px; font-size:12.5px; padding:0 10px;}
+  .match-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .mcol{display:flex; flex-direction:column; gap:8px;}
+  .mtile{min-height:52px; border-radius:15px; border:2px solid var(--line); background:#fff; font-size:13.5px; font-weight:700; padding:6px 8px; line-height:1.25; box-shadow:var(--sh); transition:transform .08s;}
+  .mtile.en{color:var(--blue-d);}
+  .mtile.ko{color:var(--ink);}
+  .mtile.sel{border-color:var(--blue); background:var(--blue-soft); transform:translateY(2px); box-shadow:none;}
+  .mtile.wrong{border-color:var(--red); background:var(--red-soft); color:var(--red-d); animation:shake .38s;}
+  .mtile.matched{background:var(--mint-soft); border-color:#8FDDC2; color:var(--mint-d); opacity:.55; text-decoration:line-through; box-shadow:none;}
+  @keyframes shake{0%,100%{transform:translateX(0);} 20%{transform:translateX(-5px);} 40%{transform:translateX(5px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(4px);}}
+  .match-finish{margin-top:12px; border-radius:18px; padding:14px; text-align:center; background:var(--mint-soft); color:#065F46; font-weight:800; font-size:15px;}
+  .match-finish .big{font-size:22px;}
+  .match-finish .sub{font-size:12px; font-weight:600; opacity:.85; margin-top:3px;}
+  .match-finish.record{background:var(--yellow-soft); color:#7A5200;}
+
+  /* ── list ── */
+  .list-tools{display:flex; flex-direction:column; gap:7px; margin-bottom:8px;}
+  .search{display:flex; align-items:center; gap:6px; background:#fff; border:2px solid var(--line); border-radius:14px; padding:0 10px; min-height:46px;}
+  .search input{flex:1; min-width:0; border:0; outline:none; font-size:15px; background:transparent; font-family:inherit; color:var(--ink); -webkit-appearance:none; appearance:none;}
+  .list-toggles{display:flex; gap:6px; flex-wrap:wrap;}
+  .list-count{font-size:11.5px; color:var(--mute); margin:0 2px 6px; font-weight:600;}
+  .list{display:flex; flex-direction:column; gap:7px;}
+  .lrow{display:grid; grid-template-columns:26px minmax(0,1fr) auto; gap:6px; align-items:start; background:#fff; border:2px solid var(--line); border-radius:16px; padding:9px 8px 9px 6px;}
+  .lrow[hidden]{display:none;}
+  .lnum{font-size:11px; font-weight:800; color:var(--mute); padding-top:3px; text-align:center;}
+  .lbody{min-width:0;}
+  .len{font-size:14.5px; font-weight:600; line-height:1.3;}
+  .len .hl{color:var(--blue-d); font-weight:800;}
+  .len .pos{margin-left:3px; vertical-align:1px;}
+  .lko{font-size:14px; font-weight:700; margin-top:2px;}
+  .lmeta{font-size:11.5px; color:var(--mute); margin-top:1px;}
+  .ltxt{display:inline;}
+  .masked .ltxt{filter:blur(5px); opacity:.45; user-select:none;}
+  .masked{cursor:pointer;}
+  .lbtns{display:grid; grid-template-columns:repeat(2,40px); gap:4px;}
+  .lb{width:40px; height:40px; border-radius:11px; border:2px solid var(--line); background:#fff; font-size:15px; display:grid; place-items:center; padding:0; color:#B7C4DD;}
+  .lb.on{color:#F5A300; border-color:#FFD98A; background:var(--yellow-soft);}
+  .lb.on.k{color:var(--mint-d); border-color:#A8E7D1; background:var(--mint-soft);}
+  .lb:active{transform:translateY(1px);}
+
+  /* ── backup ── */
+  .backup{margin-top:20px; background:#fff; border:2px solid var(--line); border-radius:16px; padding:0 12px;}
+  .backup summary{min-height:48px; display:flex; align-items:center; font-size:13px; font-weight:700; color:var(--sub); cursor:pointer;}
+  .bk-note{font-size:11.5px; color:var(--sub); margin:0 0 8px; line-height:1.55;}
+  .backup textarea{width:100%; border:2px solid var(--line); border-radius:12px; padding:8px 10px; font-size:11px; font-family:ui-monospace,Menlo,monospace; color:var(--sub); resize:vertical; background:#F8FBFF;}
+  .bk-btns{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
+  .bk-msg{font-size:12px; font-weight:700; color:var(--mint-d); min-height:18px; margin:6px 0 10px;}
+  .bk-msg.err{color:var(--red-d);}
+  .foot{text-align:center; font-size:10.5px; color:var(--mute); margin-top:16px;}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="hrow">
+      <div class="brand"><span class="dot"></span>Par 단어장 <span class="tag">청담어학원</span></div>
+      <button class="pill" id="accentBtn" type="button" data-act="accent" aria-label="발음 억양 바꾸기">US 발음</button>
+    </div>
+    <div class="lesson-bar" id="lessonBar" role="tablist" aria-label="레슨 선택"></div>
+    <div class="lmore" id="lessonMore"></div>
+    <div class="hrow2">
+      <label class="sw"><input type="checkbox" id="autoPlay"><span class="sw-ui"></span><span>카드 넘길 때 자동 발음</span></label>
+      <div class="stats" id="stats"></div>
+    </div>
+    <p class="ios-note">🔈 소리는 화면을 한 번 탭한 뒤부터 나와요 (iPhone Safari)</p>
+  </header>
+
+  <div class="sticky">
+    <nav class="mode-tabs" id="modeTabs" role="tablist" aria-label="학습 모드">
+      <button class="mtab on" type="button" role="tab" data-act="mode" data-mode="card"><span class="mi">🃏</span><span>암기</span></button>
+      <button class="mtab" type="button" role="tab" data-act="mode" data-mode="recall"><span class="mi">🎯</span><span>리콜</span></button>
+      <button class="mtab" type="button" role="tab" data-act="mode" data-mode="spell"><span class="mi">✏️</span><span>스펠</span></button>
+      <button class="mtab" type="button" role="tab" data-act="mode" data-mode="match"><span class="mi">🧩</span><span>매칭</span></button>
+      <button class="mtab" type="button" role="tab" data-act="mode" data-mode="list"><span class="mi">📋</span><span>목록</span></button>
+    </nav>
+    <div class="scope-bar" id="scopeBar" role="group" aria-label="학습 범위"></div>
+  </div>
+
+  <main id="main">
+    <section class="panel" id="panel-card" aria-label="암기 플래시카드"></section>
+    <section class="panel" id="panel-recall" aria-label="리콜 4지선다" hidden></section>
+    <section class="panel" id="panel-spell" aria-label="스펠 철자 쓰기" hidden></section>
+    <section class="panel" id="panel-match" aria-label="매칭 게임" hidden></section>
+    <section class="panel" id="panel-list" aria-label="목록과 테스트" hidden></section>
+  </main>
+
+  <details class="backup" id="backupPanel">
+    <summary>💾 기록 백업 · 불러오기</summary>
+    <p class="bk-note">기기를 바꾸거나 사파리 기록을 지우기 전에 아래 코드를 복사해 두세요. 새 기기에서 붙여넣고 <b>불러오기</b>를 누르면 별표·암기·오답·최고 기록이 그대로 돌아와요.</p>
+    <textarea id="backupText" rows="4" spellcheck="false" autocomplete="off" placeholder="POLPOL_BACKUP:..."></textarea>
+    <div class="bk-btns">
+      <button class="btn" type="button" data-act="backup-copy">📋 복사하기</button>
+      <button class="btn primary" type="button" data-act="backup-restore">📥 불러오기</button>
+    </div>
+    <div class="bk-msg" id="backupMsg" role="status"></div>
+  </details>
+
+  <footer class="foot">POLPOL · 청담 Par Lesson 04 · 단어 60 · 클래스카드 스타일 학습</footer>
+</div>
+<noscript><p style="text-align:center">이 단어장은 자바스크립트가 켜져 있어야 동작해요.</p></noscript>
+
+<!-- ★ 새 레슨 추가 방법: 아래 JSON의 "lessons" 배열에 항목을 하나 더 넣으면 레슨 탭이 자동으로 생깁니다.
+     {"id":"lesson-05","title":"Lesson 05","subtitle":"60단어 · Par 레벨","words":[{"num":1,"phrase":"...","word":"...","pos":"n","enDef":"...","ko":"...","syn":"...","audio":{"us":"assets/par-vocab/audio/w01-us.mp3","uk":"...","a":"us","src":"dict-us","p":"assets/par-vocab/audio/p01.mp3"}}]} -->
+<script id="vocab-data" type="application/json">{"version":1,"source":"청담어학원 Par 레벨 LESSON 04 단어장 사진 3장","lessons":[{"id":"lesson-04","title":"Lesson 04","subtitle":"60단어 · Par 레벨","words":[{"num":1,"phrase":"entrepreneur spirit","word":"entrepreneur","pos":"n","enDef":"someone who starts their own business","ko":"기업가","syn":"businessperson","audio":{"us":"assets/par-vocab/audio/w01-us.mp3","uk":"assets/par-vocab/audio/w01-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p01.mp3","psrc":"tts"}},{"num":2,"phrase":"nationwide census","word":"nationwide","pos":"a","enDef":"existing or happening in all parts of a particular country","ko":"전국적인","syn":"countrywide","audio":{"us":"assets/par-vocab/audio/w02.mp3","uk":"assets/par-vocab/audio/w02.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p02.mp3","psrc":"tts"}},{"num":3,"phrase":"contribution to world peace","word":"contribution","pos":"n","enDef":"something that is done to cause something to happen","ko":"공헌","syn":"","audio":{"us":"assets/par-vocab/audio/w03-us.mp3","uk":"assets/par-vocab/audio/w03-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p03.mp3","psrc":"tts"}},{"num":4,"phrase":"innovative technology","word":"innovative","pos":"a","enDef":"new, original, and advanced","ko":"혁신적인","syn":"revolutionary","audio":{"us":"assets/par-vocab/audio/w04-us.mp3","uk":"assets/par-vocab/audio/w04-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p04.mp3","psrc":"tts"}},{"num":5,"phrase":"come up with a solution","word":"come up with","pos":"p","enDef":"to think of something that is needed or wanted","ko":"생각해내다","syn":"think of","audio":{"us":"assets/par-vocab/audio/w05-au.mp3","uk":"assets/par-vocab/audio/w05-au.mp3","usSrc":"dict-au","ukSrc":"dict-au","a":"au","p":"assets/par-vocab/audio/p05.mp3","psrc":"tts"}},{"num":6,"phrase":"suffer from poverty","word":"poverty","pos":"n","enDef":"the state of being poor","ko":"빈곤","syn":"penury","audio":{"us":"assets/par-vocab/audio/w06-us.mp3","uk":"assets/par-vocab/audio/w06-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p06.mp3","psrc":"tts"}},{"num":7,"phrase":"career guidance","word":"guidance","pos":"n","enDef":"help or advice that tells you what to do","ko":"지도","syn":"counsel","audio":{"us":"assets/par-vocab/audio/w07.mp3","uk":"assets/par-vocab/audio/w07.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p07.mp3","psrc":"tts"}},{"num":8,"phrase":"natural resources","word":"resources","pos":"n","enDef":"a supply of something that a country, an organization, or a person has and can use, especially to increase their wealth","ko":"자원","syn":"","audio":{"us":"assets/par-vocab/audio/w08-us.mp3","uk":"assets/par-vocab/audio/w08-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p08.mp3","psrc":"tts"}},{"num":9,"phrase":"environmental impact","word":"impact","pos":"n","enDef":"a strong effect or influence","ko":"영향","syn":"influence","audio":{"us":"assets/par-vocab/audio/w09-uk.mp3","uk":"assets/par-vocab/audio/w09-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p09.mp3","psrc":"tts"}},{"num":10,"phrase":"waste paper recycling","word":"recycling","pos":"n","enDef":"the action or process of converting waste into reusable material","ko":"재활용","syn":"","audio":{"us":"assets/par-vocab/audio/w10-us.mp3","uk":"assets/par-vocab/audio/w10-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p10.mp3","psrc":"tts"}},{"num":11,"phrase":"growth potential","word":"potential","pos":"n","enDef":"an ability to develop, achieve, or succeed","ko":"잠재력","syn":"","audio":{"us":"assets/par-vocab/audio/w11-us.mp3","uk":"assets/par-vocab/audio/w11-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p11.mp3","psrc":"tts"}},{"num":12,"phrase":"assist the poor","word":"assist","pos":"v","enDef":"to give support or help","ko":"돕다","syn":"help","audio":{"us":"assets/par-vocab/audio/w12-us.mp3","uk":"assets/par-vocab/audio/w12-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p12.mp3","psrc":"tts"}},{"num":13,"phrase":"corporate headquarters","word":"headquarters","pos":"n","enDef":"a place from which something, such as a business or a military action, is controlled or directed","ko":"본부","syn":"head office","audio":{"us":"assets/par-vocab/audio/w13.mp3","uk":"assets/par-vocab/audio/w13.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p13.mp3","psrc":"tts"}},{"num":14,"phrase":"expand business","word":"expand","pos":"v","enDef":"to increase in size, number, or importance","ko":"확장하다","syn":"extend","audio":{"us":"assets/par-vocab/audio/w14-uk.mp3","uk":"assets/par-vocab/audio/w14-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p14.mp3","psrc":"tts"}},{"num":15,"phrase":"well-known actor","word":"well-known","pos":"a","enDef":"known by many people","ko":"유명한","syn":"famous","audio":{"us":"assets/par-vocab/audio/w15.mp3","uk":"assets/par-vocab/audio/w15.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p15.mp3","psrc":"tts"}},{"num":16,"phrase":"on behalf of the school","word":"on behalf of","pos":"p","enDef":"as a representative of someone or something; for the benefit of someone or something","ko":"대표하여","syn":"","audio":{"us":"assets/par-vocab/audio/w16.mp3","uk":"assets/par-vocab/audio/w16.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p16.mp3","psrc":"tts"}},{"num":17,"phrase":"charity fundraiser","word":"fundraiser","pos":"n","enDef":"an event held in order to collect money for a charity or an organization","ko":"모금 행사","syn":"","audio":{"us":"assets/par-vocab/audio/w17-uk.mp3","uk":"assets/par-vocab/audio/w17-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p17.mp3","psrc":"tts"}},{"num":18,"phrase":"art auction","word":"auction","pos":"n","enDef":"a public sale at which things are sold to the people who offer to pay the most","ko":"경매","syn":"","audio":{"us":"assets/par-vocab/audio/w18-us.mp3","uk":"assets/par-vocab/audio/w18-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p18.mp3","psrc":"tts"}},{"num":19,"phrase":"bid at an auction","word":"bid","pos":"v","enDef":"to offer to pay a particular price for something that is being sold, especially at an auction","ko":"가격을 부르다","syn":"","audio":{"us":"assets/par-vocab/audio/w19-us.mp3","uk":"assets/par-vocab/audio/w19-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p19.mp3","psrc":"tts"}},{"num":20,"phrase":"donate an organ","word":"donate","pos":"v","enDef":"to give something away for free, often to help someone out","ko":"기증하다","syn":"","audio":{"us":"assets/par-vocab/audio/w20-us.mp3","uk":"assets/par-vocab/audio/w20-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p20.mp3","psrc":"tts"}},{"num":21,"phrase":"enormous wealth","word":"enormous","pos":"a","enDef":"very great in size or amount","ko":"막대한","syn":"tremendous","audio":{"us":"assets/par-vocab/audio/w21-us.mp3","uk":"assets/par-vocab/audio/w21-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p21.mp3","psrc":"tts"}},{"num":22,"phrase":"generosity and kindness","word":"generosity","pos":"n","enDef":"the quality of being kind, understanding, and not selfish","ko":"인자함","syn":"compassion","audio":{"us":"assets/par-vocab/audio/w22.mp3","uk":"assets/par-vocab/audio/w22.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p22.mp3","psrc":"tts"}},{"num":23,"phrase":"estimate the cost","word":"estimate","pos":"v","enDef":"to roughly calculate or judge the value of something","ko":"추정하다","syn":"guess","audio":{"us":"assets/par-vocab/audio/w23-us.mp3","uk":"assets/par-vocab/audio/w23-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p23.mp3","psrc":"tts"}},{"num":24,"phrase":"defense budget","word":"budget","pos":"n","enDef":"the amount of money that is available for a particular purpose","ko":"예산","syn":"allocation","audio":{"us":"assets/par-vocab/audio/w24-us.mp3","uk":"assets/par-vocab/audio/w24-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p24.mp3","psrc":"tts"}},{"num":25,"phrase":"give away coupons","word":"give away","pos":"p","enDef":"to give something as a gift or for free","ko":"무료로 주다","syn":"","audio":{"us":"assets/par-vocab/audio/w25.mp3","uk":"assets/par-vocab/audio/w25.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p25.mp3","psrc":"tts"}},{"num":26,"phrase":"one-on-one tutoring","word":"one-on-one","pos":"a","enDef":"happening between only two people","ko":"일대일의","syn":"","audio":{"us":"assets/par-vocab/audio/w26.mp3","uk":"assets/par-vocab/audio/w26.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p26.mp3","psrc":"tts"}},{"num":27,"phrase":"astonished and speechless","word":"astonished","pos":"a","enDef":"feeling or showing great surprise or wonder","ko":"깜짝 놀란","syn":"amazed","audio":{"us":"assets/par-vocab/audio/w27-us.mp3","uk":"assets/par-vocab/audio/w27-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p27.mp3","psrc":"tts"}},{"num":28,"phrase":"unlock the secret of the universe","word":"unlock","pos":"v","enDef":"to find out about something that was secret or unknown","ko":"풀다","syn":"unveil","audio":{"us":"assets/par-vocab/audio/w28.mp3","uk":"assets/par-vocab/audio/w28.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p28.mp3","psrc":"tts"}},{"num":29,"phrase":"research findings","word":"findings","pos":"n","enDef":"information that is discovered as the result of research into something","ko":"(조사·연구) 결과","syn":"outcomes","audio":{"us":"assets/par-vocab/audio/w29.mp3","uk":"assets/par-vocab/audio/w29.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p29.mp3","psrc":"tts"}},{"num":30,"phrase":"flexibility of the body","word":"flexibility","pos":"n","enDef":"the quality of bending easily without breaking; the ability to be easily modified","ko":"유연성","syn":"pliability","audio":{"us":"assets/par-vocab/audio/w30-us.mp3","uk":"assets/par-vocab/audio/w30-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p30.mp3","psrc":"tts"}},{"num":31,"phrase":"interfere in others' business","word":"interfere","pos":"v","enDef":"to become involved in the activities and concerns of other people when your involvement is not wanted","ko":"간섭하다","syn":"butt into","audio":{"us":"assets/par-vocab/audio/w31-us.mp3","uk":"assets/par-vocab/audio/w31-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p31.mp3","psrc":"tts"}},{"num":32,"phrase":"proponent and opponent","word":"proponent","pos":"n","enDef":"a person who supports an idea or course of action","ko":"지지자","syn":"supporter","audio":{"us":"assets/par-vocab/audio/w32-us.mp3","uk":"assets/par-vocab/audio/w32-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p32.mp3","psrc":"tts"}},{"num":33,"phrase":"academic research","word":"academic","pos":"a","enDef":"relating to education, especially education in colleges and universities","ko":"학문의","syn":"educational","audio":{"us":"assets/par-vocab/audio/w33-us.mp3","uk":"assets/par-vocab/audio/w33-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p33.mp3","psrc":"tts"}},{"num":34,"phrase":"antibiotics like penicillin","word":"antibiotics","pos":"n","enDef":"a drug that is used to kill harmful bacteria and to cure infections","ko":"항생제","syn":"","audio":{"us":"assets/par-vocab/audio/w34.mp3","uk":"assets/par-vocab/audio/w34.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p34.mp3","psrc":"tts"}},{"num":35,"phrase":"technological advance","word":"advance","pos":"n","enDef":"progress in the development or improvement of something","ko":"발전","syn":"progress","audio":{"us":"assets/par-vocab/audio/w35-us.mp3","uk":"assets/par-vocab/audio/w35-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p35.mp3","psrc":"tts"}},{"num":36,"phrase":"drug overuse","word":"overuse","pos":"n","enDef":"too much use","ko":"과용","syn":"","audio":{"us":"assets/par-vocab/audio/w36-uk.mp3","uk":"assets/par-vocab/audio/w36-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p36.mp3","psrc":"tts"}},{"num":37,"phrase":"pressing matters to deal with","word":"pressing","pos":"a","enDef":"very important and needing immediate attention","ko":"긴급한","syn":"urgent","audio":{"us":"assets/par-vocab/audio/w37-us.mp3","uk":"assets/par-vocab/audio/w37-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p37.mp3","psrc":"tts"}},{"num":38,"phrase":"virus infection","word":"infection","pos":"n","enDef":"the process of causing or getting a disease","ko":"감염","syn":"contagion","audio":{"us":"assets/par-vocab/audio/w38.mp3","uk":"assets/par-vocab/audio/w38.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p38.mp3","psrc":"tts"}},{"num":39,"phrase":"property of life","word":"property","pos":"n","enDef":"a special quality or characteristic of something","ko":"특성","syn":"attribute","audio":{"us":"assets/par-vocab/audio/w39-us.mp3","uk":"assets/par-vocab/audio/w39-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p39.mp3","psrc":"tts"}},{"num":40,"phrase":"synthetic material","word":"synthetic","pos":"a","enDef":"artificial; made by combining chemical substances","ko":"합성의","syn":"man-made","audio":{"us":"assets/par-vocab/audio/w40-us.mp3","uk":"assets/par-vocab/audio/w40-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p40.mp3","psrc":"tts"}},{"num":41,"phrase":"derive sugar from sugarcane","word":"derive","pos":"v","enDef":"to take or get something from something else","ko":"얻다","syn":"obtain","audio":{"us":"assets/par-vocab/audio/w41-us.mp3","uk":"assets/par-vocab/audio/w41-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p41.mp3","psrc":"tts"}},{"num":42,"phrase":"breakthrough in cancer treatment","word":"breakthrough","pos":"n","enDef":"a discovery that comes after a lot of hard work","ko":"돌파구","syn":"discovery","audio":{"us":"assets/par-vocab/audio/w42-us.mp3","uk":"assets/par-vocab/audio/w42-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p42.mp3","psrc":"tts"}},{"num":43,"phrase":"prescribe a drug","word":"prescribe","pos":"v","enDef":"to tell somebody to take a particular medicine or have a particular treatment","ko":"처방하다","syn":"","audio":{"us":"assets/par-vocab/audio/w43-uk.mp3","uk":"assets/par-vocab/audio/w43-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p43.mp3","psrc":"tts"}},{"num":44,"phrase":"insist on a full refund","word":"insist on","pos":"p","enDef":"to demand something forcefully and refuse to take no as an answer","ko":"요구하다","syn":"demand","audio":{"us":"assets/par-vocab/audio/w44.mp3","uk":"assets/par-vocab/audio/w44.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p44.mp3","psrc":"tts"}},{"num":45,"phrase":"assume the suspect to be guilty","word":"assume","pos":"v","enDef":"to think that something is true without having proof of it","ko":"추정하다","syn":"presume","audio":{"us":"assets/par-vocab/audio/w45-us.mp3","uk":"assets/par-vocab/audio/w45-uk.mp3","usSrc":"dict-us","ukSrc":"dict-uk","a":"us","p":"assets/par-vocab/audio/p45.mp3","psrc":"tts"}},{"num":46,"phrase":"household chores","word":"household","pos":"a","enDef":"of or relating to a house or to the people living in a house","ko":"가정의","syn":"","audio":{"us":"assets/par-vocab/audio/w46-us.mp3","uk":"assets/par-vocab/audio/w46-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p46.mp3","psrc":"tts"}},{"num":47,"phrase":"beneficial insect","word":"beneficial","pos":"a","enDef":"producing good or helpful results or effects","ko":"이로운","syn":"advantageous","audio":{"us":"assets/par-vocab/audio/w47.mp3","uk":"assets/par-vocab/audio/w47.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p47.mp3","psrc":"tts"}},{"num":48,"phrase":"resistant to diseases","word":"resistant","pos":"a","enDef":"able to resist something","ko":"잘 견디는","syn":"","audio":{"us":"assets/par-vocab/audio/w48.mp3","uk":"assets/par-vocab/audio/w48.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p48.mp3","psrc":"tts"}},{"num":49,"phrase":"eligible for the award","word":"eligible","pos":"a","enDef":"having the right qualifications to do or have something","ko":"자격이 있는","syn":"qualified","audio":{"us":"assets/par-vocab/audio/w49.mp3","uk":"assets/par-vocab/audio/w49.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p49.mp3","psrc":"tts"}},{"num":50,"phrase":"government policy","word":"policy","pos":"n","enDef":"a plan of action agreed by a political party, a business, etc.","ko":"정책","syn":"plan","audio":{"us":"assets/par-vocab/audio/w50-us.mp3","uk":"assets/par-vocab/audio/w50-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p50.mp3","psrc":"tts"}},{"num":51,"phrase":"absence of proof","word":"absence","pos":"n","enDef":"the state of someone or something not existing or not being available","ko":"부재","syn":"","audio":{"us":"assets/par-vocab/audio/w51-us.mp3","uk":"assets/par-vocab/audio/w51-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p51.mp3","psrc":"tts"}},{"num":52,"phrase":"attendance book","word":"attendance","pos":"n","enDef":"the act of being present at a place","ko":"출석","syn":"presence","audio":{"us":"assets/par-vocab/audio/w52.mp3","uk":"assets/par-vocab/audio/w52.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p52.mp3","psrc":"tts"}},{"num":53,"phrase":"call me at your earliest convenience","word":"at your earliest convenience","pos":"p","enDef":"as soon as possible","ko":"가급적 빨리","syn":"","audio":{"us":"assets/par-vocab/audio/w53.mp3","uk":"assets/par-vocab/audio/w53.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p53.mp3","psrc":"tts"}},{"num":54,"phrase":"confirm a hotel reservation","word":"confirm","pos":"v","enDef":"to make something definite or official","ko":"확정하다","syn":"","audio":{"us":"assets/par-vocab/audio/w54-us.mp3","uk":"assets/par-vocab/audio/w54-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p54.mp3","psrc":"tts"}},{"num":55,"phrase":"recommend useful websites","word":"recommend","pos":"v","enDef":"to say that someone or something is good and deserves to be chosen","ko":"추천하다","syn":"suggest","audio":{"us":"assets/par-vocab/audio/w55-us.mp3","uk":"assets/par-vocab/audio/w55-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p55.mp3","psrc":"tts"}},{"num":56,"phrase":"reference book","word":"reference","pos":"n","enDef":"the act of looking at something for information","ko":"참고","syn":"","audio":{"us":"assets/par-vocab/audio/w56-us.mp3","uk":"assets/par-vocab/audio/w56-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p56.mp3","psrc":"tts"}},{"num":57,"phrase":"freed from slavery","word":"slavery","pos":"n","enDef":"the state of being a person who is legally owned by another person","ko":"노예 신분","syn":"bondage","audio":{"us":"assets/par-vocab/audio/w57-us.mp3","uk":"assets/par-vocab/audio/w57-us.mp3","usSrc":"dict-us","ukSrc":"dict-us","a":"us","p":"assets/par-vocab/audio/p57.mp3","psrc":"tts"}},{"num":58,"phrase":"elective subject","word":"elective","pos":"a","enDef":"able to be chosen","ko":"선택의","syn":"optional","audio":{"us":"assets/par-vocab/audio/w58-uk.mp3","uk":"assets/par-vocab/audio/w58-uk.mp3","usSrc":"dict-uk","ukSrc":"dict-uk","a":"uk","p":"assets/par-vocab/audio/p58.mp3","psrc":"tts"}},{"num":59,"phrase":"applicants on a wait list","word":"wait list","pos":"p","enDef":"a list of people who are waiting for something that is not yet available","ko":"대기자 명단","syn":"waiting list","audio":{"us":"assets/par-vocab/audio/w59.mp3","uk":"assets/par-vocab/audio/w59.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p59.mp3","psrc":"tts"}},{"num":60,"phrase":"fall semester","word":"semester","pos":"n","enDef":"one of the two periods that the school or college year is divided into","ko":"학기","syn":"term","audio":{"us":"assets/par-vocab/audio/w60.mp3","uk":"assets/par-vocab/audio/w60.mp3","usSrc":"tts","ukSrc":"tts","a":"ai","p":"assets/par-vocab/audio/p60.mp3","psrc":"tts"}}]}]}</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = JSON.parse(document.getElementById('vocab-data').textContent);
+  var LESSONS = DATA.lessons;
+  var STORE_KEY = 'polpol_par_vocab_v1';
+  var BACKUP_PREFIX = 'POLPOL_BACKUP:';
+  var POS_NAME = { n: '명사', a: '형용사', v: '동사', p: '구' };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function spellNorm(s) { return String(s || '').toLowerCase().replace(/[^a-z]/g, ''); }
+
+  /* ───────────── state ───────────── */
+  function defaultState() {
+    return { v: 1, known: {}, wrong: {}, starred: {}, bestMatch: {}, settings: { accent: 'us', autoPlay: false } };
+  }
+  var state = defaultState();
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      var p = JSON.parse(raw);
+      if (p && typeof p === 'object') {
+        state = Object.assign(defaultState(), p);
+      }
+    }
+  } catch (e) {}
+  state.settings = Object.assign({ accent: 'us', autoPlay: false }, state.settings || {});
+  ['known', 'wrong', 'starred', 'bestMatch'].forEach(function (k) {
+    if (!state[k] || typeof state[k] !== 'object') state[k] = {};
+  });
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function arrOf(kind) {
+    var a = state[kind][lessonId];
+    if (!Array.isArray(a)) { a = []; state[kind][lessonId] = a; }
+    return a;
+  }
+  function hasIn(kind, num) { return arrOf(kind).indexOf(num) >= 0; }
+  function addTo(kind, num) {
+    var a = arrOf(kind);
+    if (a.indexOf(num) < 0) { a.push(num); a.sort(function (x, y) { return x - y; }); saveState(); }
+  }
+  function removeFrom(kind, num) {
+    var a = arrOf(kind); var i = a.indexOf(num);
+    if (i >= 0) { a.splice(i, 1); saveState(); }
+  }
+
+  /* ───────────── lesson selection ───────────── */
+  var lessonId = LESSONS[0].id;
+  var LESSON = LESSONS[0];
+  var WORDS = LESSON.words.slice().sort(function (a, b) { return a.num - b.num; });
+  var byNum = {};
+  WORDS.forEach(function (w) { byNum[w.num] = w; });
+
+  function lessonById(id) {
+    for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].id === id) return LESSONS[i];
+    return LESSONS[0];
+  }
+  function selectLesson(id) {
+    lessonId = id;
+    LESSON = lessonById(id);
+    WORDS = LESSON.words.slice().sort(function (a, b) { return a.num - b.num; });
+    byNum = {};
+    WORDS.forEach(function (w) { byNum[w.num] = w; });
+    resetAllModes();
+    renderAll();
+  }
+
+  /* ───────────── mode & scope ───────────── */
+  var mode = 'card';
+  var scope = 'all';
+  var SCOPES = [
+    { id: 'all', label: '전체' },
+    { id: '1-20', label: '1~20' },
+    { id: '21-40', label: '21~40' },
+    { id: '41-60', label: '41~60' },
+    { id: 'starred', label: '⭐ 별표' },
+    { id: 'wrong', label: '❌ 오답·모름' }
+  ];
+
+  function scopeItems() {
+    if (scope === 'all') return WORDS.slice();
+    if (scope === '1-20') return WORDS.filter(function (w) { return w.num <= 20; });
+    if (scope === '21-40') return WORDS.filter(function (w) { return w.num > 20 && w.num <= 40; });
+    if (scope === '41-60') return WORDS.filter(function (w) { return w.num > 40; });
+    if (scope === 'starred') return WORDS.filter(function (w) { return hasIn('starred', w.num); });
+    if (scope === 'wrong') return WORDS.filter(function (w) { return hasIn('wrong', w.num); });
+    return WORDS.slice();
+  }
+
+  var S = {
+    card: { inited: false, order: [], i: 0, flipped: false, finished: false, sKnown: [], sWrong: [] },
+    recall: { inited: false, queue: [], i: 0, dir: 'e2k', opts: [], chosen: null, ok: null, correctCount: 0, wrongNums: [], finished: false },
+    spell: { inited: false, queue: [], i: 0, answered: null, ok: null, hint: 0, showSyn: false, correctCount: 0, wrongNums: [], finished: false },
+    match: { inited: false, nums: [], en: [], ko: [], matched: {}, sel: null, lock: false, started: false, startTs: 0, elapsed: 0, timerId: null, finished: false, wrongCount: 0, wrongPair: null, isRecord: false },
+    list: { q: '', hideKo: false, hideEn: false, peek: {} }
+  };
+
+  function clearMatchTimer() {
+    if (S.match.timerId) { clearInterval(S.match.timerId); S.match.timerId = null; }
+  }
+  function resetAllModes() {
+    clearMatchTimer();
+    S.card.inited = false; S.recall.inited = false; S.spell.inited = false; S.match.inited = false;
+    S.list.q = ''; S.list.peek = {};
+  }
+
+  /* ───────────── audio ───────────── */
+  var curAudio = null;
+  var VOICE_HINTS = {
+    us: ['Samantha', 'Ava', 'Alex', 'Allison', 'Susan', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Zira'],
+    uk: ['Daniel', 'Kate', 'Serena', 'Oliver', 'Google UK English Female', 'Google UK English Male', 'Microsoft Libby', 'Microsoft Sonia']
+  };
+  function stopAudio() {
+    if (curAudio) { try { curAudio.pause(); curAudio.currentTime = 0; } catch (e) {} curAudio = null; }
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speakFallback(text, rate) {
+    if (!text || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var acc = state.settings.accent === 'uk' ? 'uk' : 'us';
+      u.lang = acc === 'uk' ? 'en-GB' : 'en-US';
+      u.rate = rate || 1;
+      var vs = window.speechSynthesis.getVoices() || [];
+      var v = null;
+      for (var i = 0; i < vs.length && !v; i++) {
+        for (var j = 0; j < VOICE_HINTS[acc].length; j++) {
+          if (vs[i].name && vs[i].name.indexOf(VOICE_HINTS[acc][j]) >= 0) { v = vs[i]; break; }
+        }
+      }
+      if (!v) for (var k = 0; k < vs.length && !v; k++) {
+        if (vs[k].lang && vs[k].lang.toLowerCase().indexOf(acc === 'uk' ? 'en-gb' : 'en-us') === 0) v = vs[k];
+      }
+      if (!v) for (var m = 0; m < vs.length && !v; m++) {
+        if (vs[m].lang && vs[m].lang.toLowerCase().indexOf('en') === 0) v = vs[m];
+      }
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function playUrl(url, rate, fallbackText) {
+    stopAudio();
+    if (!url) { speakFallback(fallbackText, rate); return; }
+    var a;
+    try { a = new Audio(url); } catch (e) { speakFallback(fallbackText, rate); return; }
+    curAudio = a;
+    try {
+      a.playbackRate = rate || 1;
+      a.preservesPitch = true; a.webkitPreservesPitch = true; a.mozPreservesPitch = true;
+    } catch (e) {}
+    a.onerror = function () { speakFallback(fallbackText, rate); };
+    try {
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    } catch (e) { speakFallback(fallbackText, rate); }
+  }
+  function wordUrl(it) {
+    if (!it || !it.audio) return '';
+    var acc = state.settings.accent === 'uk' ? 'uk' : 'us';
+    return it.audio[acc] || it.audio.us || it.audio.uk || '';
+  }
+  function phraseUrl(it) { return it && it.audio && it.audio.p ? it.audio.p : ''; }
+  function playWordNum(num, rate) {
+    var it = byNum[num]; if (!it) return;
+    playUrl(wordUrl(it), rate || 1, it.word);
+  }
+  function playPhraseNum(num, rate) {
+    var it = byNum[num]; if (!it) return;
+    playUrl(phraseUrl(it), rate || 1, it.phrase);
+  }
+
+  /* ───────────── helpers ───────────── */
+  function phraseHtml(it) {
+    var ph = it.phrase, w = it.word;
+    var idx = ph.toLowerCase().indexOf(w.toLowerCase());
+    if (idx < 0) return esc(ph);
+    return esc(ph.slice(0, idx)) + '<b class="hl">' + esc(ph.slice(idx, idx + w.length)) + '</b>' + esc(ph.slice(idx + w.length));
+  }
+  function posBadge(it) { return '<span class="pos ' + it.pos + '" title="' + POS_NAME[it.pos] + '">' + it.pos + '</span>'; }
+  function starBtn(it, sm) {
+    var on = hasIn('starred', it.num);
+    return '<button type="button" class="star' + (on ? ' on' : '') + (sm ? ' sm' : '') + '" data-act="star" data-num="' + it.num + '" aria-label="별표" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '★' : '☆') + '</button>';
+  }
+  function audioBtns(it, opts) {
+    opts = opts || {};
+    var h = '<div class="fc-audio' + (opts.cls ? ' ' + opts.cls : '') + '">';
+    h += '<button type="button" class="abtn blue" data-act="play-word" data-num="' + it.num + '" data-rate="1">🔊 발음</button>';
+    h += '<button type="button" class="abtn" data-act="play-word" data-num="' + it.num + '" data-rate="0.75">🐢 0.75×</button>';
+    if (opts.phrase !== false) h += '<button type="button" class="abtn mint" data-act="play-phrase" data-num="' + it.num + '">📣 구문</button>';
+    h += '</div>';
+    return h;
+  }
+  function emptyHtml(kind) {
+    var msg;
+    if (kind === 'starred') msg = '<span class="em">⭐</span>아직 <b>별표</b>한 단어가 없어요.<br>카드 오른쪽 위 <b>☆</b>를 누르면 여기에 모여요.';
+    else if (kind === 'wrong') msg = '<span class="em">🎉</span><b>오답·모름</b> 단어가 없어요!<br>리콜·스펠에서 틀리거나 카드에서 <b>몰라요</b>를 누르면 여기에 모여요.';
+    else msg = '<span class="em">📭</span>이 범위에는 단어가 없어요.';
+    return '<div class="empty">' + msg + '</div>';
+  }
+  function scopeLabel() {
+    for (var i = 0; i < SCOPES.length; i++) if (SCOPES[i].id === scope) return SCOPES[i].label;
+    return '전체';
+  }
+
+  /* ───────────── header / chrome ───────────── */
+  function renderLessonBar() {
+    var h = '';
+    LESSONS.forEach(function (l) {
+      h += '<button type="button" role="tab" class="ltab' + (l.id === lessonId ? ' on' : '') + '" data-act="lesson" data-lesson="' + esc(l.id) + '" aria-selected="' + (l.id === lessonId ? 'true' : 'false') + '">' + esc(l.title) + ' <span class="lcnt">' + l.words.length + '</span></button>';
+    });
+    $('lessonBar').innerHTML = h;
+    $('lessonMore').textContent = LESSONS.length < 2 ? '다음 레슨(Lesson 1·2·3·5…) 사진을 보내 주시면 탭이 여기에 추가돼요' : '';
+  }
+  function scopeCount(id) {
+    if (id === 'all') return WORDS.length;
+    if (id === '1-20') return WORDS.filter(function (w) { return w.num <= 20; }).length;
+    if (id === '21-40') return WORDS.filter(function (w) { return w.num > 20 && w.num <= 40; }).length;
+    if (id === '41-60') return WORDS.filter(function (w) { return w.num > 40; }).length;
+    if (id === 'starred') return arrOf('starred').length;
+    if (id === 'wrong') return arrOf('wrong').length;
+    return 0;
+  }
+  function renderScopeBar() {
+    var h = '';
+    SCOPES.forEach(function (s) {
+      var c = scopeCount(s.id);
+      var zero = (s.id === 'starred' || s.id === 'wrong') && c === 0;
+      var lab = (s.id === 'all' || s.id === 'starred' || s.id === 'wrong') ? (s.label + ' ' + c) : s.label;
+      h += '<button type="button" class="chip' + (scope === s.id ? ' on' : '') + (zero ? ' zero' : '') + '" data-act="scope" data-scope="' + s.id + '" aria-pressed="' + (scope === s.id ? 'true' : 'false') + '">' + lab + '</button>';
+    });
+    $('scopeBar').innerHTML = h;
+  }
+  function renderStats() {
+    var kn = arrOf('known').length, wr = arrOf('wrong').length, st = arrOf('starred').length;
+    $('stats').innerHTML = '암기 <b>' + kn + '</b> · 별표 <b>' + st + '</b> · 오답 <b>' + wr + '</b>';
+  }
+  function renderHeaderInputs() {
+    $('autoPlay').checked = !!state.settings.autoPlay;
+    $('accentBtn').textContent = state.settings.accent === 'uk' ? 'UK 발음' : 'US 발음';
+  }
+  function updateChrome() {
+    renderStats();
+    renderScopeBar();
+  }
+  function renderModeTabs() {
+    var bs = document.querySelectorAll('#modeTabs button');
+    for (var i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute('data-mode') === mode;
+      bs[i].classList.toggle('on', on);
+      bs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+
+  /* ───────────── mode: CARD ───────────── */
+  function initCard(shuffleOrder) {
+    var items = scopeItems();
+    var nums = items.map(function (w) { return w.num; });
+    if (shuffleOrder) shuffle(nums);
+    S.card.order = nums;
+    S.card.i = 0; S.card.flipped = false; S.card.finished = false;
+    S.card.sKnown = []; S.card.sWrong = [];
+  }
+  function cardCurrent() {
+    if (S.card.i < 0 || S.card.i >= S.card.order.length) return null;
+    return byNum[S.card.order[S.card.i]] || null;
+  }
+  function autoplayCard() {
+    if (!state.settings.autoPlay) return;
+    var it = cardCurrent(); if (!it) return;
+    setTimeout(function () { if (mode === 'card') playWordNum(it.num, 1); }, 180);
+  }
+  function renderCard() {
+    var el = $('panel-card');
+    var items = scopeItems();
+    if (!items.length) { el.innerHTML = emptyHtml(scope); return; }
+    if (!S.card.order.length) initCard(false);
+    var len = S.card.order.length;
+    if (S.card.finished) {
+      var h = '<div class="summary"><div class="em">🎉</div><h3>' + esc(scopeLabel()) + ' ' + len + '장 끝!</h3>';
+      h += '<div class="sm-stats"><span class="sm-pill ok">🙂 알아요 ' + S.card.sKnown.length + '</span><span class="sm-pill no">😵 몰라요 ' + S.card.sWrong.length + '</span></div>';
+      h += '<div class="sm-btns">';
+      h += '<button type="button" class="btn primary" data-act="card-restart">🔄 이 범위 처음부터 다시</button>';
+      if (S.card.sWrong.length) h += '<button type="button" class="btn" data-act="card-redo-wrong">😵 몰라요 ' + S.card.sWrong.length + '장만 다시 보기</button>';
+      h += '<button type="button" class="btn" data-act="goto-list">📋 목록에서 보기</button>';
+      h += '</div></div>';
+      el.innerHTML = h;
+      return;
+    }
+    var it = cardCurrent(); if (!it) { initCard(false); return renderCard(); }
+    var pct = Math.round(((S.card.i + 1) / len) * 100);
+    var h2 = '<div class="qhead"><div class="qcount">카드 ' + (S.card.i + 1) + ' <span>/ ' + len + ' · ' + esc(scopeLabel()) + '</span></div><div class="qscore">🙂 ' + S.card.sKnown.length + ' · 😵 ' + S.card.sWrong.length + '</div></div>';
+    h2 += '<div class="bar' + (S.card.flipped ? ' mint' : '') + '"><i style="width:' + pct + '%"></i></div>';
+    h2 += '<div class="fc' + (S.card.flipped ? ' flipped' : '') + '" data-act="flip" id="fcCard" role="button" aria-label="카드를 탭하면 뒤집혀요">';
+    h2 += '<div class="fc-inner">';
+    // front
+    h2 += '<div class="fc-face fc-front">';
+    h2 += '<div class="fc-meta">' + posBadge(it) + '<span class="fc-num">#' + (it.num < 10 ? '0' + it.num : it.num) + '</span>' + starBtn(it) + '</div>';
+    h2 += '<div class="fc-main"><div class="fc-word' + (it.word.length > 14 ? ' sm' : '') + '">' + esc(it.word) + '</div>';
+    h2 += '<div class="fc-phrase">' + phraseHtml(it) + '</div></div>';
+    h2 += audioBtns(it);
+    h2 += '<div class="fc-hint">카드를 탭하면 뜻이 보여요</div>';
+    h2 += '</div>';
+    // back
+    h2 += '<div class="fc-face fc-back">';
+    h2 += '<div class="fc-meta">' + posBadge(it) + '<span class="fc-num">#' + (it.num < 10 ? '0' + it.num : it.num) + '</span>' + starBtn(it) + '</div>';
+    h2 += '<div class="fc-main"><div class="fc-ko">' + esc(it.ko) + '</div>';
+    h2 += '<div class="fc-endef">' + esc(it.enDef) + '</div>';
+    if (it.syn) h2 += '<div class="fc-syn">유의어 <b>' + esc(it.syn) + '</b></div>';
+    h2 += '<div class="fc-phrase-sm">' + phraseHtml(it) + '</div></div>';
+    h2 += audioBtns(it);
+    h2 += '<div class="fc-hint">카드를 탭하면 앞면으로 돌아가요</div>';
+    h2 += '</div>';
+    h2 += '</div></div>';
+    h2 += '<div class="ans-row"><button type="button" class="ans-btn red" data-act="card-dunno">😵 몰라요</button><button type="button" class="ans-btn green" data-act="card-know">🙂 알아요</button></div>';
+    h2 += '<div class="nav-row"><button type="button" class="nbtn" data-act="card-prev"' + (S.card.i === 0 ? ' disabled' : '') + '>◀ 이전</button><button type="button" class="nbtn" data-act="card-shuffle">🔀 섞기</button><button type="button" class="nbtn" data-act="card-next"' + (S.card.i >= len - 1 ? ' disabled' : '') + '>다음 ▶</button></div>';
+    el.innerHTML = h2;
+  }
+
+  /* ───────────── mode: RECALL ───────────── */
+  function initRecall(list) {
+    var items = list || scopeItems();
+    S.recall.queue = shuffle(items.map(function (w) { return w.num; }));
+    S.recall.i = 0; S.recall.chosen = null; S.recall.ok = null;
+    S.recall.correctCount = 0; S.recall.wrongNums = []; S.recall.finished = false;
+    recallBuildOpts();
+  }
+  function recallBuildOpts() {
+    var idx = S.recall.i;
+    if (idx >= S.recall.queue.length) { S.recall.opts = []; return; }
+    var it = byNum[S.recall.queue[idx]];
+    var dir = S.recall.dir;
+    var key = dir === 'e2k' ? 'ko' : 'word';
+    var correct = norm(it[key]);
+    var pool = WORDS.filter(function (x) { return x.num !== it.num && norm(x[key]) !== correct; });
+    var dis = shuffle(pool.slice()).slice(0, 3).map(function (x) { return x.num; });
+    S.recall.opts = shuffle([it.num].concat(dis));
+  }
+  function recallNext() {
+    if (S.recall.i >= S.recall.queue.length - 1) {
+      S.recall.finished = true;
+    } else {
+      S.recall.i++; S.recall.chosen = null; S.recall.ok = null; recallBuildOpts();
+    }
+    renderRecall();
+  }
+  function renderRecall() {
+    var el = $('panel-recall');
+    var total = S.recall.queue.length;
+    if (!total) { el.innerHTML = emptyHtml(scope); return; }
+    if (S.recall.finished) {
+      var pct = Math.round((S.recall.correctCount / total) * 100);
+      var h = '<div class="summary"><div class="em">' + (pct >= 80 ? '🏆' : pct >= 50 ? '💪' : '📚') + '</div><h3>리콜 결과 ' + S.recall.correctCount + ' / ' + total + '</h3>';
+      h += '<div class="sm-stats"><span class="sm-pill ok">정답률 ' + pct + '%</span><span class="sm-pill no">틀린 단어 ' + S.recall.wrongNums.length + '</span></div>';
+      if (S.recall.wrongNums.length) {
+        h += '<div style="text-align:left;font-size:13px;margin:0 0 12px;">';
+        S.recall.wrongNums.forEach(function (n) {
+          var it = byNum[n]; if (!it) return;
+          h += '<div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px solid var(--line2)"><b>' + esc(it.word) + '</b> <span style="color:var(--sub)">' + esc(it.ko) + '</span><button type="button" class="abtn sm" style="margin-left:auto" data-act="play-word" data-num="' + n + '" data-rate="1">🔊</button></div>';
+        });
+        h += '</div>';
+      }
+      h += '<div class="sm-btns">';
+      if (S.recall.wrongNums.length) h += '<button type="button" class="btn primary" data-act="recall-retry">❌ 틀린 ' + S.recall.wrongNums.length + '개만 다시 풀기</button>';
+      h += '<button type="button" class="btn" data-act="recall-restart">🔄 이 범위 처음부터</button>';
+      h += '</div></div>';
+      el.innerHTML = h;
+      return;
+    }
+    var idx = S.recall.i;
+    var it = byNum[S.recall.queue[idx]];
+    var dir = S.recall.dir;
+    var answered = S.recall.chosen !== null;
+    var h2 = '<div class="qhead"><div class="qcount">문제 ' + (idx + 1) + ' <span>/ ' + total + ' · ' + esc(scopeLabel()) + '</span></div><div class="qscore">✓ ' + S.recall.correctCount + '</div></div>';
+    h2 += '<div class="bar"><i style="width:' + Math.round(((idx + 1) / total) * 100) + '%"></i></div>';
+    h2 += '<div class="quiz-btns"><div class="seg" role="group" aria-label="문제 방향"><button type="button" class="' + (dir === 'e2k' ? 'on' : '') + '" data-act="recall-dir" data-dir="e2k">영→한</button><button type="button" class="' + (dir === 'k2e' ? 'on' : '') + '" data-act="recall-dir" data-dir="k2e">한→영</button></div></div>';
+    h2 += '<div class="quiz-card" id="recallCard" data-num="' + it.num + '">';
+    h2 += '<div class="q-prompt">';
+    if (dir === 'e2k') {
+      h2 += '<div class="q-word">' + esc(it.word) + '</div><div class="q-sub">' + phraseHtml(it) + '</div>';
+      h2 += audioBtns(it);
+    } else {
+      h2 += '<div class="q-ko">' + esc(it.ko) + '</div><div class="q-sub">' + posBadge(it) + ' &nbsp;이 뜻을 가진 영어 단어는?</div>';
+      if (!answered) h2 += '<div class="q-sub" style="color:var(--mute);font-size:11.5px">답을 고르면 발음이 들려요</div>';
+    }
+    h2 += '</div>';
+    // options
+    h2 += '<div class="opts" role="group" aria-label="보기">';
+    S.recall.opts.forEach(function (onum, oi) {
+      var oit = byNum[onum];
+      var label = dir === 'e2k' ? oit.ko : oit.word;
+      var cls = 'opt';
+      if (answered) {
+        if (onum === it.num) cls += ' ok';
+        else if (onum === S.recall.chosen) cls += ' no';
+        else cls += ' dim';
+      }
+      h2 += '<button type="button" class="' + cls + '" data-act="recall-pick" data-opt="' + onum + '"' + (answered ? ' disabled' : '') + '><span class="onum">' + (oi + 1) + '</span><span>' + esc(label) + '</span></button>';
+    });
+    h2 += '</div>';
+    if (answered) {
+      if (S.recall.ok) {
+        h2 += '<div class="fb ok">✓ 정답! <b>' + esc(it.word) + '</b> — ' + esc(it.ko) + '<div class="fb-def">' + esc(it.enDef) + '</div>' + (it.syn ? '<div class="fb-extra">유의어: ' + esc(it.syn) + '</div>' : '') + '</div>';
+      } else {
+        h2 += '<div class="fb no">✗ 아쉬워요! 정답은 <b>' + esc(dir === 'e2k' ? it.ko : it.word) + '</b><div class="fb-def">' + esc(it.word) + ' — ' + esc(it.ko) + '<br>' + esc(it.enDef) + '</div>' + (it.syn ? '<div class="fb-extra">유의어: ' + esc(it.syn) + '</div>' : '') + '</div>';
+      }
+      if (dir === 'k2e') h2 += audioBtns(it);
+      h2 += '<div class="next-row"><button type="button" class="btn primary" data-act="recall-next">' + (idx >= total - 1 ? '결과 보기 →' : '다음 문제 →') + '</button></div>';
+    }
+    h2 += '</div>';
+    el.innerHTML = h2;
+  }
+
+  /* ───────────── mode: SPELL ───────────── */
+  function initSpell(list) {
+    var items = list || scopeItems();
+    S.spell.queue = shuffle(items.map(function (w) { return w.num; }));
+    S.spell.i = 0; S.spell.answered = null; S.spell.ok = null; S.spell.hint = 0; S.spell.showSyn = false;
+    S.spell.correctCount = 0; S.spell.wrongNums = []; S.spell.finished = false;
+  }
+  function hintPattern(word, n) {
+    var out = [], k = 0;
+    for (var i = 0; i < word.length; i++) {
+      var ch = word.charAt(i);
+      if (/[a-zA-Z]/.test(ch)) { out.push(k < n ? ch : '_'); k++; }
+      else out.push(ch);
+    }
+    return out.join(' ');
+  }
+  function spellNext() {
+    if (S.spell.i >= S.spell.queue.length - 1) S.spell.finished = true;
+    else { S.spell.i++; S.spell.answered = null; S.spell.ok = null; S.spell.hint = 0; }
+    renderSpell();
+  }
+  function renderSpell() {
+    var el = $('panel-spell');
+    var total = S.spell.queue.length;
+    if (!total) { el.innerHTML = emptyHtml(scope); return; }
+    if (S.spell.finished) {
+      var pct = Math.round((S.spell.correctCount / total) * 100);
+      var h = '<div class="summary"><div class="em">' + (pct >= 80 ? '🏆' : pct >= 50 ? '💪' : '📚') + '</div><h3>스펠 결과 ' + S.spell.correctCount + ' / ' + total + '</h3>';
+      h += '<div class="sm-stats"><span class="sm-pill ok">정답률 ' + pct + '%</span><span class="sm-pill no">틀린 단어 ' + S.spell.wrongNums.length + '</span></div>';
+      if (S.spell.wrongNums.length) {
+        h += '<div style="text-align:left;font-size:13px;margin:0 0 12px;">';
+        S.spell.wrongNums.forEach(function (n) {
+          var it = byNum[n]; if (!it) return;
+          h += '<div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px solid var(--line2)"><b>' + esc(it.word) + '</b> <span style="color:var(--sub)">' + esc(it.ko) + '</span><button type="button" class="abtn sm" style="margin-left:auto" data-act="play-word" data-num="' + n + '" data-rate="1">🔊</button></div>';
+        });
+        h += '</div>';
+      }
+      h += '<div class="sm-btns">';
+      if (S.spell.wrongNums.length) h += '<button type="button" class="btn primary" data-act="spell-retry">❌ 틀린 ' + S.spell.wrongNums.length + '개만 다시 쓰기</button>';
+      h += '<button type="button" class="btn" data-act="spell-restart">🔄 이 범위 처음부터</button>';
+      h += '</div></div>';
+      el.innerHTML = h;
+      return;
+    }
+    var idx = S.spell.i;
+    var it = byNum[S.spell.queue[idx]];
+    var answered = S.spell.answered !== null;
+    var h2 = '<div class="qhead"><div class="qcount">스펠 ' + (idx + 1) + ' <span>/ ' + total + ' · ' + esc(scopeLabel()) + '</span></div><div class="qscore">✓ ' + S.spell.correctCount + '</div></div>';
+    h2 += '<div class="bar mint"><i style="width:' + Math.round(((idx + 1) / total) * 100) + '%"></i></div>';
+    h2 += '<div class="quiz-card" id="spellCard" data-num="' + it.num + '">';
+    h2 += '<div class="q-prompt"><div style="margin-bottom:4px">' + posBadge(it) + '</div>';
+    h2 += '<div class="q-ko">' + esc(it.ko) + '</div>';
+    h2 += '<div class="q-sub" style="margin-top:6px;color:var(--ink)">' + esc(it.enDef) + '</div>';
+    h2 += '</div>';
+    h2 += '<div class="sp-tools" style="margin-top:8px"><button type="button" class="abtn sm" data-act="spell-syn">💡 유의어 힌트 ' + (S.spell.showSyn ? '숨기기' : '보기') + '</button><button type="button" class="abtn sm" data-act="spell-hint"' + (answered ? ' disabled' : '') + '>🔤 1글자 힌트</button></div>';
+    h2 += '<div class="sp-syn"' + (S.spell.showSyn ? '' : ' hidden') + '>' + (it.syn ? '유의어: <b>' + esc(it.syn) + '</b>' : '이 단어는 유의어가 없어요') + '</div>';
+    h2 += '<div class="sp-pattern" id="spellPattern">' + (S.spell.hint > 0 ? esc(hintPattern(it.word, S.spell.hint)) : '') + '</div>';
+    if (!answered) {
+      h2 += '<form class="sp-form" id="spellForm" autocomplete="off"><input id="spellInput" type="text" inputmode="latin" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="철자를 입력하세요" aria-label="철자 입력"><button type="submit">확인</button></form>';
+    } else {
+      h2 += '<div class="sp-pattern" style="color:' + (S.spell.ok ? 'var(--mint-d)' : 'var(--red-d)') + ';font-size:22px">' + esc(it.word) + '</div>';
+      if (S.spell.ok) h2 += '<div class="fb ok">✓ 정답! <b>' + esc(it.word) + '</b> — ' + esc(it.ko) + '</div>';
+      else h2 += '<div class="fb no">✗ 아쉬워요! 정답은 <b>' + esc(it.word) + '</b><div class="fb-def">' + esc(it.ko) + ' · ' + esc(it.enDef) + '</div></div>';
+      h2 += audioBtns(it);
+      h2 += '<div class="next-row"><button type="button" class="btn primary" data-act="spell-next">' + (idx >= total - 1 ? '결과 보기 →' : '다음 문제 →') + '</button></div>';
+    }
+    h2 += '</div>';
+    el.innerHTML = h2;
+  }
+  function submitSpell() {
+    if (S.spell.answered !== null) return;
+    var inp = $('spellInput'); if (!inp) return;
+    var val = inp.value;
+    if (!val || !val.trim()) { inp.focus(); return; }
+    var idx = S.spell.i;
+    var it = byNum[S.spell.queue[idx]];
+    var ok = spellNorm(val) === spellNorm(it.word) && spellNorm(val).length > 0;
+    S.spell.answered = val; S.spell.ok = ok;
+    if (ok) { S.spell.correctCount++; addTo('known', it.num); removeFrom('wrong', it.num); }
+    else { S.spell.wrongNums.push(it.num); addTo('wrong', it.num); removeFrom('known', it.num); }
+    renderSpell();
+    playWordNum(it.num, 1);
+    updateChrome();
+  }
+
+  /* ───────────── mode: MATCH ───────────── */
+  function initMatch() {
+    clearMatchTimer();
+    var items = scopeItems();
+    var pool = [], usedKo = {};
+    var shuffled = shuffle(items.slice());
+    var maxPairs = Math.min(6, items.length);
+    for (var i = 0; i < shuffled.length && pool.length < maxPairs; i++) {
+      var k = norm(shuffled[i].ko);
+      if (usedKo[k]) continue;
+      usedKo[k] = 1; pool.push(shuffled[i].num);
+    }
+    S.match.nums = pool;
+    S.match.en = shuffle(pool.slice());
+    S.match.ko = shuffle(pool.slice());
+    S.match.matched = {}; S.match.sel = null; S.match.lock = false;
+    S.match.started = false; S.match.startTs = 0; S.match.elapsed = 0;
+    S.match.finished = false; S.match.wrongCount = 0; S.match.wrongPair = null; S.match.isRecord = false;
+  }
+  function matchTimerText() {
+    var el = $('matchTimer'); if (!el) return;
+    var t = S.match.finished ? S.match.elapsed : (S.match.started ? (performance.now() - S.match.startTs) / 1000 : 0);
+    el.textContent = t.toFixed(1);
+  }
+  function startMatchTimer() {
+    S.match.started = true; S.match.startTs = performance.now();
+    clearMatchTimer();
+    S.match.timerId = setInterval(function () {
+      if (S.match.finished) return;
+      matchTimerText();
+    }, 100);
+  }
+  function matchPick(side, num) {
+    if (S.match.lock || S.match.finished) return;
+    if (S.match.matched[num]) return;
+    if (!S.match.started) startMatchTimer();
+    var sel = S.match.sel;
+    if (!sel) { S.match.sel = { side: side, num: num }; renderMatch(); return; }
+    if (sel.side === side) {
+      S.match.sel = (sel.num === num) ? null : { side: side, num: num };
+      renderMatch(); return;
+    }
+    if (sel.num === num) {
+      S.match.matched[num] = 1; S.match.sel = null;
+      if (Object.keys(S.match.matched).length === S.match.nums.length) {
+        S.match.finished = true;
+        S.match.elapsed = (performance.now() - S.match.startTs) / 1000;
+        clearMatchTimer();
+        var prev = state.bestMatch[lessonId];
+        if (!prev || S.match.elapsed < prev.time) {
+          S.match.isRecord = true;
+          state.bestMatch[lessonId] = { time: Math.round(S.match.elapsed * 10) / 10, at: Date.now() };
+          saveState();
+        }
+      }
+      renderMatch();
+    } else {
+      S.match.wrongCount++;
+      S.match.lock = true; S.match.wrongPair = [sel.side + ':' + sel.num, side + ':' + num]; S.match.sel = null;
+      renderMatch();
+      setTimeout(function () {
+        S.match.wrongPair = null; S.match.lock = false;
+        if (mode === 'match') renderMatch();
+      }, 480);
+    }
+  }
+  function renderMatch() {
+    var el = $('panel-match');
+    var nums = S.match.nums;
+    if (!nums || !nums.length) { el.innerHTML = emptyHtml(scope); return; }
+    var best = state.bestMatch[lessonId];
+    var mat = Object.keys(S.match.matched).length;
+    var done = S.match.finished;
+    var h = '<div class="match-head"><div class="m-timer">⏱ <span id="matchTimer">' + (S.match.elapsed || (S.match.started ? (performance.now() - S.match.startTs) / 1000 : 0)).toFixed(1) + '</span>초</div>';
+    h += '<div class="m-best">최고 기록 ' + (best ? best.time.toFixed(1) + '초' : '—') + ' · ' + mat + '/' + nums.length + '</div>';
+    h += '<button type="button" class="btn" data-act="match-new">🔀 새 게임</button></div>';
+    h += '<div class="match-grid">';
+    var sides = [['en', S.match.en], ['ko', S.match.ko]];
+    for (var s = 0; s < 2; s++) {
+      var side = sides[s][0], arr = sides[s][1];
+      h += '<div class="mcol">';
+      for (var i = 0; i < arr.length; i++) {
+        var n = arr[i]; var it = byNum[n];
+        var cls = 'mtile ' + side;
+        if (S.match.matched[n]) cls += ' matched';
+        if (S.match.sel && S.match.sel.side === side && S.match.sel.num === n) cls += ' sel';
+        if (S.match.wrongPair && S.match.wrongPair.indexOf(side + ':' + n) >= 0) cls += ' wrong';
+        h += '<button type="button" class="' + cls + '" data-act="match-pick" data-side="' + side + '" data-num="' + n + '"' + (S.match.matched[n] ? ' disabled' : '') + '>' + esc(side === 'en' ? it.word : it.ko) + '</button>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+    if (done) {
+      h += '<div class="match-finish' + (S.match.isRecord ? ' record' : '') + '"><div class="big">🎉 완성! ' + S.match.elapsed.toFixed(1) + '초</div><div class="sub">' + (S.match.isRecord ? '🏅 신기록이에요!' : '최고 기록까지 ' + Math.max(0, (best ? best.time - S.match.elapsed : 0)).toFixed(1) + '초') + ' · 틀린 횟수 ' + S.match.wrongCount + '번</div></div>';
+    } else {
+      h += '<div class="match-finish" style="background:var(--blue-soft);color:var(--blue-d)"><span class="sub" style="font-size:12px;font-weight:700">영어 카드를 누르고 → 같은 뜻의 한국어 카드를 누르면 짝이 돼요!</span></div>';
+    }
+    el.innerHTML = h;
+  }
+
+  /* ───────────── mode: LIST ───────────── */
+  function renderList() {
+    var el = $('panel-list');
+    var items = scopeItems();
+    if (!items.length) { el.innerHTML = emptyHtml(scope); return; }
+    var h = '<div class="list-tools">';
+    h += '<div class="search"><span aria-hidden="true">🔍</span><input id="listSearch" type="search" placeholder="단어 · 뜻 · 구문 검색" value="' + esc(S.list.q) + '" aria-label="단어 검색" autocomplete="off" autocapitalize="off" spellcheck="false"></div>';
+    h += '<div class="list-toggles"><button type="button" class="chip' + (S.list.hideKo ? ' on' : '') + '" data-act="list-hide-ko">🙈 뜻 가리기</button><button type="button" class="chip' + (S.list.hideEn ? ' on' : '') + '" data-act="list-hide-en">🙈 영어 가리기</button></div>';
+    h += '</div>';
+    h += '<div class="list-count" id="listCount"></div>';
+    h += '<div class="list" id="listRows">';
+    items.forEach(function (it) {
+      var st = hasIn('starred', it.num);
+      var kn = hasIn('known', it.num);
+      var wh = hasIn('wrong', it.num);
+      var hideKo = S.list.hideKo && !S.list.peek['k' + it.num];
+      var hideEn = S.list.hideEn && !S.list.peek['e' + it.num];
+      h += '<div class="lrow" data-num="' + it.num + '">';
+      h += '<div class="lnum">' + (it.num < 10 ? '0' + it.num : it.num) + '</div>';
+      h += '<div class="lbody">';
+      h += '<div class="len' + (hideEn ? ' masked' : '') + '" data-act="list-peek" data-kind="en" data-num="' + it.num + '"><span class="ltxt">' + phraseHtml(it) + '</span>' + posBadge(it) + '</div>';
+      h += '<div class="lko' + (hideKo ? ' masked' : '') + '" data-act="list-peek" data-kind="ko" data-num="' + it.num + '"><span class="ltxt">' + esc(it.ko) + '</span></div>';
+      var meta = [];
+      if (it.syn) meta.push('유의어 ' + esc(it.syn));
+      if (wh) meta.push('<span style="color:var(--red-d)">오답</span>');
+      if (meta.length) h += '<div class="lmeta">' + meta.join(' · ') + '</div>';
+      h += '</div>';
+      h += '<div class="lbtns">';
+      h += '<button type="button" class="lb" data-act="play-word" data-num="' + it.num + '" data-rate="1" aria-label="발음">🔊</button>';
+      h += '<button type="button" class="lb" data-act="play-word" data-num="' + it.num + '" data-rate="0.75" aria-label="느리게 발음">🐢</button>';
+      h += '<button type="button" class="lb' + (st ? ' on' : '') + '" data-act="star" data-num="' + it.num + '" aria-label="별표" aria-pressed="' + (st ? 'true' : 'false') + '">' + (st ? '★' : '☆') + '</button>';
+      h += '<button type="button" class="lb' + (kn ? ' on k' : '') + '" data-act="known-toggle" data-num="' + it.num + '" aria-label="암기완료" aria-pressed="' + (kn ? 'true' : 'false') + '">' + (kn ? '✓' : '○') + '</button>';
+      h += '</div>';
+      h += '</div>';
+    });
+    h += '</div>';
+    el.innerHTML = h;
+    filterList();
+  }
+  function filterList() {
+    var rows = document.querySelectorAll('#listRows .lrow');
+    var q = norm(S.list.q);
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var it = byNum[+rows[i].getAttribute('data-num')];
+      var hay = norm(it.phrase + ' ' + it.word + ' ' + it.ko + ' ' + it.enDef + ' ' + it.syn);
+      var ok = !q || hay.indexOf(q) >= 0;
+      rows[i].hidden = !ok;
+      if (ok) shown++;
+    }
+    var c = $('listCount');
+    if (c) c.textContent = q ? ('검색 결과 ' + shown + '개 / 전체 ' + rows.length + '개') : (rows.length + '개 단어');
+  }
+
+  /* ───────────── render dispatcher ───────────── */
+  function showPanel() {
+    ['card', 'recall', 'spell', 'match', 'list'].forEach(function (m) {
+      $('panel-' + m).hidden = (m !== mode);
+    });
+    renderModeTabs();
+    if (mode === 'card') { if (!S.card.inited) { S.card.inited = true; initCard(false); } renderCard(); autoplayCard(); }
+    else if (mode === 'recall') { if (!S.recall.inited) { S.recall.inited = true; initRecall(); } renderRecall(); }
+    else if (mode === 'spell') { if (!S.spell.inited) { S.spell.inited = true; initSpell(); } renderSpell(); }
+    else if (mode === 'match') { if (!S.match.inited) { S.match.inited = true; initMatch(); } renderMatch(); }
+    else if (mode === 'list') { S.list.inited = true; renderList(); }
+  }
+  function renderAll() {
+    renderHeaderInputs();
+    renderLessonBar();
+    renderStats();
+    renderScopeBar();
+    showPanel();
+  }
+  function refreshScopeModes() {
+    clearMatchTimer();
+    S.card.inited = false; S.recall.inited = false; S.spell.inited = false; S.match.inited = false;
+  }
+  function onSetsChanged() {
+    updateChrome();
+    if (scope === 'starred' || scope === 'wrong') {
+      refreshScopeModes();
+      showPanel();
+    } else if (mode === 'list') {
+      renderList();
+    } else if (mode === 'card') {
+      renderCard();
+    }
+  }
+
+  /* ───────────── actions ───────────── */
+  function handleAct(el) {
+    var act = el.getAttribute('data-act');
+    var num = parseInt(el.getAttribute('data-num'), 10);
+    var rate = parseFloat(el.getAttribute('data-rate')) || 1;
+    switch (act) {
+      case 'accent':
+        state.settings.accent = state.settings.accent === 'uk' ? 'us' : 'uk';
+        saveState(); renderHeaderInputs();
+        break;
+      case 'mode': {
+        var nm = el.getAttribute('data-mode');
+        if (nm === mode) break;
+        if (mode === 'match' && !S.match.finished) { clearMatchTimer(); S.match.inited = false; }
+        mode = nm;
+        showPanel();
+        break;
+      }
+      case 'lesson':
+        selectLesson(el.getAttribute('data-lesson'));
+        break;
+      case 'scope':
+        scope = el.getAttribute('data-scope');
+        refreshScopeModes();
+        renderScopeBar();
+        showPanel();
+        break;
+      case 'star': {
+        var was = hasIn('starred', num);
+        if (was) removeFrom('starred', num); else addTo('starred', num);
+        updateChrome();
+        if (scope === 'starred') { refreshScopeModes(); showPanel(); }
+        else if (mode === 'card') renderCard();
+        else if (mode === 'list') renderList();
+        else if (mode === 'recall') renderRecall();
+        else if (mode === 'spell') renderSpell();
+        break;
+      }
+      case 'known-toggle':
+        if (hasIn('known', num)) removeFrom('known', num);
+        else { addTo('known', num); removeFrom('wrong', num); }
+        onSetsChanged();
+        break;
+      case 'play-word':
+        playWordNum(num, rate);
+        break;
+      case 'play-phrase':
+        playPhraseNum(num, rate);
+        break;
+      case 'flip':
+        if (S.card.finished) break;
+        S.card.flipped = !S.card.flipped;
+        renderCard();
+        break;
+      case 'card-know':
+        if (S.card.finished) break;
+        { var kn = S.card.order[S.card.i]; S.card.sKnown.push(kn); addTo('known', kn); removeFrom('wrong', kn); }
+        cardAdvance();
+        break;
+      case 'card-dunno':
+        if (S.card.finished) break;
+        { var dn = S.card.order[S.card.i]; S.card.sWrong.push(dn); addTo('wrong', dn); removeFrom('known', dn); }
+        cardAdvance();
+        break;
+      case 'card-prev':
+        if (S.card.finished) { S.card.finished = false; S.card.i = Math.max(0, S.card.order.length - 1); S.card.flipped = false; renderCard(); }
+        else if (S.card.i > 0) { S.card.i--; S.card.flipped = false; renderCard(); autoplayCard(); }
+        break;
+      case 'card-next':
+        if (S.card.i < S.card.order.length - 1) { S.card.i++; S.card.flipped = false; renderCard(); autoplayCard(); }
+        break;
+      case 'card-shuffle':
+        initCard(true); renderCard(); autoplayCard();
+        break;
+      case 'card-restart':
+        initCard(false); renderCard(); autoplayCard();
+        break;
+      case 'card-redo-wrong':
+        S.card.order = S.card.sWrong.slice(); S.card.i = 0; S.card.flipped = false; S.card.finished = false; S.card.sKnown = []; S.card.sWrong = [];
+        renderCard(); autoplayCard();
+        break;
+      case 'goto-list':
+        mode = 'list'; showPanel();
+        break;
+      case 'recall-dir':
+        S.recall.dir = el.getAttribute('data-dir') === 'k2e' ? 'k2e' : 'e2k';
+        initRecall();
+        renderRecall();
+        break;
+      case 'recall-pick': {
+        var opt = parseInt(el.getAttribute('data-opt'), 10);
+        if (S.recall.chosen !== null) break;
+        var qnum = S.recall.queue[S.recall.i];
+        S.recall.chosen = opt; S.recall.ok = (opt === qnum);
+        if (S.recall.ok) { S.recall.correctCount++; addTo('known', qnum); removeFrom('wrong', qnum); }
+        else { S.recall.wrongNums.push(qnum); addTo('wrong', qnum); removeFrom('known', qnum); }
+        updateChrome();
+        renderRecall();
+        playWordNum(qnum, 1);
+        break;
+      }
+      case 'recall-next':
+        recallNext();
+        break;
+      case 'recall-retry':
+        initRecall(S.recall.wrongNums.map(function (n) { return byNum[n]; }));
+        renderRecall();
+        break;
+      case 'recall-restart':
+        initRecall();
+        renderRecall();
+        break;
+      case 'spell-hint': {
+        if (S.spell.answered !== null) break;
+        var sit = byNum[S.spell.queue[S.spell.i]];
+        var letters = S.spell.queue[S.spell.i] ? sit.word.replace(/[^a-zA-Z]/g, '').length : 0;
+        if (S.spell.hint < letters) S.spell.hint++;
+        var pat = $('spellPattern'); if (pat) pat.textContent = hintPattern(sit.word, S.spell.hint);
+        break;
+      }
+      case 'spell-syn':
+        S.spell.showSyn = !S.spell.showSyn;
+        renderSpell();
+        break;
+      case 'spell-next':
+        spellNext();
+        break;
+      case 'spell-retry':
+        initSpell(S.spell.wrongNums.map(function (n) { return byNum[n]; }));
+        renderSpell();
+        break;
+      case 'spell-restart':
+        initSpell();
+        renderSpell();
+        break;
+      case 'match-pick':
+        matchPick(el.getAttribute('data-side'), num);
+        break;
+      case 'match-new':
+        initMatch(); renderMatch();
+        break;
+      case 'list-hide-ko':
+        S.list.hideKo = !S.list.hideKo; S.list.peek = {}; renderList();
+        break;
+      case 'list-hide-en':
+        S.list.hideEn = !S.list.hideEn; S.list.peek = {}; renderList();
+        break;
+      case 'list-peek': {
+        var kind = el.getAttribute('data-kind');
+        var key = (kind === 'ko' ? 'k' : 'e') + num;
+        var maskedNow = kind === 'ko' ? S.list.hideKo : S.list.hideEn;
+        if (!maskedNow) break;
+        if (S.list.peek[key]) delete S.list.peek[key]; else S.list.peek[key] = 1;
+        renderList();
+        break;
+      }
+      case 'backup-copy':
+        copyBackup();
+        break;
+      case 'backup-restore':
+        restoreBackup();
+        break;
+    }
+  }
+  function cardAdvance() {
+    if (S.card.i >= S.card.order.length - 1) {
+      S.card.finished = true; S.card.flipped = false; S.card.i = S.card.order.length;
+      updateChrome(); renderCard();
+    } else {
+      S.card.i++; S.card.flipped = false;
+      updateChrome(); renderCard(); autoplayCard();
+    }
+  }
+
+  /* ───────────── backup ───────────── */
+  var lastBackupValue = '';
+  function b64encode(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(bin);
+  }
+  function b64decode(b64) {
+    var bin = atob(String(b64).replace(/\s+/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function makeBackup() { return BACKUP_PREFIX + b64encode(JSON.stringify(state)); }
+  function bkMsg(text, isErr) {
+    var m = $('backupMsg');
+    if (!m) return;
+    m.textContent = text || '';
+    m.className = 'bk-msg' + (isErr ? ' err' : '');
+  }
+  function copyBackup() {
+    var v = makeBackup(); lastBackupValue = v;
+    var ta = $('backupText'); ta.value = v;
+    function fallbackCopy() {
+      try {
+        ta.focus(); ta.select(); ta.setSelectionRange(0, 99999);
+        var ok = document.execCommand('copy');
+        bkMsg(ok ? '복사됐어요! ✓' : '복사가 안 됐어요. 코드를 길게 눌러 직접 복사해 주세요.', !ok);
+      } catch (e) { bkMsg('복사가 안 됐어요. 코드를 길게 눌러 직접 복사해 주세요.', true); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(v).then(function () { bkMsg('복사됐어요! ✓'); }, fallbackCopy);
+    } else fallbackCopy();
+  }
+  function restoreBackup() {
+    var raw = ($('backupText').value || '').trim();
+    if (!raw) { bkMsg('먼저 불러올 백업 코드를 붙여넣어 주세요.', true); return; }
+    var b64 = raw.indexOf(BACKUP_PREFIX) === 0 ? raw.slice(BACKUP_PREFIX.length) : raw;
+    try {
+      var obj = JSON.parse(b64decode(b64.trim()));
+      if (!obj || typeof obj !== 'object') throw new Error('bad');
+      state = Object.assign(defaultState(), obj);
+      state.settings = Object.assign({ accent: 'us', autoPlay: false }, state.settings || {});
+      ['known', 'wrong', 'starred', 'bestMatch'].forEach(function (k) {
+        if (!state[k] || typeof state[k] !== 'object') state[k] = {};
+      });
+      saveState();
+      resetAllModes();
+      renderAll();
+      bkMsg('불러오기 완료! ✓', false);
+    } catch (e) {
+      bkMsg('코드가 올바르지 않아요. POLPOL_BACKUP: 으로 시작하는 코드를 붙여넣어 주세요.', true);
+    }
+  }
+
+  /* ───────────── events ───────────── */
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!el) return;
+    if (el.disabled) return;
+    handleAct(el);
+  });
+  document.addEventListener('input', function (ev) {
+    if (ev.target && ev.target.id === 'listSearch') {
+      S.list.q = ev.target.value || '';
+      filterList();
+    }
+  });
+  document.addEventListener('change', function (ev) {
+    if (ev.target && ev.target.id === 'autoPlay') {
+      state.settings.autoPlay = !!ev.target.checked;
+      saveState();
+    }
+  });
+  document.addEventListener('submit', function (ev) {
+    if (ev.target && ev.target.id === 'spellForm') {
+      ev.preventDefault();
+      submitSpell();
+    }
+  });
+  var bp = $('backupPanel');
+  if (bp) bp.addEventListener('toggle', function () {
+    if (!bp.open) return;
+    var ta = $('backupText');
+    if (!ta.value || ta.value === lastBackupValue) { lastBackupValue = makeBackup(); ta.value = lastBackupValue; }
+  });
+
+  // preload voices for the speechSynthesis fallback
+  try { if ('speechSynthesis' in window) window.speechSynthesis.getVoices(); } catch (e) {}
+
+  renderAll();
+  window.POLPOL_PAR_VOCAB = { get state() { return state; }, get mode() { return mode; }, get scope() { return scope; } };
+})();
+</script>
+</body>
+</html>
