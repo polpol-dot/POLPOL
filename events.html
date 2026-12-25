@@ -3,166 +3,241 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f4ef">
-<meta name="description" content="진행 중인 기프티콘·포인트 설문·퀴즈·투표 이벤트 모음 — 마감 임박순, 실제 참여 페이지로 바로 연결">
-<title>기프티콘 · 이벤트 · POLPOL 허브</title>
+<meta name="theme-color" content="#CDEBFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="POLPOL 허브">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%2303C75A'/%3E%3Cpath%20d='M32%2012%2011%2030l3.8%204.6L20%2030.9V48a2%202%200%200%200%202%202h7V39h6v11h7a2%202%200%200%200%202-2V30.9l5.2%203.7L53%2030%2032%2012z'%20fill='%23ffffff'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%23FFF4DC%22%2F%3E%3Cpath%20fill%3D%22%23FFD23F%22%20d%3D%22M7%200h2v1h-2zM6%201h4v1h-4zM7%202h2v1h-2zM6%208h1v1h-1zM6%2012h1v1h-1zM12%2013h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%234CAF5A%22%20d%3D%22M7%203h2v1h-2zM6%204h4v1h-4zM5%205h6v1h-6zM4%206h3v1h-3zM8%206h4v1h-4zM3%207h10v1h-10zM2%208h4v1h-4zM7%208h7v1h-7zM5%209h6v1h-6zM4%2010h3v1h-3zM8%2010h4v1h-4zM3%2011h10v1h-10zM2%2012h4v1h-4zM7%2012h7v1h-7zM1%2013h4v1h-4zM6%2013h6v1h-6zM13%2013h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%23E63946%22%20d%3D%22M7%206h1v1h-1zM7%2010h1v1h-1zM5%2013h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23C08A52%22%20d%3D%22M6%2014h1v1h-1zM9%2014h1v1h-1zM7%2015h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%238B5A2B%22%20d%3D%22M7%2014h2v1h-2z%22%2F%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M1%2015h6v1h-6zM9%2015h6v1h-6z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACuElEQVR4nO3doW7VYBiAYUZwWBxuE1gMego5xSWQIPBMIpDDI0i4BNQkanoGS8JwOCRouAHehrTnrH8Pz2Ob7lS8+cSX9t/R759f78Df3F37ARiXOEjiIImDJA6SOEjiIImDJA7SvbUf4NZ9ez7/3uMPu3uODTA5SOIgiYMkDpI4SOIgiYMkDpI4SEcH+A7pkh3oEge3PzU5SOIgiYMkDpI4SOIgiYMkDpI4SIe4IZ3mHdJ/ZnKQxEESB0kcJHGQxEESB0kcJHGQ/ruv7M9uHs6+9/J4hw+yASYHSRwkcZDEQRIHSRwkcZDEQRIH6QDfIT379HqV3718+maV390fk4MkDpI4SOIgiYMkDpI4SOIgiYO0yQ3pWjvQJba4PzU5SOIgiYMkDpI4SOIgiYMkDpI4SINuSPe3A31/8WPi6ovzB3v63Wlj7k9NDpI4SOIgiYMkDpI4SOIgiYMkDtJqG9Itvge6lrX2pyYHSRwkcZDEQRIHSRwkcZDEQRIHaY8b0tXOAz35PnF1yX9qGtP+9qcmB0kcJHGQxEESB0kcJHGQxEESB2nQr+ynbfH90zG/o59mcpDEQRIHSRwkcZDEQRIHSRwkcZAG3ZA6h3QEJgdJHCRxkMRBEgdJHCRxkMRBEgfJOaQb4BxShiMOkjhI4iCJgyQOkjhI4iCJg+Qc0s1zDikrEAdJHCRxkMRBEgdJHCRxkMRBWrQhXWsHOuaX8kvsb6u7ZH9qcpDEQRIHSRwkcZDEQRIHSRwkcZAGPYd0iat35xNXrz9/mf2Xnzx+NHH19OXF7L88JpODJA6SOEjiIImDJA6SOEjiIImDtGxDev9kd09yS67ePpt97+mrjzt8klvy62b2rSYHSRwkcZDEQRIHSRwkcZDEQRIH6QDfIWVXTA6SOEjiIImDJA6SOEjiIImDJA7SH/ECcWcJUIXVAAAAAElFTkSuQmCC">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<title>기프티콘 · 이벤트 · POLPOL 허브</title>
+<meta name="description" content="진행 중인 기프티콘·포인트 설문·퀴즈·투표 이벤트 모음 — 마감 임박순, 실제 참여 페이지로 바로 연결">
 <style>
+  @font-face{font-family:'Galmuri11';font-style:normal;font-weight:400;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2') format('woff2');}
+  @font-face{font-family:'Galmuri11';font-style:normal;font-weight:700;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2') format('woff2');}
+
   :root{
-    --bg:#f6f4ef; --paper:#ffffff; --ink:#1c211d; --muted:#6d746e; --faint:#9a9c95;
-    --line:#e9e5db; --green:#03C75A; --green-deep:#05843e; --green-tint:#e6f8ee;
-    --shadow:0 8px 22px rgba(72,60,32,.07);
+    --sky-h:320px;
+    --sky-top:#CDEBFF; --bg:#FFF7E7; --dot:#F2DFC0;
+    --panel:#FFFDF7; --ink:#2B2547; --muted:#6A6688; --faint:#9B97B0;
+    --line:#E7DCC8; --border:#3A3157;
+    --accent:#E63946; --accent-2:#2FA866;
+    --head-ink:#2B2547; --head-sub:#6A6688; --brand-ink:#E63946;
+    --today-bg:#FFFFFF; --today-ink:#2B2547; --today-border:#3A3157;
+    --title-shadow:rgba(43,37,71,.14);
+    --cta:#2F9E5B; --cta-edge:#1E6B40;
   }
+
+  body[data-tone="xmas"]{--sky-top:#CDEBFF;--bg:#FFF7E7;--dot:#F2DFC0;--accent:#E63946;--accent-2:#2FA866;--brand-ink:#E63946;--sky-h:320px}
+  body[data-tone="newyear"]{--sky-top:#FFD7A4;--bg:#FFF8EA;--dot:#F2DEBD;--accent:#E4572E;--accent-2:#F0A63A;--brand-ink:#D3542C;--sky-h:320px}
+  body[data-tone="seollal"]{--sky-top:#FFD9E4;--bg:#FFF7F0;--dot:#F4DCC8;--accent:#E2496B;--accent-2:#3F86C4;--brand-ink:#E2496B;--sky-h:320px}
+  body[data-tone="samil"]{--sky-top:#C9E1F8;--bg:#F8F7F1;--dot:#DCE3E8;--accent:#CD2E3A;--accent-2:#0047A0;--brand-ink:#0047A0;--sky-h:320px}
+  body[data-tone="arbor"]{--sky-top:#CFF1D8;--bg:#F7FBF1;--dot:#D9EACB;--accent:#2F9E5B;--accent-2:#8CCB5E;--brand-ink:#2F9E5B;--sky-h:320px}
+  body[data-tone="childrens"]{--sky-top:#D6EAFF;--bg:#FFF8F1;--dot:#F2DFC9;--accent:#E8622C;--accent-2:#2F8FD8;--brand-ink:#E8622C;--sky-h:320px}
+  body[data-tone="parents"]{--sky-top:#FFDCE7;--bg:#FFF8F5;--dot:#F3DCD2;--accent:#D94A76;--accent-2:#4FA36B;--brand-ink:#D94A76;--sky-h:320px}
+  body[data-tone="memorial"]{--sky-top:#D8E2ED;--bg:#F7F7F3;--dot:#DEDFD9;--accent:#3C4A6B;--accent-2:#8A97B0;--brand-ink:#3C4A6B;--sky-h:320px}
+  body[data-tone="liberation"]{--sky-top:#CDE3F7;--bg:#FAF8F2;--dot:#E3E1D7;--accent:#CD2E3A;--accent-2:#0047A0;--brand-ink:#0047A0;--sky-h:320px}
+  body[data-tone="gaecheon"]{--sky-top:#CDE3F7;--bg:#FAF8F2;--dot:#E3E1D7;--accent:#CD2E3A;--accent-2:#0047A0;--brand-ink:#0047A0;--sky-h:320px}
+  body[data-tone="hangeul"]{--sky-top:#DCEBFF;--bg:#FFFDF6;--dot:#E5E2D4;--accent:#2F6FCC;--accent-2:#E63946;--brand-ink:#2F6FCC;--sky-h:320px}
+  body[data-tone="chuseok"]{--sky-top:#2B2752;--bg:#FFF6DE;--dot:#F0DFB4;--accent:#F2A93B;--accent-2:#7B6BE0;--brand-ink:#FFDF8A;--head-ink:#FFF7DF;--head-sub:#E7DAB4;--today-bg:#3E3872;--today-ink:#FFE7A6;--today-border:#FFE08A;--title-shadow:rgba(0,0,0,.45);--sky-end:200px;--sky-h:252px;--dot-r:1px}
+  body[data-tone="halloween"]{--sky-top:#30235A;--bg:#FFF3E0;--dot:#F0D6A8;--accent:#F07E1E;--accent-2:#9B5DE5;--brand-ink:#FFAE5C;--head-ink:#FFF3DD;--head-sub:#E6D3C0;--today-bg:#453578;--today-ink:#FFD08A;--today-border:#FFAE5C;--title-shadow:rgba(0,0,0,.45);--sky-end:200px;--sky-h:252px;--dot-r:1px}
+  body[data-tone="snow"]{--sky-top:#D6ECFF;--bg:#FAFDFF;--dot:#DCE6F0;--accent:#3F86BC;--accent-2:#8CC8E8;--brand-ink:#3F86BC;--sky-h:320px}
+  body[data-tone="rain"]{--sky-top:#BED0E4;--bg:#F0F4F9;--dot:#D6DCE6;--accent:#3E6B9E;--accent-2:#6C9AC8;--brand-ink:#3E6B9E;--sky-h:320px}
+  body[data-tone="heat"]{--sky-top:#FFD5A0;--bg:#FFF6E6;--dot:#F3DDB8;--accent:#E2551A;--accent-2:#FFB03B;--brand-ink:#E2551A;--sky-h:320px}
+  body[data-tone="freeze"]{--sky-top:#CCECFF;--bg:#F5FBFF;--dot:#D6E6F2;--accent:#3383B5;--accent-2:#9AD8F5;--brand-ink:#3383B5;--sky-h:320px}
+  body[data-tone="spring"]{--sky-top:#FFE1EC;--bg:#FFF8F6;--dot:#F6DDD8;--accent:#E87A9C;--accent-2:#7BC47F;--brand-ink:#D96A8C;--sky-h:320px}
+  body[data-tone="summer"]{--sky-top:#C8EAFF;--bg:#F8FDFF;--dot:#D6E6F0;--accent:#2E8FCC;--accent-2:#FFC93C;--brand-ink:#2E8FCC;--sky-h:320px}
+  body[data-tone="autumn"]{--sky-top:#FFDFBC;--bg:#FFF8EC;--dot:#F1DDBF;--accent:#D9742B;--accent-2:#B24A2E;--brand-ink:#D9742B;--sky-h:320px}
+  body[data-tone="winter"]{--sky-top:#D6ECFF;--bg:#FBFDFF;--dot:#DCE6F0;--accent:#4C8FBF;--accent-2:#8CC8E8;--brand-ink:#4C8FBF;--sky-h:320px}
+
   *{box-sizing:border-box;}
+  [hidden]{display:none !important;}
   html{-webkit-text-size-adjust:100%;}
   body{
     margin:0; min-height:100vh; color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:
-      radial-gradient(480px 300px at 105% -6%, rgba(3,199,90,.14), transparent 70%),
-      radial-gradient(420px 280px at -12% 24%, rgba(255,196,120,.18), transparent 70%),
-      var(--bg);
+    font-family:'Galmuri11','Apple SD Gothic Neo','Pretendard',system-ui,-apple-system,sans-serif;
+    font-size:14px; line-height:1.5; letter-spacing:-.01em;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(circle at 8px 8px, var(--dot) var(--dot-r,1.5px), transparent calc(var(--dot-r,1.5px) + .3px)),
+      linear-gradient(180deg, var(--sky-top) 0px, var(--sky-top) var(--sky-end,0px), var(--bg) var(--sky-h));
+    background-size:16px 16px, 100% 100%;
+    background-repeat:repeat, no-repeat;
     -webkit-tap-highlight-color:transparent;
     word-break:keep-all; overflow-wrap:break-word;
-    padding-bottom:34px;
+    padding-bottom:30px;
   }
-  a{color:inherit; text-decoration:none;}
-  .wrap{max-width:520px; margin:0 auto; padding:calc(18px + env(safe-area-inset-top)) 16px 0;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{position:relative; z-index:1; max-width:520px; margin:0 auto; padding:calc(14px + env(safe-area-inset-top)) 14px 0;}
   .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
 
-  /* ── 헤더 ── */
-  .top-row{display:flex; align-items:center; justify-content:space-between; gap:8px;}
-  .back{
-    display:inline-flex; align-items:center; gap:3px; white-space:nowrap;
-    font-size:12px; font-weight:800; letter-spacing:-.01em; color:#39413b;
-    background:#fff; border:1px solid var(--line); border-radius:99px; padding:9px 12px;
-    box-shadow:0 3px 10px rgba(72,60,32,.05);
-  }
-  .back:active{transform:scale(.97);}
-  .today{
-    font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap;
-    background:rgba(255,255,255,.78); border:1px solid var(--line); border-radius:99px; padding:5px 10px;
-  }
-  .brand{
-    display:inline-flex; align-items:center; gap:6px; margin-top:20px;
-    font-size:10.5px; font-weight:900; letter-spacing:.16em; color:var(--green-deep);
-  }
-  .brand-dot{width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(3,199,90,.18);}
-  h1{margin:9px 0 7px; font-size:clamp(27px,8.2vw,34px); font-weight:900; letter-spacing:-.035em; line-height:1.15;}
-  .lead{margin:0; font-size:13px; font-weight:600; color:var(--muted); line-height:1.62;}
-  .updated{margin:10px 0 0; font-size:11.5px; font-weight:700; color:var(--faint);}
-  .updated b{color:#4a524c; font-weight:800;}
+  /* ── header ── */
+  .top-row{display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px;}
+  .brand{display:inline-flex; align-items:center; gap:5px; font-family:'Press Start 2P','Galmuri11',monospace; font-size:8px; letter-spacing:.04em; color:var(--brand-ink); line-height:1; white-space:nowrap;}
+  .brand-tag{display:inline-block; width:22px; height:22px; flex:0 0 22px;}
+  .brand-tag svg{width:22px; height:22px; display:block;}
+  .today{display:inline-flex; align-items:center; gap:5px; padding:5px 8px 5px 6px; background:var(--today-bg); color:var(--today-ink);
+    border:2px solid var(--today-border); border-radius:8px; box-shadow:0 3px 0 var(--today-border);
+    font-family:'Press Start 2P',monospace; font-size:9px; line-height:1; letter-spacing:.01em; white-space:nowrap;}
+  .today .cal{display:inline-block; width:16px; height:16px; flex:0 0 16px;}
+  .today .cal svg{width:16px; height:16px; display:block;}
+  .hero-main{display:flex; align-items:center; gap:8px; margin-top:10px;}
+  .hero-copy{flex:1 1 auto; min-width:0;}
+  h1{margin:0 0 4px; font-size:22px; font-weight:700; line-height:1.2; letter-spacing:-.02em; color:var(--head-ink); text-shadow:2px 2px 0 var(--title-shadow);}
+  .lead{margin:0; font-size:12px; font-weight:400; color:var(--head-sub); line-height:1.55;}
+  .badge-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px;}
+  .theme-badge{display:inline-flex; align-items:center; gap:4px; padding:5px 9px; background:var(--accent); color:#fff;
+    border:2px solid var(--border); border-radius:8px; box-shadow:0 3px 0 var(--border);
+    font-family:'Galmuri11',sans-serif; font-weight:700; font-size:13px; line-height:1.1; white-space:nowrap;}
+  .theme-badge.en{font-family:'Press Start 2P',monospace; font-weight:400; font-size:8px; padding:6px 9px; letter-spacing:.03em;}
+  .theme-badge[data-kind="season"]{background:var(--accent-2);}
+  .weather-badge{display:inline-flex; align-items:center; gap:4px; padding:4px 8px 4px 6px; background:var(--today-bg); color:var(--ink);
+    border:2px solid var(--border); border-radius:8px; box-shadow:0 3px 0 var(--border);
+    font-size:11.5px; font-weight:700; line-height:1.1; white-space:nowrap;}
+  .weather-badge svg{width:18px; height:18px; display:block;}
+  .emblem{flex:0 0 76px; width:76px; height:76px; display:grid; place-items:center;}
+  .emblem svg{width:72px; height:72px; display:block;}
+  .date-line{margin:8px 0 0; font-size:11.5px; font-weight:700; color:var(--head-sub); line-height:1.5;}
 
-  /* ── 필터 탭 ── */
-  .tabs{
-    position:sticky; top:0; z-index:10;
-    display:flex; gap:7px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
-    margin:16px -16px 0; padding:9px 16px 11px;
-    background:rgba(246,244,239,.94);
-    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  /* ── falling particles / weather fx ── */
+  #fx{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
+  .fx-item{position:absolute; top:-24px; display:block; will-change:transform;}
+  @keyframes fxFall{
+    0%{transform:translate3d(0,-20px,0) rotate(0deg); opacity:0;}
+    8%{opacity:var(--op,.85);}
+    100%{transform:translate3d(var(--drift,20px),108vh,0) rotate(var(--rot,0deg)); opacity:var(--op,.85);}
   }
+  .fx-snow{width:4px; height:4px; background:#fff; box-shadow:0 -4px 0 #fff, 0 4px 0 #fff, -4px 0 0 #fff, 4px 0 0 #fff;
+    filter:drop-shadow(0 0 1px #7FA8CF); animation:fxFall var(--dur,12s) linear var(--delay,0s) infinite;}
+  .fx-rain{width:2px; height:13px; border-radius:1px; background:#6FA9E3; animation:fxFall var(--dur,1.2s) linear var(--delay,0s) infinite; --rot:18deg; --op:.7;}
+  .fx-sparkle{width:9px; height:9px; background:var(--c,#FFD24A); clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+    animation:fxFall var(--dur,10s) linear var(--delay,0s) infinite; --op:.95;}
+  .fx-star{width:8px; height:8px; background:var(--c,#FFE066); clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);
+    animation:fxFall var(--dur,10s) linear var(--delay,0s) infinite; --op:.9;}
+  .fx-petal{width:6px; height:6px; background:var(--c,#FFB3CC); clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+    animation:fxFall var(--dur,11s) linear var(--delay,0s) infinite; --rot:140deg; --op:.9;}
+  .fx-leaf{width:8px; height:8px; background:#58B85C;
+    clip-path:polygon(50% 0,63% 22%,84% 12%,75% 36%,100% 42%,78% 57%,86% 80%,58% 70%,50% 100%,42% 70%,14% 80%,22% 57%,0 42%,25% 36%,16% 12%,37% 22%);
+    animation:fxFall var(--dur,11s) linear var(--delay,0s) infinite; --rot:200deg; --op:.9;}
+  .fx-maple{width:8px; height:8px; background:var(--c,#E8833A);
+    clip-path:polygon(50% 0,63% 22%,84% 12%,75% 36%,100% 42%,78% 57%,86% 80%,58% 70%,50% 100%,42% 70%,14% 80%,22% 57%,0 42%,25% 36%,16% 12%,37% 22%);
+    animation:fxFall var(--dur,11s) linear var(--delay,0s) infinite; --rot:220deg; --op:.9;}
+  .fx-confetti{width:7px; height:7px; background:var(--c,#FF7A3D); animation:fxFall var(--dur,7s) linear var(--delay,0s) infinite; --rot:var(--r,200deg); --op:.95;}
+  .fx-ice{width:6px; height:6px; background:#BDE6FF; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); filter:drop-shadow(0 0 1px #6FB0D8);
+    animation:fxFall var(--dur,13s) linear var(--delay,0s) infinite; --rot:90deg; --op:.9;}
+  .fx-wave{position:absolute; width:4px; height:4px; background:rgba(240,98,30,.5);
+    box-shadow:4px 0 0 rgba(240,98,30,.5), 8px -4px 0 rgba(240,98,30,.5), 12px -4px 0 rgba(240,98,30,.5), 16px 0 0 rgba(240,98,30,.5),
+      20px 0 0 rgba(240,98,30,.5), 24px 4px 0 rgba(240,98,30,.5), 28px 4px 0 rgba(240,98,30,.5), 32px 0 0 rgba(240,98,30,.5),
+      36px 0 0 rgba(240,98,30,.5), 40px -4px 0 rgba(240,98,30,.5), 44px -4px 0 rgba(240,98,30,.5);
+    animation:waveBob 1.7s ease-in-out infinite alternate;}
+  @keyframes waveBob{from{transform:translateY(-3px); opacity:.5;} to{transform:translateY(4px); opacity:1;}}
+  .fx-cloud{position:absolute; left:-70px; top:var(--y,42px); width:8px; height:8px; background:#fff; opacity:.85;
+    box-shadow:8px 0 0 #fff, 16px 0 0 #fff, -8px 8px 0 #fff, 0 8px 0 #fff, 8px 8px 0 #fff, 16px 8px 0 #fff, 24px 8px 0 #fff, 8px -8px 0 #fff, 16px -8px 0 #fff;
+    animation:cloudDrift var(--dur,80s) linear var(--delay,0s) infinite;}
+  @keyframes cloudDrift{from{transform:translateX(0);} to{transform:translateX(calc(100vw + 150px));}}
+  @media (prefers-reduced-motion:reduce){.fx-item,.fx-wave,.fx-cloud{animation:none; display:none;}}
+
+  .foot{margin:14px 0 0; text-align:center; font-family:'Press Start 2P',monospace; font-size:7px; letter-spacing:.04em; color:var(--faint); line-height:1.8;}
+
+  .back{display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; line-height:1.1; color:var(--head-ink); white-space:nowrap;
+    background:var(--today-bg); border:2px solid var(--today-border); border-radius:8px; padding:6px 9px; box-shadow:0 3px 0 var(--today-border);}
+  .back:active{transform:translateY(2px); box-shadow:0 1px 0 var(--today-border);}
+  .hero-copy .brand{margin-bottom:4px;}
+  .updated{margin:6px 0 0; font-size:11px; font-weight:400; color:var(--head-sub);}
+  .updated b{color:var(--head-ink); font-weight:700;}
+
+  /* filter tabs */
+  .tabs{position:sticky; top:0; z-index:30; display:flex; gap:7px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+    margin:14px -14px 0; padding:9px 14px 11px; background:rgba(255,251,242,.88);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
   .tabs::-webkit-scrollbar{display:none;}
-  .tab{
-    flex:0 0 auto; display:inline-flex; align-items:center; gap:5px;
-    font:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
-    padding:11px 14px; border-radius:99px; border:1px solid var(--line); background:#fff; color:#5b615b;
-    white-space:nowrap; -webkit-tap-highlight-color:transparent;
-  }
-  .tab .cnt{
-    font-size:10.5px; font-weight:900; background:#f0eee7; color:#787c75;
-    border-radius:99px; padding:1px 6px; min-width:19px; text-align:center; line-height:1.5;
-  }
-  .tab[aria-pressed="true"]{background:var(--green-deep); border-color:var(--green-deep); color:#fff; box-shadow:0 6px 14px rgba(5,132,62,.24);}
-  .tab[aria-pressed="true"] .cnt{background:rgba(255,255,255,.24); color:#fff;}
+  .tab{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; line-height:1.1;
+    padding:8px 11px; border-radius:10px; border:2px solid var(--border); background:var(--panel); color:var(--ink);
+    box-shadow:0 3px 0 var(--border); white-space:nowrap; -webkit-tap-highlight-color:transparent;}
+  .tab:active{transform:translateY(2px); box-shadow:0 1px 0 var(--border);}
+  .tab .cnt{display:inline-block; font-family:'Press Start 2P',monospace; font-size:8px; padding:1px 4px; border-radius:5px; background:#F1EDE2; color:#6A6688; min-width:18px; text-align:center;}
+  .tab[aria-pressed="true"]{background:var(--accent); color:#fff;}
+  .tab[aria-pressed="true"] .cnt{background:rgba(255,255,255,.3); color:#fff;}
 
-  /* ── 카드 리스트 ── */
-  .list{display:flex; flex-direction:column; gap:11px; padding-top:2px;}
-  .card{
-    background:var(--paper); border:1px solid var(--line); border-radius:22px;
-    padding:15px 15px 14px; box-shadow:var(--shadow);
-  }
-  .card-head{display:flex; align-items:flex-start; gap:10px;}
-  .badge{
-    flex:0 0 auto; width:42px; height:42px; border-radius:13px; display:flex; align-items:center; justify-content:center;
-    font-size:22px; line-height:1; background:var(--soft); border:1px solid var(--softline);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
-  }
+  /* cards */
+  .list{display:flex; flex-direction:column; gap:12px; padding-top:4px;}
+  .card{background:var(--panel); border:2.5px solid var(--border); border-radius:14px; padding:13px 13px 13px; box-shadow:0 4px 0 var(--border);}
+  .card-head{display:flex; align-items:flex-start; gap:9px;}
+  .badge{flex:0 0 auto; width:40px; height:40px; border-radius:10px; display:grid; place-items:center; background:var(--soft); border:2px solid var(--softline);}
+  .badge svg{width:24px; height:24px; display:block;}
   .org-wrap{display:flex; flex-direction:column; min-width:0; padding-top:1px;}
-  .org{margin:0; font-size:12.5px; font-weight:800; color:var(--muted); line-height:1.35; letter-spacing:-.01em;}
-  .due{margin:2px 0 0; font-size:11.5px; font-weight:700; color:var(--faint);}
-  .dday{
-    flex:0 0 auto; margin-left:auto; align-self:flex-start; white-space:nowrap;
-    font-size:12px; font-weight:900; letter-spacing:-.01em; line-height:1.2;
-    padding:6px 10px; border-radius:99px;
-  }
-  .dday.today{background:#d61f45; color:#fff; box-shadow:0 4px 10px rgba(214,31,69,.26);}
-  .dday.soon{background:#fff1dd; color:#c2410c; border:1px solid #fbd8b4;}
-  .dday.later{background:#f1f0ea; color:#686c66; border:1px solid #e4e1d7;}
-  .title{margin:11px 0 0; font-size:16.5px; font-weight:800; letter-spacing:-.02em; line-height:1.38;}
-  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
-  .chip{
-    display:inline-flex; align-items:baseline; gap:5px; font-size:12px; font-weight:700; line-height:1.45;
-    padding:5px 9px; border-radius:10px;
-  }
-  .chip .k{font-size:10px; font-weight:900; letter-spacing:.03em; opacity:.8; flex:0 0 auto;}
-  .chip.prize{background:#e9f9f0; border:1px solid #cdeedb; color:#0b6e3b;}
-  .chip.way{background:#f4f3ee; border:1px solid #e8e5db; color:#5b605a;}
-  .cta{
-    display:flex; align-items:center; justify-content:center; gap:6px; margin-top:12px;
-    height:46px; border-radius:14px; background:var(--green-deep); color:#fff;
-    font-size:14.5px; font-weight:900; letter-spacing:-.01em;
-    box-shadow:0 6px 14px rgba(5,132,62,.22);
-    transition:transform .12s ease, filter .12s ease;
-  }
-  .cta:active{transform:scale(.985); filter:brightness(.94);}
-  .cta:focus-visible{outline:3px solid rgba(3,199,90,.45); outline-offset:2px;}
-  .cta .arrow{font-weight:900;}
+  .org{margin:0; font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.35;}
+  .due{margin:2px 0 0; font-size:11px; font-weight:400; color:var(--faint);}
+  .dday{flex:0 0 auto; margin-left:auto; align-self:flex-start; white-space:nowrap; font-size:11.5px; font-weight:700; line-height:1.1; padding:6px 8px; border-radius:7px; border:2px solid var(--border); box-shadow:0 2px 0 var(--border);}
+  .dday.today{background:#E63946; color:#fff;}
+  .dday.soon{background:#FFE9C7; color:#A3480C;}
+  .dday.later{background:#F3F0E6; color:#5F5C75;}
+  .title{margin:10px 0 0; font-size:15px; font-weight:700; letter-spacing:-.02em; line-height:1.42; color:var(--ink);}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;}
+  .chip{display:inline-flex; align-items:baseline; gap:5px; font-size:11px; font-weight:400; line-height:1.45; padding:4px 7px; border-radius:7px;}
+  .chip .k{font-size:9.5px; font-weight:700; letter-spacing:.02em; opacity:.85; flex:0 0 auto;}
+  .chip.prize{background:#E4F7EB; border:2px solid #C2E6D0; color:#0B6E3B;}
+  .chip.way{background:#F4F1E9; border:2px solid #E3DDCE; color:#57536B;}
+  .cta{display:flex; align-items:center; justify-content:center; gap:6px; margin-top:11px; height:46px; border-radius:11px; background:var(--cta); color:#fff;
+    border:2px solid var(--cta-edge); box-shadow:0 4px 0 var(--cta-edge); font-size:13.5px; font-weight:700; letter-spacing:-.01em;
+    transition:transform .08s ease, box-shadow .08s ease;}
+  .cta:active{transform:translateY(3px); box-shadow:0 1px 0 var(--cta-edge);}
+  .cta:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
+  .cta .arrow{font-weight:700;}
 
-  /* 파스텔 배지 색 (허브와 동일) */
-  .t-green{--soft:#e4f7ea; --softline:#c9ebd5;}
-  .t-amber{--soft:#fdf1dd; --softline:#f5ddb8;}
-  .t-blue{--soft:#eaf1fd; --softline:#d1dff8;}
-  .t-red{--soft:#fdecea; --softline:#f7cfc9;}
-  .t-pink{--soft:#fdebf3; --softline:#f6d1e3;}
-  .t-sky{--soft:#e7f6fe; --softline:#c9e7fb;}
-  .t-purple{--soft:#f1ecfd; --softline:#dcd0f6;}
-  .t-teal{--soft:#e5f6f3; --softline:#c6eae4;}
-  .t-gold{--soft:#fbf2d9; --softline:#efdfb2;}
+  /* pastel badge colours (same set as hub) */
+  .t-green{--soft:#E1F7E8; --softline:#BEE6CD;}
+  .t-amber{--soft:#FDF0DA; --softline:#F1D8AE;}
+  .t-blue{--soft:#E7F0FD; --softline:#CBDDF7;}
+  .t-red{--soft:#FDEBE9; --softline:#F4CCC6;}
+  .t-pink{--soft:#FDE9F2; --softline:#F3CCE0;}
+  .t-sky{--soft:#E4F5FE; --softline:#C4E4F8;}
+  .t-purple{--soft:#F0EBFD; --softline:#D8CBF5;}
+  .t-teal{--soft:#E2F5F2; --softline:#C0E7E1;}
+  .t-gold{--soft:#FBF1D6; --softline:#ECDBA8;}
 
-  /* ── 빈 목록 · 마감된 이벤트 ── */
-  .empty{padding:28px 10px; text-align:center; font-size:13px; font-weight:700; color:var(--muted); line-height:1.6;}
-  .expired-box{margin-top:20px; border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.7); padding:0 14px;}
-  .expired-box summary{
-    cursor:pointer; padding:12px 0; font-size:12px; font-weight:800; color:var(--muted);
-    list-style:none; -webkit-tap-highlight-color:transparent;
-  }
+  .empty{padding:26px 10px; text-align:center; font-size:12.5px; color:var(--muted); line-height:1.6;}
+  .expired-box{margin-top:18px; border:2px dashed #B3A7C6; border-radius:12px; background:rgba(255,255,255,.5); padding:0 12px;}
+  .expired-box summary{cursor:pointer; padding:11px 0; font-size:11.5px; font-weight:700; color:var(--muted); list-style:none; -webkit-tap-highlight-color:transparent;}
   .expired-box summary::-webkit-details-marker{display:none;}
   .expired-box summary::after{content:"▾"; float:right; color:var(--faint);}
   .expired-box[open] summary::after{content:"▴";}
   .expired-list{padding:0 0 12px;}
-  .card.is-expired{opacity:.6; box-shadow:none;}
-  .card.is-expired .cta{background:#8f948d; box-shadow:none;}
-
-  .foot{margin:22px 0 0; text-align:center; font-size:10.5px; font-weight:700; letter-spacing:.02em; color:#a4a49b;}
+  .card.is-expired{opacity:.55; box-shadow:none;}
+  .card.is-expired .cta{background:#9A97AB; border-color:#7E7B92; box-shadow:0 4px 0 #7E7B92;}
 </style>
 </head>
-<body>
+<body data-tone="xmas" data-occasion="xmas" data-season="winter">
+<div id="fx" aria-hidden="true"></div>
 <main class="wrap">
 
-  <header>
+  <header class="hero">
     <div class="top-row">
-      <a class="back" href="./hub.html">← 대표 허브로 돌아가기</a>
-      <span class="today" id="today">2026년 12월 25일 금요일</span>
+      <a class="back" href="./hub.html">← 대표 허브로</a>
+      <span class="today" id="today" title="오늘 날짜 (한국 시간)">
+        <span class="cal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#2B2547" d="M3 0h1v1h-1zM8 0h1v1h-1zM1 1h10v1h-10zM1 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h10v1h-10zM1 5h1v1h-1zM4 5h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM1 7h10v1h-10zM1 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM1 10h10v1h-10z"/><path fill="#E63946" d="M2 2h8v1h-8zM2 3h8v1h-8z"/><path fill="#FFFFFF" d="M2 5h2v1h-2zM5 5h2v1h-2zM8 5h2v1h-2zM2 6h2v1h-2zM5 6h2v1h-2zM8 6h2v1h-2zM2 8h2v1h-2zM5 8h2v1h-2zM8 8h2v1h-2zM2 9h2v1h-2zM5 9h2v1h-2zM8 9h2v1h-2z"/></svg></span><span id="todayText">2026.12.25 FRI</span>
+      </span>
     </div>
-    <span class="brand"><span class="brand-dot"></span>GIFTY · EVENTS</span>
-    <h1>기프티콘 · 이벤트</h1>
-    <p class="lead">설문 응답·응모는 Jisoo님이 직접 진행해 주세요.<br>공지글이 아닌 실제 참여 페이지로 바로 연결합니다.</p>
+    <div class="hero-main">
+      <div class="hero-copy">
+        <span class="brand"><span class="brand-tag" id="brandTag" aria-hidden="true"></span>GIFTY · EVENTS</span>
+        <h1>기프티콘 · 이벤트</h1>
+        <p class="lead">설문 응답·응모는 Jisoo님이 직접 진행해 주세요.<br>실제 참여 페이지로 바로 연결합니다.</p>
+        <div class="badge-row">
+          <span class="theme-badge en" id="themeBadge" data-kind="occasion">MERRY XMAS</span>
+          <span class="weather-badge" id="weatherBadge" hidden></span>
+        </div>
+      </div>
+      <div class="emblem" id="emblem" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#FFD23F" d="M11 0h2v1h-2zM10 1h4v1h-4zM9 2h6v1h-6zM10 3h4v1h-4zM11 4h2v1h-2zM14 8h1v1h-1zM12 12h1v1h-1zM15 13h1v1h-1zM11 16h1v1h-1zM13 17h1v1h-1zM5 18h1v1h-1zM17 18h1v1h-1z"/><path fill="#4CAF5A" d="M10 5h4v1h-4zM9 6h6v1h-6zM8 7h8v1h-8zM7 8h2v1h-2zM10 8h4v1h-4zM15 8h2v1h-2zM8 9h8v1h-8zM9 10h6v1h-6zM8 11h2v1h-2zM11 11h5v1h-5zM7 12h5v1h-5zM13 12h5v1h-5zM6 13h2v1h-2zM9 13h6v1h-6zM16 13h2v1h-2zM7 14h10v1h-10zM8 15h1v1h-1zM10 15h6v1h-6zM6 16h5v1h-5zM12 16h6v1h-6zM4 17h3v1h-3zM8 17h5v1h-5zM14 17h6v1h-6zM3 18h2v1h-2zM6 18h5v1h-5zM12 18h5v1h-5zM18 18h3v1h-3z"/><path fill="#E63946" d="M9 8h1v1h-1zM10 11h1v1h-1zM8 13h1v1h-1zM9 15h1v1h-1zM7 17h1v1h-1zM11 18h1v1h-1z"/><path fill="#8B5A2B" d="M10 19h4v1h-4zM10 20h4v1h-4zM11 21h2v1h-2z"/><path fill="#C08A52" d="M10 21h1v1h-1zM13 21h1v1h-1z"/><path fill="#FFFFFF" d="M1 22h22v1h-22zM2 23h20v1h-20z"/></svg></div>
+    </div>
+    <p class="date-line" id="dateLine">오늘은 2026년 12월 25일 금요일 · 메리 크리스마스!</p>
     <p class="updated">최종 업데이트: <b id="updated">2026-12-25</b> · 매일 오전 7시 자동 갱신</p>
   </header>
 
@@ -386,10 +461,268 @@
 <script id="events-meta" type="application/json">{"updated":"2026-12-25"}</script>
 
 <script>
+
+(function () {
+  'use strict';
+  var KST = 'Asia/Seoul';
+  var OCCASIONS = {"xmas": {"badge": "MERRY XMAS", "emblem": "xmas", "tone": "xmas", "particle": "snow", "tag": "hat", "msg": "메리 크리스마스!"}, "newyear": {"badge": "HAPPY NEW YEAR", "emblem": "newyear", "tone": "newyear", "particle": "sparkle", "tag": "sparkle", "msg": "새해 복 많이 받으세요!"}, "seollal": {"badge": "설날 · 복 많이 받으세요", "emblem": "pouch", "tone": "seollal", "particle": "petal", "tag": "pouch", "msg": "설 연휴예요 · 새해 복 많이 받으세요!"}, "samil": {"badge": "삼일절 · 3·1", "emblem": "taegeukgi", "tone": "samil", "particle": null, "tag": "taegeuk", "msg": "삼일절이에요"}, "arbor": {"badge": "식목일", "emblem": "bigtree", "tone": "arbor", "particle": "leaf", "tag": "leaf", "msg": "식목일이에요 · 나무 심는 마음"}, "childrens": {"badge": "어린이날", "emblem": "balloon", "tone": "childrens", "particle": "confetti", "tag": "balloon", "msg": "어린이날이에요 · 신나게 놀아요!"}, "parents": {"badge": "어버이날", "emblem": "carnation", "tone": "parents", "particle": "petal", "tag": "carnation", "msg": "어버이날이에요 · 감사한 마음을 전해요"}, "memorial": {"badge": "현충일", "emblem": "mugunghwa", "tone": "memorial", "particle": null, "tag": "mugunghwa", "msg": "현충일이에요 · 순국선열을 기억해요"}, "liberation": {"badge": "광복절 · 8·15", "emblem": "taegeukgi", "tone": "liberation", "particle": null, "tag": "taegeuk", "msg": "광복절이에요"}, "chuseok": {"badge": "추석 · 한가위", "emblem": "moon", "tone": "chuseok", "particle": "star", "tag": "moon", "msg": "추석 연휴예요 · 풍성한 한가위 보내세요"}, "gaecheon": {"badge": "개천절", "emblem": "taegeukgi", "tone": "gaecheon", "particle": null, "tag": "taegeuk", "msg": "개천절이에요"}, "hangeul": {"badge": "한글날", "emblem": "hangeul", "tone": "hangeul", "particle": null, "tag": "hangeul", "msg": "한글날이에요"}, "halloween": {"badge": "HALLOWEEN", "emblem": "pumpkin", "tone": "halloween", "particle": "star", "tag": "pumpkin", "msg": "해피 할로윈!"}};
+  var WEATHERS = {"snow": {"label": "SNOWY", "emblem": "snow", "tone": "snow", "particle": "snow", "tag": "snow", "msg": "눈 내리는 날이에요"}, "rain": {"label": "RAINY", "emblem": "raincloud", "tone": "rain", "particle": "rain", "tag": "rain", "msg": "비 오는 날이에요 · 우산 챙기세요"}, "heat": {"label": "HOT", "emblem": "heatsun", "tone": "heat", "particle": "heat", "tag": "sun", "msg": "무더위예요 · 물 자주 마셔요"}, "freeze": {"label": "FREEZE", "emblem": "ice", "tone": "freeze", "particle": "ice", "tag": "ice", "msg": "한파예요 · 따뜻하게 입어요"}};
+  var SEASONS = {"spring": {"badge": "SPRING", "emblem": "blossom", "tone": "spring", "particle": "petal", "tag": "blossom", "msg": "봄이 왔어요"}, "summer": {"badge": "SUMMER", "emblem": "suncloud", "tone": "summer", "particle": "cloud", "tag": "suncloud", "msg": "맑은 여름날이에요"}, "autumn": {"badge": "AUTUMN", "emblem": "maple", "tone": "autumn", "particle": "maple", "tag": "maple", "msg": "가을이 깊어가요"}, "winter": {"badge": "WINTER", "emblem": "snowman", "tone": "winter", "particle": "snow", "tag": "snow", "msg": "겨울이에요 · 미끄럼 조심"}};
+  var SEASON_OF_MONTH = [null, 'winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'];
+  var SEOL = {2026: ['2026-02-16', '2026-02-18'], 2027: ['2027-02-06', '2027-02-08'], 2028: ['2028-01-26', '2028-01-28'], 2029: ['2029-02-12', '2029-02-14'], 2030: ['2030-02-02', '2030-02-04']};
+  var CHUSEOK = {2026: ['2026-09-24', '2026-09-26'], 2027: ['2027-09-14', '2027-09-16'], 2028: ['2028-10-02', '2028-10-04'], 2029: ['2029-09-21', '2029-09-23'], 2030: ['2030-09-11', '2030-09-13']};
+  var TAGS = {"hat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFFFFF\" d=\"M8 1h2v1h-2zM8 2h2v1h-2zM0 7h12v1h-12zM0 8h12v1h-12z\"/><path fill=\"#E63946\" d=\"M6 2h2v1h-2zM4 3h6v1h-6zM2 4h8v1h-8zM0 5h10v1h-10zM1 6h8v1h-8zM10 6h1v1h-1z\"/><path fill=\"#B32434\" d=\"M9 6h1v1h-1z\"/><path fill=\"#D9E4F2\" d=\"M1 9h10v1h-10z\"/></svg>", "sparkle": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFD23F\" d=\"M5 1h2v1h-2zM5 2h2v1h-2zM4 3h4v1h-4zM3 4h6v1h-6zM1 5h4v1h-4zM7 5h4v1h-4zM1 6h4v1h-4zM7 6h4v1h-4zM3 7h6v1h-6zM4 8h4v1h-4zM5 9h2v1h-2zM5 10h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M5 5h2v1h-2zM5 6h2v1h-2z\"/></svg>", "pouch": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFD23F\" d=\"M5 1h2v1h-2zM5 2h2v1h-2zM4 4h4v1h-4zM5 7h2v1h-2z\"/><path fill=\"#E63946\" d=\"M4 2h1v1h-1zM7 2h1v1h-1zM4 3h4v1h-4zM2 5h8v1h-8zM1 6h10v1h-10zM1 7h4v1h-4zM7 7h4v1h-4zM1 8h10v1h-10zM1 9h10v1h-10z\"/><path fill=\"#B32434\" d=\"M2 10h8v1h-8z\"/></svg>", "leaf": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#4CAF5A\" d=\"M5 1h2v1h-2zM4 2h4v1h-4zM3 3h6v1h-6zM2 4h4v1h-4zM7 4h3v1h-3zM2 5h2v1h-2zM5 5h5v1h-5zM2 6h6v1h-6zM9 6h1v1h-1zM3 7h6v1h-6zM4 8h4v1h-4zM5 9h2v1h-2z\"/><path fill=\"#2C7F49\" d=\"M6 4h1v1h-1zM4 5h1v1h-1zM8 6h1v1h-1z\"/><path fill=\"#8B5A2B\" d=\"M5 10h2v1h-2zM5 11h2v1h-2z\"/></svg>", "balloon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#E63946\" d=\"M4 1h4v1h-4zM3 2h6v1h-6zM2 3h3v1h-3zM6 3h4v1h-4zM2 4h2v1h-2zM6 4h4v1h-4zM2 5h2v1h-2zM5 5h5v1h-5zM2 6h8v1h-8zM3 7h6v1h-6zM4 8h4v1h-4zM5 9h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M5 3h1v1h-1zM4 4h2v1h-2zM4 5h1v1h-1z\"/><path fill=\"#2B2547\" d=\"M5 10h1v1h-1zM4 11h1v1h-1z\"/></svg>", "carnation": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FF8DB6\" d=\"M3 1h2v1h-2zM7 1h2v1h-2zM2 2h8v1h-8zM1 3h2v1h-2zM4 3h5v1h-5zM10 3h1v1h-1zM1 4h10v1h-10zM2 5h3v1h-3zM7 5h3v1h-3zM3 6h6v1h-6zM4 7h4v1h-4z\"/><path fill=\"#D65E8E\" d=\"M3 3h1v1h-1zM9 3h1v1h-1zM5 5h2v1h-2z\"/><path fill=\"#4CAF5A\" d=\"M5 8h2v1h-2zM4 9h4v1h-4zM5 10h2v1h-2zM5 11h2v1h-2z\"/></svg>", "mugunghwa": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#D9E4F2\" d=\"M3 0h2v1h-2zM7 0h2v1h-2zM2 1h1v1h-1zM5 1h2v1h-2zM9 1h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM1 3h2v1h-2zM9 3h2v1h-2zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM1 6h2v1h-2zM9 6h2v1h-2zM2 7h1v1h-1zM9 7h1v1h-1zM2 8h1v1h-1zM5 8h2v1h-2zM9 8h1v1h-1zM3 9h2v1h-2zM7 9h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M3 1h2v1h-2zM7 1h2v1h-2zM3 2h6v1h-6zM3 3h2v1h-2zM7 3h2v1h-2zM1 4h3v1h-3zM8 4h3v1h-3zM1 5h3v1h-3zM8 5h3v1h-3zM3 6h2v1h-2zM7 6h2v1h-2zM3 7h6v1h-6zM3 8h2v1h-2zM7 8h2v1h-2z\"/><path fill=\"#B32434\" d=\"M5 3h2v1h-2zM4 4h4v1h-4zM4 5h4v1h-4zM5 6h2v1h-2z\"/><path fill=\"#4CAF5A\" d=\"M5 9h2v1h-2zM4 10h4v1h-4zM5 11h2v1h-2z\"/></svg>", "hangeul": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#2B2547\" d=\"M2 2h8v1h-8zM2 3h8v1h-8zM8 4h2v1h-2zM8 5h2v1h-2zM8 6h2v1h-2zM8 7h2v1h-2zM8 8h2v1h-2zM8 9h2v1h-2z\"/></svg>", "pumpkin": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#4CAF5A\" d=\"M5 1h2v1h-2zM4 2h2v1h-2z\"/><path fill=\"#FF9F43\" d=\"M2 3h8v1h-8zM1 4h10v1h-10zM1 5h2v1h-2zM5 5h3v1h-3zM10 5h1v1h-1zM1 6h2v1h-2zM5 6h3v1h-3zM10 6h1v1h-1zM1 7h10v1h-10zM1 8h2v1h-2zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM2 9h8v1h-8zM3 10h6v1h-6z\"/><path fill=\"#2B2547\" d=\"M3 5h2v1h-2zM8 5h2v1h-2zM3 6h2v1h-2zM8 6h2v1h-2zM3 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1z\"/></svg>", "snow": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#6EC6F2\" d=\"M5 0h2v1h-2zM5 1h2v1h-2zM2 2h1v1h-1zM5 2h2v1h-2zM9 2h1v1h-1zM3 3h1v1h-1zM5 3h2v1h-2zM8 3h1v1h-1zM4 4h4v1h-4zM0 5h4v1h-4zM8 5h4v1h-4zM0 6h4v1h-4zM8 6h4v1h-4zM4 7h4v1h-4zM3 8h1v1h-1zM5 8h2v1h-2zM8 8h1v1h-1zM2 9h1v1h-1zM5 9h2v1h-2zM9 9h1v1h-1zM5 10h2v1h-2zM5 11h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M4 5h4v1h-4zM4 6h4v1h-4z\"/></svg>", "rain": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#6EC6F2\" d=\"M5 1h2v1h-2zM4 2h4v1h-4zM4 3h4v1h-4zM3 4h6v1h-6zM3 5h2v1h-2zM6 5h3v1h-3zM2 6h3v1h-3zM6 6h4v1h-4zM2 7h8v1h-8zM2 8h8v1h-8zM3 9h6v1h-6zM4 10h4v1h-4z\"/><path fill=\"#FFFFFF\" d=\"M5 5h1v1h-1zM5 6h1v1h-1z\"/></svg>", "sun": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FF9F43\" d=\"M5 0h2v1h-2zM2 1h1v1h-1zM5 1h2v1h-2zM9 1h1v1h-1zM2 2h8v1h-8zM1 3h1v1h-1zM10 3h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM2 9h8v1h-8zM2 10h1v1h-1zM5 10h2v1h-2zM9 10h1v1h-1zM5 11h2v1h-2z\"/><path fill=\"#FFD23F\" d=\"M2 3h8v1h-8zM1 4h10v1h-10zM1 5h10v1h-10zM1 6h10v1h-10zM1 7h10v1h-10zM2 8h8v1h-8z\"/></svg>", "ice": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFFFFF\" d=\"M5 1h2v1h-2zM4 2h1v1h-1zM7 2h1v1h-1zM3 3h1v1h-1zM5 3h2v1h-2zM8 3h1v1h-1zM2 4h1v1h-1zM4 4h4v1h-4zM9 4h1v1h-1zM1 5h1v1h-1zM3 5h6v1h-6zM10 5h1v1h-1zM1 6h1v1h-1zM3 6h6v1h-6zM10 6h1v1h-1zM2 7h1v1h-1zM4 7h4v1h-4zM9 7h1v1h-1zM3 8h1v1h-1zM5 8h2v1h-2zM8 8h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM5 10h2v1h-2z\"/><path fill=\"#6EC6F2\" d=\"M5 2h2v1h-2zM4 3h1v1h-1zM7 3h1v1h-1zM3 4h1v1h-1zM8 4h1v1h-1zM2 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM9 6h1v1h-1zM3 7h1v1h-1zM8 7h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM5 9h2v1h-2z\"/></svg>", "blossom": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FF8DB6\" d=\"M4 1h4v1h-4zM3 2h6v1h-6zM3 3h6v1h-6zM1 4h4v1h-4zM7 4h4v1h-4zM1 5h4v1h-4zM7 5h4v1h-4zM3 6h6v1h-6zM3 7h6v1h-6zM4 8h4v1h-4z\"/><path fill=\"#FFD23F\" d=\"M5 4h2v1h-2zM5 5h2v1h-2z\"/><path fill=\"#8B5A2B\" d=\"M5 9h2v1h-2zM5 10h2v1h-2z\"/></svg>", "suncloud": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFD23F\" d=\"M3 0h4v1h-4zM2 1h6v1h-6zM2 2h6v1h-6zM3 3h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M5 3h4v1h-4zM1 4h10v1h-10zM0 5h12v1h-12zM0 6h12v1h-12zM1 7h10v1h-10zM2 8h8v1h-8z\"/></svg>", "maple": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FF9F43\" d=\"M5 0h2v1h-2zM3 1h1v1h-1zM5 1h2v1h-2zM8 1h1v1h-1zM2 2h2v1h-2zM5 2h2v1h-2zM8 2h2v1h-2zM1 3h10v1h-10zM2 4h8v1h-8zM1 5h10v1h-10zM2 6h2v1h-2zM5 6h2v1h-2zM8 6h2v1h-2z\"/><path fill=\"#8B5A2B\" d=\"M5 7h2v1h-2zM5 8h2v1h-2z\"/></svg>", "moon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFD23F\" d=\"M3 0h6v1h-6zM2 1h8v1h-8zM1 2h10v1h-10zM1 3h4v1h-4zM6 3h5v1h-5zM1 4h3v1h-3zM6 4h5v1h-5zM1 5h10v1h-10zM1 6h7v1h-7zM9 6h2v1h-2zM1 7h6v1h-6zM10 7h1v1h-1zM1 8h7v1h-7zM9 8h2v1h-2zM2 9h8v1h-8zM3 10h6v1h-6z\"/><path fill=\"#FFFFFF\" d=\"M10 0h1v1h-1z\"/><path fill=\"#E0A020\" d=\"M5 3h1v1h-1zM4 4h2v1h-2zM8 6h1v1h-1zM7 7h3v1h-3zM8 8h1v1h-1z\"/></svg>", "taegeuk": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#E63946\" d=\"M4 1h4v1h-4zM3 2h6v1h-6zM2 3h8v1h-8zM1 4h10v1h-10zM1 5h5v1h-5zM10 5h1v1h-1zM2 6h4v1h-4zM2 7h4v1h-4z\"/><path fill=\"#3B8FD0\" d=\"M6 5h4v1h-4zM1 6h1v1h-1zM6 6h5v1h-5zM1 7h1v1h-1zM6 7h5v1h-5zM2 8h8v1h-8zM3 9h6v1h-6zM4 10h4v1h-4z\"/></svg>"};
+  var EMBLEMS = {"xmas": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFD23F\" d=\"M11 0h2v1h-2zM10 1h4v1h-4zM9 2h6v1h-6zM10 3h4v1h-4zM11 4h2v1h-2zM14 8h1v1h-1zM12 12h1v1h-1zM15 13h1v1h-1zM11 16h1v1h-1zM13 17h1v1h-1zM5 18h1v1h-1zM17 18h1v1h-1z\"/><path fill=\"#4CAF5A\" d=\"M10 5h4v1h-4zM9 6h6v1h-6zM8 7h8v1h-8zM7 8h2v1h-2zM10 8h4v1h-4zM15 8h2v1h-2zM8 9h8v1h-8zM9 10h6v1h-6zM8 11h2v1h-2zM11 11h5v1h-5zM7 12h5v1h-5zM13 12h5v1h-5zM6 13h2v1h-2zM9 13h6v1h-6zM16 13h2v1h-2zM7 14h10v1h-10zM8 15h1v1h-1zM10 15h6v1h-6zM6 16h5v1h-5zM12 16h6v1h-6zM4 17h3v1h-3zM8 17h5v1h-5zM14 17h6v1h-6zM3 18h2v1h-2zM6 18h5v1h-5zM12 18h5v1h-5zM18 18h3v1h-3z\"/><path fill=\"#E63946\" d=\"M9 8h1v1h-1zM10 11h1v1h-1zM8 13h1v1h-1zM9 15h1v1h-1zM7 17h1v1h-1zM11 18h1v1h-1z\"/><path fill=\"#8B5A2B\" d=\"M10 19h4v1h-4zM10 20h4v1h-4zM11 21h2v1h-2z\"/><path fill=\"#C08A52\" d=\"M10 21h1v1h-1zM13 21h1v1h-1z\"/><path fill=\"#FFFFFF\" d=\"M1 22h22v1h-22zM2 23h20v1h-20z\"/></svg>", "taegeukgi": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#2C3E6B\" d=\"M0 3h24v1h-24zM0 4h1v1h-1zM23 4h1v1h-1zM0 5h1v1h-1zM23 5h1v1h-1zM0 6h1v1h-1zM23 6h1v1h-1zM0 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM23 8h1v1h-1zM0 9h1v1h-1zM23 9h1v1h-1zM0 10h1v1h-1zM23 10h1v1h-1zM0 11h1v1h-1zM23 11h1v1h-1zM0 12h1v1h-1zM23 12h1v1h-1zM0 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM23 14h1v1h-1zM0 15h1v1h-1zM23 15h1v1h-1zM0 16h1v1h-1zM23 16h1v1h-1zM0 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM23 18h1v1h-1zM0 19h1v1h-1zM23 19h1v1h-1zM0 20h24v1h-24z\"/><path fill=\"#FFFFFF\" d=\"M1 4h22v1h-22zM1 5h1v1h-1zM7 5h10v1h-10zM19 5h1v1h-1zM22 5h1v1h-1zM1 6h22v1h-22zM1 7h1v1h-1zM7 7h3v1h-3zM14 7h3v1h-3zM22 7h1v1h-1zM1 8h8v1h-8zM15 8h8v1h-8zM1 9h1v1h-1zM7 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM22 9h1v1h-1zM1 10h6v1h-6zM17 10h6v1h-6zM1 11h6v1h-6zM17 11h6v1h-6zM1 12h6v1h-6zM17 12h6v1h-6zM1 13h6v1h-6zM17 13h6v1h-6zM1 14h1v1h-1zM7 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM1 15h8v1h-8zM15 15h8v1h-8zM1 16h1v1h-1zM4 16h1v1h-1zM7 16h3v1h-3zM14 16h3v1h-3zM19 16h1v1h-1zM22 16h1v1h-1zM1 17h22v1h-22zM1 18h1v1h-1zM7 18h10v1h-10zM19 18h1v1h-1zM22 18h1v1h-1zM1 19h22v1h-22z\"/><path fill=\"#2B2547\" d=\"M2 5h5v1h-5zM17 5h2v1h-2zM20 5h2v1h-2zM2 7h5v1h-5zM17 7h5v1h-5zM2 9h5v1h-5zM17 9h2v1h-2zM20 9h2v1h-2zM2 14h5v1h-5zM17 14h2v1h-2zM20 14h2v1h-2zM2 16h2v1h-2zM5 16h2v1h-2zM17 16h2v1h-2zM20 16h2v1h-2zM2 18h5v1h-5zM17 18h2v1h-2zM20 18h2v1h-2z\"/><path fill=\"#E63946\" d=\"M10 7h4v1h-4zM9 8h6v1h-6zM8 9h8v1h-8zM7 10h10v1h-10zM7 11h5v1h-5zM16 11h1v1h-1zM8 12h4v1h-4zM8 13h4v1h-4z\"/><path fill=\"#3B8FD0\" d=\"M12 11h4v1h-4zM7 12h1v1h-1zM12 12h5v1h-5zM7 13h1v1h-1zM12 13h5v1h-5zM8 14h8v1h-8zM9 15h6v1h-6zM10 16h4v1h-4z\"/></svg>", "bigtree": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#8FD46A\" d=\"M8 0h2v1h-2zM14 0h2v1h-2zM9 3h2v1h-2zM9 4h1v1h-1zM4 6h1v1h-1zM3 7h1v1h-1z\"/><path fill=\"#4CAF5A\" d=\"M8 1h8v1h-8zM5 2h14v1h-14zM3 3h6v1h-6zM11 3h10v1h-10zM2 4h7v1h-7zM10 4h12v1h-12zM1 5h22v1h-22zM1 6h3v1h-3zM5 6h14v1h-14zM20 6h3v1h-3zM1 7h2v1h-2zM4 7h15v1h-15zM21 7h2v1h-2zM1 8h22v1h-22zM1 9h6v1h-6zM8 9h7v1h-7zM16 9h7v1h-7zM1 10h5v1h-5zM7 10h16v1h-16zM1 11h22v1h-22zM2 12h20v1h-20zM3 13h18v1h-18zM5 14h5v1h-5zM11 14h8v1h-8zM8 15h8v1h-8zM5 19h2v1h-2zM17 19h2v1h-2zM4 20h4v1h-4zM16 20h4v1h-4zM5 21h2v1h-2zM17 21h2v1h-2zM3 22h18v1h-18zM2 23h20v1h-20z\"/><path fill=\"#2C7F49\" d=\"M19 6h1v1h-1zM19 7h2v1h-2zM7 9h1v1h-1zM15 9h1v1h-1zM6 10h1v1h-1zM10 14h1v1h-1z\"/><path fill=\"#8B5A2B\" d=\"M10 16h4v1h-4zM10 17h4v1h-4zM10 18h4v1h-4zM10 19h4v1h-4zM10 20h4v1h-4zM10 21h4v1h-4z\"/><path fill=\"#C08A52\" d=\"M9 21h1v1h-1zM14 21h1v1h-1z\"/></svg>", "moon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFD23F\" d=\"M10 0h1v1h-1zM13 0h1v1h-1zM8 5h8v1h-8zM7 6h10v1h-10zM6 7h12v1h-12zM5 8h3v1h-3zM10 8h9v1h-9zM4 9h4v1h-4zM9 9h11v1h-11zM4 10h11v1h-11zM16 10h4v1h-4zM4 11h11v1h-11zM17 11h3v1h-3zM4 12h16v1h-16zM4 13h6v1h-6zM11 13h9v1h-9zM4 14h6v1h-6zM12 14h8v1h-8zM4 15h12v1h-12zM17 15h3v1h-3zM4 16h3v1h-3zM9 16h11v1h-11zM5 17h3v1h-3zM9 17h10v1h-10zM7 18h9v1h-9zM8 19h7v1h-7zM8 20h8v1h-8z\"/><path fill=\"#FFFFFF\" d=\"M11 1h2v1h-2zM4 2h1v1h-1zM20 3h1v1h-1zM3 18h4v1h-4zM16 18h3v1h-3zM2 19h6v1h-6zM15 19h5v1h-5zM3 20h4v1h-4zM16 20h4v1h-4z\"/><path fill=\"#E0A020\" d=\"M8 8h2v1h-2zM8 9h1v1h-1zM15 10h1v1h-1zM15 11h2v1h-2zM10 13h1v1h-1zM10 14h2v1h-2zM16 15h1v1h-1zM7 16h2v1h-2zM8 17h1v1h-1z\"/></svg>", "hangeul": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#E63946\" d=\"M1 7h7v1h-7zM1 8h7v1h-7zM6 9h2v1h-2zM6 10h2v1h-2zM6 11h2v1h-2zM6 12h2v1h-2zM6 13h2v1h-2zM6 14h2v1h-2zM6 15h2v1h-2zM6 16h2v1h-2zM6 17h2v1h-2z\"/><path fill=\"#3B8FD0\" d=\"M9 7h2v1h-2zM9 8h2v1h-2zM9 9h2v1h-2zM9 10h2v1h-2zM9 11h2v1h-2zM9 12h2v1h-2zM9 13h2v1h-2zM9 14h2v1h-2zM9 15h2v1h-2zM9 16h8v1h-8zM9 17h8v1h-8z\"/><path fill=\"#4CAF5A\" d=\"M17 7h7v1h-7zM17 8h7v1h-7zM17 9h2v1h-2zM17 10h2v1h-2zM17 11h2v1h-2zM17 12h2v1h-2zM17 13h2v1h-2zM17 14h2v1h-2zM17 15h2v1h-2zM17 16h7v1h-7zM17 17h7v1h-7z\"/></svg>", "pumpkin": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#4CAF5A\" d=\"M12 0h2v1h-2zM16 0h1v1h-1zM11 1h2v1h-2zM16 1h1v1h-1zM10 2h2v1h-2zM15 2h1v1h-1z\"/><path fill=\"#2C7F49\" d=\"M14 0h1v1h-1zM13 1h1v1h-1z\"/><path fill=\"#E0A020\" d=\"M8 3h1v1h-1zM15 3h1v1h-1zM8 4h1v1h-1zM15 4h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM15 5h1v1h-1zM19 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM15 6h1v1h-1zM19 6h1v1h-1zM4 7h1v1h-1zM8 7h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM4 8h1v1h-1zM19 8h1v1h-1zM4 9h1v1h-1zM19 9h1v1h-1zM4 10h1v1h-1zM19 10h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM15 11h1v1h-1zM19 11h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM15 12h1v1h-1zM19 12h1v1h-1zM4 13h1v1h-1zM8 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM4 14h1v1h-1zM19 14h1v1h-1zM4 15h1v1h-1zM19 15h1v1h-1zM4 16h1v1h-1zM19 16h1v1h-1zM4 17h1v1h-1zM19 17h1v1h-1zM4 18h1v1h-1zM8 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM4 19h1v1h-1zM8 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM4 20h1v1h-1zM8 20h1v1h-1zM15 20h1v1h-1zM19 20h1v1h-1zM4 21h1v1h-1zM8 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM8 22h1v1h-1zM15 22h1v1h-1zM8 23h1v1h-1zM15 23h1v1h-1z\"/><path fill=\"#FF9F43\" d=\"M9 3h6v1h-6zM5 4h3v1h-3zM9 4h6v1h-6zM16 4h3v1h-3zM3 5h1v1h-1zM5 5h3v1h-3zM9 5h6v1h-6zM16 5h3v1h-3zM20 5h1v1h-1zM2 6h2v1h-2zM5 6h3v1h-3zM9 6h6v1h-6zM16 6h3v1h-3zM20 6h2v1h-2zM1 7h3v1h-3zM5 7h3v1h-3zM9 7h6v1h-6zM16 7h3v1h-3zM20 7h3v1h-3zM1 8h3v1h-3zM5 8h2v1h-2zM9 8h6v1h-6zM17 8h2v1h-2zM20 8h3v1h-3zM1 9h3v1h-3zM5 9h1v1h-1zM10 9h4v1h-4zM18 9h1v1h-1zM20 9h3v1h-3zM1 10h3v1h-3zM11 10h2v1h-2zM20 10h3v1h-3zM1 11h3v1h-3zM5 11h3v1h-3zM9 11h6v1h-6zM16 11h3v1h-3zM20 11h3v1h-3zM1 12h3v1h-3zM5 12h3v1h-3zM9 12h6v1h-6zM16 12h3v1h-3zM20 12h3v1h-3zM1 13h3v1h-3zM5 13h3v1h-3zM9 13h6v1h-6zM16 13h3v1h-3zM20 13h3v1h-3zM1 14h3v1h-3zM5 14h2v1h-2zM9 14h2v1h-2zM13 14h2v1h-2zM17 14h2v1h-2zM20 14h3v1h-3zM1 15h3v1h-3zM5 15h1v1h-1zM18 15h1v1h-1zM20 15h3v1h-3zM1 16h3v1h-3zM5 16h2v1h-2zM9 16h2v1h-2zM13 16h2v1h-2zM17 16h2v1h-2zM20 16h3v1h-3zM1 17h3v1h-3zM5 17h3v1h-3zM16 17h3v1h-3zM20 17h3v1h-3zM1 18h3v1h-3zM5 18h3v1h-3zM9 18h6v1h-6zM16 18h3v1h-3zM20 18h3v1h-3zM1 19h3v1h-3zM5 19h3v1h-3zM9 19h6v1h-6zM16 19h3v1h-3zM20 19h3v1h-3zM2 20h2v1h-2zM5 20h3v1h-3zM9 20h6v1h-6zM16 20h3v1h-3zM20 20h2v1h-2zM3 21h1v1h-1zM5 21h3v1h-3zM9 21h6v1h-6zM16 21h3v1h-3zM20 21h1v1h-1zM5 22h3v1h-3zM9 22h6v1h-6zM16 22h3v1h-3zM7 23h1v1h-1zM9 23h6v1h-6zM16 23h1v1h-1z\"/><path fill=\"#2B2547\" d=\"M7 8h2v1h-2zM15 8h2v1h-2zM6 9h4v1h-4zM14 9h4v1h-4zM5 10h6v1h-6zM13 10h6v1h-6zM7 14h2v1h-2zM11 14h2v1h-2zM15 14h2v1h-2zM6 15h12v1h-12zM7 16h2v1h-2zM11 16h2v1h-2zM15 16h2v1h-2zM8 17h8v1h-8z\"/></svg>", "snowman": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#2B2547\" d=\"M7 1h10v1h-10zM7 2h10v1h-10zM7 3h6v1h-6zM16 3h1v1h-1zM5 4h14v1h-14zM9 8h1v1h-1zM14 8h1v1h-1zM11 12h2v1h-2zM11 18h2v1h-2zM11 21h2v1h-2z\"/><path fill=\"#3B8FD0\" d=\"M13 3h3v1h-3z\"/><path fill=\"#FFFFFF\" d=\"M8 5h8v1h-8zM7 6h10v1h-10zM6 7h10v1h-10zM17 7h1v1h-1zM6 8h3v1h-3zM10 8h4v1h-4zM15 8h2v1h-2zM6 9h11v1h-11zM6 10h7v1h-7zM16 10h1v1h-1zM6 11h3v1h-3zM10 11h4v1h-4zM16 11h1v1h-1zM7 12h4v1h-4zM15 12h1v1h-1zM8 13h5v1h-5zM15 13h1v1h-1zM7 16h10v1h-10zM5 17h14v1h-14zM4 18h7v1h-7zM13 18h6v1h-6zM4 19h9v1h-9zM14 19h5v1h-5zM4 20h10v1h-10zM15 20h4v1h-4zM5 21h6v1h-6zM13 21h2v1h-2zM16 21h2v1h-2zM6 22h10v1h-10zM8 23h8v1h-8z\"/><path fill=\"#D9E4F2\" d=\"M16 7h1v1h-1zM17 8h1v1h-1zM17 9h1v1h-1zM17 10h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM13 12h2v1h-2zM16 12h1v1h-1zM13 13h2v1h-2zM19 18h1v1h-1zM13 19h1v1h-1zM19 19h1v1h-1zM14 20h1v1h-1zM19 20h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM16 22h2v1h-2z\"/><path fill=\"#FF9F43\" d=\"M13 10h3v1h-3z\"/><path fill=\"#FF8DB6\" d=\"M9 11h1v1h-1zM14 11h1v1h-1z\"/><path fill=\"#8B5A2B\" d=\"M5 14h1v1h-1zM18 14h1v1h-1zM4 15h1v1h-1zM19 15h1v1h-1zM3 16h1v1h-1zM20 16h1v1h-1z\"/><path fill=\"#E63946\" d=\"M6 14h12v1h-12zM17 16h1v1h-1z\"/><path fill=\"#B32434\" d=\"M6 15h12v1h-12z\"/></svg>", "raincloud": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFFFFF\" d=\"M10 2h4v1h-4zM8 3h10v1h-10zM5 4h13v1h-13zM3 5h16v1h-16z\"/><path fill=\"#7C87A0\" d=\"M18 4h2v1h-2zM19 5h3v1h-3zM4 11h16v1h-16zM7 12h10v1h-10zM10 13h4v1h-4z\"/><path fill=\"#D7DEEB\" d=\"M2 6h19v1h-19zM1 7h20v1h-20zM1 8h20v1h-20zM1 9h20v1h-20zM2 10h18v1h-18z\"/><path fill=\"#D9E4F2\" d=\"M21 6h2v1h-2zM21 7h2v1h-2zM21 8h2v1h-2zM21 9h2v1h-2zM20 10h2v1h-2z\"/><path fill=\"#3B8FD0\" d=\"M3 14h1v1h-1zM13 14h1v1h-1zM3 15h1v1h-1zM13 15h1v1h-1zM3 16h1v1h-1zM8 16h1v1h-1zM13 16h1v1h-1zM3 17h1v1h-1zM8 17h1v1h-1zM13 17h1v1h-1zM18 17h1v1h-1zM8 18h1v1h-1zM18 18h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM6 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM6 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM6 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM12 23h1v1h-1z\"/><path fill=\"#6EC6F2\" d=\"M4 14h1v1h-1zM14 14h1v1h-1zM4 15h1v1h-1zM14 15h1v1h-1zM4 16h1v1h-1zM9 16h1v1h-1zM14 16h1v1h-1zM4 17h1v1h-1zM9 17h1v1h-1zM14 17h1v1h-1zM19 17h1v1h-1zM9 18h1v1h-1zM19 18h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM7 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM7 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM7 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1z\"/></svg>", "heatsun": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FF9F43\" d=\"M4 0h1v1h-1zM19 0h1v1h-1zM12 1h1v1h-1zM18 1h1v1h-1zM11 2h2v1h-2zM1 4h1v1h-1zM9 4h6v1h-6zM22 4h1v1h-1zM2 5h1v1h-1zM7 5h3v1h-3zM14 5h3v1h-3zM21 5h1v1h-1zM6 6h2v1h-2zM16 6h2v1h-2zM6 7h1v1h-1zM17 7h1v1h-1zM5 8h2v1h-2zM17 8h2v1h-2zM0 11h1v1h-1zM5 11h1v1h-1zM18 11h1v1h-1zM23 11h1v1h-1zM1 12h1v1h-1zM5 12h1v1h-1zM18 12h1v1h-1zM22 12h2v1h-2zM5 13h2v1h-2zM17 13h2v1h-2zM6 14h1v1h-1zM17 14h1v1h-1zM6 15h2v1h-2zM16 15h2v1h-2zM7 16h3v1h-3zM14 16h3v1h-3zM9 17h6v1h-6zM2 18h1v1h-1zM1 19h1v1h-1zM22 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM12 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM15 21h1v1h-1zM23 21h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM18 22h1v1h-1z\"/><path fill=\"#E63946\" d=\"M5 1h1v1h-1zM11 1h1v1h-1zM1 11h1v1h-1zM22 11h1v1h-1zM0 12h1v1h-1zM21 18h1v1h-1zM3 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM21 20h1v1h-1zM6 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM9 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1z\"/><path fill=\"#FFD23F\" d=\"M10 5h4v1h-4zM8 6h8v1h-8zM7 7h10v1h-10zM7 8h10v1h-10zM11 10h2v1h-2zM6 11h12v1h-12zM6 12h2v1h-2zM9 12h6v1h-6zM16 12h2v1h-2zM7 13h3v1h-3zM14 13h3v1h-3zM7 14h10v1h-10zM8 15h8v1h-8zM10 16h4v1h-4z\"/><path fill=\"#2B2547\" d=\"M5 9h14v1h-14zM5 10h6v1h-6zM13 10h6v1h-6zM10 13h4v1h-4z\"/><path fill=\"#FF8DB6\" d=\"M8 12h1v1h-1zM15 12h1v1h-1z\"/><path fill=\"#6EC6F2\" d=\"M19 15h1v1h-1zM19 16h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M20 17h1v1h-1z\"/></svg>", "newyear": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FF9F43\" d=\"M3 1h1v1h-1zM20 1h1v1h-1zM6 2h1v1h-1zM17 2h1v1h-1zM11 3h2v1h-2zM11 4h2v1h-2zM5 5h2v1h-2zM11 5h2v1h-2zM17 5h2v1h-2zM4 6h2v1h-2zM18 6h2v1h-2zM1 9h2v1h-2zM14 9h2v1h-2zM21 9h2v1h-2zM1 10h2v1h-2zM14 10h3v1h-3zM21 10h2v1h-2zM14 11h4v1h-4zM14 12h5v1h-5zM14 13h6v1h-6zM14 14h7v1h-7zM14 15h7v1h-7z\"/><path fill=\"#FFFFFF\" d=\"M14 1h1v1h-1zM8 2h1v1h-1zM16 3h1v1h-1zM2 7h1v1h-1zM21 7h1v1h-1z\"/><path fill=\"#FFD23F\" d=\"M10 8h4v1h-4zM8 9h6v1h-6zM7 10h7v1h-7zM6 11h8v1h-8zM5 12h9v1h-9zM4 13h10v1h-10zM3 14h11v1h-11zM3 15h11v1h-11zM9 16h2v1h-2zM13 16h2v1h-2zM10 18h3v1h-3zM9 20h2v1h-2zM13 20h2v1h-2zM11 22h2v1h-2z\"/><path fill=\"#3B8FD0\" d=\"M0 16h2v1h-2zM4 16h2v1h-2zM8 16h1v1h-1zM12 16h1v1h-1zM16 16h2v1h-2zM20 16h2v1h-2zM0 18h2v1h-2zM4 18h2v1h-2zM8 18h2v1h-2zM13 18h1v1h-1zM16 18h2v1h-2zM20 18h2v1h-2zM0 20h2v1h-2zM4 20h2v1h-2zM8 20h1v1h-1zM12 20h1v1h-1zM16 20h2v1h-2zM20 20h2v1h-2zM0 22h2v1h-2zM4 22h2v1h-2zM8 22h2v1h-2zM13 22h1v1h-1zM16 22h2v1h-2zM20 22h2v1h-2z\"/><path fill=\"#6EC6F2\" d=\"M2 16h2v1h-2zM6 16h2v1h-2zM11 16h1v1h-1zM15 16h1v1h-1zM18 16h2v1h-2zM22 16h2v1h-2zM0 17h24v1h-24zM2 18h2v1h-2zM6 18h2v1h-2zM14 18h2v1h-2zM18 18h2v1h-2zM22 18h2v1h-2zM0 19h24v1h-24zM2 20h2v1h-2zM6 20h2v1h-2zM11 20h1v1h-1zM15 20h1v1h-1zM18 20h2v1h-2zM22 20h2v1h-2zM0 21h24v1h-24zM2 22h2v1h-2zM6 22h2v1h-2zM10 22h1v1h-1zM14 22h2v1h-2zM18 22h2v1h-2zM22 22h2v1h-2zM0 23h24v1h-24z\"/></svg>"};
+  var WD_EN = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  var WD_KR = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function kstParts(d) {
+    var p = {};
+    try {
+      var f = new Intl.DateTimeFormat('en-US', { timeZone: KST, year: 'numeric', month: '2-digit', day: '2-digit' });
+      f.formatToParts(d).forEach(function (x) { if (x.type !== 'literal') p[x.type] = x.value; });
+    } catch (e) {
+      p.year = String(d.getFullYear()); p.month = pad(d.getMonth() + 1); p.day = pad(d.getDate());
+    }
+    var y = +p.year, m = +p.month, day = +p.day;
+    var dow = new Date(Date.UTC(y, m - 1, day)).getUTCDay();
+    return { y: y, m: m, d: day, dow: dow, key: y + '-' + pad(m) + '-' + pad(day), md: m * 100 + day };
+  }
+
+  function occasionOf(t) {
+    // lunar holidays first: 추석 may overlap 개천절 (e.g. 2028-10-03)
+    var s = SEOL[t.y];
+    if (s && t.key >= s[0] && t.key <= s[1]) return 'seollal';
+    var c = CHUSEOK[t.y];
+    if (c && t.key >= c[0] && t.key <= c[1]) return 'chuseok';
+    if (t.md === 1224 || t.md === 1225) return 'xmas';
+    if (t.md === 101) return 'newyear';
+    if (t.md === 301) return 'samil';
+    if (t.md === 405) return 'arbor';
+    if (t.md === 505) return 'childrens';
+    if (t.md === 508) return 'parents';
+    if (t.md === 606) return 'memorial';
+    if (t.md === 815) return 'liberation';
+    if (t.md === 1003) return 'gaecheon';
+    if (t.md === 1009) return 'hangeul';
+    if (t.md === 1031) return 'halloween';
+    return null;
+  }
+
+  function weatherKind(code, temp) {
+    if (code === 71 || code === 73 || code === 75 || code === 77 || code === 85 || code === 86) return 'snow';
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 95 && code <= 99)) return 'rain';
+    if (temp >= 33) return 'heat';
+    if (temp <= -10) return 'freeze';
+    return null;
+  }
+
+  function condKr(code) {
+    if (code === 0) return '맑음';
+    if (code === 1 || code === 2) return '구름 조금';
+    if (code === 3) return '흐림';
+    if (code >= 45 && code <= 48) return '안개';
+    if (code >= 51 && code <= 57) return '이슬비';
+    if (code >= 61 && code <= 67) return '비';
+    if (code >= 71 && code <= 77) return '눈';
+    if (code >= 80 && code <= 82) return '소나기';
+    if (code >= 85 && code <= 86) return '눈 소나기';
+    if (code >= 95) return '천둥번개';
+    return '';
+  }
+
+  var T = kstParts(new Date());
+  var forced = null;
+  try { forced = (new URLSearchParams(location.search).get('theme') || '').trim().toLowerCase(); } catch (e) { forced = null; }
+  var state = { occasion: null, weather: null, season: SEASON_OF_MONTH[T.m] || 'winter', temp: null, code: null, forced: null };
+
+  if (forced) {
+    if (OCCASIONS[forced]) { state.occasion = forced; state.forced = forced; }
+    else if (WEATHERS[forced]) { state.weather = forced; state.forced = forced; }
+    else if (forced === 'sakura') { state.season = 'spring'; state.forced = forced; }
+    else if (SEASONS[forced]) { state.season = forced; state.forced = forced; }
+    else { state.occasion = occasionOf(T); forced = null; }
+  } else {
+    state.occasion = occasionOf(T);
+  }
+
+  function krDate() { return T.y + '년 ' + T.m + '월 ' + T.d + '일 ' + WD_KR[T.dow] + '요일'; }
+
+  function currentTheme() {
+    var occ = state.occasion ? OCCASIONS[state.occasion] : null;
+    var w = state.weather ? WEATHERS[state.weather] : null;
+    var s = SEASONS[state.season] || SEASONS.winter;
+    var tone = w ? w.tone : (occ ? occ.tone : s.tone);
+    var emblem = occ ? occ.emblem : (w ? w.emblem : s.emblem);
+    var tag = occ ? occ.tag : (w ? w.tag : s.tag);
+    var particles = [];
+    if (w) particles = w.particle ? [w.particle] : [];
+    else if (occ) { if (occ.particle) particles = [occ.particle]; }
+    else if (s.particle) particles = [s.particle];
+    return { occ: occ, w: w, s: s, tone: tone, emblem: emblem, tag: tag, particles: particles };
+  }
+
+  function svgOf(map, key) { return (map && map[key]) || ''; }
+
+  function rng(seed) {
+    var s = seed % 2147483647; if (s <= 0) s += 2147483646;
+    return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  }
+
+  var FX_BOX = document.getElementById('fx');
+  var FX_N = { snow: 18, rain: 18, sparkle: 13, star: 11, petal: 12, leaf: 12, maple: 12, confetti: 22, ice: 12 };
+  var FX_DUR = { snow: [9, 16], rain: [0.9, 1.7], sparkle: [7, 13], star: [6, 12], petal: [8, 14], leaf: [7, 13], maple: [7, 13], confetti: [5, 10], ice: [8, 15] };
+
+  function renderFx(list) {
+    if (!FX_BOX) return;
+    var key = list.join(',');
+    if (FX_BOX.getAttribute('data-key') === key) return;
+    FX_BOX.setAttribute('data-key', key);
+    FX_BOX.innerHTML = '';
+    if (!list.length) return;
+    var rnd = rng(key.length * 7919 + list.length * 131 + 17);
+    var html = '';
+    for (var k = 0; k < list.length; k++) {
+      var kind = list[k];
+      if (kind === 'heat') {
+        for (var wi = 0; wi < 5; wi++) {
+          html += '<i class="fx-wave" style="left:' + (4 + wi * 19) + '%;bottom:' + (12 + (wi % 2) * 16) + 'px;animation-delay:' + (wi * 0.35).toFixed(2) + 's"></i>';
+        }
+        continue;
+      }
+      if (kind === 'cloud') {
+        for (var ci = 0; ci < 3; ci++) {
+          var cd = (70 + rnd() * 50).toFixed(0);
+          html += '<i class="fx-cloud" style="--y:' + (26 + ci * 26) + 'px;--dur:' + cd + 's;--delay:-' + (rnd() * 60).toFixed(0) + 's"></i>';
+        }
+        continue;
+      }
+      var n = FX_N[kind] || 10;
+      var dur = FX_DUR[kind] || [8, 14];
+      for (var i = 0; i < n; i++) {
+        var left = (rnd() * 100).toFixed(1);
+        var d = (dur[0] + rnd() * (dur[1] - dur[0])).toFixed(2);
+        var delay = (-rnd() * dur[1]).toFixed(2);
+        var drift = Math.round(rnd() * 84 - 42);
+        var extra = '';
+        if (kind === 'confetti') {
+          var cs = ['#FF5A5F', '#FFC93C', '#3FA9F5', '#4CAF5A', '#B06AB3', '#FF8DB6'];
+          extra = ';--c:' + cs[Math.floor(rnd() * cs.length)] + ';--r:' + Math.round(rnd() * 360) + 'deg';
+        } else if (kind === 'sparkle') {
+          var sp = ['#FFD24A', '#FF7A59', '#7FD1FF', '#FFB3CC', '#FFF1A8'];
+          extra = ';--c:' + sp[Math.floor(rnd() * sp.length)];
+        } else if (kind === 'star') {
+          extra = ';--c:' + (rnd() > 0.45 ? '#FFE066' : '#FFB04A');
+        } else if (kind === 'petal') {
+          extra = ';--c:' + (state.occasion === 'parents' ? '#FF9CBC' : '#FFB3CC');
+        } else if (kind === 'maple') {
+          var mc = ['#E8833A', '#D9612B', '#F0A03C', '#C94A2E'];
+          extra = ';--c:' + mc[Math.floor(rnd() * mc.length)];
+        }
+        html += '<i class="fx-item fx-' + kind + '" style="left:' + left + '%;--dur:' + d + 's;--delay:' + delay + 's;--drift:' + drift + 'px' + extra + '"></i>';
+      }
+    }
+    FX_BOX.innerHTML = html;
+  }
+
+  function apply() {
+    var th = currentTheme();
+    var b = document.body;
+    b.setAttribute('data-tone', th.tone);
+    b.setAttribute('data-occasion', state.occasion || '');
+    b.setAttribute('data-weather', state.weather || '');
+    b.setAttribute('data-season', state.season || '');
+
+    var dateEl = document.getElementById('todayText');
+    if (dateEl) dateEl.textContent = T.y + '.' + pad(T.m) + '.' + pad(T.d) + ' ' + WD_EN[T.dow];
+    var todayEl = document.getElementById('today');
+    if (todayEl) todayEl.setAttribute('aria-label', '오늘 ' + krDate());
+    var dline = document.getElementById('dateLine');
+    if (dline) {
+      var msg = th.occ ? th.occ.msg : (th.w ? th.w.msg : th.s.msg);
+      dline.textContent = '오늘은 ' + krDate() + (msg ? ' · ' + msg : '');
+    }
+
+    var em = document.getElementById('emblem');
+    if (em) em.innerHTML = svgOf(EMBLEMS, th.emblem) || svgOf(TAGS, th.emblem);
+    var bt = document.getElementById('brandTag');
+    if (bt) bt.innerHTML = svgOf(TAGS, th.tag);
+    var st = document.getElementById('secTag');
+    if (st) st.innerHTML = svgOf(TAGS, th.tag);
+
+    var tags = document.querySelectorAll('.ico-tag');
+    for (var i = 0; i < tags.length; i++) tags[i].innerHTML = svgOf(TAGS, th.tag);
+
+    var tb = document.getElementById('themeBadge');
+    if (tb) {
+      var text = th.occ ? th.occ.badge : th.s.badge;
+      if (text && (!th.w || th.occ || !state.forced)) {
+        tb.hidden = false;
+        tb.textContent = text;
+        tb.setAttribute('data-kind', th.occ ? 'occasion' : 'season');
+        tb.classList.toggle('en', /^[\x20-\x7E]+$/.test(text));
+      } else {
+        tb.hidden = true;
+      }
+    }
+    renderWeatherBadge(th);
+    renderFx(th.particles);
+  }
+
+  function renderWeatherBadge(th) {
+    var wb = document.getElementById('weatherBadge');
+    if (!wb) return;
+    if (state.forced) {
+      if (th.w) {
+        wb.hidden = false;
+        wb.innerHTML = svgOf(TAGS, th.w.tag) + '<span>' + th.w.label + '</span>';
+      } else {
+        wb.hidden = true;
+      }
+      return;
+    }
+    if (state.temp === null) { wb.hidden = true; return; }
+    var kind = weatherKind(state.code, state.temp);
+    var label = kind ? WEATHERS[kind].label : (condKr(state.code) || '날씨');
+    var tag = svgOf(TAGS, kind ? WEATHERS[kind].tag : 'sun');
+    wb.hidden = false;
+    wb.innerHTML = tag + '<span>' + label + ' · ' + state.temp + '°C</span>';
+  }
+
+  function fetchWeather() {
+    if (state.forced || !window.fetch) return;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 3000);
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=37.51&longitude=127.11&current=temperature_2m,weather_code';
+    fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (j) {
+        clearTimeout(timer);
+        var c = j && j.current;
+        if (!c || typeof c.temperature_2m !== 'number') return;
+        state.temp = Math.round(c.temperature_2m);
+        state.code = typeof c.weather_code === 'number' ? c.weather_code : -1;
+        var k = weatherKind(state.code, state.temp);
+        if (k) state.weather = k;
+        apply();
+      })
+      .catch(function () { clearTimeout(timer); });
+  }
+
+  apply();
+  fetchWeather();
+})();
+
+</script>
+<script>
+
 (function () {
   'use strict';
   var KST = 'Asia/Seoul';
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  var CARD_ICONS = {"📚": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#E63946\" d=\"M1 2h10v1h-10zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h10v1h-10z\"/><path fill=\"#FFFFFF\" d=\"M2 3h8v1h-8zM2 6h8v1h-8zM2 9h8v1h-8z\"/><path fill=\"#4CAF5A\" d=\"M1 5h10v1h-10zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h10v1h-10z\"/><path fill=\"#FFD23F\" d=\"M1 8h10v1h-10zM1 9h1v1h-1zM10 9h1v1h-1z\"/></svg>", "🌿": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#4CAF5A\" d=\"M5 1h2v1h-2zM4 2h4v1h-4zM3 3h6v1h-6zM2 4h4v1h-4zM7 4h3v1h-3zM2 5h2v1h-2zM5 5h5v1h-5zM2 6h6v1h-6zM9 6h1v1h-1zM3 7h6v1h-6zM4 8h4v1h-4zM5 9h2v1h-2z\"/><path fill=\"#2C7F49\" d=\"M6 4h1v1h-1zM4 5h1v1h-1zM8 6h1v1h-1z\"/><path fill=\"#8B5A2B\" d=\"M5 10h2v1h-2zM5 11h2v1h-2z\"/></svg>", "☕": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#D9E4F2\" d=\"M3 1h1v1h-1zM6 1h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1z\"/><path fill=\"#8B5A2B\" d=\"M2 4h8v1h-8zM2 5h1v1h-1zM9 5h2v1h-2zM2 6h1v1h-1zM9 6h1v1h-1zM2 7h1v1h-1zM9 7h2v1h-2zM2 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM3 9h1v1h-1zM8 9h2v1h-2z\"/><path fill=\"#3B8FD0\" d=\"M3 5h6v1h-6z\"/><path fill=\"#FFF0C9\" d=\"M3 6h6v1h-6zM3 7h6v1h-6zM3 8h6v1h-6zM4 9h4v1h-4z\"/><path fill=\"#FFFFFF\" d=\"M2 10h9v1h-9z\"/></svg>", "🏛️": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#2B2547\" d=\"M5 1h2v1h-2zM4 2h4v1h-4zM2 3h8v1h-8zM1 4h10v1h-10zM1 5h2v1h-2zM4 5h2v1h-2zM7 5h4v1h-4zM1 6h2v1h-2zM5 6h2v1h-2zM8 6h3v1h-3zM1 7h2v1h-2zM5 7h2v1h-2zM8 7h3v1h-3zM1 8h2v1h-2zM5 8h2v1h-2zM8 8h3v1h-3zM1 9h10v1h-10zM1 10h10v1h-10z\"/></svg>", "🎟️": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#2B2547\" d=\"M1 2h10v1h-10zM0 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM11 8h1v1h-1zM1 9h10v1h-10z\"/><path fill=\"#FFD23F\" d=\"M1 3h10v1h-10zM1 4h2v1h-2zM7 4h3v1h-3zM1 5h10v1h-10zM1 6h2v1h-2zM9 6h2v1h-2zM1 7h10v1h-10zM1 8h10v1h-10z\"/><path fill=\"#E63946\" d=\"M3 4h4v1h-4zM10 4h1v1h-1zM3 6h6v1h-6z\"/></svg>", "📰": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFFFFF\" d=\"M1 1h10v1h-10zM1 3h10v1h-10zM1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h10v1h-10z\"/><path fill=\"#E63946\" d=\"M1 2h10v1h-10z\"/><path fill=\"#2B2547\" d=\"M1 4h10v1h-10zM5 5h5v1h-5zM5 6h5v1h-5zM1 8h10v1h-10zM1 9h10v1h-10z\"/><path fill=\"#4CAF5A\" d=\"M2 5h3v1h-3zM2 6h3v1h-3z\"/><path fill=\"#D9E4F2\" d=\"M1 10h10v1h-10z\"/></svg>", "💊": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#2B2547\" d=\"M3 2h6v1h-6zM2 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM3 9h6v1h-6z\"/><path fill=\"#E63946\" d=\"M3 3h6v1h-6zM2 4h4v1h-4zM2 5h3v1h-3zM2 6h3v1h-3zM2 7h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M6 4h4v1h-4zM5 5h5v1h-5zM5 6h5v1h-5zM4 7h6v1h-6zM3 8h6v1h-6z\"/></svg>", "🐟": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#6EC6F2\" d=\"M8 2h2v1h-2zM7 3h3v1h-3zM2 4h9v1h-9zM1 5h2v1h-2zM4 5h7v1h-7zM1 6h10v1h-10zM2 7h9v1h-9zM7 8h3v1h-3zM8 9h2v1h-2z\"/><path fill=\"#2B2547\" d=\"M3 5h1v1h-1z\"/></svg>", "📺": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#2B2547\" d=\"M2 1h1v1h-1zM9 1h1v1h-1zM3 2h1v1h-1zM8 2h1v1h-1zM1 3h10v1h-10zM1 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h10v1h-10zM4 8h4v1h-4zM3 9h6v1h-6z\"/><path fill=\"#6EC6F2\" d=\"M2 4h8v1h-8zM2 5h1v1h-1zM4 5h6v1h-6zM2 6h8v1h-8z\"/><path fill=\"#FFFFFF\" d=\"M3 5h1v1h-1z\"/></svg>", "🏪": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#E63946\" d=\"M1 2h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM0 3h2v1h-2zM4 3h2v1h-2zM8 3h2v1h-2zM0 4h2v1h-2zM4 4h2v1h-2zM8 4h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M3 2h2v1h-2zM7 2h2v1h-2zM2 3h2v1h-2zM6 3h2v1h-2zM10 3h2v1h-2zM2 4h2v1h-2zM6 4h2v1h-2zM10 4h2v1h-2z\"/><path fill=\"#2B2547\" d=\"M1 5h10v1h-10zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM5 8h2v1h-2zM10 8h1v1h-1zM1 9h1v1h-1zM5 9h2v1h-2zM10 9h1v1h-1zM1 10h10v1h-10z\"/><path fill=\"#FFF0C9\" d=\"M2 6h8v1h-8zM2 7h8v1h-8zM2 8h3v1h-3zM7 8h3v1h-3zM2 9h3v1h-3zM7 9h3v1h-3z\"/></svg>", "🚆": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#6EC6F2\" d=\"M1 2h10v1h-10zM0 3h2v1h-2zM10 3h2v1h-2zM0 4h2v1h-2zM3 4h6v1h-6zM10 4h2v1h-2zM0 5h2v1h-2zM3 5h6v1h-6zM10 5h2v1h-2zM0 6h12v1h-12zM0 7h2v1h-2zM4 7h4v1h-4zM10 7h2v1h-2zM0 8h12v1h-12z\"/><path fill=\"#FFFFFF\" d=\"M2 3h8v1h-8zM2 4h1v1h-1zM9 4h1v1h-1zM2 5h1v1h-1zM9 5h1v1h-1z\"/><path fill=\"#FFD23F\" d=\"M2 7h2v1h-2zM8 7h2v1h-2z\"/><path fill=\"#2B2547\" d=\"M1 9h4v1h-4zM7 9h4v1h-4zM2 10h2v1h-2zM8 10h2v1h-2z\"/></svg>", "🌾": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFD23F\" d=\"M5 1h2v1h-2zM4 2h4v1h-4zM5 3h2v1h-2zM4 4h4v1h-4zM5 5h2v1h-2zM4 6h4v1h-4z\"/><path fill=\"#4CAF5A\" d=\"M5 7h2v1h-2zM4 8h2v1h-2zM3 9h2v1h-2zM2 10h2v1h-2z\"/></svg>", "🏭": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#D9E4F2\" d=\"M9 1h2v1h-2zM8 2h2v1h-2z\"/><path fill=\"#2B2547\" d=\"M2 2h2v1h-2zM2 3h2v1h-2zM7 3h2v1h-2zM2 4h2v1h-2zM7 4h2v1h-2zM2 5h2v1h-2zM7 5h2v1h-2zM0 6h12v1h-12zM0 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM11 8h1v1h-1zM0 9h1v1h-1zM11 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM0 11h12v1h-12z\"/><path fill=\"#7C87A0\" d=\"M1 7h10v1h-10zM1 8h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM1 9h2v1h-2zM5 9h2v1h-2zM9 9h2v1h-2zM1 10h10v1h-10z\"/><path fill=\"#FFD23F\" d=\"M3 8h2v1h-2zM7 8h2v1h-2zM3 9h2v1h-2zM7 9h2v1h-2z\"/></svg>", "🚄": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFFFFF\" d=\"M2 2h8v1h-8zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM3 4h6v1h-6zM10 4h1v1h-1zM1 5h1v1h-1zM3 5h6v1h-6zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h10v1h-10zM1 8h1v1h-1zM3 8h2v1h-2zM7 8h2v1h-2zM10 8h1v1h-1z\"/><path fill=\"#3B8FD0\" d=\"M2 3h8v1h-8zM2 4h1v1h-1zM9 4h1v1h-1zM2 5h1v1h-1zM9 5h1v1h-1zM2 6h8v1h-8z\"/><path fill=\"#6EC6F2\" d=\"M2 8h1v1h-1zM5 8h2v1h-2zM9 8h1v1h-1z\"/><path fill=\"#2B2547\" d=\"M1 9h4v1h-4zM7 9h4v1h-4zM2 10h2v1h-2zM8 10h2v1h-2z\"/></svg>", "⚡": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#FFD23F\" d=\"M5 1h4v1h-4zM4 2h4v1h-4zM3 3h4v1h-4zM2 4h8v1h-8zM2 5h8v1h-8zM5 6h4v1h-4zM4 7h4v1h-4zM3 8h4v1h-4zM2 9h3v1h-3zM2 10h2v1h-2z\"/></svg>", "🌍": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#6EC6F2\" d=\"M3 1h6v1h-6zM2 2h2v1h-2zM6 2h4v1h-4zM1 3h2v1h-2zM6 3h2v1h-2zM9 3h2v1h-2zM1 4h2v1h-2zM5 4h4v1h-4zM10 4h1v1h-1zM1 5h2v1h-2zM5 5h3v1h-3zM10 5h1v1h-1zM1 6h3v1h-3zM6 6h2v1h-2zM10 6h1v1h-1zM1 7h3v1h-3zM5 7h3v1h-3zM10 7h1v1h-1zM1 8h4v1h-4zM6 8h1v1h-1zM9 8h2v1h-2zM2 9h8v1h-8zM3 10h6v1h-6z\"/><path fill=\"#4CAF5A\" d=\"M4 2h2v1h-2zM4 3h2v1h-2zM8 3h1v1h-1zM3 4h2v1h-2zM9 4h1v1h-1zM3 5h2v1h-2zM8 5h2v1h-2zM4 6h2v1h-2zM8 6h2v1h-2zM4 7h1v1h-1zM8 7h2v1h-2zM5 8h1v1h-1zM7 8h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M3 3h1v1h-1z\"/></svg>", "🚢": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#E63946\" d=\"M5 2h2v1h-2zM5 3h2v1h-2z\"/><path fill=\"#FFFFFF\" d=\"M2 4h8v1h-8z\"/><path fill=\"#3B8FD0\" d=\"M1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM2 7h1v1h-1zM9 7h1v1h-1zM3 8h6v1h-6zM0 10h2v1h-2zM3 10h2v1h-2zM6 10h2v1h-2zM9 10h2v1h-2z\"/><path fill=\"#6EC6F2\" d=\"M2 5h8v1h-8zM2 6h8v1h-8zM3 7h6v1h-6z\"/></svg>", "🎁": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#4CAF5A\" d=\"M3 1h2v1h-2zM7 1h2v1h-2zM2 2h3v1h-3zM7 2h3v1h-3zM4 3h4v1h-4zM5 4h2v1h-2zM5 5h2v1h-2zM5 6h2v1h-2zM5 7h2v1h-2zM5 8h2v1h-2zM5 9h2v1h-2z\"/><path fill=\"#FFD23F\" d=\"M5 2h2v1h-2z\"/><path fill=\"#E63946\" d=\"M1 4h4v1h-4zM7 4h4v1h-4zM2 6h3v1h-3zM7 6h3v1h-3zM2 7h3v1h-3zM7 7h3v1h-3zM2 8h3v1h-3zM7 8h3v1h-3z\"/><path fill=\"#B32434\" d=\"M1 5h4v1h-4zM7 5h4v1h-4zM2 9h3v1h-3zM7 9h3v1h-3z\"/></svg>"};
 
   var events = [];
   var meta = { updated: '' };
@@ -416,11 +749,6 @@
   var dow = new Date(todayDays * 86400000).getUTCDay(); // 0=일요일
   var endOfWeekDays = todayDays + ((7 - dow) % 7);
 
-  try {
-    document.getElementById('today').textContent = new Intl.DateTimeFormat('ko-KR', {
-      timeZone: KST, year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
-    }).format(now);
-  } catch (e) {}
   if (meta && meta.updated) {
     var updEl = document.getElementById('updated');
     if (updEl) updEl.textContent = meta.updated;
@@ -438,6 +766,7 @@
   active.sort(function (a, b) { return a._days - b._days || a._order - b._order; });
   expired.sort(function (a, b) { return b._days - a._days; });
 
+  function pixelIcon(emoji) { return CARD_ICONS[emoji] || CARD_ICONS['🎁']; }
   function diffOf(item) { return item._days - todayDays; }
   function ddayInfo(diff) {
     if (diff < 0) return { cls: 'later', label: '마감' };
@@ -474,7 +803,7 @@
     var badge = document.createElement('span');
     badge.className = 'badge t-' + (item.tint || 'green');
     badge.setAttribute('aria-hidden', 'true');
-    badge.textContent = item.emoji || '🎁';
+    badge.innerHTML = pixelIcon(item.emoji);
 
     var w = document.createElement('div');
     w.className = 'org-wrap';
@@ -569,6 +898,7 @@
 
   render();
 })();
+
 </script>
 </body>
 </html>
