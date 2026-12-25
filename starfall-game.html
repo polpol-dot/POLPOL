@@ -479,7 +479,7 @@
         <span class="brand"><span class="brand-tag" id="brandTag" aria-hidden="true"></span>STARFALL GAME DESIGN</span>
         <h1>별똥별 줍기 대작전</h1>
         <p class="lead">아드님이 직접 떠올린 게임 아이디어를<br>설계도 한 장에 정리했어요!</p>
-        <span class="version-chip">v0.2 · 아드님 새 규칙 반영 · ★ 별 모양 수정 + 화면 HUD</span>
+        <span class="version-chip">v0.2 · 아드님 새 규칙 반영 · ★ 별 모양 + HUD + 손에 방망이</span>
         <div class="badge-row">
           <span class="theme-badge en" id="themeBadge" data-kind="occasion">MERRY XMAS</span>
           <span class="weather-badge" id="weatherBadge" hidden></span>
@@ -753,7 +753,7 @@
       </div>
     </div>
     <div class="step-body">
-      <p>오늘 만들 <b>v0.2</b>는 새 규칙이 다 들어간 뼈대예요. 별똥별 6종 + 지역 7곳 확률표(낮/밤), 낮 4분·밤 15초, 별빛 조각·돌연변이, 부활(부화), 합성, 아우라, 어드민 명령까지 <b>Script 하나</b>에 다 들어 있어요. ★ <b>별 모양 수정</b>으로 별똥별이 진짜 ★ 모양이 됐고, 화면 왼쪽 위에 <b>💰 코인 · ⭐ 별똥별 · 📦 팩 · ✨ 별빛조각 · 🧬 돌연변이 HUD</b>도 뜹니다.</p>
+      <p>오늘 만들 <b>v0.2</b>는 새 규칙이 다 들어간 뼈대예요. 별똥별 6종 + 지역 7곳 확률표(낮/밤), 낮 4분·밤 15초, 별빛 조각·돌연변이, 부활(부화), 합성, 아우라, 어드민 명령까지 <b>Script 하나</b>에 다 들어 있어요. ★ <b>별 모양 수정</b>으로 별똥별이 진짜 ★ 모양이 됐고, 화면 왼쪽 위에 <b>💰 코인 · ⭐ 별똥별 · 📦 팩 · ✨ 별빛조각 · 🧬 돌연변이 HUD</b>도 뜹니다. 캐릭터 <b>오른손</b>에는 나무 방망이가 들려 보이고, 방망이를 휘두르면 0.15초 휘둘러지는 연출도 나와요.</p>
 
       <h3>1. 새 게임(Baseplate) 열기</h3>
       <ul class="how">
@@ -782,6 +782,7 @@
 --   · 🎄 크리스마스: 하늘에서 눈 내리기 + 크리스마스 월드/한정 돌연변이 상수
 --   · ★ 별 모양 수정: 별똥별이 둥근 공이 아니라 진짜 ★ 모양! (SpecialMesh · 로블록스 공식 starMesh)
 --   · 화면 HUD: 왼쪽 위에 💰 코인 · ⭐ 별똥별 · 📦 팩 · ✨ 별빛조각 · 🧬 돌연변이를 큰 글씨로 표시
+--   · 손에 드는 방망이: 오른손에 나무 방망이 파트(손잡이+굵은 몸통)를 달고, 휘두르면 잠깐 휘둘러지는 연출!
 -- ═══════════════════════════════════════════════════════════════
 
 -- ① 설계표 숫자 — 여기만 바꾸면 게임이 바뀌어요
@@ -894,6 +895,7 @@ local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 local Lighting = game:GetService("Lighting")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 
 local starFolder = Instance.new("Folder")
 starFolder.Name = "별똥별"
@@ -1404,6 +1406,136 @@ safeZone.Touched:Connect(function(hit)
 	end
 end)
 
+-- ── 손에 드는 방망이 (겉모습만): 오른손에 나무 방망이 파트 2개를 WeldConstraint로 붙여요 ──
+local batSwinging = {}   -- [player] = 휘두르는 연출 중인지
+
+local function attachBat(character, hand)
+	if character:FindFirstChild("방망이") then
+		return   -- 이미 붙어 있으면 또 만들지 않아요
+	end
+	local root = character:FindFirstChild("HumanoidRootPart")
+	local baseCF = (root and root.CFrame) or hand.CFrame
+	local forward = baseCF.LookVector
+	local up = baseCF.UpVector
+
+	-- 손에서 '앞으로 0.4, 위로 0.5' 뻗은 자리에서 앞쪽(살짝 위)으로 뻗은 자세
+	local gripPos = hand.Position + forward * 0.4 + up * 0.5
+	local batDir = (forward + up * 0.25).Unit
+	local batCF = CFrame.lookAt(gripPos, gripPos + batDir)   -- 파트의 Z축(길이 방향)이 batDir
+
+	local batFolder = Instance.new("Folder")
+	batFolder.Name = "방망이"
+
+	local handle = Instance.new("Part")
+	handle.Name = "방망이손잡이"
+	handle.Size = Vector3.new(0.32, 0.32, 1.2)
+	handle.Material = Enum.Material.Wood
+	handle.Color = Color3.fromRGB(112, 66, 32)
+	handle.TopSurface = Enum.SurfaceType.Smooth
+	handle.BottomSurface = Enum.SurfaceType.Smooth
+	handle.CanCollide = false
+	handle.Anchored = false
+	handle.Massless = true
+	handle.CanTouch = false
+	handle.CanQuery = false
+	handle.CFrame = batCF * CFrame.new(0, 0, 0.1)
+	handle.Parent = batFolder
+
+	local barrel = Instance.new("Part")
+	barrel.Name = "방망이몸통"
+	barrel.Size = Vector3.new(0.68, 0.68, 1.9)
+	barrel.Material = Enum.Material.Wood
+	barrel.Color = Color3.fromRGB(156, 98, 46)
+	barrel.TopSurface = Enum.SurfaceType.Smooth
+	barrel.BottomSurface = Enum.SurfaceType.Smooth
+	barrel.CanCollide = false
+	barrel.Anchored = false
+	barrel.Massless = true
+	barrel.CanTouch = false
+	barrel.CanQuery = false
+	barrel.CFrame = batCF * CFrame.new(0, 0, 1.5)
+	barrel.Parent = batFolder
+
+	batFolder.Parent = character   -- 캐릭터 안에 넣어 두면 리스폰·퇴장 때 같이 사라져요!
+
+	-- WeldConstraint로 오른손에 콕! (지금 자세 그대로 굳어요)
+	local handWeld = Instance.new("WeldConstraint")
+	handWeld.Name = "방망이손에붙임"
+	handWeld.Part0 = hand
+	handWeld.Part1 = handle
+	handWeld.Parent = batFolder
+
+	local woodWeld = Instance.new("WeldConstraint")
+	woodWeld.Name = "방망이몸통붙임"
+	woodWeld.Part0 = handle
+	woodWeld.Part1 = barrel
+	woodWeld.Parent = batFolder
+end
+
+local function swingBatVisual(player)
+	-- 휘두르는 연출: 0.15초 동안 방망이를 아래로 휘는 것처럼 돌렸다가 제자리로 (실패해도 게임 규칙은 그대로!)
+	local character = player.Character
+	if not character or batSwinging[player] then
+		return
+	end
+	local hand = character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm")
+	local batFolder = character:FindFirstChild("방망이")
+	local handle = batFolder and batFolder:FindFirstChild("방망이손잡이")
+	local barrel = batFolder and batFolder:FindFirstChild("방망이몸통")
+	local handWeld = batFolder and batFolder:FindFirstChild("방망이손에붙임")
+	if not (hand and hand:IsA("BasePart") and handle and barrel and handWeld) then
+		return
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not humanoid or humanoid.Health &lt;= 0 then
+		return
+	end
+
+	batSwinging[player] = true
+
+	local handCF = hand.CFrame
+	local handleLocal = handCF:ToObjectSpace(handle.CFrame)
+	local barrelLocal = handCF:ToObjectSpace(barrel.CFrame)
+	local root = character:FindFirstChild("HumanoidRootPart")
+	local baseCF = (root and root.CFrame) or handCF
+	local pivotCF = CFrame.new(hand.Position) * (baseCF - baseCF.Position)
+	local swingRot = CFrame.Angles(math.rad(-70), 0, 0)   -- 손 기준 오른쪽 축으로 아래쪽 휘두르기
+	local swingHandleCF = pivotCF * swingRot * pivotCF:ToObjectSpace(handle.CFrame)
+	local swingBarrelCF = pivotCF * swingRot * pivotCF:ToObjectSpace(barrel.CFrame)
+
+	handWeld.Enabled = false   -- 잠깐 손에서 떼고(그동안 앵커로 고정) 휘두른 뒤 다시 붙여요
+	handle.Anchored = true
+	barrel.Anchored = true
+
+	local outInfo = TweenInfo.new(0.07, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	TweenService:Create(handle, outInfo, { CFrame = swingHandleCF }):Play()
+	TweenService:Create(barrel, outInfo, { CFrame = swingBarrelCF }):Play()
+	task.wait(0.07)
+
+	if handle.Parent and barrel.Parent and hand.Parent then
+		local nowHandCF = hand.CFrame
+		local backInfo = TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+		TweenService:Create(handle, backInfo, { CFrame = nowHandCF * handleLocal }):Play()
+		TweenService:Create(barrel, backInfo, { CFrame = nowHandCF * barrelLocal }):Play()
+		task.wait(0.08)
+		if handle.Parent and barrel.Parent and hand.Parent then
+			handle.CFrame = hand.CFrame * handleLocal
+			barrel.CFrame = hand.CFrame * barrelLocal
+		end
+	end
+
+	if handle.Parent then
+		handle.Anchored = false
+	end
+	if barrel.Parent then
+		barrel.Anchored = false
+	end
+	if handWeld.Parent and hand.Parent then
+		handWeld.Enabled = true
+	end
+	batSwinging[player] = false
+end
+
 -- ── 방망이: 8 스터드 안의 별똥별 든 친구를 '팡'! ──────────────
 local function swingBat(attacker)
 	local now = tick()
@@ -1417,6 +1549,9 @@ local function swingBat(attacker)
 	if not attackerHumanoid or attackerHumanoid.Health &lt;= 0 or not attackerRoot then
 		return
 	end
+
+	-- 방망이를 눈에 보이게 휘둘러요 (0.15초 연출 — 실패해도 게임 규칙은 그대로!)
+	task.spawn(swingBatVisual, attacker)
 
 	-- 범위 안에서 별똥별을 들고 있는 다른 플레이어 중 가장 가까운 사람
 	local target, bestDist = nil, BAT_RANGE + 1
@@ -1658,6 +1793,12 @@ local function onCharacterAdded(player, character)
 			swingBat(player)
 		end
 	end)
+
+	-- 오른손에 방망이 들려 주기 (R15: RightHand / R6: Right Arm)
+	local rightHand = character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm")
+	if rightHand and rightHand:IsA("BasePart") then
+		attachBat(character, rightHand)
+	end
 end
 
 local function onPlayerAdded(player)
@@ -1722,6 +1863,7 @@ Players.PlayerRemoving:Connect(function(player)
 	invulnUntil[player] = nil
 	batReadyAt[player] = nil
 	speedBoostUntil[player] = nil
+	batSwinging[player] = nil
 end)
 
 makeSnow()
@@ -1729,9 +1871,9 @@ dropStarShard()   -- 첫 낮에도 별빛 조각 1개!
 
 print("🌠 별똥별 줍기 대작전 v0.2 준비 완료! — 낮 " .. DAY_DURATION .. "초 · 밤 " .. NIGHT_DURATION .. "초 · 별빛 조각 " .. SHARDS_FOR_MUTATION .. "개 = 돌연변이(×" .. MUTATION_MULTIPLIER .. ")")</code></pre></div>
       <div class="note small"><b>코드가 길면</b> 코드 칸을 손가락으로 좌우로 밀어서 볼 수 있어요. 숫자를 바꾸고 싶으면 <b>①번</b> 부분의 <code>NORMAL_SPEED</code> · <code>CARRY_SPEED</code> · <code>DAY_DURATION</code> · <code>NIGHT_DURATION</code> · <code>SHARDS_FOR_MUTATION</code> · <code>MUTATION_MULTIPLIER</code> 같은 상수만 고치면 돼요.</div>
-      <div class="warn"><b>실제 Roblox Studio 실행은 아직 확인하지 못했어요</b> — 구문 파싱(luaparser)과 Roblox API 문서 대조까지만 검증했어요. ▶ Play 했을 때 Output 창에 빨간 오류가 뜨면 알려 주세요! ★ 별 모양 메쉬(<code>rbxassetid://45428961</code>)는 로블록스 공식 공개 메쉬 파일을 직접 받아 5각 별 모양인 것까지 확인했지만, 스튜디오 화면에서 별 모양과 HUD가 어떻게 보이는지는 아직 직접 보지 못했어요.</div>
+      <div class="warn"><b>실제 Roblox Studio 실행은 아직 확인하지 못했어요</b> — 구문 파싱(luaparser)과 Roblox API 문서 대조까지만 검증했어요. ▶ Play 했을 때 Output 창에 빨간 오류가 뜨면 알려 주세요! ★ 별 모양 메쉬(<code>rbxassetid://45428961</code>)는 로블록스 공식 공개 메쉬 파일을 직접 받아 5각 별 모양인 것까지 확인했지만, 스튜디오 화면에서 별 모양·HUD·손에 든 방망이가 어떻게 보이는지는 아직 직접 보지 못했어요.</div>
 
-      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>하늘에서 <b>★ 별 모양</b> 별똥별이 떨어져요 — 낮엔 기본 확률(보통 흰색…), 밤 15초엔 피버 확률(희귀 파랑·영웅 보라·전설 금색·신화 분홍·비밀 민트)이 확 늘어요.</li><li>별똥별에 닿으면 리더보드 <b>별똥별</b>이 1 되고, 걸음이 느려져요 (16 → 12).</li><li>노란 <b>안전지대</b>에 들어가면 <b>코인</b>이 오르고 <b>별똥별</b>이 0이 되며 다시 빨라져요 (12 → 16). 같은 등급 5/4/3/3/3개는 <b>자동 합성</b>!</li><li>잠시 뒤(보통 30초, 전설 1일…) Output에 <b>[부활 완료]</b>가 보이고 리더보드 <b>팩</b>과 <b>코인</b>이 올라요. <b>[낮]</b>이 되면 하늘에 <b>별빛 조각</b>이 떨어져요 (10개 → 돌연변이).</li><li>별똥별을 든 친구 옆에서 방망이 휘두르기(<span class="ui">E</span>) → 그 친구가 별똥별 1개를 떨어뜨려요 (2초 무적). 하늘에 ❄️ 눈이 내려요.</li><li>화면 왼쪽 위에 <b>💰 코인 · ⭐ 별똥별 · 📦 팩 · ✨ 별빛조각 · 🧬 돌연변이</b> HUD가 뜨고, 안전지대에 넣으면 <b>코인 숫자</b>가 바로 올라가요.</li><li>Output 창에 <b>"🌠 별똥별 줍기 대작전 v0.2 준비 완료! — 낮 240초 · 밤 15초 · 별빛 조각 10개 = 돌연변이(×2.5)"</b> 가 보이고, 빨간 오류가 없어요.</li></ul></div>
+      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>하늘에서 <b>★ 별 모양</b> 별똥별이 떨어져요 — 낮엔 기본 확률(보통 흰색…), 밤 15초엔 피버 확률(희귀 파랑·영웅 보라·전설 금색·신화 분홍·비밀 민트)이 확 늘어요.</li><li>별똥별에 닿으면 리더보드 <b>별똥별</b>이 1 되고, 걸음이 느려져요 (16 → 12).</li><li>노란 <b>안전지대</b>에 들어가면 <b>코인</b>이 오르고 <b>별똥별</b>이 0이 되며 다시 빨라져요 (12 → 16). 같은 등급 5/4/3/3/3개는 <b>자동 합성</b>!</li><li>잠시 뒤(보통 30초, 전설 1일…) Output에 <b>[부활 완료]</b>가 보이고 리더보드 <b>팩</b>과 <b>코인</b>이 올라요. <b>[낮]</b>이 되면 하늘에 <b>별빛 조각</b>이 떨어져요 (10개 → 돌연변이).</li><li>별똥별을 든 친구 옆에서 방망이 휘두르기(<span class="ui">E</span>) → 그 친구가 별똥별 1개를 떨어뜨려요 (2초 무적). 하늘에 ❄️ 눈이 내려요.</li><li>화면 왼쪽 위에 <b>💰 코인 · ⭐ 별똥별 · 📦 팩 · ✨ 별빛조각 · 🧬 돌연변이</b> HUD가 뜨고, 안전지대에 넣으면 <b>코인 숫자</b>가 바로 올라가요.</li><li>캐릭터 <b>오른손에 나무 방망이</b>가 들려 있고, <span class="ui">E</span>로 휘두르면 잠깐 휘둘렀다 돌아와요.</li><li>Output 창에 <b>"🌠 별똥별 줍기 대작전 v0.2 준비 완료! — 낮 240초 · 밤 15초 · 별빛 조각 10개 = 돌연변이(×2.5)"</b> 가 보이고, 빨간 오류가 없어요.</li></ul></div>
 
       <h3>이 스타트 코드에 들어 있는 것</h3>
       <ul class="bullet">
@@ -1743,6 +1885,7 @@ print("🌠 별똥별 줍기 대작전 v0.2 준비 완료! — 낮 " .. DAY_DURA
         <li><b>합성(Fusion)</b> — 안전지대에 넣을 때 같은 등급이 5/4/3/3/3개 모이면 <b>자동으로 한 등급 위</b>로! (실패 없음, 이어서 합성)</li>
         <li><b>★ 별 모양 별똥별</b> — 별똥별 파트에 로블록스 공식 계정의 공개 메쉬 <code>starMesh</code>(<code>rbxassetid://45428961</code>, 5각 별)를 <code>SpecialMesh</code>로 씌워서 진짜 ★ 모양으로 보여요! 파트 상자(2.4×2.4×2.4)는 그대로라 줍기·충돌·물리 규칙은 v0.2와 똑같아요.</li>
         <li><b>화면 HUD</b> — <code>createHud</code>가 <code>PlayerGui</code>에 <code>ScreenGui</code>(별똥별HUD)를 하나 만들어 화면 왼쪽 위에 <b>💰 코인 · ⭐ 별똥별 · 📦 팩 · ✨ 별빛조각 · 🧬 돌연변이</b>를 큰 글씨로 보여 줘요. 숫자(<code>IntValue</code>)가 바뀔 때마다 <code>.Changed</code>로 바로바로 갱신돼요! (스튜디오 기본 리더보드가 안 보여도 이 HUD는 화면에 떠요.)</li>
+        <li><b>손에 드는 방망이</b> — <code>attachBat</code>이 캐릭터 <b>오른손</b>(R15 <code>RightHand</code>, 없으면 R6 <code>Right Arm</code>)에 나무 방망이 파트 2개(손잡이+굵은 몸통)를 <code>WeldConstraint</code>로 붙여 눈에 보이게 들려요. 휘두르면(<span class="ui">E</span>) <code>swingBatVisual</code>이 0.15초 동안 휘둘렀다 돌아오는 연출을 보여 줘요!</li>
         <li><b>아우라</b> — 희귀 이상 별똥별에 <code>PointLight</code> + <code>ParticleEmitter</code>(반짝·소용돌이) + 전설 이상은 빙글빙글 도는 <b>회전 고리</b>!</li>
         <li><b>방망이</b> — 캐릭터에 붙은 <b>'방망이 휘두르기'</b>(PC는 <span class="ui">E</span> 키, 휴대폰은 버튼 톡) → 8 스터드 안의 별똥별 든 친구를 '팡' → 제일 비싼 별똥별 1개가 튀어나와 떨어져요. 맞은 사람은 <b>2초 무적</b>, 방망이 쿨타임 2초, 넉백 <code>BAT_KNOCKBACK = 12</code>.</li>
         <li><b>어드민 명령</b> — <code>ADMIN_USER_IDS = { 0 }</code>에 내 UserId를 넣으면 <code>!legend</code>(!star) · <code>!night</code> · <code>!shard</code> · <code>!speed</code> · <code>!help</code>가 작동해요. (0 그대로면 아무도 못 써요!)</li>
@@ -1752,7 +1895,7 @@ print("🌠 별똥별 줍기 대작전 v0.2 준비 완료! — 낮 " .. DAY_DURA
       <h3>방망이는 이렇게 시험해요</h3>
       <ul class="how">
         <li>별똥별 줍기·안전지대·부활·별빛 조각·합성은 혼자서 ▶ Play로 바로 확인할 수 있어요.</li>
-        <li>방망이는 <b>친구가 있어야</b> 시험돼요. ▶ Play 옆의 테스트 모드에서 <span class="ui">Server &amp; Clients</span>(옛 이름 Local Server)를 고르고, 플레이어 수를 <b>2</b>로 → <span class="ui">▶ Play</span>(또는 <b>F7</b>). 창이 서버 1개 + 플레이어 2개 열리면, 한쪽 창에서 별똥별을 줍고 다른 쪽 창에서 다가가 <span class="ui">E</span>!</li>
+        <li>방망이는 <b>친구가 있어야</b> 시험돼요. ▶ Play 옆의 테스트 모드에서 <span class="ui">Server &amp; Clients</span>(옛 이름 Local Server)를 고르고, 플레이어 수를 <b>2</b>로 → <span class="ui">▶ Play</span>(또는 <b>F7</b>). 창이 서버 1개 + 플레이어 2개 열리면, 한쪽 창에서 별똥별을 줍고 다른 쪽 창에서 다가가 <span class="ui">E</span>! (휘두르면 오른손에 든 방망이가 잠깐 휘둘러져요.)</li>
         <li>어드민 명령은 <b>내 UserId를 넣은 뒤</b> 채팅에 <code>!legend</code> · <code>!night</code> · <code>!shard</code> · <code>!speed</code>를 쳐서 확인해요!</li>
       </ul>
       <div class="tip"><b>방망이가 안 맞나요?</b> 방망이는 <b>별똥별을 들고 있는 사람</b>이 8 스터드 안에 있어야 맞아요 (빈손 친구는 쳐도 소용없어요). 프롬프트가 안 보이면 Output 창에 빨간 오류가 있는지 먼저 봐요.</div>
@@ -1763,7 +1906,7 @@ print("🌠 별똥별 줍기 대작전 v0.2 준비 완료! — 낮 " .. DAY_DURA
         <li>지역 팩 목표(8/16개) 세기와 <b>클리어 보상 방망이 잠금 해제</b> — 보상 방망이 숫자(<code>REWARD_BATS</code>)는 코드에 미리 들어 있어요!</li>
         <li>🎄 크리스마스 월드 포탈 · 이벤트 미션 · 한정 돌연변이 얻기 (상수는 맨 위에 있어요)</li>
         <li>로벅스 상점 · 데이터 저장(DataStore) · 배포!</li>
-        <li><b>★ 별 모양과 HUD가 스튜디오 화면에서 제대로 보이는지는 아직 확인하지 못했어요</b> — 별 모양은 공개 메쉬 파일을 직접 받아 5각 별인 것까지 확인했지만, ▶ Play 화면에서 별이 안 보이거나 네모로 보이거나 HUD가 안 뜨면 알려 주세요!</li>
+        <li><b>★ 별 모양·HUD·손에 든 방망이가 스튜디오 화면에서 제대로 보이는지는 아직 확인하지 못했어요</b> — 별 모양은 공개 메쉬 파일을 직접 받아 5각 별인 것까지 확인했지만, ▶ Play 화면에서 별이 안 보이거나 네모로 보이거나 HUD·방망이가 안 보이거나 손과 어긋나 보이면 알려 주세요!</li>
       </ul>
       <div class="tip"><b>숫자 바꾸기 예시</b> — <code>STAR_INTERVAL = 0.5</code> 로 바꾸면 별똥별이 훨씬 자주 떨어져요. <code>NIGHT_DURATION = 10</code> 이면 밤이 10초! <code>CARRY_SPEED = 8</code> 이면 더 무거워져요. 바꾼 값은 위 <b>설계표</b>에도 같이 적어요!</div>
     </div>
