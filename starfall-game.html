@@ -502,6 +502,11 @@
   .v4c .v4b b{color:var(--ink);}
   .v4c .v4t{margin:0 0 2px; font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.4;}
   .kbd{display:inline-block; padding:1px 5px; font-size:10.5px; font-weight:700; color:#fff; background:#2E2850; border-radius:5px; border:1.5px solid var(--border); line-height:1.4;}
+  /* v0.4.1 — 💖 제작자 금고·기부 설명 박스 */
+  .creatorbox{margin:10px 0 0; padding:10px 12px; background:#FFF0F6; border:2.5px solid #D9538A; border-radius:13px; box-shadow:0 3px 0 #D9538A;}
+  .creatorbox .cb-t{margin:0 0 5px; font-size:12.6px; font-weight:700; line-height:1.5; color:#A3164F;}
+  .creatorbox .cb-p{margin:0; font-size:11.2px; line-height:1.65; color:#5A2440;}
+  .creatorbox .cb-p b{color:#A3164F; font-weight:700;}
 </style>
 </head>
 <body data-tone="xmas" data-occasion="xmas" data-season="winter">
@@ -535,6 +540,7 @@
   </header>
 
   <p class="note"><b>「별똥별 줍기 대작전」 v0.4 대확장</b> — 아드님이 음성으로 요청한 <b>계훔처럼 내 베이스 · 슈팅스타 꼬리 · 보라 세모 별빛 조각 · 🎄 크리스마스 지역 · 지역 8곳 전용 팩·펫·보스 · 빠따 트레일/아우라 · 러닝 트레일/아우라 · 돌연변이 교체 · 눈송이 그물 · 로벅스 왕창 · 어드민 어뷰즈 주간 이벤트 · 서버 7명</b>을 v0.3 규칙 위에 전부 얹었어요. <b>한눈에 보기 → v0.4 새 기능 → 규칙 설계표 → v0.3 기능 → 크리스마스 → 합성 → 어드민 → 로벅스 → 스타트 코드 → 로드맵</b> 순서!</p>
+  <p class="note"><b>🎟️ v0.4.1 가격·기부 업데이트</b> — 로벅스 에그 <b>1개 80 로벅스</b>, 50알 한정 팩 <b>2,000 로벅스</b> (100알 5,000 유지) · 광장 <b>💖 기부함</b>(50·100·500·1,000·5,000·10,000 + 직접 입력) · <b>TOP 3 동상 · 💖 기부 최강자(4~10위) · 💰 돈 순위(코인 TOP 10)</b> · <b>로벅스는 언제나 플레이어 → 나(제작자) 방향으로만 들어와요!</b></p>
 
   <nav class="toc" aria-label="목차">
     <h2>목차 — 보고 싶은 곳을 눌러요</h2>
@@ -628,7 +634,7 @@
         <li><b>🥅 눈송이 그물</b> — 크리스마스 마을에 들어가면 왼손에 <b>그물</b>이 들려요. <span class="kbd">R</span>을 누르면 <b>반지름 12 스터드</b> 안의 눈송이를 한 번에! 눈송이에 가까이 지나가도 자동 포획(3.5 스터드). 눈송이 1개마다 <b>🎟️ 로벅스 +10</b> · 30개 → 상점에서 <b>눈 돌연변이</b>!</li>
       </ul>
       <h3>⑧ 📖 도감 113칸 (스크롤)</h3>
-      <div class="dtab" role="table" aria-label="별똥별 도감 113칸 — 별똥별 6종 + 로벅스 3종 + 지역 전용 펫 104종"><div class="dtab-row dtab-head"><span></span><span>칸</span><span>부활 · 코인</span><span>얻는 법</span></div><div class="dtab-row"><i style="background:#F0F0F5"></i><span>1. 보통</span><span>30초 · 1코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#50A0FF"></i><span>2. 희귀</span><span>10분 · 5코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#AA6EFF"></i><span>3. 영웅</span><span>6시간 · 20코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#FFC828"></i><span>4. 전설</span><span>1일 · 100코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#FF5AC8"></i><span>5. 신화(디바인)</span><span>3일 · 500코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#00E5C0"></i><span>6. 비밀(시크릿)</span><span>10일 · 2,000코인</span><span>별똥별 부활</span></div><div class="dtab-row robux"><i style="background:#FF5A6E"></i><span>7. 루비 별똥별</span><span>로벅스 에그 전용</span><span>로벅스 에그 (15 로벅스)</span></div><div class="dtab-row robux"><i style="background:#5AAAFF"></i><span>8. 사파이어 별똥별</span><span>로벅스 에그 전용</span><span>로벅스 에그 (15 로벅스)</span></div><div class="dtab-row robux"><i style="background:#FFD73C"></i><span>9. 골든 로벅스 별똥별</span><span>로벅스 에그 전용</span><span>로벅스 에그 (15 로벅스)</span></div><div class="dtab-row"><i style="background:#8CDCAA"></i><span>R1 전용 펫 8종</span><span>들꽃 아기토끼 … 들판 수호자 사슴</span><span>R1 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#6E7DBE"></i><span>R2 전용 펫 8종</span><span>달먼지 슬라임 … 달의 여신 루나</span><span>R2 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#D7825F"></i><span>R3 전용 펫 8종</span><span>붉은 모래 벌레 … 불의 정령 이그니스</span><span>R3 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#1E286E"></i><span>R4 전용 펫 16종</span><span>우주 먼지 몽글 … 창조신 아스트라</span><span>R4 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#783CC8"></i><span>R5 전용 펫 16종</span><span>대장의 시종 … 대장군 오리온</span><span>R5 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#E682D2"></i><span>R6 전용 펫 16종</span><span>별가루 솜사탕 … 밀키웨이 여왕</span><span>R6 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#140E28"></i><span>R7 전용 펫 16종</span><span>암흑 먼지 … 종말의 디바인</span><span>R7 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#78AAE6"></i><span>R8 전용 펫 16종</span><span>꼬마 눈사람 … 산타클로스</span><span>R8 별똥별·전용 팩 부활</span></div></div>
+      <div class="dtab" role="table" aria-label="별똥별 도감 113칸 — 별똥별 6종 + 로벅스 3종 + 지역 전용 펫 104종"><div class="dtab-row dtab-head"><span></span><span>칸</span><span>부활 · 코인</span><span>얻는 법</span></div><div class="dtab-row"><i style="background:#F0F0F5"></i><span>1. 보통</span><span>30초 · 1코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#50A0FF"></i><span>2. 희귀</span><span>10분 · 5코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#AA6EFF"></i><span>3. 영웅</span><span>6시간 · 20코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#FFC828"></i><span>4. 전설</span><span>1일 · 100코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#FF5AC8"></i><span>5. 신화(디바인)</span><span>3일 · 500코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#00E5C0"></i><span>6. 비밀(시크릿)</span><span>10일 · 2,000코인</span><span>별똥별 부활</span></div><div class="dtab-row robux"><i style="background:#FF5A6E"></i><span>7. 루비 별똥별</span><span>로벅스 에그 전용</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#5AAAFF"></i><span>8. 사파이어 별똥별</span><span>로벅스 에그 전용</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#FFD73C"></i><span>9. 골든 로벅스 별똥별</span><span>로벅스 에그 전용</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row"><i style="background:#8CDCAA"></i><span>R1 전용 펫 8종</span><span>들꽃 아기토끼 … 들판 수호자 사슴</span><span>R1 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#6E7DBE"></i><span>R2 전용 펫 8종</span><span>달먼지 슬라임 … 달의 여신 루나</span><span>R2 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#D7825F"></i><span>R3 전용 펫 8종</span><span>붉은 모래 벌레 … 불의 정령 이그니스</span><span>R3 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#1E286E"></i><span>R4 전용 펫 16종</span><span>우주 먼지 몽글 … 창조신 아스트라</span><span>R4 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#783CC8"></i><span>R5 전용 펫 16종</span><span>대장의 시종 … 대장군 오리온</span><span>R5 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#E682D2"></i><span>R6 전용 펫 16종</span><span>별가루 솜사탕 … 밀키웨이 여왕</span><span>R6 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#140E28"></i><span>R7 전용 펫 16종</span><span>암흑 먼지 … 종말의 디바인</span><span>R7 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#78AAE6"></i><span>R8 전용 펫 16종</span><span>꼬마 눈사람 … 산타클로스</span><span>R8 별똥별·전용 팩 부활</span></div></div>
       <div class="note small"><b>여는 법</b> — 별빛 광장 <b>📖 도감 발판</b> 위에 서면 화면 가운데에 113칸 도감이 열려요(위아래로 밀어 보기). 별똥별 6종 · 로벅스 에그 3종 · <b>지역 전용 펫 104종</b>이 지역별로 정리돼 있어요.</div>
       <h3>⑨ v0.4에서 추가된 것 · 아직 안 된 것</h3>
       <div class="chk"><div class="chk-item"><span class="ck">추가 ✓</span><span>계훔처럼 내 베이스 — 플레이어마다 파란 베이스 7개(46×46) · 내 둥지 4개 · 내 러닝머신 · 꾸미기 4칸 · 내 이름 간판 · 첫 스폰이 내 베이스</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 8곳 — R1~R7 일자 길 + 🎄 R8 크리스마스 마을(광장 북동쪽 선물 상자 포탈로 입장, 돌아가는 초록 포탈)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역별 전용 팩·펫·보스 — 펫 104종(8/16종) · 별똥별 등급이 높을수록 희귀 지역 펫 · 보스 9마리(우주 트롤·스켈레톤) · 보스 전용 팩 부활 30초~3일</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 완주 → 그 지역 빠따 장착(9종, 높은 지역일수록 사거리 8→18·넉백 12→70) + 로벅스 보상 · 빠따마다 휘두르는 모션 + 트레일 9종 + 아우라</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 러닝 트레일 4종 + 러닝 아우라 4종 — 장착하면 레벨업 속도 최고 ×3.00 · 코인 러닝머신 강화 유지</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>☄️ 슈팅스타 꼬리(Trail + 별가루) · 🔺 보라 세모 별빛 조각(WedgePart) · 🥅 눈송이 그물(R) 30개 → 상점 눈 돌연변이 교환</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🧬 돌연변이 교체 상점(✦ ×2.5 / 🎄 ×3.0 / ❄️ ×2.8) · 🎄 크리스마스 별똥별 점수 30점 · 로벅스 왕창(부화 +25 · 일일 +500 · 보스 +500~2,000)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>📖 도감 113칸(스크롤) — 별똥별 6 + 로벅스 3 + 지역 전용 펫 104</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎉 어드민 어뷰즈 주간 이벤트 — 매주 토요일 17:00 KST(2027-01-02 시작) · 남은 시간 표시 · 자동 발동 · !boss !snow 추가</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>서버 최대 7명 (MAX_PLAYERS = 7 · 8번째는 안내 후 나가기) · HUD 4줄 + 상태 4줄</span></div><div class="chk-item no"><span class="ck">다음에</span><span>데이터 저장(DataStore) — 나갔다 들어오면 코인·도감·펫이 초기화돼요 (다음 업데이트 추천)</span></div><div class="chk-item no"><span class="ck">다음에</span><span>진짜 로벅스 게임패스·개발자 상품 — 로블록스 정책·조건이 필요해 결제 코드는 넣지 않았어요</span></div><div class="chk-item no"><span class="ck">다음에</span><span>배경음악(BGM) 오디오 id — Studio Toolbox → Audio에서 골라 MUSIC_SOUND_ID에 붙여넣기</span></div><div class="chk-item no"><span class="ck">다음에</span><span>Roblox Studio 실제 실행 — 파싱·숫자 대조·페이지 일치만 검증했어요 (▶ Play에서 한 번 확인해 주세요!)</span></div></div>
@@ -708,7 +714,7 @@
       <h3>③ 🥚 내 베이스 둥지 · ⚡ 급성장</h3>
       <div class="plan" role="table" aria-label="내 베이스 둥지와 부활"><div class="plan-row"><span class="plan-k">내 베이스 둥지</span><span class="plan-v"><b>내 베이스마다 둥지 4개</b> (베이스 7개 → 둥지 총 28개). 내 베이스에 별똥별을 넣으면 <b>내 둥지</b>에만 올라가요. 내 둥지가 다 차면 줄을 서요.</span></div><div class="plan-row"><span class="plan-k">별똥별 부활 시간</span><span class="plan-v">v0.2 그대로 <b>보통 30초 ~ 비밀 10일</b> (보통 30초 · 희귀 10분 · 영웅 6시간 · 전설 1일 · 신화 3일 · 비밀 10일). <b>러닝머신 위에서 뛰는 동안 ×2</b>.</span></div><div class="plan-row"><span class="plan-k">🎁 지역 전용 팩 부활</span><span class="plan-v"><b>보스</b>를 잡으면 그 지역 전용 팩이 내 둥지로! 전용 팩의 부활 시간은 <b>30초 ~ 3일</b>: R1 들꽃 별똥별 팩(30초) · R2 달토끼 보름 팩(2분) · R3 화성 불꽃 팩(10분) · R4 우주 트롤 팩(30분) · R5 코스믹 대장의 보물 팩(1시간) · R6 밀키웨이 은하 팩(3시간) · R7 블랙홀 디바인 대박 팩(12시간) · R8 산타의 선물 대박 팩(3일)</span></div><div class="plan-row"><span class="plan-k">🐣 나오는 펫</span><span class="plan-v">부활하면 <b>그 지역 전용 펫</b>이 나와요! 별똥별 등급이 높을수록 더 희귀한 지역 펫(등급 1~6 → 펫 번호 뒤쪽), 전용 팩은 최고 등급! (지역마다 8종 또는 16종)</span></div><div class="plan-row"><span class="plan-k">보상</span><span class="plan-v">부활하면 코인 + 그 지역 팩 가격 · <b>🎟️ 로벅스 +25</b> · <b>펫이 따라다니고</b> · <b>📖 도감</b>에 등록! 돌연변이가 있으면 상점에서 고른 배율(×2.5 / ×3.0 / ×2.8).</span></div><div class="plan-row"><span class="plan-k">⚡ 급성장</span><span class="plan-v">광장 <b>급성장</b> 진열대에서 <b>코인</b>을 내면 내 둥지 중 제일 임박한 것의 남은 시간이 <b>0</b>! 가격 = 남은 1초당 <b>0.2코인</b> (최소 1코인).</span></div><div class="plan-row"><span class="plan-k">펫</span><span class="plan-v">부활한 펫은 내 주위를 빙글빙글 돌아요 (최근 8마리까지). 희귀한 펫일수록 빛도 나요.</span></div></div>
       <h3>④ 🛒 상점 — 코인 · 로벅스로 사는 것</h3>
-      <div class="plan" role="table" aria-label="v0.4 상점 — 코인·로벅스로 사는 것"><div class="plan-row"><span class="plan-k">🏃 러닝머신 강화</span><span class="plan-v"><span class="price">30코인</span>부터 +20코인씩 · 최고 20레벨 · 1레벨마다 속도 +2 — <b>번 코인으로 업그레이드!</b></span></div><div class="plan-row"><span class="plan-k">⚔️ 빠따 강화</span><span class="plan-v">1번째 <span class="price">150코인</span> → +100코인씩 · 최고 10번 · 1번마다 사거리 +1 · 넉백 +4 · 보스 데미지 +5</span></div><div class="plan-row"><span class="plan-k">🎨 스킨</span><span class="plan-v">코인 7종(0 ~ 1,500코인) · 로벅스 2종(무지개 5 · 골드 10) — 한 번 사면 계속 입어요!</span></div><div class="plan-row"><span class="plan-k">🥚 로벅스 에그</span><span class="plan-v"><b>15 로벅스</b> → 로벅스로만 얻는 전용 펫 3종 중 1마리! 도감에 등록!</span></div><div class="plan-row"><span class="plan-k">⚡ 급성장</span><span class="plan-v">코인으로 남은 부화를 바로 끝내요 (남은 1초당 0.2코인)</span></div><div class="plan-row"><span class="plan-k">🏠 내 베이스 꾸미기</span><span class="plan-v">별 깃발 200코인 · 트로피 500코인 · 무지개 아치 1,000코인 · 황금 별 조형물 2,500코인 — 사면 <b>내 베이스</b>에 <b>진짜로 생겨요</b>!</span></div><div class="plan-row"><span class="plan-k">🎁 일일 보상</span><span class="plan-v">300초(5분)마다 <b>로벅스 +500</b>!</span></div><div class="plan-row"><span class="plan-k">🧬 돌연변이 교체</span><span class="plan-v">가진 돌연변이 중 다음 팩에 붙일 것을 골라요 — ✦ 일반(×2.5) → 🎄 크리스마스(×3.0) → ❄️ 눈(×2.8)</span></div><div class="plan-row"><span class="plan-k">❄️ 눈 돌연변이 교환</span><span class="plan-v">눈송이 <b>30개</b> → ❄️ 눈 돌연변이 1개 (×2.8 · 🎟️ 로벅스 +150)</span></div><div class="plan-row"><span class="plan-k">🏃 러닝 트레일</span><span class="plan-v">화이트 러닝 트레일(300코인, +25%) → … → 아이스 러닝 트레일(8 로벅스, +120%) · 사면 자동 장착, 다 모으면 <span class="kbd">E</span>로 바꾸기</span></div><div class="plan-row"><span class="plan-k">✨ 러닝 아우라</span><span class="plan-v">반짝 러닝 아우라(500코인, +15%) → … → 갤럭시 러닝 아우라(6 로벅스, +80%) · 트레일과 같이 끼면 레벨업 속도가 확 올라가요!</span></div><div class="plan-row"><span class="plan-k">⚔️ 빠따 진열대</span><span class="plan-v">가진 빠따(기본 + 지역 완주 보상 8종)를 <span class="kbd">E</span>로 바꿔요</span></div></div>
+      <div class="plan" role="table" aria-label="v0.4 상점 — 코인·로벅스로 사는 것"><div class="plan-row"><span class="plan-k">🏃 러닝머신 강화</span><span class="plan-v"><span class="price">30코인</span>부터 +20코인씩 · 최고 20레벨 · 1레벨마다 속도 +2 — <b>번 코인으로 업그레이드!</b></span></div><div class="plan-row"><span class="plan-k">⚔️ 빠따 강화</span><span class="plan-v">1번째 <span class="price">150코인</span> → +100코인씩 · 최고 10번 · 1번마다 사거리 +1 · 넉백 +4 · 보스 데미지 +5</span></div><div class="plan-row"><span class="plan-k">🎨 스킨</span><span class="plan-v">코인 7종(0 ~ 1,500코인) · 로벅스 2종(무지개 5 · 골드 10) — 한 번 사면 계속 입어요!</span></div><div class="plan-row"><span class="plan-k">🥚 로벅스 에그</span><span class="plan-v"><b>80 로벅스</b> → 로벅스로만 얻는 전용 펫 3종 중 1마리! 도감에 등록!</span></div><div class="plan-row"><span class="plan-k">⚡ 급성장</span><span class="plan-v">코인으로 남은 부화를 바로 끝내요 (남은 1초당 0.2코인)</span></div><div class="plan-row"><span class="plan-k">🏠 내 베이스 꾸미기</span><span class="plan-v">별 깃발 200코인 · 트로피 500코인 · 무지개 아치 1,000코인 · 황금 별 조형물 2,500코인 — 사면 <b>내 베이스</b>에 <b>진짜로 생겨요</b>!</span></div><div class="plan-row"><span class="plan-k">🎁 일일 보상</span><span class="plan-v">300초(5분)마다 <b>로벅스 +500</b>!</span></div><div class="plan-row"><span class="plan-k">🧬 돌연변이 교체</span><span class="plan-v">가진 돌연변이 중 다음 팩에 붙일 것을 골라요 — ✦ 일반(×2.5) → 🎄 크리스마스(×3.0) → ❄️ 눈(×2.8)</span></div><div class="plan-row"><span class="plan-k">❄️ 눈 돌연변이 교환</span><span class="plan-v">눈송이 <b>30개</b> → ❄️ 눈 돌연변이 1개 (×2.8 · 🎟️ 로벅스 +150)</span></div><div class="plan-row"><span class="plan-k">🏃 러닝 트레일</span><span class="plan-v">화이트 러닝 트레일(300코인, +25%) → … → 아이스 러닝 트레일(8 로벅스, +120%) · 사면 자동 장착, 다 모으면 <span class="kbd">E</span>로 바꾸기</span></div><div class="plan-row"><span class="plan-k">✨ 러닝 아우라</span><span class="plan-v">반짝 러닝 아우라(500코인, +15%) → … → 갤럭시 러닝 아우라(6 로벅스, +80%) · 트레일과 같이 끼면 레벨업 속도가 확 올라가요!</span></div><div class="plan-row"><span class="plan-k">⚔️ 빠따 진열대</span><span class="plan-v">가진 빠따(기본 + 지역 완주 보상 8종)를 <span class="kbd">E</span>로 바꿔요</span></div></div>
       <h3>⑤ 🎨 스킨 9종 — 몸 색 + 반짝 발자국</h3>
       <div class="sk-list"><div class="sk"><i style="background:#F5CD30"></i><span class="sk-name">기본 <span class="sw" style="background:#0D69AC; display:inline-block; vertical-align:-2px"></span><small>처음 모습 그대로! 언제든 돌아올 수 있어요</small></span><span class="sk-price coin">무료</span></div><div class="sk"><i style="background:#82B9FF"></i><span class="sk-name">별빛 블루 <span class="sw" style="background:#285FC8; display:inline-block; vertical-align:-2px"></span><small>별빛처럼 파란 몸 + 하늘색 반짝 발자국</small></span><span class="sk-price coin">120코인</span></div><div class="sk"><i style="background:#FFAFD7"></i><span class="sk-name">벚꽃 핑크 <span class="sw" style="background:#E15FA5; display:inline-block; vertical-align:-2px"></span><small>봄 벚꽃처럼 분홍분홍</small></span><span class="sk-price coin">250코인</span></div><div class="sk"><i style="background:#D7E1F5"></i><span class="sk-name">달빛 실버 <span class="sw" style="background:#7887B4; display:inline-block; vertical-align:-2px"></span><small>달빛처럼 은은한 은색</small></span><span class="sk-price coin">400코인</span></div><div class="sk"><i style="background:#FF875F"></i><span class="sk-name">화성 레드 <span class="sw" style="background:#AF372D; display:inline-block; vertical-align:-2px"></span><small>화성의 뜨거운 빨강</small></span><span class="sk-price coin">600코인</span></div><div class="sk"><i style="background:#B487FF"></i><span class="sk-name">우주 퍼플 <span class="sw" style="background:#5F37B9; display:inline-block; vertical-align:-2px"></span><small>우주 한가운데 보라빛</small></span><span class="sk-price coin">900코인</span></div><div class="sk"><i style="background:#FF9BE6"></i><span class="sk-name">밀키웨이 <span class="sw" style="background:#914BB9; display:inline-block; vertical-align:-2px"></span><small>은하수처럼 분홍·보라</small></span><span class="sk-price coin">1,500코인</span></div><div class="sk"><i style="background:#FF7878"></i><span class="sk-name">무지개 <span class="sw" style="background:#7878FF; display:inline-block; vertical-align:-2px"></span><small>무지개빛 몸 + 무지개 반짝 발자국 (로벅스 전용!)</small></span><span class="sk-price robux">5 로벅스</span></div><div class="sk"><i style="background:#FFD73C"></i><span class="sk-name">골드 <span class="sw" style="background:#B99119; display:inline-block; vertical-align:-2px"></span><small>반짝반짝 황금 (로벅스 전용!)</small></span><span class="sk-price robux">10 로벅스</span></div></div>
       <h3>⑥ 🎵 음악·효과음</h3>
@@ -792,6 +798,7 @@
         <div class="cmd"><code>!speed</code><span><b>모든 플레이어 속도 2배</b>! 10초 동안!</span></div>
         <div class="cmd"><code>!boss</code><span>지금 있는 지역에 <b>보스를 바로 소환</b>! (R4 우주는 트롤 ↔ 스켈레톤 번갈아)</span></div>
         <div class="cmd"><code>!snow</code><span>모든 플레이어에게 <b>눈송이 +10</b> (🎟️ 로벅스도 같이!)</span></div>
+        <div class="cmd"><code>!creator</code><span><b>제작자 금고</b> 확인 — 지금까지 모인 로벅스 + 플레이어별 구매·기부를 Output에 출력 (<code>!fund</code>도 같은 명령!)</span></div>
         <div class="cmd"><code>!help</code><span>명령어 목록을 Output 창에 보여 줘요.</span></div>
       </div>
 
@@ -813,13 +820,18 @@
       </div>
     </div>
     <div class="step-body">
-      <p>아드님이 "로벅스 왕창 벌게 해 주세요"라고 해서 v0.4에서 보상을 <b>확 올렸어요</b>! HUD <b>🎟️ 로벅스</b>로 보이고, 부화·일일 보상·보스·도전 과제·지역 완주·별빛 조각·눈송이로 계속 모여요.</p>
-      <div class="plan" role="table" aria-label="게임 안 로벅스 왕창 버는 법과 쓰는 곳"><div class="plan-row"><span class="plan-k">부화할 때마다</span><span class="plan-v">팩 1개가 부활하면 <b>🎟️ 로벅스 +25</b>! (v0.4 로벅스 왕창!)</span></div><div class="plan-row"><span class="plan-k">일일 보상</span><span class="plan-v">5분마다 <b>🎟️ 로벅스 +500</b> (별빛 광장 서쪽 🎁 일일 보상 진열대)</span></div><div class="plan-row"><span class="plan-k">별빛 조각·돌연변이</span><span class="plan-v">별빛 조각 1개마다 <b>+5</b> · 일반 돌연변이 만들면 <b>+50</b> · 크리스마스 <b>+100</b> · 눈 <b>+150</b></span></div><div class="plan-row"><span class="plan-k">눈송이</span><span class="plan-v">눈송이 1개를 잡을 때마다 <b>🎟️ 로벅스 +10</b>! (그물로 한 번에 여러 개 잡으면 한꺼번에!)</span></div><div class="plan-row"><span class="plan-k">👹 보스 처치</span><span class="plan-v">R1 500 / 600 / 700 / 800 → R8 2,000 로벅스! (보스 킬 패스가 있으면 <b>×2</b>)</span></div><div class="plan-row"><span class="plan-k">지역 완주</span><span class="plan-v">그 지역 팩을 다 모아 빠따를 장착하면 <b>🎟️ 로벅스 +500 / 600 / 700 / 800 / 900 / 1,000 / 1,200 / 1,500</b> (R1~R8)</span></div><div class="plan-row"><span class="plan-k">도전 과제</span><span class="plan-v">첫 별똥별 줍기(1) → +300 · 별똥별 10개 줍기(10) → +500 · 첫 팩 부화(1) → +500 · 합성 1번(1) → +500 · 러닝머신 5번 강화(5) → +700 · 첫 지역 클리어(1) → +1,500 · 첫 보스 처치(1) → +1,000 · 눈송이 30개 잡기(30) → +1,000 · 크리스마스 별똥별 줍기(1) → +500 — 별빛 광장 게시판에 진행 상황이 보여요!</span></div><div class="plan-row"><span class="plan-k">로벅스 쓰기</span><span class="plan-v">무지개 스킨 5 · 골드 스킨 10 · <b>로벅스 에그 15</b> · 갤럭시/아이스 러닝 트레일 4/8 · 번개/갤럭시 러닝 아우라 3/6</span></div></div>
+      <p>아드님이 "로벅스 왕창 벌게 해 주세요"라고 해서 v0.4에서 보상을 <b>확 올렸어요</b>! HUD <b>🎟️ 로벅스</b>로 보이고, 부화·일일 보상·보스·도전 과제·지역 완주·별빛 조각·눈송이로 계속 모여요. <b>v0.4.1</b>에서는 <b>로벅스 에그 1개 80 로벅스</b> · <b>50알 한정 팩 2,000 로벅스</b>로 가격을 바꾸고, <b>💖 기부함·명예의 전당</b>을 더했어요!</p>
+      <div class="creatorbox" id="robux-creator"><p class="cb-t">💖 로벅스는 언제나 플레이어 → 나(제작자) 방향으로만 들어와요!</p><p class="cb-p">친구들이 상점에서 <b>로벅스로 사거나 💖 기부함에 기부하면</b> → <b>제작자 금고(creatorEarned)</b>가 차곡차곡 쌓여요. 반대로 <b>내가 친구에게 로벅스를 주는 명령·버튼은 없어요</b> (앞으로도 안 만들어요!). 진짜 로블록스에 <b>공개(Publish)</b>한 뒤에는 게임패스·개발자 상품 판매 수익의 <b>70%</b>가 제작자(Robux)에게 들어와요 — 이것도 <b>플레이어 → 나</b> 방향! 내가 다른 사람에게 줄 일은 없어요.</p></div>
+      <div class="plan" role="table" aria-label="게임 안 로벅스 왕창 버는 법과 쓰는 곳"><div class="plan-row"><span class="plan-k">부화할 때마다</span><span class="plan-v">팩 1개가 부활하면 <b>🎟️ 로벅스 +25</b>! (v0.4 로벅스 왕창!)</span></div><div class="plan-row"><span class="plan-k">일일 보상</span><span class="plan-v">5분마다 <b>🎟️ 로벅스 +500</b> (별빛 광장 서쪽 🎁 일일 보상 진열대)</span></div><div class="plan-row"><span class="plan-k">별빛 조각·돌연변이</span><span class="plan-v">별빛 조각 1개마다 <b>+5</b> · 일반 돌연변이 만들면 <b>+50</b> · 크리스마스 <b>+100</b> · 눈 <b>+150</b></span></div><div class="plan-row"><span class="plan-k">눈송이</span><span class="plan-v">눈송이 1개를 잡을 때마다 <b>🎟️ 로벅스 +10</b>! (그물로 한 번에 여러 개 잡으면 한꺼번에!)</span></div><div class="plan-row"><span class="plan-k">👹 보스 처치</span><span class="plan-v">R1 500 / 600 / 700 / 800 → R8 2,000 로벅스! (보스 킬 패스가 있으면 <b>×2</b>)</span></div><div class="plan-row"><span class="plan-k">지역 완주</span><span class="plan-v">그 지역 팩을 다 모아 빠따를 장착하면 <b>🎟️ 로벅스 +500 / 600 / 700 / 800 / 900 / 1,000 / 1,200 / 1,500</b> (R1~R8)</span></div><div class="plan-row"><span class="plan-k">도전 과제</span><span class="plan-v">첫 별똥별 줍기(1) → +300 · 별똥별 10개 줍기(10) → +500 · 첫 팩 부화(1) → +500 · 합성 1번(1) → +500 · 러닝머신 5번 강화(5) → +700 · 첫 지역 클리어(1) → +1,500 · 첫 보스 처치(1) → +1,000 · 눈송이 30개 잡기(30) → +1,000 · 크리스마스 별똥별 줍기(1) → +500 — 별빛 광장 게시판에 진행 상황이 보여요!</span></div><div class="plan-row"><span class="plan-k">로벅스 쓰기</span><span class="plan-v">무지개 스킨 5 · 골드 스킨 10 · <b>로벅스 에그 80</b> · 갤럭시/아이스 러닝 트레일 4/8 · 번개/갤럭시 러닝 아우라 3/6</span></div></div>
       <div class="note small"><b>진짜 로블록스 계정 Robux는 정책상 스크립트로 지급할 수 없고, 이 로벅스는 게임 안 재화예요.</b> 진짜 Robux는 게임을 <b>공개(Publish)</b>한 뒤 다른 플레이어가 <b>게임패스</b>를 구매하면 들어와요. 그래서 이 코드에는 결제(<code>DeveloperProduct</code>·<code>MarketplaceService</code>) 코드가 전혀 없어요!</div>
-      <h3 id="robux-shop">🛒 로벅스 상점 — 새 가격표 (업그레이드 · 한정 팩 · 보스 킬 패스)</h3>
-      <p>러닝머신·팩 업그레이드는 <b>1단계 100 로벅스 → 10단계 1,000 로벅스</b>, 한정 팩은 <b>50알 3,000 로벅스 · 100알 5,000 로벅스</b>, 게임패스는 <b>보스 킬 패스 1,100 로벅스</b>! 전부 게임 안 로벅스(🎟️)로 사요 — 별빛 광장 <b>남쪽 줄 새 진열대 6개</b>에서 E.</p>
-      <div class="note small"><b>① 러닝머신·팩 업그레이드 — 로벅스 가격 곡선</b> · 1단계 100 → 10단계 1,000 로벅스 · 1단계마다 러닝 레벨 +1 · 팩 코인 +10%</div><div class="rbchips" role="table" aria-label="로벅스 업그레이드 가격표 — 1단계 100 로벅스 → 10단계 1,000 로벅스"><div class="rbchip" role="row"><span class="rb-step">1단계</span><span class="rb-cost">100 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">2단계</span><span class="rb-cost">200 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">3단계</span><span class="rb-cost">300 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">4단계</span><span class="rb-cost">400 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">5단계</span><span class="rb-cost">500 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">6단계</span><span class="rb-cost">600 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">7단계</span><span class="rb-cost">700 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">8단계</span><span class="rb-cost">800 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">9단계</span><span class="rb-cost">900 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">10단계</span><span class="rb-cost">1,000 로벅스</span></div></div><div class="note small"><b>② 한정 팩(알 묶음) — 로벅스 가격표</b> · 알 1개 = 로벅스 전용 펫 1마리 (50알 3,000 · 100알 5,000은 아드님 숫자 그대로!)</div><div class="rbtab" role="table" aria-label="한정 팩(알 묶음) 로벅스 가격표"><div class="rbtab-row rbtab-head" role="row"><span>한정 팩</span><span>로벅스 가격</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 10알 한정 팩</span><span class="rb-cost">700 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 25알 한정 팩</span><span class="rb-cost">1,600 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 50알 한정 팩</span><span class="rb-cost">3,000 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 100알 한정 팩</span><span class="rb-cost">5,000 로벅스</span></div></div><div class="rbtab" role="table" aria-label="③ 게임패스 — 보스 킬 패스 1,100 로벅스"><div class="rbtab-row rbtab-head" role="row"><span>③ 게임패스</span><span>로벅스 가격</span></div><div class="rbtab-row" role="row"><span class="rb-pack">👑 보스 킬 패스<small>보스가 나타나면 한 방에 처치! 보스 보상 2배</small></span><span class="rb-cost">1,100 로벅스</span></div></div>
-      <div class="note small">가격 숫자는 <b>제안값</b>이에요 — <code>UPGRADE_ROBUX_COSTS</code> · <code>LIMITED_PACK_BUNDLES</code> · <code>BOSS_KILL_PASS_PRICE</code> 상수만 바꾸면 돼요.</div>
+      <h3 id="robux-shop">🛒 로벅스 상점 — 새 가격표 (로벅스 에그 · 업그레이드 · 한정 팩 · 보스 킬 패스)</h3>
+      <p><b>🥚 로벅스 에그는 1개 80 로벅스</b> · 러닝머신·팩 업그레이드는 <b>1단계 100 로벅스 → 10단계 1,000 로벅스</b>, 한정 팩은 <b>50알 2,000 로벅스 · 100알 5,000 로벅스</b> (10알 700 · 25알 1,600은 그대로), 게임패스는 <b>보스 킬 패스 1,100 로벅스</b>! 전부 게임 안 로벅스(🎟️)로 사요 — 별빛 광장 <b>동쪽·남쪽 줄 진열대</b>에서 <span class="kbd">E</span>. 로벅스로 사면 <b>제작자 금고(creatorEarned)</b>에도 쌓여요!</p>
+      <div class="note small"><b>🥚 로벅스 에그 — 1개 80 로벅스</b> · 로벅스 전용 펫 3종 중 1마리! (별빛 광장 동쪽 줄 「로벅스 에그」 진열대)</div><div class="note small"><b>① 러닝머신·팩 업그레이드 — 로벅스 가격 곡선</b> · 1단계 100 → 10단계 1,000 로벅스 · 1단계마다 러닝 레벨 +1 · 팩 코인 +10%</div><div class="rbchips" role="table" aria-label="로벅스 업그레이드 가격표 — 1단계 100 로벅스 → 10단계 1,000 로벅스"><div class="rbchip" role="row"><span class="rb-step">1단계</span><span class="rb-cost">100 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">2단계</span><span class="rb-cost">200 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">3단계</span><span class="rb-cost">300 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">4단계</span><span class="rb-cost">400 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">5단계</span><span class="rb-cost">500 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">6단계</span><span class="rb-cost">600 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">7단계</span><span class="rb-cost">700 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">8단계</span><span class="rb-cost">800 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">9단계</span><span class="rb-cost">900 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">10단계</span><span class="rb-cost">1,000 로벅스</span></div></div><div class="note small"><b>② 한정 팩(알 묶음) — 로벅스 가격표</b> · 알 1개 = 로벅스 전용 펫 1마리 (50알 2,000 · 100알 5,000은 아드님 숫자 그대로!)</div><div class="rbtab" role="table" aria-label="한정 팩(알 묶음) 로벅스 가격표"><div class="rbtab-row rbtab-head" role="row"><span>한정 팩</span><span>로벅스 가격</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 10알 한정 팩</span><span class="rb-cost">700 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 25알 한정 팩</span><span class="rb-cost">1,600 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 50알 한정 팩</span><span class="rb-cost">2,000 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 100알 한정 팩</span><span class="rb-cost">5,000 로벅스</span></div></div><div class="rbtab" role="table" aria-label="③ 게임패스 — 보스 킬 패스 1,100 로벅스"><div class="rbtab-row rbtab-head" role="row"><span>③ 게임패스</span><span>로벅스 가격</span></div><div class="rbtab-row" role="row"><span class="rb-pack">👑 보스 킬 패스<small>보스가 나타나면 한 방에 처치! 보스 보상 2배</small></span><span class="rb-cost">1,100 로벅스</span></div></div>
+      <div class="note small">가격 숫자는 <b>제안값</b>이에요 — <code>ROBUX_EGG_PRICE</code> · <code>UPGRADE_ROBUX_COSTS</code> · <code>LIMITED_PACK_BUNDLES</code> · <code>BOSS_KILL_PASS_PRICE</code> 상수만 바꾸면 돼요.</div>
+      <h3 id="robux-donation">💖 기부 시스템 — 7단계 기부함 · 명예의 전당 (TOP 3 동상 · 기부 최강자 · 돈 순위)</h3>
+      <p>아드님이 "나한테 기부를 해 주는 시스템을 만들어 줘"라고 해서 만들었어요! 광장 서쪽 줄 <b>💖 기부함</b> 진열대에서 <span class="kbd">E</span>를 누르면 <b>기부 화면</b>이 열려요. 기부한 로벅스는 <b>제작자 금고</b>로 쏙 들어가고, 기부한 친구에게는 <b>머리 위 반짝 하트·별빛 파티클 + 따뜻한 감사 토스트</b>가 떠올라요!</p>
+      <div class="rbtab" role="table" aria-label="기부 7단계 — 1~6번 버튼 + 7번 직접 입력"><div class="rbtab-row rbtab-head" role="row"><span>기부 버튼</span><span>로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">💖 1번 기부</span><span class="rb-cost">50 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">💖 2번 기부</span><span class="rb-cost">100 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">💖 3번 기부</span><span class="rb-cost">500 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">💖 4번 기부</span><span class="rb-cost">1,000 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">💖 5번 기부</span><span class="rb-cost">5,000 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">💖 6번 기부</span><span class="rb-cost">10,000 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">✏️ 7번 직접 입력<small>TextBox에 숫자를 써서 그만큼 기부! (1 로벅스 이상 · 가지고 있는 로벅스 이하만)</small></span><span class="rb-cost">1 ~ 내 로벅스</span></div></div>
+      <div class="plan" role="table" aria-label="v0.4.1 기부 시스템 — 7단계 기부함 · TOP 3 동상 · 기부 최강자 · 돈 순위"><div class="plan-row"><span class="plan-k">기부 방법</span><span class="plan-v">광장 <b>💖 기부함</b> 진열대에서 <span class="kbd">E</span> → <b>기부 화면</b>! <b>1~6번 버튼(50 · 100 · 500 · 1,000 · 5,000 · 10,000 로벅스)</b> 또는 <b>7번 직접 입력</b>(1 이상 · 가지고 있는 로벅스 이하만) → 💖 <b>기부!</b></span></div><div class="plan-row"><span class="plan-k">기부하면</span><span class="plan-v">🎟️ 내 로벅스 −N · 💖 <b>제작자 금고(creatorEarned) +N</b> · 내 기부 누적(donatedTotal) +N · 따뜻한 <b>감사 토스트</b> + 머리 위 <b>반짝 하트·별빛 파티클</b> 연출! (기부하는 기분!)</span></div><div class="plan-row"><span class="plan-k">🏆 TOP 1~3 동상</span><span class="plan-v">가장 많이 기부한 <b>3명</b>! 광장에 <b>🥇 금 · 🥈 은 · 🥉 동 받침대</b> + <b>파트로 만든 미니 동상</b>(외부 메시 없음)이 서고, 간판에 <b>이름 · 기부 금액</b>이 실시간으로 바뀌어요. (빈 자리는 반투명 동상)</span></div><div class="plan-row"><span class="plan-k">💖 기부 최강자 (4~10위)</span><span class="plan-v">동상 다음 나머지 <b>7명</b>은 광장 <b>💖 기부 최강자 게시판</b>에 <b>4위~10위</b>로 보여요!</span></div><div class="plan-row"><span class="plan-k">💰 돈 많이 버는 사람 순위</span><span class="plan-v">광장 <b>💰 돈 많이 버는 사람 순위</b> 게시판 — <b>가지고 있는 코인 TOP 10</b>을 실시간으로 정렬!</span></div><div class="plan-row"><span class="plan-k">순위 기준</span><span class="plan-v">지금 서버에 있는 플레이어 기준으로 <b>0.5초마다 실시간</b> 정렬 (기부 금액이 같으면 이름순). <b>DataStore는 아직 없어서</b> 서버가 새로 시작되면 기부 기록·동상·순위는 초기화돼요!</span></div><div class="plan-row"><span class="plan-k">제작자 확인</span><span class="plan-v">제작자(<code>ADMIN_USER_IDS</code>)만 채팅 <code>!creator</code>(<code>!fund</code>도 같은 명령!)로 <b>제작자 금고</b>·플레이어별 구매+기부를 Output에서 확인! 접속할 때도 금고 금액 토스트가 떠요.</span></div><div class="plan-row"><span class="plan-k">제작자 → 플레이어 지급</span><span class="plan-v"><b>없어요!</b> 제작자가 친구에게 로벅스를 주는 명령·버튼·코드는 만들지 않아요 — 로벅스는 <b>플레이어 → 제작자</b> 방향으로만!</span></div></div>
       <h3>나중에 진짜 로블록스에 올린 뒤에 팔 수 있는 것 (아이디어 · 지금 코드에는 없어요)</h3>
       <div class="rx-list">
         <div class="rx"><div class="rx-name">⚡ 스피드 영구 업<small>시작부터 빠르게! 러닝머신으로 오르는 속도에 +4 (최고 60)</small></div><div class="rx-side"><span class="rx-type pass">게임패스</span><span class="rx-price">49 R$</span></div></div>
@@ -872,6 +884,8 @@
 --   · ⚾ 빠따 — 휘두르는 모션 + 빠따별 트레일 9종 + 아우라 / 🏃 러닝 트레일·아우라로 러닝 레벨업 가속
 --   · 🎉 어드민 어뷰즈 이벤트 — 매주 토요일 17:00 KST (2027-01-02 시작) · 남은 시간 표시 · 자동 발동
 --   · 서버 최대 7명 (BASE_COUNT = 7 · 8번째로 들어오면 안내하고 나가요)
+--   · v0.4.1 — 로벅스 에그 80 · 50알 한정 팩 2,000 · 💖 7단계 기부함(50~10,000 + 직접 입력)
+--     · TOP 3 동상 + 💖 기부 최강자(4~10위) + 💰 돈 많이 버는 사람 순위(코인 TOP 10) · 제작자 금고(플레이어 → 제작자 방향만!)
 -- ═══════════════════════════════════════════════════════════════
 
 -- ① 설계표 숫자 — 여기만 바꾸면 게임이 바뀌어요
@@ -1165,7 +1179,7 @@ local ROBUX_DAILY_COOLDOWN = 300  -- 일일 보상 다시 받기까지 (초, 5�
 local ROBUX_PER_HATCH = 25        -- v0.4 로벅스 왕창! 팩 1개가 부화할 때마다 로벅스 +25
 local ROBUX_SHARD_BONUS = 5          -- 별빛 조각 1개 주울 때마다 로벅스 +5
 local ROBUX_SNOWFLAKE_BONUS = 10      -- 눈송이 1개 잡을 때마다 로벅스 +10
-local ROBUX_EGG_PRICE = 15        -- 로벅스 에그 가격 (로벅스로만 살 수 있어요!)
+local ROBUX_EGG_PRICE = 80        -- v0.4.1 로벅스 에그 가격: 1개 = 80 로벅스 (로벅스로만 살 수 있어요!)
 local RUSH_COINS_PER_SECOND = 0.2 -- ⚡ 급성장: 남은 부화 1초당 0.2코인
 local SAFE_ZONE_COLOR = Color3.fromRGB(90, 170, 255)    -- 홈 베이스 바닥색 (계훔처럼 파란색!)
 local SAFE_ZONE_BORDER = Color3.fromRGB(170, 225, 255)  -- 홈 베이스 테두리색
@@ -1222,17 +1236,38 @@ local CHALLENGES = {
 --    러닝머신·팩 업그레이드: 로벅스로 한 단계씩 (1단계 100 → 10단계 1,000 로벅스)
 local UPGRADE_ROBUX_COSTS = { 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000 }
 local UPGRADE_ROBUX_PACK_BONUS = 0.1  -- 업그레이드 1단계마다 부화 팩 코인 +10%
--- 한정 팩(알 묶음) — 50알 3,000 · 100알 5,000은 아드님이 말한 숫자 그대로!
+-- 한정 팩(알 묶음) — v0.4.1 아드님 숫자: 로벅스 에그 80 · 50알 2,000 · 100알 5,000! (10알·25알은 그대로)
 local LIMITED_PACK_BUNDLES = {
 	{ name = "10알 한정 팩", eggs = 10, price = 700 },
 	{ name = "25알 한정 팩", eggs = 25, price = 1600 },
-	{ name = "50알 한정 팩", eggs = 50, price = 3000 },
+	{ name = "50알 한정 팩", eggs = 50, price = 2000 },
 	{ name = "100알 한정 팩", eggs = 100, price = 5000 },
 }
 -- 게임패스 — 보스 킬 패스 (게임 안 로벅스로 사요!)
 local BOSS_KILL_PASS_NAME = "보스 킬 패스"
 local BOSS_KILL_PASS_PRICE = 1100
 local BOSS_KILL_PASS_EFFECT = "보스가 나타나면 한 방에 처치! 보스 보상 2배"
+
+-- ⑭ v0.4.1 💖 제작자(나) 금고 · 기부 시스템 — 로벅스는 플레이어 → 제작자 방향으로만 들어와요!
+--    (제작자가 다른 플레이어에게 로벅스를 주는 명령·버튼은 없어요. 앞으로도 안 만들어요!)
+local CREATOR_SUPPORT_NAME = "제작자 응원함"
+local CREATOR_SUPPORT_PRICE = 100          -- (표시용) 응원 기본값 — 이제 7단계 기부함으로 기부해요
+local CREATOR_SUPPORT_THANKS = "💖 고마워요! 응원해 줘서 정말 기뻐요!"
+local CREATOR_REVENUE_RULE = "로벅스는 언제나 플레이어 → 나(제작자) 방향으로만 들어와요!"
+local CREATOR_ROBLOX_SHARE = 0.7           -- 실제 Publish 후 게임패스·개발자 상품 판매 수익 중 제작자 몫 70%
+local DONATION_TIERS = { 50, 100, 500, 1000, 5000, 10000 }   -- 기부 1~6번 버튼 (7번은 직접 입력!)
+local DONATION_FREE_MIN = 1                -- 7번 자유 기부: 1 로벅스부터, 가지고 있는 로벅스까지
+local DONATION_PODIUM_TOP = 3              -- TOP 1~3위 동상 (🥇 금 · 🥈 은 · 🥉 동)
+local DONATION_BOARD_RANKS = 7             -- 💖 기부 최강자 게시판 = 4~10위 (나머지 7명)
+local DONATION_RANK_MAX = 10               -- 기부 순위는 10위까지
+local COIN_RANK_MAX = 10                   -- 💰 돈 많이 버는 사람 순위 = 코인 TOP 10
+-- 💖 동상 받침대 3개 (2위 왼쪽 · 1위 가운데 높게 · 3위 오른쪽)
+local PODIUM_DEFS = {
+	{ rank = 2, dx = -7, baseH = 2.2, color = Color3.fromRGB(200, 212, 230) },
+	{ rank = 1, dx = 0, baseH = 3.6, color = Color3.fromRGB(255, 215, 60) },
+	{ rank = 3, dx = 7, baseH = 1.4, color = Color3.fromRGB(215, 140, 85) },
+}
+local PODIUM_EMPTY_TRANSPARENCY = 0.62     -- 빈 동상 자리는 반투명 (주인이 서면 꽉 찬 동상!)
 
 -- ⑬ v0.4 대확장 — 내 베이스 · 크리스마스 마을 · 지역별 전용 팩·펫·보스 · 트레일 · 어드민 이벤트
 -- 플레이어마다 자기 베이스 (계훔처럼!) — 한 서버 최대 7명
@@ -1418,6 +1453,14 @@ local batUnlocked = {}       -- [player][별똥별번호 0~7] = 잠금 해제?
 local activeBat = {}         -- [player] = 지금 손에 든 방망이 번호 (0~7)
 local skinOwned = {}         -- [player][스킨 번호] = 가지고 있나?
 local skinEquipped = {}      -- [player] = 지금 입은 스킨 번호
+local creatorEarned = 0      -- 💖 제작자 금고 — 플레이어가 로벅스로 사거나 기부한 만큼만 쌓여요 (플레이어 → 제작자 방향만!)
+local creatorEarnedBy = {}   -- [player] = 이 플레이어가 제작자 금고에 넣은 로벅스 (구매 + 기부)
+local donatedTotal = {}      -- [player] = 이 플레이어가 기부한 로벅스 합계 (기부 순위!)
+local donationPanels = {}    -- [player] = 기부 화면 (ScreenGui)
+local podiumLabels = {}      -- [1~3] = 동상 간판 글자 (refreshBoards 가 실시간으로 바꿔요)
+local podiumStatues = {}     -- [1~3] = 동상 파트 폴더 (빈 자리는 반투명)
+local donationBoardLabel    -- 💖 기부 최강자 게시판 (4~10위) 글자
+local coinBoardLabel         -- 💰 돈 많이 버는 사람 순위 (코인 TOP 10) 글자
 local robuxDailyAt = {}      -- [player] = 다음 일일 보상을 받을 수 있는 시각
 local robuxUpgradeLevel = {} -- [player] = 로벅스 업그레이드 단계 (0~10, 로벅스로 사는 러닝머신·팩 업그레이드)
 local bossKillPass = {}      -- [player] = 보스 킬 패스(1,100 로벅스) 가지고 있나?
@@ -1509,6 +1552,108 @@ local function getStat(player, name)
 		return stats:FindFirstChild(name)
 	end
 	return nil
+end
+
+-- ── 💖 v0.4.1 제작자 금고 — 로벅스는 플레이어 → 제작자 방향으로만! ─────────────
+--    플레이어가 상점에서 로벅스로 사거나 기부함에 기부하면 여기(creatorEarned)에 쌓여요.
+--    제작자 → 다른 플레이어 지급 코드는 없어요 (앞으로도 안 만들어요!).
+local function addCreatorEarned(player, amount, reason)
+	if not amount or amount &lt;= 0 then
+		return
+	end
+	creatorEarned = creatorEarned + amount
+	creatorEarnedBy[player] = (creatorEarnedBy[player] or 0) + amount
+	print("[제작자 금고] " .. (reason or "로벅스 사용") .. " +" .. amount .. " 로벅스 ← " .. player.Name .. " · 지금까지 모인 제작자 수익 " .. creatorEarned .. " 로벅스 (" .. CREATOR_REVENUE_RULE .. ")")
+end
+
+-- ── 💖 기부·응원 감사 연출 — 기부하는 기분이 나게: 머리 위 반짝 별빛 파티클 + 떠오르는 하트! ──
+local function clearCheerFx(root)
+	for _, ch in ipairs(root:GetChildren()) do
+		if string.match(ch.Name, "^cheer_") then
+			ch:Destroy()
+		end
+	end
+end
+
+local function showCreatorThankYou(player, amount)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return
+	end
+	clearCheerFx(root)
+
+	-- ① 머리 위에서 반짝반짝 솟아오르는 별빛·하트 파티클 (분홍·금색·흰색)
+	local sparkles = Instance.new("ParticleEmitter")
+	sparkles.Name = "cheer_sparkles"
+	sparkles.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 130, 190)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 220, 120)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255)),
+	})
+	sparkles.LightEmission = 1
+	sparkles.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.65), NumberSequenceKeypoint.new(1, 0) })
+	sparkles.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 1) })
+	sparkles.Lifetime = NumberRange.new(0.8, 1.5)
+	sparkles.Rate = 70
+	sparkles.Speed = NumberRange.new(4, 8)
+	sparkles.SpreadAngle = Vector2.new(40, 40)
+	sparkles.EmissionDirection = Enum.NormalId.Top
+	sparkles.Rotation = NumberRange.new(0, 360)
+	sparkles.RotSpeed = NumberRange.new(-180, 180)
+	local cheerAttach = Instance.new("Attachment")
+	cheerAttach.Name = "cheer_attach"
+	cheerAttach.Position = Vector3.new(0, 2.5, 0)   -- 머리 위!
+	cheerAttach.Parent = root
+	sparkles.Parent = cheerAttach
+	task.delay(0.3, function()
+		if sparkles and sparkles.Parent then
+			sparkles.Enabled = false
+		end
+	end)
+
+	-- ② 머리 위로 살짝 올라가며 사라지는 하트·별빛 글자 (금액이 크면 👑도!)
+	local hearts = { "💖", "💗", "⭐", "✨", "💝", "🌟" }
+	if amount and amount &gt;= 1000 then
+		hearts[6] = "👑"
+	end
+	for i, sym in ipairs(hearts) do
+		local gui = Instance.new("BillboardGui")
+		gui.Name = "cheer_heart_" .. i
+		gui.Size = UDim2.new(0, 40, 0, 40)
+		gui.AlwaysOnTop = true
+		gui.MaxDistance = 90
+		gui.Adornee = root
+		local startOffset = Vector3.new(-2.2 + (i - 1) * 0.9, 2.6 + (i % 3) * 0.6, 0)
+		gui.StudsOffsetWorldSpace = startOffset
+		local hl = Instance.new("TextLabel")
+		hl.Size = UDim2.new(1, 0, 1, 0)
+		hl.BackgroundTransparency = 1
+		hl.Text = sym
+		hl.TextScaled = true
+		hl.Parent = gui
+		gui.Parent = root
+		task.delay(0.2 + (i - 1) * 0.09, function()
+			task.spawn(function()
+				local t0 = tick()
+				local dur = 1.5
+				while gui.Parent and tick() - t0 &lt; dur do
+					local a = (tick() - t0) / dur
+					gui.StudsOffsetWorldSpace = startOffset + Vector3.new(math.sin(a * 6 + i) * 0.35, 5.5 * a, 0)
+					hl.TextTransparency = math.max(0, (a - 0.45) / 0.55)
+					task.wait()
+				end
+				if gui.Parent then
+					gui:Destroy()
+				end
+			end)
+		end)
+	end
+	task.delay(2.8, function()
+		if root.Parent then
+			clearCheerFx(root)
+		end
+	end)
 end
 
 local function updateStarCount(player)
@@ -1946,7 +2091,7 @@ end
 local safeZone           -- 별빛 광장 (buildWorld 에서 만들어요)
 local dexPadPart
 local shopStands = {}    -- 상점 진열대: { kind = ..., index, stand }
-local dailyStand, switchStand, musicStand, rushStand, decorStand
+local dailyStand, switchStand, musicStand, rushStand, decorStand, donationStand
 local baseFloors = {}    -- [slot] = 베이스 바닥 파트
 local baseSignLabels = {}-- [slot] = 베이스 간판 TextLabel
 local baseTreadmills = {}-- [slot] = { pos, size, pad } 내 베이스 러닝머신
@@ -2122,6 +2267,59 @@ local function buildXmasVillage()
 	snow.RotSpeed = NumberRange.new(-90, 90)
 	snow.EmissionDirection = Enum.NormalId.Bottom
 	snow.Parent = cloud
+end
+
+-- ── 💖 v0.4.1 기부 명예의 전당: TOP 1~3위 동상(금·은·동 받침대 + 미니 동상 + 간판) · 랭킹 판 2개 ──
+--    · 동상은 전부 로블록스 기본 파트 조합(외부 메시 없음!) · 이름·금액 간판은 refreshBoards 가 0.5초마다 갱신
+--    · 기부 최강자 게시판 = 4~10위 (나머지 7명) · 💰 돈 많이 버는 사람 순위 = 코인 TOP 10
+local function buildDonationPodium()
+	local baseX = safeCenter.X - 14
+	local baseZ = safeCenter.Z - 30
+	for _, pd in ipairs(PODIUM_DEFS) do
+		local bx = baseX + pd.dx
+		makeMapPart("기부동상받침_" .. pd.rank, Vector3.new(5, pd.baseH, 5), Vector3.new(bx, GROUND_Y + pd.baseH / 2, baseZ), pd.color, Enum.Material.Neon, stationFolder)
+		local topY = GROUND_Y + pd.baseH
+		local statue = Instance.new("Folder")
+		statue.Name = "기부동상_" .. pd.rank
+		statue.Parent = stationFolder
+		podiumStatues[pd.rank] = statue
+		local bodyColor = Color3.fromRGB(255, 240, 190)
+		local function piece(name, size, offset, color, material)
+			local p = makeMapPart(name, size, Vector3.new(bx + offset.X, topY + offset.Y, baseZ + offset.Z), color or bodyColor, material or Enum.Material.SmoothPlastic, statue)
+			return p
+		end
+		piece("왼다리", Vector3.new(0.55, 1.5, 0.55), Vector3.new(-0.45, 0.75, 0))
+		piece("오른다리", Vector3.new(0.55, 1.5, 0.55), Vector3.new(0.45, 0.75, 0))
+		piece("몸통", Vector3.new(1.5, 1.6, 0.8), Vector3.new(0, 2.3, 0))
+		piece("왼팔", Vector3.new(0.45, 1.3, 0.45), Vector3.new(-1.05, 2.45, 0))
+		piece("오른팔", Vector3.new(0.45, 1.3, 0.45), Vector3.new(1.05, 2.75, 0))
+		piece("머리", Vector3.new(0.95, 0.95, 0.95), Vector3.new(0, 3.65, 0), Color3.fromRGB(255, 228, 170))
+		if pd.rank == 1 then
+			piece("왕관", Vector3.new(1.15, 0.4, 1.15), Vector3.new(0, 4.35, 0), Color3.fromRGB(255, 215, 60), Enum.Material.Neon)
+		end
+		piece("손별", Vector3.new(0.5, 0.5, 0.5), Vector3.new(1.05, 3.65, 0), pd.color, Enum.Material.Neon)
+		local sign = makeMapPart("기부동상간판_" .. pd.rank, Vector3.new(1, 1, 1), Vector3.new(bx, topY + 9, baseZ), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, mapFolder, 1)
+		sign.CanCollide = false
+		sign.CanTouch = false
+		sign.CanQuery = false
+		local _, label = addBillboard(sign, 0, 200, 84, "기부 동상 " .. pd.rank .. "위\n아직 기부한 사람이 없어요", Color3.fromRGB(255, 240, 170), 14)
+		podiumLabels[pd.rank] = label
+	end
+	-- 💖 기부 랭킹 판 2개 (나란히): 기부 최강자 4~10위 · 💰 돈 많이 버는 사람 순위(코인 TOP 10)
+	local dAnchor = makeMapPart("기부최강자판", Vector3.new(1, 1, 1), Vector3.new(safeCenter.X + 10, GROUND_Y + 8.5, safeCenter.Z - 36), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, mapFolder, 1)
+	dAnchor.CanCollide = false
+	dAnchor.CanTouch = false
+	dAnchor.CanQuery = false
+	local _, dLabel = addBillboard(dAnchor, 0, 250, 230, "💖 기부 최강자", Color3.fromRGB(255, 225, 170), 12)
+	dLabel.TextXAlignment = Enum.TextXAlignment.Left
+	donationBoardLabel = dLabel
+	local cAnchor = makeMapPart("돈순위판", Vector3.new(1, 1, 1), Vector3.new(safeCenter.X + 28, GROUND_Y + 8.5, safeCenter.Z - 30), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, mapFolder, 1)
+	cAnchor.CanCollide = false
+	cAnchor.CanTouch = false
+	cAnchor.CanQuery = false
+	local _, cLabel = addBillboard(cAnchor, 0, 250, 230, "💰 돈 많이 버는 사람 순위", Color3.fromRGB(190, 255, 210), 12)
+	cLabel.TextXAlignment = Enum.TextXAlignment.Left
+	coinBoardLabel = cLabel
 end
 
 -- ── 세계 만들기 v0.4: 별빛 광장 · 내 베이스 7개(계훔처럼!) · 일자 길 지역 7곳 · 🎄 크리스마스 마을(R8) ──
@@ -2327,6 +2525,8 @@ local function buildWorld()
 	musicStand = makeStand("음악 상자", safeCenter.X - 36, safeCenter.Z + 2, Color3.fromRGB(120, 190, 255), "🎵 음악 상자\n음악 켜기 / 끄기", "음악 켜기/끄기")
 	rushStand = makeStand("급성장", safeCenter.X - 36, safeCenter.Z - 5, Color3.fromRGB(255, 220, 80), "⚡ 급성장\n코인을 내면 내 베이스의 남은 부화가 끝나요!", "급성장!")
 	decorStand = makeStand("내 베이스 꾸미기", safeCenter.X - 36, safeCenter.Z - 12, Color3.fromRGB(160, 120, 255), "🏠 내 베이스 꾸미기\n다음: " .. BASE_DECORS[1].name .. " · " .. BASE_DECORS[1].price .. "코인", "꾸미기 사기")
+	-- 💖 v0.4.1 기부함 (제작자 응원) — 서쪽 줄 꾸미기 진열대 바로 옆!
+	donationStand = makeStand("기부함", safeCenter.X - 36, safeCenter.Z - 19, Color3.fromRGB(255, 120, 190), "💖 기부함 — 제작자를 응원해요!\n50 · 100 · 500 · 1,000 · 5,000 · 10,000 로벅스\n7번은 직접 입력! (로벅스는 제작자 금고로)", "기부하기 (E)")
 
 	-- 📖 도감 발판 (광장 서쪽)
 	dexPadPart = makeMapPart("도감발판", DEX_PAD_SIZE, DEX_PAD_POS, Color3.fromRGB(120, 170, 255), Enum.Material.Neon, stationFolder)
@@ -2356,6 +2556,9 @@ local function buildWorld()
 	local _, evLabel = addBillboard(evAnchor, 0, 340, 120, "🎉 어드민 어뷰즈 이벤트", Color3.fromRGB(255, 225, 150), 12)
 	evLabel.TextXAlignment = Enum.TextXAlignment.Left
 	eventBoardLabel = evLabel
+
+	-- 💖 v0.4.1 기부 명예의 전당 (TOP 3 동상 + 기부 최강자·돈 순위 판 2개)
+	buildDonationPodium()
 end
 
 math.randomseed(20261225)
@@ -3588,6 +3791,9 @@ local function onShopPrompt(player, entry)
 			return
 		end
 		purse.Value = purse.Value - skin.price
+		if skin.currency == "robux" then
+			addCreatorEarned(player, skin.price, "스킨 구매 · " .. skin.name)
+		end
 		skinOwned[player][idx] = true
 		skinEquipped[player] = idx
 		applySkinFor(player)
@@ -3600,6 +3806,7 @@ local function onShopPrompt(player, entry)
 			return
 		end
 		robux.Value = robux.Value - ROBUX_EGG_PRICE
+		addCreatorEarned(player, ROBUX_EGG_PRICE, "로벅스 에그")
 		local pick = math.random(1, #ROBUX_PETS)
 		local petInfo = ROBUX_PETS[pick]
 		local dexKey = dexRobuxKey(pick)
@@ -3623,6 +3830,7 @@ local function onShopPrompt(player, entry)
 			return
 		end
 		robux.Value = robux.Value - cost
+		addCreatorEarned(player, cost, "로벅스 업그레이드 " .. (lv + 1) .. "단계")
 		robuxUpgradeLevel[player] = lv + 1
 		if (treadmillLevel[player] or 0) &lt; TREADMILL_MAX_LEVEL then
 			treadmillLevel[player] = (treadmillLevel[player] or 0) + 1
@@ -3640,6 +3848,7 @@ local function onShopPrompt(player, entry)
 			return
 		end
 		robux.Value = robux.Value - bundle.price
+		addCreatorEarned(player, bundle.price, bundle.name)
 		-- 알 묶음 열기: 알 1개 = 로벅스 에그 전용 펫(루비·사파이어·골든 별똥별) 중 1마리!
 		dex[player] = dex[player] or {}
 		local counts = {}
@@ -3673,6 +3882,7 @@ local function onShopPrompt(player, entry)
 			return
 		end
 		robux.Value = robux.Value - BOSS_KILL_PASS_PRICE
+		addCreatorEarned(player, BOSS_KILL_PASS_PRICE, BOSS_KILL_PASS_NAME)
 		bossKillPass[player] = true
 		playSfx("buy")
 		showToast(player, "👑 " .. BOSS_KILL_PASS_NAME .. " 구매 완료! " .. BOSS_KILL_PASS_EFFECT, 5)
@@ -3736,6 +3946,9 @@ local function onShopPrompt(player, entry)
 				return
 			end
 			purse.Value = purse.Value - t.price
+			if t.currency == "robux" then
+				addCreatorEarned(player, t.price, "러닝 트레일 · " .. t.name)
+			end
 			owned[nextNo] = true
 			runTrailEquipped[player] = nextNo
 			if applyRunVisual then
@@ -3785,6 +3998,9 @@ local function onShopPrompt(player, entry)
 				return
 			end
 			purse.Value = purse.Value - t.price
+			if t.currency == "robux" then
+				addCreatorEarned(player, t.price, "러닝 아우라 · " .. t.name)
+			end
 			owned[nextNo] = true
 			runAuraEquipped[player] = nextNo
 			if applyRunVisual then
@@ -3969,6 +4185,127 @@ end
 decorStand.prompt.Triggered:Connect(onDecorPrompt)
 
 -- ── 게시판 새로 고침: 도전 과제 · 지역 도전 ──────────────
+-- ── 💖 v0.4.1 기부 순위 도우미 — 지금 서버에 있는 플레이어 기준 실시간 정렬 (DataStore 아직 없음!) ──
+local function sortedDonors()
+	local list = {}
+	for _, p in ipairs(Players:GetPlayers()) do
+		local amount = donatedTotal[p] or 0
+		if amount &gt; 0 then
+			table.insert(list, { player = p, name = p.Name, amount = amount })
+		end
+	end
+	table.sort(list, function(a, b)
+		if a.amount == b.amount then
+			return a.name &lt; b.name
+		end
+		return a.amount &gt; b.amount
+	end)
+	return list
+end
+
+local function sortedCoinEarners()
+	local list = {}
+	for _, p in ipairs(Players:GetPlayers()) do
+		local cv = getStat(p, "코인")
+		local amount = cv and cv.Value or 0
+		table.insert(list, { player = p, name = p.Name, amount = amount })
+	end
+	table.sort(list, function(a, b)
+		if a.amount == b.amount then
+			return a.name &lt; b.name
+		end
+		return a.amount &gt; b.amount
+	end)
+	return list
+end
+
+local function medalForRank(rank)
+	if rank == 1 then
+		return "🥇"
+	elseif rank == 2 then
+		return "🥈"
+	elseif rank == 3 then
+		return "🥉"
+	end
+	return rank .. "위"
+end
+
+-- 💖 동상 간판 · 기부 최강자(4~10위) · 💰 돈 많이 버는 사람 순위(코인 TOP 10)를 한 번에 새로 그려요
+local function refreshDonationRanking()
+	local donors = sortedDonors()
+	-- ① TOP 1~3 동상 간판 + 동상 표현 (주인이 있으면 꽉 찬 동상, 빈 자리는 반투명)
+	for rank = 1, DONATION_PODIUM_TOP do
+		local label = podiumLabels[rank]
+		local d = donors[rank]
+		if label then
+			if d then
+				label.Text = medalForRank(rank) .. " " .. rank .. "위 · " .. d.name .. "\n💖 기부 " .. d.amount .. " 로벅스"
+				label.TextColor3 = Color3.fromRGB(255, 240, 170)
+			else
+				label.Text = medalForRank(rank) .. " " .. rank .. "위 동상\n아직 기부한 사람이 없어요!"
+				label.TextColor3 = Color3.fromRGB(200, 200, 220)
+			end
+		end
+		local statue = podiumStatues[rank]
+		if statue then
+			for _, part in ipairs(statue:GetChildren()) do
+				if part:IsA("BasePart") then
+					if d then
+						part.Transparency = 0
+					else
+						part.Transparency = PODIUM_EMPTY_TRANSPARENCY
+					end
+				end
+			end
+		end
+	end
+	-- ② 💖 기부 최강자 게시판 (4~10위, 나머지 7명)
+	if donationBoardLabel then
+		local lines = { "💖 기부 최강자 (4~10위)" }
+		local shown = 0
+		for rank = DONATION_PODIUM_TOP + 1, DONATION_RANK_MAX do
+			local d = donors[rank]
+			if d then
+				table.insert(lines, rank .. "위 · " .. d.name .. " — " .. d.amount .. " 로벅스")
+				shown = shown + 1
+			end
+		end
+		if shown == 0 then
+			table.insert(lines, "4위 자리부터 비어 있어요")
+		else
+			for _ = shown + 1, DONATION_BOARD_RANKS do
+				table.insert(lines, "아직 비어 있어요")
+			end
+		end
+		table.insert(lines, "----")
+		table.insert(lines, "💖 기부금은 제작자 금고로!")
+		table.insert(lines, "지금 모인 금고: " .. creatorEarned .. " 로벅스")
+		donationBoardLabel.Text = table.concat(lines, "\n")
+	end
+	-- ③ 💰 돈 많이 버는 사람 순위 (코인 TOP 10)
+	if coinBoardLabel then
+		local earners = sortedCoinEarners()
+		local lines = { "💰 돈 많이 버는 사람 순위", "(가지고 있는 코인 TOP " .. COIN_RANK_MAX .. ")" }
+		for rank = 1, COIN_RANK_MAX do
+			local e = earners[rank]
+			if e then
+				local mark = rank
+				if rank == 1 then
+					mark = "🥇"
+				elseif rank == 2 then
+					mark = "🥈"
+				elseif rank == 3 then
+					mark = "🥉"
+				end
+				table.insert(lines, mark .. " " .. e.name .. " — " .. e.amount .. " 코인")
+			else
+				table.insert(lines, "")
+			end
+		end
+		coinBoardLabel.Text = table.concat(lines, "\n")
+	end
+end
+
 local function refreshBoards()
 	local plist = Players:GetPlayers()
 	local first = nil
@@ -4033,10 +4370,236 @@ local function refreshBoards()
 			table.insert(lines, "다음: " .. t.year .. "-" .. string.format("%02d-%02d", t.month, t.day) .. " (토) 17:00")
 			table.insert(lines, "남은 시간: " .. fmtCountdown(remain))
 		end
-		table.insert(lines, "명령: !legend !night !shard !speed !boss !snow")
+		table.insert(lines, "명령: !legend !night !shard !speed !boss !snow !creator")
 		eventBoardLabel.Text = table.concat(lines, "\n")
 	end
+	refreshDonationRanking()
 end
+
+-- ── 💖 v0.4.1 기부 화면 (ScreenGui) — 광장 💖 기부함에서 E를 누르면 열려요! ──────
+--    · 1~6번: DONATION_TIERS (50 · 100 · 500 · 1,000 · 5,000 · 10,000 로벅스) 버튼
+--    · 7번: 직접 입력 TextBox (1 이상 · 가지고 있는 로벅스 이하만!)
+--    · 기부하면 → 제작자 금고(creatorEarned) + 내 누적(donatedTotal) + 따뜻한 감사 연출!
+local refreshDonationPanel   -- 아래에서 채워요 (doDonate 가 먼저 써요)
+
+local function doDonate(player, rawAmount)
+	local amount = math.floor(tonumber(rawAmount) or 0)
+	if amount &lt; DONATION_FREE_MIN then
+		showToast(player, "💖 기부는 " .. DONATION_FREE_MIN .. " 로벅스부터 할 수 있어요! 숫자를 다시 확인해 주세요.", 4)
+		return
+	end
+	local robux = getStat(player, "로벅스")
+	local have = robux and robux.Value or 0
+	if amount &gt; have then
+		showToast(player, "🎟️ 로벅스가 부족해요! " .. amount .. " 로벅스 기부하려면 로벅스가 더 필요해요 (가지고 있는 로벅스: " .. have .. ")", 4)
+		return
+	end
+	robux.Value = robux.Value - amount
+	donatedTotal[player] = (donatedTotal[player] or 0) + amount
+	addCreatorEarned(player, amount, "기부")
+	playSfx("buy")
+	showCreatorThankYou(player, amount)
+	showToast(player, CREATOR_SUPPORT_THANKS .. " " .. amount .. " 로벅스 기부 완료! 제작자 금고로 쏙 들어갔어요 💝 (내 로벅스: " .. robux.Value .. " · 내 기부 누적: " .. donatedTotal[player] .. ")", 5)
+	print("[기부] 💖 " .. player.Name .. " 님이 " .. amount .. " 로벅스 기부! (누적 " .. donatedTotal[player] .. " 로벅스 · 제작자 금고 " .. creatorEarned .. " 로벅스)")
+	refreshBoards()
+	if refreshDonationPanel then
+		refreshDonationPanel(player)
+	end
+end
+
+local function buildDonationGui(player)
+	local playerGui = player:WaitForChild("PlayerGui")
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "기부하기"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.DisplayOrder = 21
+	gui.Enabled = false
+	gui.Parent = playerGui
+
+	local frame = Instance.new("Frame")
+	frame.Name = "기부틀"
+	frame.BackgroundColor3 = Color3.fromRGB(48, 26, 62)
+	frame.BackgroundTransparency = 0.06
+	frame.BorderSizePixel = 0
+	frame.Size = UDim2.new(0, 330, 0, 470)
+	frame.Position = UDim2.new(0.5, -165, 0.5, -235)
+	frame.Parent = gui
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 14)
+	corner.Parent = frame
+
+	local title = Instance.new("TextLabel")
+	title.Size = UDim2.new(1, -56, 0, 32)
+	title.Position = UDim2.new(0, 12, 0, 8)
+	title.BackgroundTransparency = 1
+	title.Text = "💖 기부하기 — 제작자 응원"
+	title.Font = Enum.Font.GothamBold
+	title.TextSize = 18
+	title.TextColor3 = Color3.fromRGB(255, 230, 170)
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.Parent = frame
+
+	local close = Instance.new("TextButton")
+	close.Name = "닫기"
+	close.Size = UDim2.new(0, 40, 0, 28)
+	close.Position = UDim2.new(1, -48, 0, 10)
+	close.BackgroundColor3 = Color3.fromRGB(120, 80, 150)
+	close.Text = "✕"
+	close.Font = Enum.Font.GothamBold
+	close.TextSize = 16
+	close.TextColor3 = Color3.fromRGB(255, 255, 255)
+	close.Parent = frame
+	local closeCorner = Instance.new("UICorner")
+	closeCorner.CornerRadius = UDim.new(0, 8)
+	closeCorner.Parent = close
+	close.Activated:Connect(function()
+		gui.Enabled = false
+	end)
+
+	local info = Instance.new("TextLabel")
+	info.Name = "내정보"
+	info.Size = UDim2.new(1, -24, 0, 20)
+	info.Position = UDim2.new(0, 12, 0, 42)
+	info.BackgroundTransparency = 1
+	info.Text = "🎟️ 내 로벅스: 0  ·  💖 내가 기부한 총액: 0"
+	info.Font = Enum.Font.GothamBold
+	info.TextSize = 12
+	info.TextColor3 = Color3.fromRGB(220, 210, 245)
+	info.TextXAlignment = Enum.TextXAlignment.Left
+	info.Parent = frame
+
+	local rule = Instance.new("TextLabel")
+	rule.Name = "규칙"
+	rule.Size = UDim2.new(1, -24, 0, 34)
+	rule.Position = UDim2.new(0, 12, 0, 64)
+	rule.BackgroundTransparency = 1
+	rule.Text = "💖 로벅스는 언제나 플레이어 → 제작자 방향으로만 들어와요!\n버튼을 누르거나 7번에 직접 적어서 기부해요."
+	rule.Font = Enum.Font.GothamBold
+	rule.TextSize = 11
+	rule.TextWrapped = true
+	rule.TextColor3 = Color3.fromRGB(255, 190, 220)
+	rule.TextXAlignment = Enum.TextXAlignment.Left
+	rule.Parent = frame
+
+	-- 1~6번 기부 버튼 (50 · 100 · 500 · 1,000 · 5,000 · 10,000 로벅스)
+	for i, amount in ipairs(DONATION_TIERS) do
+		local col = (i - 1) % 2
+		local row = math.floor((i - 1) / 2)
+		local btn = Instance.new("TextButton")
+		btn.Name = "기부_" .. i .. "_" .. amount
+		btn.Size = UDim2.new(0, 146, 0, 52)
+		btn.Position = UDim2.new(0, 12 + col * 158, 0, 104 + row * 58)
+		if i &lt;= 2 then
+			btn.BackgroundColor3 = Color3.fromRGB(255, 140, 190)
+		elseif i &lt;= 4 then
+			btn.BackgroundColor3 = Color3.fromRGB(230, 100, 170)
+		else
+			btn.BackgroundColor3 = Color3.fromRGB(190, 80, 170)
+		end
+		btn.Text = i .. "번 · " .. amount .. " 로벅스"
+		btn.Font = Enum.Font.GothamBold
+		btn.TextSize = 15
+		btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		btn.Parent = frame
+		local bc = Instance.new("UICorner")
+		bc.CornerRadius = UDim.new(0, 10)
+		bc.Parent = btn
+		local target = amount
+		btn.Activated:Connect(function()
+			doDonate(player, target)
+		end)
+	end
+
+	-- 7번: 마음대로 직접 입력!
+	local freeLabel = Instance.new("TextLabel")
+	freeLabel.Size = UDim2.new(0, 240, 0, 20)
+	freeLabel.Position = UDim2.new(0, 12, 0, 282)
+	freeLabel.BackgroundTransparency = 1
+	freeLabel.Text = "7번 · 직접 입력 (" .. DONATION_FREE_MIN .. " 로벅스 ~ 내 로벅스)"
+	freeLabel.Font = Enum.Font.GothamBold
+	freeLabel.TextSize = 12
+	freeLabel.TextColor3 = Color3.fromRGB(255, 230, 170)
+	freeLabel.TextXAlignment = Enum.TextXAlignment.Left
+	freeLabel.Parent = frame
+
+	local box = Instance.new("TextBox")
+	box.Name = "직접입력"
+	box.Size = UDim2.new(0, 190, 0, 46)
+	box.Position = UDim2.new(0, 12, 0, 306)
+	box.BackgroundColor3 = Color3.fromRGB(255, 250, 255)
+	box.Text = ""
+	box.PlaceholderText = "숫자만 (예: 777)"
+	box.PlaceholderColor3 = Color3.fromRGB(160, 140, 175)
+	box.Font = Enum.Font.GothamBold
+	box.TextSize = 18
+	box.TextColor3 = Color3.fromRGB(70, 30, 90)
+	box.ClearTextOnFocus = false
+	box.Parent = frame
+	local boxCorner = Instance.new("UICorner")
+	boxCorner.CornerRadius = UDim.new(0, 10)
+	boxCorner.Parent = box
+
+	local freeBtn = Instance.new("TextButton")
+	freeBtn.Name = "직접기부버튼"
+	freeBtn.Size = UDim2.new(0, 100, 0, 46)
+	freeBtn.Position = UDim2.new(0, 212, 0, 306)
+	freeBtn.BackgroundColor3 = Color3.fromRGB(255, 120, 160)
+	freeBtn.Text = "💖 기부!"
+	freeBtn.Font = Enum.Font.GothamBold
+	freeBtn.TextSize = 15
+	freeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	freeBtn.Parent = frame
+	local fbCorner = Instance.new("UICorner")
+	fbCorner.CornerRadius = UDim.new(0, 10)
+	fbCorner.Parent = freeBtn
+	freeBtn.Activated:Connect(function()
+		local n = tonumber((string.gsub(box.Text or "", ",", "")))
+		if not n then
+			showToast(player, "✏️ 7번 직접 입력에는 숫자만 써 주세요! (예: 777)", 3)
+			return
+		end
+		doDonate(player, n)
+	end)
+
+	local tip = Instance.new("TextLabel")
+	tip.Size = UDim2.new(1, -24, 0, 88)
+	tip.Position = UDim2.new(0, 12, 0, 362)
+	tip.BackgroundTransparency = 1
+	tip.Text = "💖 기부하면 제작자 금고가 차곡차곡! 기부는 가지고 있는 로벅스 안에서만 돼요.\n🏆 가장 많이 기부한 3명은 광장 동상(금·은·동), 4~10위는 💖 기부 최강자 게시판에!\n💰 돈 많이 버는 사람 순위(코인 TOP 10)도 광장에 있어요."
+	tip.Font = Enum.Font.GothamBold
+	tip.TextSize = 11
+	tip.TextWrapped = true
+	tip.TextColor3 = Color3.fromRGB(210, 200, 235)
+	tip.TextXAlignment = Enum.TextXAlignment.Left
+	tip.TextYAlignment = Enum.TextYAlignment.Top
+	tip.Parent = frame
+
+	donationPanels[player] = { gui = gui, info = info, box = box }
+	refreshDonationPanel(player)
+end
+
+refreshDonationPanel = function(player)
+	local dp = donationPanels[player]
+	if not dp then
+		return
+	end
+	local rv = getStat(player, "로벅스")
+	dp.info.Text = "🎟️ 내 로벅스: " .. (rv and rv.Value or 0) .. "  ·  💖 내가 기부한 총액: " .. (donatedTotal[player] or 0)
+end
+
+local function openDonationGui(player)
+	local dp = donationPanels[player]
+	if not dp then
+		return
+	end
+	refreshDonationPanel(player)
+	dp.gui.Enabled = true
+end
+
+donationStand.prompt.Triggered:Connect(function(player)
+	openDonationGui(player)
+end)
 
 -- ── 도감 화면 (ScreenGui) — 도감 발판 위에 서면 열려요 ──────────────
 refreshDexPanel = function(player)
@@ -5418,6 +5981,15 @@ local function adminBoss()
 	print("[어드민] !boss — R" .. regionIndex .. " 에 보스를 바로 소환했어요!")
 end
 
+local function adminCreatorFund()
+	print("[제작자 금고] 💖 지금까지 모인 로벅스: " .. creatorEarned .. " · " .. CREATOR_REVENUE_RULE)
+	print("[제작자 금고] 제작자 → 다른 플레이어에게 로벅스를 지급하는 명령은 없어요! (플레이어 → 제작자 방향만!)")
+	for _, p in ipairs(Players:GetPlayers()) do
+		print("  · " .. p.Name .. " · 구매+기부로 넣은 로벅스 " .. (creatorEarnedBy[p] or 0) .. " · 기부 누적 " .. (donatedTotal[p] or 0))
+	end
+	print("[제작자 금고] · 실제 Publish 후에는 게임패스·개발자 상품 판매 수익의 " .. math.floor(CREATOR_ROBLOX_SHARE * 100 + 0.5) .. "%가 제작자에게 들어와요 (그래도 플레이어 → 제작자 방향만!)")
+end
+
 local function onAdminChatted(player, message)
 	if not isAdmin(player) then
 		return   -- 허용된 UserId가 아니면 아무것도 안 해요!
@@ -5437,8 +6009,10 @@ local function onAdminChatted(player, message)
 		adminBoss()
 	elseif command == "!snow" then
 		adminSnow()
+	elseif command == "!creator" or command == "!fund" then
+		adminCreatorFund()
 	elseif command == "!help" then
-		print("[어드민] 명령어: !legend(!star) · !night · !shard · !speed · !boss · !snow")
+		print("[어드민] 명령어: !legend(!star) · !night · !shard · !speed · !boss · !snow · !creator(제작자 금고 확인)")
 	end
 end
 
@@ -6002,6 +6576,10 @@ task.spawn(function()
 		task.wait(0.5)
 		for _, player in ipairs(Players:GetPlayers()) do
 			updateStatusHud(player)
+			local dp = donationPanels[player]
+			if dp and dp.gui.Enabled then
+				refreshDonationPanel(player)
+			end
 		end
 		refreshShopLabels()
 		refreshBoards()
@@ -6241,6 +6819,7 @@ local function onPlayerAdded(player)
 	-- 화면 HUD (leaderstats 숫자를 화면 왼쪽 위에 크게 보여 줘요!) — leaderstats 구조는 그대로!
 	createHud(player, coins, stars, packs, shards, mutations, robux, treadmill, snowflakesStat, xmasScoreStat)
 	buildDexGui(player)
+	buildDonationGui(player)
 
 	carrying[player] = {}
 	invulnUntil[player] = 0
@@ -6291,6 +6870,10 @@ local function onPlayerAdded(player)
 	player.Chatted:Connect(function(message)
 		onAdminChatted(player, message)
 	end)
+
+	if isAdmin(player) then
+		showToast(player, "💖 제작자 금고: 지금까지 모인 로벅스 " .. creatorEarned .. " (플레이어 → 제작자 방향만!) · 채팅 !creator 로 확인", 6)
+	end
 
 	player.CharacterAdded:Connect(function(character)
 		onCharacterAdded(player, character)
@@ -6359,6 +6942,9 @@ Players.PlayerRemoving:Connect(function(player)
 	statusLabel[player] = nil
 	dexPanels[player] = nil
 	dexCards[player] = nil
+	donationPanels[player] = nil
+	donatedTotal[player] = nil
+	creatorEarnedBy[player] = nil
 	playerBase[player] = nil
 	firstSpawnDone[player] = nil
 	portalCooldown[player] = nil
@@ -6424,7 +7010,7 @@ print("🌠 별똥별 줍기 대작전 v0.4 준비 완료! — 내 베이스 " .
       <div class="note small"><b>코드가 길면</b> 코드 칸을 손가락으로 좌우로 밀어서 볼 수 있어요. 숫자를 바꾸고 싶으면 맨 위 <b>상수</b>만 고치면 돼요 (예: <code>NORMAL_SPEED</code> · <code>MAX_PLAYERS</code> · <code>BOSS_HIT_DAMAGE</code> · <code>ADMIN_ABUSE_START_EPOCH</code> · <code>MUSIC_SOUND_ID</code>).</div>
       <div class="warn"><b>실제 Roblox Studio 실행은 아직 확인하지 못했어요</b> — 구문 파싱(luaparser), 모든 상수·표 대조, 페이지 코드 상자 바이트 일치까지만 검증했어요. ▶ Play 했을 때 Output 창에 빨간 오류가 뜨면 알려 주세요!</div>
 
-      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.4 준비 완료!」</b> 가 보이고 빨간 오류가 없어요. 기본 Baseplate는 사라지고 <b>별빛 광장(96×96)</b>·<b>내 베이스 7개</b>·<b>일자 길</b>·<b>크리스마스 마을</b>이 생겨요.</li><li>첫 스폰이 <b>내 베이스</b>로 가요! 둥지 4개·러닝머신이 보이고, 내려오면 광장 상점·도감·🎁 포탈이 있어요.</li><li>길로 나가면 <b>꼬리를 단 ★ 별똥별</b>이 지금 지역 길 위로 떨어져요. 내 베이스로 가져오면 <b>내 둥지</b>에서 부활 → <b>그 지역 전용 펫</b>! (로벅스 +25)</li><li>지역에 들어가면 <b>보스</b>가 나타나요 — ⚾ 빠따(<span class="kbd">E</span>)로 때려 잡으면 <b>전용 팩</b>이 내 둥지로! (킬 패스가 있으면 한 방 + 보상 2배)</li><li>광장 북동쪽 <b>🎁 선물 상자 포탈</b> → <b>R8 크리스마스 마을</b>! 크리스마스 별똥별이 내리고, <span class="kbd">R</span> <b>그물</b>로 눈송이를 잡아 30개 → 상점에서 <b>눈 돌연변이</b>!</li><li><b>🏃 러닝 트레일·아우라</b>를 사서 내 베이스 러닝머신 위에서 뛰면 레벨업이 빨라져요! 상점 <b>🧬 돌연변이 교체</b>에서 ✦/🎄/❄️를 바꿔요.</li><li>지역 팩(펫)을 <b>8/16종</b> 다 모으면 <b>그 지역 빠따</b>가 실제로 장착되고, 높은 지역 빠따일수록 더 멀리 날아가요! 휘두르면 <b>트레일 궤적 + 아우라</b>!</li><li>HUD 왼쪽 위 3줄 + 상태 4줄(<b>어드민 이벤트 남은 시간</b> 포함)이 뜨고, 🎟️ 로벅스는 부화 +25 · 일일 +500 · 보스 +500~2,000으로 <b>왕창</b>!</li></ul></div>
+      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.4 준비 완료!」</b> 가 보이고 빨간 오류가 없어요. 기본 Baseplate는 사라지고 <b>별빛 광장(96×96)</b>·<b>내 베이스 7개</b>·<b>일자 길</b>·<b>크리스마스 마을</b>이 생겨요.</li><li>첫 스폰이 <b>내 베이스</b>로 가요! 둥지 4개·러닝머신이 보이고, 내려오면 광장 상점·도감·🎁 포탈이 있어요.</li><li>길로 나가면 <b>꼬리를 단 ★ 별똥별</b>이 지금 지역 길 위로 떨어져요. 내 베이스로 가져오면 <b>내 둥지</b>에서 부활 → <b>그 지역 전용 펫</b>! (로벅스 +25)</li><li>지역에 들어가면 <b>보스</b>가 나타나요 — ⚾ 빠따(<span class="kbd">E</span>)로 때려 잡으면 <b>전용 팩</b>이 내 둥지로! (킬 패스가 있으면 한 방 + 보상 2배)</li><li>광장 북동쪽 <b>🎁 선물 상자 포탈</b> → <b>R8 크리스마스 마을</b>! 크리스마스 별똥별이 내리고, <span class="kbd">R</span> <b>그물</b>로 눈송이를 잡아 30개 → 상점에서 <b>눈 돌연변이</b>!</li><li><b>🏃 러닝 트레일·아우라</b>를 사서 내 베이스 러닝머신 위에서 뛰면 레벨업이 빨라져요! 상점 <b>🧬 돌연변이 교체</b>에서 ✦/🎄/❄️를 바꿔요.</li><li>지역 팩(펫)을 <b>8/16종</b> 다 모으면 <b>그 지역 빠따</b>가 실제로 장착되고, 높은 지역 빠따일수록 더 멀리 날아가요! 휘두르면 <b>트레일 궤적 + 아우라</b>!</li><li>HUD 왼쪽 위 3줄 + 상태 4줄(<b>어드민 이벤트 남은 시간</b> 포함)이 뜨고, 🎟️ 로벅스는 부화 +25 · 일일 +500 · 보스 +500~2,000으로 <b>왕창</b>!</li><li>광장 서쪽 <b>💖 기부함</b>에서 <span class="kbd">E</span> → 기부 화면(1~6번 <b>50·100·500·1,000·5,000·10,000 로벅스</b> · 7번 <b>직접 입력</b>)! 기부하면 <b>감사 토스트 + 머리 위 반짝 하트</b>가 뜨고, <b>TOP 3 동상</b>·<b>💖 기부 최강자 게시판</b>·<b>💰 돈 많이 버는 사람 순위</b>가 실시간으로 바뀌어요. <b>로벅스 에그 80 로벅스 · 50알 2,000 로벅스</b>!</li></ul></div>
 
       <h3>이 스타트 코드에 들어 있는 것</h3>
       <ul class="bullet">
