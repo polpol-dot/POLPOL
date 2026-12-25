@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<meta name="description" content="진행 중인 기프티콘·포인트 설문·퀴즈·투표 이벤트 모음 — 마감 임박순, 실제 참여 페이지로 바로 연결">
+<title>기프티콘 · 이벤트 · POLPOL 허브</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="POLPOL 허브">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%2303C75A'/%3E%3Cpath%20d='M32%2012%2011%2030l3.8%204.6L20%2030.9V48a2%202%200%200%200%202%202h7V39h6v11h7a2%202%200%200%200%202-2V30.9l5.2%203.7L53%2030%2032%2012z'%20fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<style>
+  :root{
+    --bg:#f6f4ef; --paper:#ffffff; --ink:#1c211d; --muted:#6d746e; --faint:#9a9c95;
+    --line:#e9e5db; --green:#03C75A; --green-deep:#05843e; --green-tint:#e6f8ee;
+    --shadow:0 8px 22px rgba(72,60,32,.07);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; min-height:100vh; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(480px 300px at 105% -6%, rgba(3,199,90,.14), transparent 70%),
+      radial-gradient(420px 280px at -12% 24%, rgba(255,196,120,.18), transparent 70%),
+      var(--bg);
+    -webkit-tap-highlight-color:transparent;
+    word-break:keep-all; overflow-wrap:break-word;
+    padding-bottom:34px;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:520px; margin:0 auto; padding:calc(18px + env(safe-area-inset-top)) 16px 0;}
+  .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+
+  /* ── 헤더 ── */
+  .top-row{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .back{
+    display:inline-flex; align-items:center; gap:3px; white-space:nowrap;
+    font-size:12px; font-weight:800; letter-spacing:-.01em; color:#39413b;
+    background:#fff; border:1px solid var(--line); border-radius:99px; padding:6px 11px;
+    box-shadow:0 3px 10px rgba(72,60,32,.05);
+  }
+  .back:active{transform:scale(.97);}
+  .today{
+    font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap;
+    background:rgba(255,255,255,.78); border:1px solid var(--line); border-radius:99px; padding:5px 10px;
+  }
+  .brand{
+    display:inline-flex; align-items:center; gap:6px; margin-top:20px;
+    font-size:10.5px; font-weight:900; letter-spacing:.16em; color:var(--green-deep);
+  }
+  .brand-dot{width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(3,199,90,.18);}
+  h1{margin:9px 0 7px; font-size:clamp(27px,8.2vw,34px); font-weight:900; letter-spacing:-.035em; line-height:1.15;}
+  .lead{margin:0; font-size:13px; font-weight:600; color:var(--muted); line-height:1.62;}
+  .updated{margin:10px 0 0; font-size:11.5px; font-weight:700; color:var(--faint);}
+  .updated b{color:#4a524c; font-weight:800;}
+
+  /* ── 필터 탭 ── */
+  .tabs{
+    position:sticky; top:0; z-index:10;
+    display:flex; gap:7px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+    margin:16px -16px 0; padding:9px 16px 11px;
+    background:rgba(246,244,239,.94);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:5px;
+    font:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+    padding:9px 13px; border-radius:99px; border:1px solid var(--line); background:#fff; color:#5b615b;
+    white-space:nowrap; -webkit-tap-highlight-color:transparent;
+  }
+  .tab .cnt{
+    font-size:10.5px; font-weight:900; background:#f0eee7; color:#787c75;
+    border-radius:99px; padding:1px 6px; min-width:19px; text-align:center; line-height:1.5;
+  }
+  .tab[aria-pressed="true"]{background:var(--green-deep); border-color:var(--green-deep); color:#fff; box-shadow:0 6px 14px rgba(5,132,62,.24);}
+  .tab[aria-pressed="true"] .cnt{background:rgba(255,255,255,.24); color:#fff;}
+
+  /* ── 카드 리스트 ── */
+  .list{display:flex; flex-direction:column; gap:11px; padding-top:2px;}
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:22px;
+    padding:15px 15px 14px; box-shadow:var(--shadow);
+  }
+  .card-head{display:flex; align-items:flex-start; gap:10px;}
+  .badge{
+    flex:0 0 auto; width:42px; height:42px; border-radius:13px; display:flex; align-items:center; justify-content:center;
+    font-size:22px; line-height:1; background:var(--soft); border:1px solid var(--softline);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .org-wrap{display:flex; flex-direction:column; min-width:0; padding-top:1px;}
+  .org{margin:0; font-size:12.5px; font-weight:800; color:var(--muted); line-height:1.35; letter-spacing:-.01em;}
+  .due{margin:2px 0 0; font-size:11.5px; font-weight:700; color:var(--faint);}
+  .dday{
+    flex:0 0 auto; margin-left:auto; align-self:flex-start; white-space:nowrap;
+    font-size:12px; font-weight:900; letter-spacing:-.01em; line-height:1.2;
+    padding:6px 10px; border-radius:99px;
+  }
+  .dday.today{background:#d61f45; color:#fff; box-shadow:0 4px 10px rgba(214,31,69,.26);}
+  .dday.soon{background:#fff1dd; color:#c2410c; border:1px solid #fbd8b4;}
+  .dday.later{background:#f1f0ea; color:#686c66; border:1px solid #e4e1d7;}
+  .title{margin:11px 0 0; font-size:16.5px; font-weight:800; letter-spacing:-.02em; line-height:1.38;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+  .chip{
+    display:inline-flex; align-items:baseline; gap:5px; font-size:12px; font-weight:700; line-height:1.45;
+    padding:5px 9px; border-radius:10px;
+  }
+  .chip .k{font-size:10px; font-weight:900; letter-spacing:.03em; opacity:.8; flex:0 0 auto;}
+  .chip.prize{background:#e9f9f0; border:1px solid #cdeedb; color:#0b6e3b;}
+  .chip.way{background:#f4f3ee; border:1px solid #e8e5db; color:#5b605a;}
+  .cta{
+    display:flex; align-items:center; justify-content:center; gap:6px; margin-top:12px;
+    height:46px; border-radius:14px; background:var(--green-deep); color:#fff;
+    font-size:14.5px; font-weight:900; letter-spacing:-.01em;
+    box-shadow:0 6px 14px rgba(5,132,62,.22);
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .cta:active{transform:scale(.985); filter:brightness(.94);}
+  .cta:focus-visible{outline:3px solid rgba(3,199,90,.45); outline-offset:2px;}
+  .cta .arrow{font-weight:900;}
+
+  /* 파스텔 배지 색 (허브와 동일) */
+  .t-green{--soft:#e4f7ea; --softline:#c9ebd5;}
+  .t-amber{--soft:#fdf1dd; --softline:#f5ddb8;}
+  .t-blue{--soft:#eaf1fd; --softline:#d1dff8;}
+  .t-red{--soft:#fdecea; --softline:#f7cfc9;}
+  .t-pink{--soft:#fdebf3; --softline:#f6d1e3;}
+  .t-sky{--soft:#e7f6fe; --softline:#c9e7fb;}
+  .t-purple{--soft:#f1ecfd; --softline:#dcd0f6;}
+  .t-teal{--soft:#e5f6f3; --softline:#c6eae4;}
+  .t-gold{--soft:#fbf2d9; --softline:#efdfb2;}
+
+  /* ── 빈 목록 · 마감된 이벤트 ── */
+  .empty{padding:28px 10px; text-align:center; font-size:13px; font-weight:700; color:var(--muted); line-height:1.6;}
+  .expired-box{margin-top:20px; border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.7); padding:0 14px;}
+  .expired-box summary{
+    cursor:pointer; padding:12px 0; font-size:12px; font-weight:800; color:var(--muted);
+    list-style:none; -webkit-tap-highlight-color:transparent;
+  }
+  .expired-box summary::-webkit-details-marker{display:none;}
+  .expired-box summary::after{content:"▾"; float:right; color:var(--faint);}
+  .expired-box[open] summary::after{content:"▴";}
+  .expired-list{padding:0 0 12px;}
+  .card.is-expired{opacity:.6; box-shadow:none;}
+  .card.is-expired .cta{background:#8f948d; box-shadow:none;}
+
+  .foot{margin:22px 0 0; text-align:center; font-size:10.5px; font-weight:700; letter-spacing:.02em; color:#a4a49b;}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <div class="top-row">
+      <a class="back" href="./hub.html">← 대표 허브로 돌아가기</a>
+      <span class="today" id="today">2026년 12월 25일 금요일</span>
+    </div>
+    <span class="brand"><span class="brand-dot"></span>GIFTY · EVENTS</span>
+    <h1>기프티콘 · 이벤트</h1>
+    <p class="lead">설문 응답·응모는 Jisoo님이 직접 진행해 주세요.<br>공지글이 아닌 실제 참여 페이지로 바로 연결합니다.</p>
+    <p class="updated">최종 업데이트: <b id="updated">2026-12-25</b> · 매일 오전 7시 자동 갱신</p>
+  </header>
+
+  <div class="tabs" role="group" aria-label="마감 기간 필터">
+    <button type="button" class="tab" data-filter="all" aria-pressed="true">전체 <span class="cnt" data-cnt="all">0</span></button>
+    <button type="button" class="tab" data-filter="week" aria-pressed="false" title="오늘부터 이번 주 일요일까지 마감">오늘·이번 주 <span class="cnt" data-cnt="week">0</span></button>
+    <button type="button" class="tab" data-filter="late" aria-pressed="false" title="다음 주부터 12월 31일까지 마감">12월 말 <span class="cnt" data-cnt="late">0</span></button>
+  </div>
+
+  <section id="active-section" aria-label="진행 중인 이벤트">
+    <h2 class="sr-only">진행 중인 이벤트 목록</h2>
+    <div id="list" class="list"></div>
+    <p id="empty" class="empty" hidden></p>
+  </section>
+
+  <details id="expired-box" class="expired-box" hidden>
+    <summary>마감된 이벤트 <span data-cnt="expired">0</span>건 보기</summary>
+    <div id="expired-list" class="list expired-list"></div>
+  </details>
+
+  <p class="foot">POLPOL · polpol-dot.github.io/POLPOL · <a href="./hub.html">허브로</a></p>
+</main>
+
+<!--
+  events-data: 오늘 기준 진행 중인 이벤트 배열 (마감일 오름차순으로 넣어 주세요)
+  각 항목: { id, org: 기관명, title: 이벤트명, deadline: "YYYY-MM-DD", prize: 경품, method: 방식, url: 참여 링크, emoji, tint }
+  tint: green | amber | blue | red | pink | sky | purple | teal | gold
+  매일 아침 갱신 시 events-data 배열과 events-meta.updated(최종 업데이트 날짜)만 바꾸면 됩니다.
+-->
+<script id="events-data" type="application/json">
+[
+  {
+    "id": "donghak-quiz",
+    "org": "동학농민혁명기념재단",
+    "title": "2026년 12월 홈페이지 퀴즈",
+    "deadline": "2026-12-25",
+    "prize": "네이버페이 1만 원권 (추첨)",
+    "method": "무로그인 · 홈페이지에서 바로 참여",
+    "url": "https://www.1894.or.kr/main/?menu=346&mode=write&no=23",
+    "emoji": "📚",
+    "tint": "amber"
+  },
+  {
+    "id": "sony-eco-quiz",
+    "org": "소니코리아",
+    "title": "Eco Quiz 11~12월",
+    "deadline": "2026-12-25",
+    "prize": "네이버포인트 1만 원권 (추첨 10명)",
+    "method": "MS폼 무로그인 · 1문항 (약 1분)",
+    "url": "https://forms.cloud.microsoft/pages/responsepage.aspx?id=il3GZliRIUWi2GZJY9tI5P_jc6Gb6zBKj5kIeE7fImdUNVFTTTBTOFlRMUxDUENBTEswMDVMU0tSWC4u&route=shorturl",
+    "emoji": "🌿",
+    "tint": "green"
+  },
+  {
+    "id": "incheon-urban",
+    "org": "인천광역시 도시재생지원센터",
+    "title": "홈페이지 이용자 만족도 조사",
+    "deadline": "2026-12-26",
+    "prize": "메가커피 아메리카노 전원 지급 (예산 소진 시 조기 마감)",
+    "method": "구글폼 무로그인 · 약 3분",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4zSYcRmJUzfjItnSk8-xfQ/viewform",
+    "emoji": "☕",
+    "tint": "amber"
+  },
+  {
+    "id": "nia-onewindow",
+    "org": "NIA",
+    "title": "원-윈도우 홈페이지 만족도 설문조사",
+    "deadline": "2026-12-27",
+    "prize": "모바일 상품권 (추첨 100명)",
+    "method": "무로그인 · 약 10분 이내",
+    "url": "https://forms.gle/1bMQJ13RPqagvbxS8",
+    "emoji": "🏛️",
+    "tint": "blue"
+  },
+  {
+    "id": "gunpo-youth",
+    "org": "군포시청소년재단",
+    "title": "온라인 소통채널(SNS) 2차 만족도 조사",
+    "deadline": "2026-12-27",
+    "prize": "모바일 온누리상품권 1만 원권 (추첨 30명)",
+    "method": "구글폼 무로그인 · 관외 선택 가능",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSdD2wJFjaMRCBYGZ_iV0GRqnH9alv7943j5bpcsoavk7TjopQ/viewform",
+    "emoji": "🎟️",
+    "tint": "purple"
+  },
+  {
+    "id": "newsmin-awards",
+    "org": "뉴스민",
+    "title": "제11회 뉴스민 어워즈 2026 '올해의 좋은 기사' 투표",
+    "deadline": "2026-12-27",
+    "prize": "커피 쿠폰 30명 + 도서 10명",
+    "method": "구글폼 무로그인 · 약 5분",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSeSlLE-1vvtmiibKz3KdaGo_nnvn5nK6UT7SMPJJo0XHsz3kw/viewform",
+    "emoji": "📰",
+    "tint": "sky"
+  },
+  {
+    "id": "drugsafe-survey",
+    "org": "식약처·한국의약품안전관리원",
+    "title": "「마약청정 대한민국 정보시스템 만족도 조사」",
+    "deadline": "2026-12-27",
+    "prize": "3,000원 상당 기프티콘 (추첨 40명)",
+    "method": "왈라 무로그인 · 14문항 (약 5~10분)",
+    "url": "https://form.drugsafe.or.kr/v/lPACrd9aG38LAVw86CJQ",
+    "emoji": "💊",
+    "tint": "teal"
+  },
+  {
+    "id": "fira-survey",
+    "org": "한국수산자원공단(FIRA)",
+    "title": "콘텐츠 만족도 조사",
+    "deadline": "2026-12-27",
+    "prize": "커피 쿠폰 (추첨 30명)",
+    "method": "구글폼 무로그인 · 약 5분",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLScEd2wRZv07p-0UR0O0ubrRNfEkvxvEXkItsqRJkCCKVSPQxQ/viewform",
+    "emoji": "🐟",
+    "tint": "sky"
+  },
+  {
+    "id": "ebs-survey",
+    "org": "EBS",
+    "title": "2026 고객만족도 설문조사",
+    "deadline": "2026-12-28",
+    "prize": "네이버페이 포인트 5,000원 (추첨 400명)",
+    "method": "공식 이벤트 페이지 · 당첨 시 배송지 입력 필수",
+    "url": "https://www.ebs.co.kr/customer/service/event/progressionofevent/1354589277556",
+    "emoji": "📺",
+    "tint": "blue"
+  },
+  {
+    "id": "airkorea-survey",
+    "org": "한국환경공단 에어코리아",
+    "title": "고객만족도 조사",
+    "deadline": "2026-12-31",
+    "prize": "GS25 모바일 상품권 5,000원권 (추첨 200명)",
+    "method": "15문항 · 로그인 없음",
+    "url": "https://www.airkorea.or.kr/web/eventPopup",
+    "emoji": "🏪",
+    "tint": "green"
+  },
+  {
+    "id": "korail-vote",
+    "org": "코레일",
+    "title": "2026 베스트 서비스 국민투표",
+    "deadline": "2026-12-31",
+    "prize": "아메리카노 기프티콘 (추첨 500명)",
+    "method": "코레일+ 앱 또는 홈페이지 · 3개 서비스 투표",
+    "url": "https://naver.me/5kPFrWy8",
+    "emoji": "🚆",
+    "tint": "sky"
+  },
+  {
+    "id": "krc-quiz",
+    "org": "한국농어촌공사",
+    "title": "〈흙사랑 물사랑〉 11+12월호 퀴즈",
+    "deadline": "2026-12-31",
+    "prize": "배민 5만 원권 2명 · 투썸 5,000원권 20명",
+    "method": "구글폼 무로그인 · 4지선다 1문항",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSdUftMmmyKYg91gt0LIFfMqTEkKqSernbE6g6I6WUxpnVBu0Q/viewform",
+    "emoji": "🌾",
+    "tint": "green"
+  },
+  {
+    "id": "motir-quiz",
+    "org": "산업통상부",
+    "title": "월간 [통상] 12월 퀴즈 EVENT",
+    "deadline": "2026-12-31",
+    "prize": "커피 기프티콘 (추첨 10명)",
+    "method": "구글폼 무로그인",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLScOnW3xys3HdnMbbLmEPsfjemUeR-AeHGpK2WkqHhEvIYTkGw/viewform",
+    "emoji": "🏭",
+    "tint": "amber"
+  },
+  {
+    "id": "krrail-ox",
+    "org": "국가철도공단",
+    "title": "「철길로 미래로」 11+12월호 OX 퀴즈",
+    "deadline": "2026-12-31",
+    "prize": "네이버페이 2만 원권 (추첨 10명)",
+    "method": "웹진 무로그인 · OX 5문항",
+    "url": "https://kr.enewsstory.com/131/sub3_7.html",
+    "emoji": "🚄",
+    "tint": "blue"
+  },
+  {
+    "id": "kepco-quiz",
+    "org": "한국전력공사",
+    "title": "「전력을 다해 맞혀라! 전력퀴즈」 2차",
+    "deadline": "2026-12-31",
+    "prize": "투썸 아메리카노 (추첨 100명)",
+    "method": "전용 페이지 무로그인 · 객관식 3문항",
+    "url": "https://kepcoquiz.kr/",
+    "emoji": "⚡",
+    "tint": "amber"
+  },
+  {
+    "id": "mofa-survey",
+    "org": "외교부",
+    "title": "공공데이터 대국민 수요조사",
+    "deadline": "2026-12-31",
+    "prize": "모바일 기프티콘 (추첨 50명)",
+    "method": "구글폼 무로그인",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLScQ2TeN1-daJUhCVi9Ss4c9gDHqPTRHJ9nSBr27vkIeovv18g/viewform",
+    "emoji": "🌍",
+    "tint": "teal"
+  },
+  {
+    "id": "bpa-survey",
+    "org": "부산항만공사(BPA)",
+    "title": "2026년 홈페이지 만족도 조사",
+    "deadline": "2026-12-31",
+    "prize": "모바일 커피쿠폰 (추첨 20명)",
+    "method": "구글폼 무로그인 · 약 3분 (경품 응모 선택)",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform",
+    "emoji": "🚢",
+    "tint": "pink"
+  }
+]
+</script>
+<script id="events-meta" type="application/json">{"updated":"2026-12-25"}</script>
+
+<script>
+(function () {
+  'use strict';
+  var KST = 'Asia/Seoul';
+  var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+  var events = [];
+  var meta = { updated: '' };
+  try { events = JSON.parse(document.getElementById('events-data').textContent) || []; } catch (e) { events = []; }
+  try { meta = JSON.parse(document.getElementById('events-meta').textContent) || meta; } catch (e) {}
+
+  function ymdParts(date) {
+    var f = new Intl.DateTimeFormat('en-US', { timeZone: KST, year: 'numeric', month: '2-digit', day: '2-digit' });
+    var p = {};
+    f.formatToParts(date).forEach(function (x) { if (x.type !== 'literal') p[x.type] = x.value; });
+    return { y: +p.year, m: +p.month, d: +p.day };
+  }
+  function dayNumber(y, m, d) { return Math.floor(Date.UTC(y, m - 1, d) / 86400000); }
+  function parseYmd(str) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || '').trim());
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    return { y: y, m: mo, d: d, days: dayNumber(y, mo, d) };
+  }
+
+  var now = new Date();
+  var today = ymdParts(now);
+  var todayDays = dayNumber(today.y, today.m, today.d);
+  var dow = new Date(todayDays * 86400000).getUTCDay(); // 0=일요일
+  var endOfWeekDays = todayDays + ((7 - dow) % 7);
+
+  try {
+    document.getElementById('today').textContent = new Intl.DateTimeFormat('ko-KR', {
+      timeZone: KST, year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
+    }).format(now);
+  } catch (e) {}
+  if (meta && meta.updated) {
+    var updEl = document.getElementById('updated');
+    if (updEl) updEl.textContent = meta.updated;
+  }
+
+  // 마감 지난 항목 분리 · 진행 중 항목은 마감일 오름차순
+  var active = [];
+  var expired = [];
+  events.forEach(function (ev, i) {
+    var p = parseYmd(ev.deadline);
+    if (!p) return;
+    var item = Object.assign({}, ev, { _days: p.days, _m: p.m, _d: p.d, _order: i });
+    if (p.days < todayDays) expired.push(item); else active.push(item);
+  });
+  active.sort(function (a, b) { return a._days - b._days || a._order - b._order; });
+  expired.sort(function (a, b) { return b._days - a._days; });
+
+  function diffOf(item) { return item._days - todayDays; }
+  function ddayInfo(diff) {
+    if (diff < 0) return { cls: 'later', label: '마감' };
+    if (diff === 0) return { cls: 'today', label: '오늘 마감' };
+    if (diff <= 2) return { cls: 'soon', label: 'D-' + diff };
+    return { cls: 'later', label: 'D-' + diff };
+  }
+  function dateLabel(item) {
+    var wd = WEEKDAYS[new Date(item._days * 86400000).getUTCDay()];
+    return item._m + '/' + item._d + ' (' + wd + ') 마감';
+  }
+  function setCnt(name, n) {
+    var nodes = document.querySelectorAll('[data-cnt="' + name + '"]');
+    Array.prototype.forEach.call(nodes, function (el) { el.textContent = String(n); });
+  }
+  function makeChip(kind, key, text) {
+    var chip = document.createElement('span');
+    chip.className = 'chip ' + kind;
+    var k = document.createElement('span');
+    k.className = 'k'; k.textContent = key;
+    var v = document.createElement('span');
+    v.textContent = text;
+    chip.appendChild(k); chip.appendChild(v);
+    return chip;
+  }
+  function buildCard(item, isExpired) {
+    var dd = ddayInfo(diffOf(item));
+    var card = document.createElement('article');
+    card.className = 'card' + (isExpired ? ' is-expired' : '');
+
+    var head = document.createElement('div');
+    head.className = 'card-head';
+
+    var badge = document.createElement('span');
+    badge.className = 'badge t-' + (item.tint || 'green');
+    badge.setAttribute('aria-hidden', 'true');
+    badge.textContent = item.emoji || '🎁';
+
+    var w = document.createElement('div');
+    w.className = 'org-wrap';
+    var org = document.createElement('p');
+    org.className = 'org'; org.textContent = item.org || '';
+    var due = document.createElement('p');
+    due.className = 'due'; due.textContent = dateLabel(item);
+    w.appendChild(org); w.appendChild(due);
+
+    var ddEl = document.createElement('span');
+    ddEl.className = 'dday ' + dd.cls;
+    ddEl.textContent = dd.label;
+
+    head.appendChild(badge); head.appendChild(w); head.appendChild(ddEl);
+    card.appendChild(head);
+
+    var title = document.createElement('h3');
+    title.className = 'title';
+    title.textContent = item.title || '';
+    card.appendChild(title);
+
+    var chips = document.createElement('div');
+    chips.className = 'chips';
+    if (item.prize) chips.appendChild(makeChip('prize', '경품', item.prize));
+    if (item.method) chips.appendChild(makeChip('way', '방식', item.method));
+    card.appendChild(chips);
+
+    if (/^https?:\/\//i.test(item.url || '')) {
+      var a = document.createElement('a');
+      a.className = 'cta';
+      a.href = item.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.setAttribute('aria-label', '바로 참여하기 — ' + (item.title || item.org || '') + ' (새 창)');
+      var txt = document.createElement('span');
+      txt.textContent = isExpired ? '참여 페이지 열기' : '바로 참여하기';
+      var arrow = document.createElement('span');
+      arrow.className = 'arrow'; arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '→';
+      a.appendChild(txt); a.appendChild(arrow);
+      card.appendChild(a);
+    }
+    return card;
+  }
+
+  var state = 'all';
+  var listEl = document.getElementById('list');
+  var emptyEl = document.getElementById('empty');
+
+  function filtered() {
+    if (state === 'week') return active.filter(function (it) { return it._days <= endOfWeekDays; });
+    if (state === 'late') return active.filter(function (it) { return it._days > endOfWeekDays; });
+    return active;
+  }
+  function render() {
+    listEl.textContent = '';
+    var rows = filtered();
+    rows.forEach(function (it) { listEl.appendChild(buildCard(it, false)); });
+    if (!rows.length) {
+      emptyEl.textContent = active.length
+        ? '이 조건에 맞는 진행 중 이벤트가 없어요'
+        : '지금은 진행 중인 이벤트가 없어요. 내일 아침 7시에 새로 정리해 올게요';
+      emptyEl.hidden = false;
+    } else {
+      emptyEl.hidden = true;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === state ? 'true' : 'false');
+    });
+  }
+
+  // 탭 개수
+  var inWeek = active.filter(function (it) { return it._days <= endOfWeekDays; }).length;
+  setCnt('all', active.length);
+  setCnt('week', inWeek);
+  setCnt('late', active.length - inWeek);
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
+    b.addEventListener('click', function () {
+      state = b.getAttribute('data-filter');
+      render();
+    });
+  });
+
+  // 마감 지난 이벤트는 하단 접기 영역에
+  var expBox = document.getElementById('expired-box');
+  if (expired.length) {
+    var expList = document.getElementById('expired-list');
+    expired.forEach(function (it) { expList.appendChild(buildCard(it, true)); });
+    setCnt('expired', expired.length);
+    expBox.hidden = false;
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
