@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>으노은호의 어린이 신문 | KIDS ENGLISH NEWSPAPER — December 27, 2026</title>
+<meta name="description" content="으노은호의 어린이 신문 영문판 — Sunday, December 27, 2026. Grade 4 · AR 4.5–5.5. 단어를 누르면 발음과 뜻이 들려주는 인터랙티브 영문 신문." />
+<meta name="theme-color" content="#122c4a" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif:wght@600;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf8;
+    --ink:#1b232e;
+    --ink-soft:#3d4652;
+    --muted:#7b7568;
+    --crimson:#c8102e;
+    --navy:#122c4a;
+    --rule:#ddd6c6;
+    --rule-strong:#122c4a;
+    --hl:#ffe98a;
+    --hl-under:#c98a06;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif", Georgia, "Times New Roman", "Noto Serif KR", serif;
+    --body: Georgia, "Noto Serif", "Times New Roman", serif;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:#f2ecdf;
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.65;
+  }
+  .page{
+    max-width:1120px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 10px 40px rgba(30,25,10,.10);
+    padding:22px 18px 40px;
+  }
+  @media (min-width:760px){ .page{ padding:34px 44px 56px; } }
+
+  /* ---------- Toolbar (print / translate) ---------- */
+  .toolbar{
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,253,248,.95);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    padding:9px 0; margin:0 0 4px; border-bottom:1px solid var(--rule);
+  }
+  .tool-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--ui); font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:40px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tool-btn.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .tool-btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .tool-btn:active{ transform:scale(.98); }
+  .toolbar .spacer{ margin-left:auto; }
+  .toolbar .tool-note{ font-family:var(--ui); font-size:11px; color:var(--muted); }
+  @media (max-width:520px){ .toolbar .tool-note{ display:none; } }
+
+  /* ---------- Korean translation boxes ---------- */
+  .kr-box{
+    display:none; margin-top:16px;
+    border:1px solid #d7e3d0; border-radius:11px;
+    background:#f7faf3; padding:13px 14px 4px;
+    font-family:"Noto Sans KR", var(--ui);
+  }
+  .kr-box.open{ display:block; }
+  .kr-box h3{
+    margin:0 0 9px; font-size:11.5px; font-weight:900; letter-spacing:.08em;
+    color:#356b43; text-transform:uppercase;
+  }
+  .kr-box p{ margin:0 0 10px; font-size:14.5px; line-height:1.75; color:#28302c; }
+  .kr-box .kr-note{ font-size:11.5px; color:#7d8b7e; line-height:1.55; margin:0 0 10px; }
+
+  @media (min-width:900px){
+    .kr-box{ column-count:1; }
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead{ border-top:5px double var(--crimson); padding-top:10px; }
+  .mast-top{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    font-family:var(--ui); font-size:11px; font-weight:700; letter-spacing:.02em;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .mast-top .date{ letter-spacing:.06em; }
+  .badge-level{
+    background:var(--navy); color:#fff; border-radius:999px;
+    padding:4px 10px; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .brand{ text-align:center; margin:6px 0 8px; }
+  .brand-kr{
+    display:block;
+    font-family:"Noto Serif KR","Noto Serif",var(--serif);
+    font-weight:900; color:var(--crimson);
+    font-size:clamp(27px, 8.2vw, 52px);
+    line-height:1.1; letter-spacing:-.01em;
+  }
+  .brand-en{
+    display:block; margin-top:6px;
+    font-family:var(--ui); font-weight:800; color:var(--navy);
+    font-size:clamp(10px, 2.7vw, 13.5px);
+    letter-spacing:.34em; text-transform:uppercase;
+    padding-left:.34em;
+  }
+  .brand-rule{ height:3px; background:var(--navy); margin-top:10px; }
+  .brand-sub{
+    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    border-bottom:1px solid var(--rule); padding:7px 0 8px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+  }
+  .brand-sub b{ color:var(--navy); }
+
+  /* ---------- How to use / tips ---------- */
+  .tips{
+    display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0;
+    font-family:var(--ui); font-size:12px; line-height:1.5;
+  }
+  .tip{
+    display:flex; align-items:center; gap:6px;
+    background:#f7f2e4; border:1px solid #e7dfc9; border-radius:9px;
+    padding:6px 10px; color:#5c5546;
+  }
+  .tip .dot{ width:8px; height:8px; border-radius:50%; flex:0 0 auto; }
+  .tip .dot.y{ background:var(--hl); box-shadow:0 0 0 1px var(--hl-under) inset; }
+
+  /* ---------- Key words ---------- */
+  .kwbox{
+    margin:18px 0 6px; border:1.5px solid #2b6cb0; border-radius:12px;
+    background:#f1f6fd; padding:12px 12px 14px;
+  }
+  .kwbox h2{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    margin:0 0 10px; font-family:var(--ui);
+    font-size:14px; font-weight:900; letter-spacing:.1em; color:#123c6b; text-transform:uppercase;
+  }
+  .kwbox h2 span{ font-size:11px; font-weight:700; letter-spacing:0; color:#3b5d88; text-transform:none; }
+  .kw-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  @media (min-width:760px){ .kw-grid{ grid-template-columns:repeat(4,1fr); } }
+  .kw-item{
+    text-align:left; cursor:pointer; font-family:var(--ui);
+    background:#fff; border:1px solid #c9dbf0; border-radius:9px;
+    padding:8px 10px; min-height:56px; display:flex; flex-direction:column; gap:3px;
+    transition:transform .08s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .kw-item:active{ transform:scale(.98); }
+  .kw-item:hover{ border-color:#2b6cb0; box-shadow:0 2px 8px rgba(43,108,176,.16); }
+  .kw-item .w{ font-weight:800; color:#17408b; font-size:13.5px; line-height:1.25; }
+  .kw-item .w .pos{ font-weight:600; font-size:10.5px; color:#7a8798; margin-left:4px; font-style:italic; }
+  .kw-item .k{ font-size:12px; color:#3f4652; line-height:1.35; }
+  .kw-item .ear{ float:right; font-size:12px; color:#2b6cb0; }
+
+  /* ---------- Stories ---------- */
+  main{ margin-top:8px; }
+  .story{ border-top:2.5px solid var(--navy); padding-top:12px; margin-top:26px; }
+  .story:first-of-type{ margin-top:20px; }
+  .cat{
+    display:inline-block; font-family:var(--ui); font-size:10px; font-weight:900;
+    letter-spacing:.12em; text-transform:uppercase; color:#fff;
+    padding:4px 9px; border-radius:3px; margin-bottom:8px;
+  }
+  .cat.teal{ background:#0d7d72; }
+  .cat.amber{ background:#a25b06; }
+  .cat.purple{ background:#5b3ea8; }
+  .cat.blue{ background:#1f4fa8; }
+  .headline{
+    font-family:var(--serif); font-weight:900; color:#10161f;
+    font-size:clamp(21px, 5.6vw, 33px); line-height:1.16; margin:0 0 6px;
+    letter-spacing:-.01em;
+  }
+  .byline{
+    font-family:var(--ui); font-size:11px; color:var(--muted); margin:0;
+  }
+  .byline b{ color:#4b5563; }
+
+  /* listen bar */
+  .listen{
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+    background:#f6f2e6; border:1px solid #e4dcc8; border-radius:11px;
+    padding:7px 8px; margin:11px 0 15px;
+    font-family:var(--ui);
+  }
+  .listen .btn{
+    display:inline-flex; align-items:center; gap:5px;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:8px; padding:0 11px; height:38px; min-width:44px;
+    font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .listen .btn.play{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .listen .btn.stop{ background:#fff; }
+  .listen .btn[disabled]{ opacity:.4; pointer-events:none; }
+  .listen .btn.kr{ font-size:12px; padding:0 9px; }
+  .listen .btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .listen .btn:active{ transform:scale(.97); }
+  .speed{ display:inline-flex; border:1px solid #cfc6ae; border-radius:8px; overflow:hidden; background:#fff; }
+  .speed button{
+    border:0; background:transparent; font-family:inherit; font-weight:800; font-size:12px;
+    color:#6b6455; padding:0 9px; height:38px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .speed button + button{ border-left:1px solid #e4dcc8; }
+  .speed button.on{ background:#ffe9a6; color:#5a4300; }
+  .listen .state{ font-size:11.5px; color:#7b7568; margin-left:auto; font-weight:700; }
+  .listen .state.live{ color:#a1470b; }
+  .eq{ display:inline-flex; align-items:flex-end; gap:2px; height:11px; margin-right:2px; }
+  .eq i{ width:2.5px; background:#c8102e; border-radius:1px; height:3px; display:block; }
+  .listen.playing .eq i{ animation:eq .9s ease-in-out infinite; }
+  .listen.playing .eq i:nth-child(2){ animation-delay:.15s; }
+  .listen.playing .eq i:nth-child(3){ animation-delay:.3s; }
+  @keyframes eq{ 0%,100%{ height:3px } 50%{ height:11px } }
+
+  /* layout */
+  .layout{ }
+  .text{ column-gap:24px; }
+  .text p{ margin:0 0 12px; font-size:17px; line-height:1.78; text-align:left; }
+  .text p:last-child{ margin-bottom:0; }
+  .figure{ margin:0 0 12px; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:#fff; }
+  .figure img{ display:block; width:100%; height:auto; }
+  .figure figcaption{
+    font-family:var(--ui); font-size:11.5px; line-height:1.5; color:#5b5548;
+    padding:7px 9px; background:#faf7ef; border-top:1px solid #eee7d7;
+  }
+  .callout{
+    font-family:"Noto Sans KR", var(--ui); font-size:12.5px; line-height:1.6;
+    color:#1f4d38; background:#eaf7f0; border-left:4px solid #0f9d69;
+    border-radius:6px; padding:9px 11px; margin:12px 0 0;
+  }
+  .callout b{ color:#0b5c40; }
+  .callout.idiom{ background:#f5f2ff; border-left-color:#7c5ce0; color:#332a5e; }
+  .callout.idiom b{ color:#4b2fa8; }
+  .callout.idiom .zh{ font-family:var(--serif); font-size:14px; }
+
+  @media (min-width:900px){
+    .layout{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:26px; align-items:start; }
+    .layout .text{ column-count:2; }
+    .layout.single{ grid-template-columns:minmax(0,1fr); }
+    .layout.single .text{ column-count:2; }
+    .layout .side{ }
+  }
+
+  /* highlight words */
+  .kw{
+    background:var(--hl);
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+    border-bottom:2px dashed var(--hl-under);
+    border-radius:3px; padding:0 2px;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .kw:hover, .kw:focus{ background:#ffe259; outline:none; }
+
+  /* sentence highlight while reading */
+  .s{ -webkit-box-decoration-break:clone; box-decoration-break:clone; border-radius:3px; transition:background .18s ease; }
+  .s.speaking{ background:#fff1b8; box-shadow:0 0 0 2px #fff1b8; }
+
+  /* ---------- Think & Talk ---------- */
+  .quiz{
+    margin-top:30px; border:1.5px solid #c8102e; border-radius:12px;
+    background:#fdf3f3; padding:14px 14px 16px;
+  }
+  .quiz h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.1em; color:#8f0b1c; text-transform:uppercase;
+  }
+  .quiz .lead{ font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a5a60; margin:0 0 12px; }
+  .q{ background:#fff; border:1px solid #f0cdd0; border-radius:9px; padding:10px 12px; margin-bottom:9px; }
+  .q p{ margin:0; font-size:16.5px; line-height:1.7; }
+  .q .no{ font-family:var(--ui); font-weight:900; color:#c8102e; margin-right:5px; }
+  .q .hintbtn{
+    margin-top:8px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #e5b6bb; background:#fff7f7; color:#a0122a; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .answer{
+    display:none; margin-top:8px; font-family:"Noto Sans KR", var(--ui);
+    font-size:12.5px; line-height:1.65; color:#3c3a44;
+    background:#fbf7ee; border-left:3px solid #e0c67a; border-radius:5px; padding:8px 10px;
+  }
+  .q .answer.show{ display:block; }
+  .q .answer .en{ font-family:var(--body); font-size:15px; }
+  .q .krq-btn{
+    margin-top:8px; margin-left:6px;
+    font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #b9c9d8; background:#f4f8fc; color:#20456b; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .krq{
+    display:none; margin-top:8px;
+    font-family:"Noto Sans KR", var(--ui); font-size:13px; line-height:1.65; color:#2b3a48;
+    background:#f2f7fb; border-left:3px solid #6f9dc4; border-radius:5px; padding:8px 10px;
+  }
+  .q .krq.open{ display:block; }
+
+  /* ---------- Today's 3-line writing ---------- */
+  .writing{
+    margin-top:26px; border:1.5px dashed #b58a00; border-radius:12px;
+    background:#fffdf0; padding:15px 14px 16px;
+  }
+  .writing h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.08em; color:#7a5300; text-transform:uppercase;
+  }
+  .writing .wlead{ margin:0 0 4px; font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a7a4e; line-height:1.55; }
+  .wrow{ display:flex; gap:9px; align-items:flex-start; margin-top:13px; }
+  .wnum{
+    flex:0 0 auto; width:24px; height:24px; margin-top:1px; border-radius:50%;
+    background:var(--navy); color:#fff; font-family:var(--ui); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .wbody{ flex:1; min-width:0; }
+  .starter{
+    display:block; font-family:var(--ui); font-size:11.5px; color:#93864f;
+    line-height:1.4; margin-bottom:2px;
+  }
+  .winput{
+    width:100%; border:0; border-bottom:1.5px solid #cdb977; background:transparent;
+    font-family:var(--body); font-size:16.5px; color:#1b232e;
+    padding:5px 2px 6px; outline:none; border-radius:0;
+    -webkit-appearance:none; appearance:none;
+  }
+  .winput:focus{ border-bottom-color:var(--crimson); background:#fffbe4; }
+  .winput::placeholder{ color:#bdb08a; font-style:italic; font-size:14px; }
+  .wprint{ display:none; }
+  .wrule{ display:none; }
+  .writing .wtip{
+    margin:14px 0 0; font-family:"Noto Sans KR", var(--ui); font-size:11.5px;
+    line-height:1.6; color:#7a6c42; background:#fff8dc; border-radius:8px; padding:8px 10px;
+  }
+  .writing .wtip b{ color:#6b4d00; }
+  .writing .wclear{
+    margin-top:10px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #d9c98d; background:#fff; color:#7a6c42; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+
+  /* ---------- Footer ---------- */
+  .paper-foot{
+    margin-top:28px; border-top:1px solid var(--rule); padding-top:12px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+    display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .paper-foot b{ color:var(--navy); }
+
+  /* ---------- Word popup ---------- */
+  #pop{
+    position:fixed; z-index:80; width:min(360px, calc(100vw - 24px));
+    background:#fff; border:1.5px solid var(--navy); border-radius:14px;
+    box-shadow:0 18px 44px rgba(16,26,40,.28);
+    padding:13px 14px 12px;
+    font-family:var(--ui);
+    opacity:0; transform:translateY(6px); pointer-events:none;
+    transition:opacity .16s ease, transform .16s ease;
+  }
+  #pop.show{ opacity:1; transform:none; pointer-events:auto; }
+  #pop .pop-top{ display:flex; align-items:flex-start; gap:8px; justify-content:space-between; }
+  #pop .pop-word{ font-family:var(--serif); font-weight:900; font-size:22px; line-height:1.2; color:#122c4a; }
+  #pop .pop-word .pos{ font-family:var(--ui); font-size:11px; font-weight:700; font-style:italic; color:#8a8478; margin-left:6px; }
+  #pop .pop-close{
+    border:0; background:#f1ede2; color:#544e42; width:30px; height:30px; border-radius:50%;
+    font-size:15px; line-height:1; cursor:pointer; flex:0 0 auto; font-weight:900;
+  }
+  #pop .pop-ko{ margin-top:6px; font-family:"Noto Sans KR", var(--ui); font-size:14px; font-weight:700; color:#1b232e; line-height:1.45; }
+  #pop .pop-ex{ margin-top:8px; font-family:var(--body); font-size:14.5px; line-height:1.6; color:#31394a; border-top:1px dashed #e3ddcd; padding-top:8px; }
+  #pop .pop-exko{ font-family:"Noto Sans KR", var(--ui); font-size:11.5px; color:#7b7568; margin-top:3px; }
+  #pop .pop-actions{ display:flex; gap:7px; margin-top:11px; flex-wrap:wrap; }
+  #pop .pop-actions button{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:inherit; font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fbf8f0; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:38px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #pop .pop-actions button.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  #pop .pop-actions button:active{ transform:scale(.97); }
+  #pop .pop-tag{ margin-top:9px; font-family:"Noto Sans KR", var(--ui); font-size:10.5px; color:#938d80; }
+
+  /* ---------- Print (A4 · 1~2 pages) ---------- */
+  @page{ size:A4; margin:10mm 12mm; }
+  @media print{
+    html, body{ background:#fff !important; }
+    body{
+      font-size:9.4pt; line-height:1.45;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .page{ box-shadow:none; max-width:none; width:auto; padding:0; margin:0; background:#fff; }
+
+    /* hide every piece of interactive UI */
+    .toolbar, .listen, #pop, .tips,
+    .q .hintbtn, .krq-btn, .speed, .pop-close{ display:none !important; }
+
+    /* translations print only when they were opened */
+    .kr-box{ display:none !important; }
+    .kr-box.open{
+      display:block !important; column-count:1;
+      break-inside:avoid; page-break-inside:avoid;
+      margin-top:5mm; padding:3mm 3.5mm 1mm; border-color:#cfdcc6;
+    }
+    .kr-box h3{ font-size:7.6pt; margin-bottom:2mm; }
+    .kr-box p{ font-size:8.6pt; line-height:1.55; margin-bottom:2mm; }
+    .krq{ display:none !important; }
+    .krq.open{ display:block !important; }
+
+    /* masthead */
+    .masthead{ border-top-width:4px; padding-top:1.6mm; }
+    .mast-top{ font-size:6.8pt; }
+    .badge-level{ border:1px solid #122c4a; background:#122c4a; color:#fff; font-size:6.4pt; padding:.7mm 2.2mm; }
+    .brand{ margin:1mm 0 1.4mm; }
+    .brand-kr{ font-size:22pt; }
+    .brand-en{ font-size:7.2pt; letter-spacing:.3em; margin-top:.8mm; }
+    .brand-rule{ height:1.6px; margin-top:1.4mm; }
+    .brand-sub{ font-size:6.6pt; padding:.8mm 0; }
+
+    /* key words */
+    .kwbox{ margin:2.2mm 0 1mm; padding:2.2mm 2.4mm 2.6mm; break-inside:avoid; page-break-inside:avoid; }
+    .kwbox h2{ font-size:7.8pt; margin-bottom:1.4mm; }
+    .kwbox h2 span{ display:none; }
+    .kw-grid{ grid-template-columns:repeat(4,1fr); gap:1.2mm; }
+    .kw-item{ min-height:0; padding:1.1mm 1.6mm; border-color:#c9dbf0; gap:0; }
+    .kw-item .w{ font-size:7.6pt; }
+    .kw-item .w .pos{ font-size:5.8pt; }
+    .kw-item .k{ font-size:6.4pt; line-height:1.3; }
+    .kw-item .ear{ display:none; }
+
+    /* stories */
+    main{ margin-top:0; }
+    .story{
+      break-inside:auto; page-break-inside:auto;
+      margin-top:2.2mm; padding-top:1.5mm; border-top-width:2px;
+    }
+    .story#s3{ break-before:page; page-break-before:always; margin-top:0; }
+    .story#s3 .headline{ font-size:15.5pt; }
+    .cat{ font-size:6.2pt; padding:.6mm 1.8mm; margin-bottom:1mm; break-after:avoid; page-break-after:avoid; }
+    .headline{ font-size:14.5pt; line-height:1.12; margin-bottom:.9mm; break-after:avoid; page-break-after:avoid; }
+    .story#s2 .headline, .story#s4 .headline{ font-size:12pt; }
+    .byline{ font-size:6.2pt; margin-bottom:1.6mm; break-after:avoid; page-break-after:avoid; }
+    .layout{ display:grid; grid-template-columns:minmax(0,1.72fr) minmax(0,1fr); gap:4mm; align-items:start; }
+    .layout .text{ column-count:2; column-gap:4mm; }
+    .layout.single{ grid-template-columns:1fr; }
+    .layout.single .text{ column-count:2; }
+    .text p{ font-size:7.95pt; line-height:1.35; margin-bottom:1.2mm; orphans:2; widows:2; }
+    .figure{ margin-bottom:1.5mm; border-color:#e2dbcb; break-inside:avoid; page-break-inside:avoid; }
+    .figure figcaption{ font-size:6pt; line-height:1.35; padding:1mm 1.6mm; }
+    .callout{
+      font-size:6.6pt; line-height:1.45; padding:1.5mm 1.8mm; margin-top:1.5mm;
+      break-inside:avoid; page-break-inside:avoid;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+
+    /* highlights keep their look on paper */
+    .kw{
+      background:#ffe98a !important;
+      border-bottom:1px dashed #b07800 !important;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .s.speaking{ background:transparent !important; box-shadow:none !important; }
+
+    /* quiz */
+    .quiz{ margin-top:3mm; padding:2.2mm 2.8mm 2.8mm; break-inside:avoid; page-break-inside:avoid; }
+    .quiz h2{ font-size:8.2pt; }
+    .quiz .lead{ font-size:6.4pt; margin-bottom:1.6mm; }
+    .q{ padding:1.2mm 2mm; margin-bottom:1.1mm; }
+    .q p{ font-size:8.3pt; line-height:1.4; }
+
+    /* today's 3-line writing: blank ruled lines for handwriting */
+    .writing{
+      margin-top:2.2mm; padding:1.8mm 2.4mm 1.6mm;
+      background:#fff !important; border:1px solid #b58a00;
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .writing h2{ font-size:7.8pt; margin-bottom:.5mm; }
+    .writing .wlead{ font-size:6.2pt; line-height:1.3; margin-bottom:0; }
+    .wrow{ margin-top:1mm; gap:1.6mm; }
+    .wnum{ width:3.4mm; height:3.4mm; font-size:5.6pt; margin-top:.2mm; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .starter{ font-size:6pt; margin-bottom:.2mm; }
+    .winput{ display:none !important; }
+    .wprint{
+      display:block; min-height:0; padding:0;
+      font-size:7.8pt; line-height:1.25; color:#1b232e;
+      white-space:pre-wrap; word-break:break-word;
+    }
+    .wprint:empty{ display:none; }
+    .wrule{
+      display:block; height:5.8mm; border-bottom:.28mm solid #b0a077;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .writing .wtip{ font-size:5.9pt; padding:.9mm 1.6mm; margin-top:1mm; line-height:1.32; background:#fdf7e2 !important; }
+    .writing .wclear{ display:none !important; }
+
+    /* footer */
+    .paper-foot{
+      margin-top:2mm; padding-top:1.4mm; font-size:6.6pt;
+      break-before:avoid; page-break-before:avoid;
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .listen.playing .eq i{ animation:none; height:9px; }
+  }
+</style>
+<style id="print-tune">
+  @media print{
+    .text p{ font-size:7.5pt; line-height:1.28; }
+    .story#s3 .headline{ font-size:14pt; }
+    .quiz{ margin-top:2mm; padding:1.6mm 2.6mm 2mm; }
+    .q{ padding:0.7mm 1.8mm; margin-bottom:0.6mm; }
+    .q p{ font-size:7.8pt; line-height:1.32; }
+    .writing{ margin-top:1.4mm; padding:1.3mm 2.2mm 1.2mm; }
+    .wrow{ margin-top:0.5mm; }
+    .wrule{ height:4.8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= TOOLBAR ================= -->
+  <div class="toolbar" role="toolbar" aria-label="읽기 도구">
+    <button class="tool-btn primary" id="print-btn" type="button">🖨️ 인쇄하기 (A4)</button>
+    <button class="tool-btn" id="kr-all" type="button">🇰🇷 전체 번역 보기</button>
+    <button class="tool-btn kncal-btn" id="kid-cal-btn" type="button" aria-haspopup="dialog" aria-controls="kncal-modal" aria-expanded="false" aria-label="발행된 날짜 달력 열기" title="발행된 날짜 달력">
+      <svg class="kncal-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="7.5" y="13.2" width="3" height="3" rx=".7" fill="currentColor"/></svg>
+      <span>날짜</span>
+    </button>
+    <span class="spacer"></span>
+    <span class="tool-note">인쇄하면 재생 버튼·팝업은 빠지고 A4 1~2장으로 나와요</span>
+  </div>
+
+  <!-- ================= MASTHEAD ================= -->
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="date">Sunday, December 27, 2026</span>
+      <span class="badge-level">Grade 4 · AR 4.5–5.5</span>
+    </div>
+    <div class="brand">
+      <span class="brand-kr">으노은호의 어린이 신문</span>
+      <span class="brand-en">KIDS ENGLISH NEWSPAPER</span>
+    </div>
+    <div class="brand-rule"></div>
+    <div class="brand-sub">
+      <span><b>Today's 4 stories</b> · World · Shopping · Myths · History</span>
+      <span>Adapted from Kid Chosun Ilbo (Dec. 23–24 Edition)</span>
+    </div>
+    <div class="tips">
+      <span class="tip"><span class="dot y"></span>노란 단어를 누르면 발음과 뜻이 나와요</span>
+      <span class="tip"><span class="dot" style="background:#122c4a"></span>🔊 기사 듣기 로 문장마다 따라 읽어 보세요</span>
+      <span class="tip"><span class="dot" style="background:#2f7a4f"></span>🇰🇷 막히면 한글 번역 · 필요하면 🖨️ A4 인쇄</span>
+    </div>
+  </header>
+
+  <!-- ================= KEY WORDS ================= -->
+  <section class="kwbox" aria-labelledby="kw-title">
+    <h2 id="kw-title">Key Words &amp; Expressions <span>단어를 눌러 발음을 들어 보세요</span></h2>
+    <div class="kw-grid" id="kw-grid"></div>
+  </section>
+
+  <main>
+
+    <!-- ================= STORY 1 ================= -->
+    <article class="story" id="s1">
+      <span class="cat purple">Society &amp; World</span>
+      <h1 class="headline">Votes at 16! Britain Plans to Let Teenagers Have Their Say</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Shin Hyun-joo</p>
+      <div class="listen" data-story="s1">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s1">🇰🇷 한글 번역</button>
+        <span class="state">19문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Imagine voting in a big national <span class="kw" data-w="election">election</span> when you are only sixteen.</span>
+            <span class="s">In Britain, that could soon become real.</span>
+            <span class="s">The British government has announced a plan to give the <span class="kw" data-w="vote">vote</span> to young people aged 16 and 17.</span>
+            <span class="s">Until now, only people 18 or older could vote in a general <span class="kw" data-w="election">election</span> — the big vote that chooses the members of <span class="kw" data-w="parliament">parliament</span>.</span>
+          </p>
+          <p>
+            <span class="s">The government will prepare a new <span class="kw" data-w="bill">bill</span> so that, starting with the 2029 general election, 16-year-olds can vote.</span>
+            <span class="s">If the bill passes, about 1.6 million 16- and 17-year-olds will get the right to vote for the first time.</span>
+            <span class="s">Britain has changed its <span class="kw" data-w="votingage">voting age</span> before: it was lowered from 21 to 18 in 1969.</span>
+            <span class="s">The prime minister said he would break down <span class="kw" data-w="barrier">barriers</span> so that more people can take part in <span class="kw" data-w="democracy">democracy</span>.</span>
+          </p>
+          <p>
+            <span class="s">However, experts are split on the idea.</span>
+            <span class="s">In a survey across Britain, about 28 percent of people supported the change, while 47 percent were against it.</span>
+            <span class="s">Among young people of <span class="kw" data-w="genz">Gen Z</span>, opinions were about half and half.</span>
+            <span class="s"><span class="kw" data-w="supporter">Supporters</span> say young people are important members of society, and they need a chance to make their voices heard.</span>
+            <span class="s"><span class="kw" data-w="opponent">Opponents</span> worry that teenagers can be easily <span class="kw" data-w="sway">swayed</span> by their parents’ influence and beliefs.</span>
+            <span class="s">They say this could shake democracy.</span>
+          </p>
+          <p>
+            <span class="s">In fact, some other places already let 16-year-olds vote.</span>
+            <span class="s">In Scotland and Wales, 16-year-olds can vote in some elections, and Austria lets them vote in national elections at 16.</span>
+            <span class="s">Korea has also lowered its voting age more than once.</span>
+            <span class="s">People had to be 20 to vote in the 1960s, and the age went down to 19 in 2005 and to 18 in 2019.</span>
+            <span class="s">So here is a question for you: if you could vote at 16, would you do it?</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-27-voting.jpg" width="1000" height="750" alt="A storybook watercolor illustration of a bright British school hall: a line of smiling sixteen-year-old students waits at a wooden voting booth with a ballot paper and a pencil, red, white and blue bunting hangs above, a friendly poll worker hands out ballots, and a clock tower and cloudy London sky can be seen through a tall window." loading="lazy" decoding="async" />
+            <figcaption>British teenagers may soon be able to vote — the new plan starts with the 2029 general election.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · General Election</b> A <b>general election</b> is the big vote in which people choose the members of parliament. In Britain, the <b>voting age</b> may drop from 18 to 16 by 2029. That would give about 1.6 million more young people a voice.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s1">
+        <h3>🇰🇷 한글 번역 · 기사 1</h3>
+        <p>열여섯 살에 중요한 전국 선거에서 투표한다고 상상해 보세요. 영국에서는 머지않아 이 일이 실제로 일어날 수 있어요. 영국 정부가 16~17세 청소년에게도 선거권을 주겠다는 계획을 발표했거든요. 지금까지는 18세 이상만 국회의원을 뽑는 총선에서 투표할 수 있었어요.</p>
+        <p>영국 정부는 2029년 총선부터 16세도 투표할 수 있도록 새로운 법안을 준비할 예정이에요. 법안이 통과되면 약 160만 명의 16~17세 청소년이 처음으로 선거권을 갖게 돼요. 영국은 예전에도 선거 연령을 바꾼 적이 있어요. 1969년에 21세에서 18세로 낮춘 거죠. 영국 총리는 더 많은 사람이 민주주의에 참여할 수 있도록 장벽을 허물겠다고 말했어요.</p>
+        <p>하지만 모든 사람이 찬성하는 것은 아니에요. 전문가들의 의견도 갈려요. 영국 전역에서 진행된 설문 조사에서 약 28%가 찬성했고 47%가 반대했어요. Z세대 청소년들 사이에서는 찬성과 반대가 절반씩 엇비슷했어요. 찬성하는 쪽은 청소년도 사회의 중요한 구성원이므로 목소리를 낼 기회가 필요하다고 주장해요. 반대하는 쪽은 청소년이 부모의 영향과 신념에 쉽게 흔들릴 수 있어 민주주의가 흔들릴 수 있다고 걱정해요.</p>
+        <p>사실 다른 곳에서는 이미 16세에게 투표권을 주고 있어요. 스코틀랜드와 웨일스에서는 16세가 일부 선거에서 투표할 수 있고, 오스트리아에서는 16세부터 전국 선거에서 투표할 수 있답니다. 우리나라도 투표 가능 나이를 여러 차례 낮춰 왔어요. 1960년대에는 20세였는데 2005년에 19세로, 2019년에는 18세로 내려왔죠. 여러분이라면 어떨 것 같나요? 16세에 투표할 수 있다면 투표하겠어요?</p>
+        <p class="kr-note">「선거권」은 선거에서 투표할 수 있는 권리예요. 「민주주의」는 국민이 권력을 가지고 직접 투표하거나 대표를 선출해 정치에 참여하는 제도이고요. 「법안」은 국회에서 만들려고 내놓은 법의 초안이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 2 ================= -->
+    <article class="story" id="s2">
+      <span class="cat teal">Economy &amp; Shopping</span>
+      <h1 class="headline">Why Do Teens Go to Daiso After School? Because Everything Costs About 1,000 Won!</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Lee Da-in</p>
+      <div class="listen" data-story="s2">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s2">🇰🇷 한글 번역</button>
+        <span class="state">20문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">School is over for the day, and three friends walk into a bright, busy shop.</span>
+            <span class="s">They pick up cute pens, small notebooks, and a keyring shaped like a smiling bear.</span>
+            <span class="s">The total is only a few thousand won.</span>
+            <span class="s">Where are they? At Daiso — a favorite place for many Korean <span class="kw" data-w="teenager">teenagers</span>.</span>
+          </p>
+          <p>
+            <span class="s">At Daiso, teens can buy <span class="kw" data-w="snack">snacks</span>, pens, and <span class="kw" data-w="makeup">makeup</span> all in one store.</span>
+            <span class="s">Many <span class="kw" data-w="item">items</span> <span class="kw" data-w="cost">cost</span> around 1,000 won, so shopping feels <span class="kw" data-w="cheap">cheap</span>.</span>
+            <span class="s">Even a student with a small allowance can pay for a small gift or a treat.</span>
+            <span class="s">That is a big reason why Daiso is so popular.</span>
+          </p>
+          <p>
+            <span class="s">About 30 percent of Daiso’s <span class="kw" data-w="customer">customers</span> are teenagers.</span>
+            <span class="s">Experts say small <span class="kw" data-w="supermarket">supermarkets</span> are <span class="kw" data-w="close">closing</span> while Daiso keeps <span class="kw" data-w="grow">growing</span>.</span>
+            <span class="s">With more stores, teens can find even more of the items they want.</span>
+            <span class="s">And when a new store opens near a school, students are the first to visit.</span>
+          </p>
+          <p>
+            <span class="s">After school, many teens visit Daiso with their friends.</span>
+            <span class="s">Some go just to look around.</span>
+            <span class="s">Others buy snacks to share or supplies for a school project.</span>
+            <span class="s">These days, Daiso also makes special ‘<span class="kw" data-w="trend">trend</span> corners’ for young people.</span>
+            <span class="s">The corners are full of <span class="kw" data-w="stationery">stationery</span>, dolls, and beauty products that are popular online.</span>
+            <span class="s">Because each item is cheap, students can try new trends without spending much.</span>
+          </p>
+          <p>
+            <span class="s">That is why Daiso has become a big part of teen life.</span>
+            <span class="s">If you could make your own trend corner at Daiso, what would you put in it?</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-27-daiso.jpg" width="1000" height="750" alt="A storybook watercolor illustration of three Korean middle-school students in neat school uniforms browsing a colorful budget shop aisle after school: shelves packed with cute pens, stickers, small notebooks, plush keyrings and beauty items, one student carries a basket, another holds up a cute character keyring with delight, bright warm shop interior and golden late afternoon sunlight." loading="lazy" decoding="async" />
+            <figcaption>After school, many Korean teens visit Daiso to buy cheap snacks, pens, and cute keyrings with friends.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Budget Shop</b> A <b>budget shop</b> sells many things at low prices. At Daiso, many items cost about 1,000 won, so almost anything feels affordable. That is why about 30 percent of Daiso’s customers are teenagers.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s2">
+        <h3>🇰🇷 한글 번역 · 기사 2</h3>
+        <p>학교가 끝나고 세 친구가 밝고 활기찬 가게에 들어가요. 귀여운 펜과 작은 공책, 웃는 곰 모양 열쇠고리를 집어 들어요. 모두 합쳐도 몇천 원밖에 안 돼요. 이곳은 어디일까요? 바로 많은 한국 십대들이 즐겨 찾는 다이소예요.</p>
+        <p>다이소에서는 십대들이 간식과 펜, 화장품을 한 가게에서 모두 살 수 있어요. 많은 물건이 1,000원 안팎이라 쇼핑이 싸게 느껴지죠. 용돈이 적은 학생도 작은 선물이나 먹을거리를 살 수 있어요. 다이소가 인기 있는 큰 이유랍니다.</p>
+        <p>다이소 고객의 약 30%가 십대예요. 전문가들은 다이소가 계속 커지는 반면 작은 슈퍼마켓들은 문을 닫고 있다고 말해요. 가게가 많아질수록 십대들은 원하는 물건을 더 많이 찾을 수 있죠. 학교 근처에 새 가게가 문을 열면 학생들이 가장 먼저 찾아가요.</p>
+        <p>방과 후에 많은 십대가 친구와 함께 다이소에 와요. 그냥 구경만 하고 가는 친구도 있고, 간식을 사서 나눠 먹거나 학교 과제에 쓸 준비물을 사는 친구도 있어요. 요즘 다이소는 청소년을 위한 특별한 ‘트렌드 코너’도 만들고 있어요. 그 코너에는 온라인에서 인기 있는 문구류와 인형, 뷰티 상품이 가득하죠. 물건값이 싸서 학생들은 돈을 많이 쓰지 않고도 새로운 유행을 따라 해 볼 수 있어요.</p>
+        <p>그래서 다이소는 십대 생활의 큰 부분이 되었답니다. 여러분이라면 다이소에 어떤 트렌드 코너를 만들고 싶나요?</p>
+        <p class="kr-note">「트렌드」는 유행하는 흐름이나 스타일이라는 뜻이에요. 「트렌드 코너」는 유행에 민감한 십대들이 좋아할 만한 물건을 모아 놓은 곳이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 3 ================= -->
+    <article class="story" id="s3">
+      <span class="cat blue">Culture &amp; Myths</span>
+      <h1 class="headline">Athena: The Goddess Who Won a City With an Olive Tree</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Seo-young</p>
+      <div class="listen" data-story="s3">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s3">🇰🇷 한글 번역</button>
+        <span class="state">23문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Long ago, the <span class="kw" data-w="ancient">ancient</span> Greeks told stories about powerful gods and <span class="kw" data-w="goddess">goddesses</span>.</span>
+            <span class="s">They believed these gods lived high on Mount Olympus and watched over the world below.</span>
+            <span class="s">One of the most famous is Athena, the goddess of <span class="kw" data-w="wisdom">wisdom</span> and war.</span>
+            <span class="s">A new book, Athena: Goddess of Wisdom and War, tells many of these <span class="kw" data-w="myth">myths</span> as one exciting journey.</span>
+          </p>
+          <p>
+            <span class="s">Athena’s birth was very unusual.</span>
+            <span class="s">Her father was Zeus, the king of the gods.</span>
+            <span class="s">One day, Zeus had a terrible headache.</span>
+            <span class="s">To stop the pain, the god Hephaestus <span class="kw" data-w="split">split</span> open Zeus’s head with an axe.</span>
+            <span class="s">Out jumped Athena — already grown up and wearing shining golden <span class="kw" data-w="armor">armor</span>!</span>
+          </p>
+          <p>
+            <span class="s">Athena is also why the city of Athens has its name.</span>
+            <span class="s">According to the myth, Athena and Poseidon, the god of the sea, both wanted to be the city’s <span class="kw" data-w="guardian">guardian</span>.</span>
+            <span class="s">So they held a <span class="kw" data-w="contest">contest</span>: each one gave the city a gift.</span>
+            <span class="s">Poseidon struck a rock with his <span class="kw" data-w="trident">trident</span>, and a salty spring of water jumped out.</span>
+            <span class="s">Athena planted an <span class="kw" data-w="olive">olive</span> tree — a gift of food, oil, and wood.</span>
+            <span class="s">The people chose Athena, and the city was named Athens in her honor.</span>
+          </p>
+          <p>
+            <span class="s">Athena also helped heroes in trouble.</span>
+            <span class="s">She gave Perseus a plan — and a bright bronze <span class="kw" data-w="shield">shield</span> — to defeat Medusa, a monster whose look could turn people to stone.</span>
+            <span class="s">And after the long Trojan War, she guided the clever hero Odysseus on his way home.</span>
+          </p>
+          <p>
+            <span class="s">The book shows how all these stories are connected through Athena.</span>
+            <span class="s">She is not only a fighter.</span>
+            <span class="s">She is also the goddess of wisdom, and her symbol, the <span class="kw" data-w="owl">owl</span>, stands for thinking smart.</span>
+            <span class="s">Her stories remind us that a good plan can be stronger than muscles.</span>
+            <span class="s">Which Greek myth would you like to read first?</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-27-athena.jpg" width="1000" height="750" alt="A storybook watercolor illustration of the Greek goddess Athena in golden armor and a crested helmet, holding a glowing round shield with a wise owl on her shoulder and a long spear in her hand, standing beside an old olive tree on a rocky hill above white marble Athens and its temple, with the blue sea and a trident shape in the waves behind her." loading="lazy" decoding="async" />
+            <figcaption>Athena, the Greek goddess of wisdom and war, with her owl, her shield, and an olive tree above Athens.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Greek Myth</b> A <b>myth</b> is an old story about gods and heroes. In Greek myths, Athena is the <b>goddess</b> of wisdom and war. Her symbol is the owl, and the olive tree she gave to Athens still stands for peace.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s3">
+        <h3>🇰🇷 한글 번역 · 기사 3</h3>
+        <p>아주 오래전 고대 그리스 사람들은 힘센 신과 여신에 관한 이야기를 지어 냈어요. 그들은 이 신들이 높은 올림포스산에 살며 아래 세상을 지켜본다고 믿었죠. 가장 유명한 신 중 하나가 지혜와 전쟁의 여신 아테나예요. 새 책 『아테나: 지혜와 전쟁의 여신』은 이런 신화 여러 편을 아테나의 흥미진진한 여정 하나로 엮었어요.</p>
+        <p>아테나의 탄생은 아주 특별했어요. 아버지는 신들의 왕 제우스였죠. 어느 날 제우스는 머리가 몹시 아팠어요. 통증을 멈추려고 대장장이 신 헤파이스토스가 도끼로 제우스의 머리를 쪼갰어요. 그 순간 이미 어른이 된 아테나가 빛나는 황금 갑옷을 입은 채 뛰어나왔답니다.</p>
+        <p>도시 아테네의 이름도 아테나에서 비롯됐어요. 신화에 따르면 아테나와 바다의 신 포세이돈은 둘 다 그 도시의 수호신이 되고 싶어 했어요. 그래서 둘은 겨루기를 벌였어요. 각자 도시에 선물을 하나씩 주기로 한 거죠. 포세이돈이 삼지창으로 바위를 내리치자 짠물 샘이 솟아올랐어요. 아테나는 올리브 나무를 심었어요. 먹을 것과 기름, 나무를 주는 선물이었죠. 백성들은 아테나를 골랐고, 도시는 그녀를 기려 아테네라는 이름을 얻었어요.</p>
+        <p>아테나는 어려움에 빠진 영웅들도 도왔어요. 사람을 돌로 만드는 괴물 메두사를 물리칠 계획과 반짝이는 청동 방패를 페르세우스에게 주었죠. 또 긴 트로이 전쟁이 끝난 뒤에는 지혜로운 영웅 오디세우스가 고향으로 돌아가는 길을 이끌었어요.</p>
+        <p>이 책은 이런 이야기들이 모두 아테나를 통해 이어져 있다는 것을 보여 줘요. 아테나는 전사일 뿐만 아니라 지혜의 여신이기도 하고, 그녀의 상징인 올빼미는 똑똑하게 생각하는 것을 뜻해요. 아테나의 이야기는 좋은 계획이 힘센 근육보다 강할 수 있다는 것을 알려 준답니다. 여러분은 어떤 그리스 신화를 먼저 읽어 보고 싶나요?</p>
+        <p class="kr-note">「신화」는 신과 영웅에 관한 오래된 이야기예요. 「수호신」은 도시나 사람을 지켜 주는 신이고요. 올리브 나무는 지금도 평화의 상징으로 여겨진답니다.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 4 ================= -->
+    <article class="story" id="s4">
+      <span class="cat amber">History &amp; Books</span>
+      <h1 class="headline">One Old Song, One Brave Girl: Dala and the Lost Voice of Baekje</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Seo-young</p>
+      <div class="listen" data-story="s4">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s4">🇰🇷 한글 번역</button>
+        <span class="state">22문장</span>
+      </div>
+      <div class="layout single">
+        <div class="text">
+          <p>
+            <span class="s">A girl who can see ghosts, a hungry village, and a song that changes everything.</span>
+            <span class="s">That is the world of Dalha Nopigom Dodasya, a new historical story set in the Baekje <span class="kw" data-w="kingdom">Kingdom</span>.</span>
+            <span class="s">The title comes from the first line of Jeongeup-ga, the only Baekje song that has come down to us.</span>
+            <span class="s">It means something like ‘O moon, rise high and shine far.’</span>
+          </p>
+          <p>
+            <span class="s">The story takes place about 1,500 years ago.</span>
+            <span class="s">For three years, a long <span class="kw" data-w="drought">drought</span> has dried the land, and the people are hungry.</span>
+            <span class="s">In a <span class="kw" data-w="village">village</span> of Jeongeup lives a twelve-year-old girl named Dala.</span>
+            <span class="s">She can see <span class="kw" data-w="ghost">ghosts</span>, but she hides her power from others.</span>
+            <span class="s">Dala was raised by Sara, an old <span class="kw" data-w="shaman">shaman</span> who speaks with <span class="kw" data-w="spirit">spirits</span>.</span>
+          </p>
+          <p>
+            <span class="s">One day, Dala meets two ghost children, a brother and sister named Doraji and Aji.</span>
+            <span class="s">They died because they had nothing to eat.</span>
+            <span class="s">Dala promises to help them finish their unfinished wish.</span>
+            <span class="s">But then a cruel <span class="kw" data-w="prince">prince</span> named Doha comes to the village.</span>
+            <span class="s">He <span class="kw" data-w="threaten">threatens</span> the people, and Majo, a boy who grew up with Dala, is in danger.</span>
+          </p>
+          <p>
+            <span class="s">So Dala decides to fight back in a clever way.</span>
+            <span class="s">With the help of her ghost friends, she changes the words of Jeongeup-ga, a song that holds the hopes of the people.</span>
+            <span class="s">The song gives the villagers <span class="kw" data-w="courage">courage</span> to stand up to <span class="kw" data-w="unfair">unfair</span> power.</span>
+            <span class="s">The book is based on Jeongeup-ga and on the old story of Prince Seodong.</span>
+          </p>
+          <p>
+            <span class="s">Long ago, people said Jeongeup-ga was sung by a wife waiting for her husband to come home on a dark night.</span>
+            <span class="s">In this book, the song becomes a cry of hope for a whole village.</span>
+            <span class="s">Dalha Nopigom Dodasya is a story of courage and friendship.</span>
+            <span class="s">It shows that when people <span class="kw" data-w="joinhands">join hands</span>, they can do even the hardest things.</span>
+          </p>
+        </div>
+
+      </div>
+      <div class="callout" style="margin-top:12px;"><b>Word Box · Jeongeup-ga</b> <b>Jeongeup-ga</b> is the only Baekje song that still exists today. It asks the moon to shine high, and the new book turns it into a song of hope and courage for the people of a village.</div>
+      <div class="kr-box" data-kr="s4">
+        <h3>🇰🇷 한글 번역 · 기사 4</h3>
+        <p>귀신을 볼 수 있는 소녀, 굶주리는 마을, 그리고 모든 것을 바꾸는 노래. 이것이 백제를 배경으로 한 새로운 역사 동화 『달하 노피곰 도다샤』의 세계예요. 제목은 오늘날까지 전해지는 유일한 백제 노래 ‘정읍사’의 첫 구절에서 따왔어요. ‘달이여, 높이높이 떠서 멀리까지 비춰 주소서’라는 뜻이랍니다.</p>
+        <p>이야기는 약 1,500년 전에서 시작돼요. 3년째 이어진 긴 가뭄으로 땅이 바짝 마르고 백성들은 굶주리고 있어요. 정읍의 한 마을에는 열두 살 소녀 달아가 살고 있어요. 달아는 귀신을 볼 수 있지만, 그 능력을 다른 사람에게 숨기고 지내죠. 달아는 귀신과 이야기하는 늙은 무녀 사라 할매의 손에서 자랐어요.</p>
+        <p>어느 날 달아는 굶어 죽은 오누이 귀신 도라지와 아지를 만나요. 달아는 그들의 맺힌 한을 풀어 주기로 결심해요. 그런데 포악한 태자 도하가 마을에 나타나요. 도하는 백성들을 위협하고, 달아와 함께 자란 소년 마로까지 위험에 빠져요.</p>
+        <p>그래서 달아는 기발한 방법으로 맞서기로 해요. 귀신 친구들의 도움으로 달아는 백성들의 소망이 담긴 ‘정읍사’의 노랫말을 바꾸죠. 그 노래는 백성들에게 불의한 권력에 맞설 용기를 주지요. 이 책은 정읍사와 옛 이야기 ‘서동 설화’를 바탕으로 만들어졌어요.</p>
+        <p>오래전 사람들은 정읍사를 어두운 밤에 장에 나간 남편이 무사히 돌아오기를 바라며 아내가 부른 노래라고 생각했어요. 이 책에서 노래는 온 마을에 희망을 외치는 소리가 된답니다. 『달하 노피곰 도다샤』는 용기와 우정의 이야기예요. 사람들이 힘을 합치면 아무리 어려운 일도 해낼 수 있다는 것을 보여 주죠.</p>
+        <p class="kr-note">「정읍사」는 오늘날까지 전해지는 유일한 백제 가요예요. 「설화」는 옛날부터 입에서 입으로 전해 내려오는 이야기이고요. 「한」은 억울하게 풀지 못한 마음이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= THINK & TALK ================= -->
+    <section class="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Think &amp; Talk · Today’s Reading Check</h2>
+      <p class="lead">영어로 답해 보거나, 가족과 함께 이야기해 보세요. 정답 예시는 버튼을 누르면 볼 수 있어요.</p>
+
+      <div class="q">
+        <p><span class="no">Q1.</span>Why does Britain want to lower its voting age to 16, and what do people who disagree worry about?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">영국은 왜 선거 연령을 16세로 낮추려 하고, 반대하는 사람들은 무엇을 걱정하나요?</div>
+        <div class="answer"><span class="en">The British government plans a new bill so that 16-year-olds can vote starting with the 2029 general election, and the prime minister says he wants to break down barriers so more people can take part in democracy. If the bill passes, about 1.6 million 16- and 17-year-olds will get the vote. Supporters say young people are important members of society and need a chance to make their voices heard. Opponents worry that teenagers can be easily swayed by their parents’ influence and beliefs, and that this could shake democracy. In a survey, 28 percent supported the change and 47 percent were against it.</span><br />→ 영국 정부는 2029년 총선부터 16세도 투표할 수 있도록 새 법안을 준비하고 있어요. 총리는 더 많은 사람이 민주주의에 참여할 수 있도록 장벽을 허물겠다고 했죠. 법안이 통과되면 약 160만 명의 16~17세 청소년이 선거권을 얻게 돼요. 찬성하는 쪽은 청소년도 사회의 중요한 구성원이라 목소리를 낼 기회가 필요하다고 말해요. 반대하는 쪽은 청소년이 부모의 영향과 신념에 쉽게 흔들릴 수 있어 민주주의가 흔들릴까 걱정해요. 설문에서는 28%가 찬성하고 47%가 반대했답니다.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q2.</span>Why is Daiso a favorite place for Korean teenagers after school?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">다이소는 왜 한국 십대들이 방과 후에 즐겨 찾는 곳인가요?</div>
+        <div class="answer"><span class="en">At Daiso, teens can buy snacks, pens, and makeup all in one store. Many items cost around 1,000 won, so shopping feels cheap even for a student with a small allowance. About 30 percent of Daiso’s customers are teenagers. Experts say small supermarkets are closing while Daiso keeps growing, and with more stores teens can find even more of the items they want. These days Daiso also makes ‘trend corners’ full of stationery, dolls, and beauty products, so students can try new trends without spending much.</span><br />→ 다이소에서는 간식, 펜, 화장품을 한 가게에서 모두 살 수 있어요. 많은 물건이 1,000원 안팎이라 용돈이 적은 학생도 싸게 느껴요. 다이소 고객의 약 30%가 십대예요. 작은 슈퍼마켓들은 문을 닫는 반면 다이소는 계속 커지고 있고, 가게가 많아질수록 십대들은 원하는 물건을 더 많이 찾을 수 있어요. 요즘은 문구류·인형·뷰티 상품이 가득한 ‘트렌드 코너’도 만들어 돈을 많이 쓰지 않고도 새로운 유행을 따라 해 볼 수 있답니다.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q3.</span>Who was Athena, and how did she help the city of Athens and the heroes in Greek myths?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">아테나는 어떤 신이고, 그리스 신화에서 아테네와 영웅들을 어떻게 도왔나요?</div>
+        <div class="answer"><span class="en">Athena was the Greek goddess of wisdom and war. She was born from her father Zeus’s head after the god Hephaestus split it open with an axe. In a contest with Poseidon, she gave the city an olive tree — a gift of food, oil, and wood — while Poseidon gave a salty spring, and the people chose her, so the city was named Athens. She also gave Perseus a plan and a bronze shield to defeat Medusa, and she guided Odysseus on his way home after the Trojan War. Her symbol is the owl, which stands for thinking smart.</span><br />→ 아테나는 지혜와 전쟁의 여신이에요. 대장장이 신 헤파이스토스가 도끼로 제우스의 머리를 쪼개자 그 안에서 태어났죠. 포세이돈과의 겨루기에서 아테나는 올리브 나무를, 포세이돈은 짠물 샘을 도시에 선물했어요. 백성들이 아테나를 골라 도시 이름이 아테네가 됐어요. 아테나는 또 페르세우스에게 메두사를 물리칠 계획과 청동 방패를 주었고, 트로이 전쟁 뒤에는 오디세우스가 고향으로 돌아가는 길을 이끌었어요. 그녀의 상징인 올빼미는 똑똑하게 생각하는 것을 뜻한답니다.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q4.</span>Who is Dala, and how does she use the song Jeongeup-ga in Dalha Nopigom Dodasya?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">달아는 어떤 아이이고, 『달하 노피곰 도다샤』에서 정읍사를 어떻게 이용하나요?</div>
+        <div class="answer"><span class="en">Dala is a twelve-year-old girl who lives in a village of Jeongeup about 1,500 years ago, in the Baekje Kingdom. She can see ghosts, but she hides her power from others. She was raised by Sara, an old shaman who speaks with spirits. When she meets two hungry ghost children, Doraji and Aji, she promises to finish their unfinished wish. When the cruel prince Doha threatens the village and her friend Majo, Dala changes the words of Jeongeup-ga — the only Baekje song that still exists — and the song gives the villagers courage to stand up to unfair power.</span><br />→ 달아는 약 1,500년 전 백제 정읍의 한 마을에 사는 열두 살 소녀예요. 귀신을 볼 수 있지만 그 능력을 숨기고 지내죠. 귀신과 이야기하는 무녀 사라 할매에게 자랐어요. 굶어 죽은 오누이 귀신 도라지와 아지를 만나 그들의 한을 풀어 주겠다고 약속하고, 포악한 태자 도하가 마을과 친구 마로를 위협하자 백성들의 소망이 담긴 ‘정읍사’의 노랫말을 바꿔 불의한 권력에 맞서요. 정읍사는 오늘날까지 전해지는 유일한 백제 노래랍니다.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 3-LINE WRITING ================= -->
+  <section class="writing" aria-labelledby="writing-title">
+    <h2 id="writing-title">✍️ Today’s 3-Line Writing</h2>
+    <p class="wlead">오늘 기사 중 하나를 골라 영어로 세 줄을 써 보세요. 시작 문장을 그대로 써도 좋아요.</p>
+
+    <div class="wrow">
+      <span class="wnum">1</span>
+      <div class="wbody">
+        <span class="starter">Topic: Today I read about ______.</span>
+        <input class="winput" id="w1" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="오늘 읽은 기사를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">2</span>
+      <div class="wbody">
+        <span class="starter">Opinion: I think ______ because ______.</span>
+        <input class="winput" id="w2" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="내 생각과 그 이유를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">3</span>
+      <div class="wbody">
+        <span class="starter">My Idea / Example: For example, ______.</span>
+        <input class="winput" id="w3" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="예시나 내 아이디어를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="wtip">💡 오늘의 표현을 하나 꼭 넣어 보세요: <b>election</b> · <b>democracy</b> · <b>item</b> · <b>grow</b> · <b>myth</b> · <b>goddess</b> · <b>drought</b> · <b>courage</b><br />
+      2번 줄은 <b>I think … because …</b>, 3번 줄은 <b>For example, …</b>로 이어 쓰면 쉬워요.</p>
+    <button class="wclear" type="button">✏️ 입력 지우기</button>
+  </section>
+
+  <footer class="paper-foot">
+    <span><b>으노은호의 어린이 신문</b> · KIDS ENGLISH NEWSPAPER</span>
+    <span>December 27, 2026 · Grade 4 · AR 4.5–5.5 · Adapted from Kid Chosun Ilbo</span>
+  </footer>
+</div>
+
+<!-- ================= WORD POPUP ================= -->
+<div id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-word" aria-hidden="true">
+  <div class="pop-top">
+    <div>
+      <div class="pop-word" id="pop-word"><span class="w"></span><span class="pos"></span></div>
+      <div class="pop-ko"></div>
+    </div>
+    <button class="pop-close" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="pop-ex"><span class="en"></span><div class="pop-exko"></div></div>
+  <div class="pop-actions">
+    <button type="button" class="primary" data-speak="1"><span aria-hidden="true">🔊</span> 다시 듣기 1.0x</button>
+    <button type="button" data-speak="0.8"><span aria-hidden="true">🐢</span> 천천히 0.8x</button>
+  </div>
+  <div class="pop-tag">단어를 다시 누르거나 바깥을 누르면 닫혀요</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- dictionary ---------------- */
+  var WORDS = {
+  "election": {
+    "word": "election",
+    "pos": "n.",
+    "ko": "선거",
+    "ex": "Until now, only people 18 or older could vote in a general election — the big vote that chooses the members of parliament.",
+    "exko": "지금까지는 18세 이상만이 총선(의회 의원을 뽑는 큰 선거)에서 투표할 수 있었어요."
+  },
+  "vote": {
+    "word": "vote",
+    "pos": "v./n.",
+    "ko": "투표하다, 투표",
+    "ex": "The British government has announced a plan to give the vote to young people aged 16 and 17.",
+    "exko": "영국 정부가 16~17세 청소년에게도 선거권을 주겠다고 발표했어요."
+  },
+  "parliament": {
+    "word": "parliament",
+    "pos": "n.",
+    "ko": "의회, 국회",
+    "ex": "Until now, only people 18 or older could vote in a general election — the big vote that chooses the members of parliament.",
+    "exko": "지금까지는 18세 이상만이 총선(의회 의원을 뽑는 큰 선거)에서 투표할 수 있었어요."
+  },
+  "bill": {
+    "word": "bill",
+    "pos": "n.",
+    "ko": "법안",
+    "ex": "The government will prepare a new bill so that, starting with the 2029 general election, 16-year-olds can vote.",
+    "exko": "영국 정부는 2029년 총선부터 16세도 투표할 수 있도록 새로운 법안을 준비할 계획이에요."
+  },
+  "votingage": {
+    "word": "voting age",
+    "pos": "n.",
+    "ko": "선거 연령, 투표 가능 나이",
+    "ex": "Britain has changed its voting age before: it was lowered from 21 to 18 in 1969.",
+    "exko": "영국은 예전에도 선거 연령을 바꾼 적이 있는데, 1969년에 21세에서 18세로 낮췄어요."
+  },
+  "democracy": {
+    "word": "democracy",
+    "pos": "n.",
+    "ko": "민주주의",
+    "ex": "The prime minister said he would break down barriers so that more people can take part in democracy.",
+    "exko": "영국 총리는 더 많은 사람이 민주주의에 참여할 수 있도록 장벽을 허물겠다고 말했어요."
+  },
+  "barrier": {
+    "word": "barrier",
+    "pos": "n.",
+    "ko": "장벽, 벽",
+    "ex": "The prime minister said he would break down barriers so that more people can take part in democracy.",
+    "exko": "영국 총리는 더 많은 사람이 민주주의에 참여할 수 있도록 장벽을 허물겠다고 말했어요."
+  },
+  "supporter": {
+    "word": "supporter",
+    "pos": "n.",
+    "ko": "지지자, 찬성하는 사람",
+    "ex": "Supporters say young people are important members of society, and they need a chance to make their voices heard.",
+    "exko": "찬성하는 사람들은 청소년도 사회의 중요한 구성원이므로 목소리를 낼 기회가 필요하다고 주장해요."
+  },
+  "opponent": {
+    "word": "opponent",
+    "pos": "n.",
+    "ko": "반대하는 사람, 반대자",
+    "ex": "Opponents worry that teenagers can be easily swayed by their parents’ influence and beliefs.",
+    "exko": "반대하는 사람들은 청소년이 부모의 영향과 신념에 쉽게 흔들릴 수 있다고 걱정해요."
+  },
+  "sway": {
+    "word": "sway",
+    "pos": "v.",
+    "ko": "흔들다, 좌우하다",
+    "ex": "Opponents worry that teenagers can be easily swayed by their parents’ influence and beliefs.",
+    "exko": "반대하는 사람들은 청소년이 부모의 영향과 신념에 쉽게 흔들릴 수 있다고 걱정해요."
+  },
+  "genz": {
+    "word": "Gen Z",
+    "pos": "n.",
+    "ko": "Z세대 (1990년대 후반~2010년대 초에 태어난 세대)",
+    "ex": "Among young people of Gen Z, opinions were about half and half.",
+    "exko": "Z세대 청소년들 사이에서는 찬성과 반대가 절반씩 엇비슷했어요."
+  },
+  "teenager": {
+    "word": "teenager",
+    "pos": "n.",
+    "ko": "십대, 청소년",
+    "ex": "About 30 percent of Daiso’s customers are teenagers.",
+    "exko": "다이소 고객의 약 30%가 십대예요."
+  },
+  "snack": {
+    "word": "snack",
+    "pos": "n.",
+    "ko": "간식",
+    "ex": "At Daiso, teens can buy snacks, pens, and makeup all in one store.",
+    "exko": "다이소에서는 십대들이 간식과 펜, 화장품을 한 가게에서 모두 살 수 있어요."
+  },
+  "makeup": {
+    "word": "makeup",
+    "pos": "n.",
+    "ko": "화장품, 화장",
+    "ex": "At Daiso, teens can buy snacks, pens, and makeup all in one store.",
+    "exko": "다이소에서는 십대들이 간식과 펜, 화장품을 한 가게에서 모두 살 수 있어요."
+  },
+  "item": {
+    "word": "item",
+    "pos": "n.",
+    "ko": "물건, 품목",
+    "ex": "Many items cost around 1,000 won, so shopping feels cheap.",
+    "exko": "많은 물건이 1,000원 안팎이라 쇼핑이 싸게 느껴져요."
+  },
+  "cheap": {
+    "word": "cheap",
+    "pos": "adj.",
+    "ko": "값싼, 저렴한",
+    "ex": "Many items cost around 1,000 won, so shopping feels cheap.",
+    "exko": "많은 물건이 1,000원 안팎이라 쇼핑이 싸게 느껴져요."
+  },
+  "cost": {
+    "word": "cost",
+    "pos": "v.",
+    "ko": "(돈이) 들다, 비용이 들다",
+    "ex": "Many items cost around 1,000 won, so shopping feels cheap.",
+    "exko": "많은 물건이 1,000원 안팎이라 쇼핑이 싸게 느껴져요."
+  },
+  "customer": {
+    "word": "customer",
+    "pos": "n.",
+    "ko": "손님, 고객",
+    "ex": "About 30 percent of Daiso’s customers are teenagers.",
+    "exko": "다이소 고객의 약 30%가 십대예요."
+  },
+  "supermarket": {
+    "word": "supermarket",
+    "pos": "n.",
+    "ko": "슈퍼마켓",
+    "ex": "Experts say small supermarkets are closing while Daiso keeps growing.",
+    "exko": "전문가들은 다이소가 계속 커지는 반면 작은 슈퍼마켓들은 문을 닫고 있다고 말해요."
+  },
+  "close": {
+    "word": "close",
+    "pos": "v.",
+    "ko": "문을 닫다, 폐업하다",
+    "ex": "Experts say small supermarkets are closing while Daiso keeps growing.",
+    "exko": "전문가들은 다이소가 계속 커지는 반면 작은 슈퍼마켓들은 문을 닫고 있다고 말해요."
+  },
+  "grow": {
+    "word": "grow",
+    "pos": "v.",
+    "ko": "성장하다, 커지다",
+    "ex": "Experts say small supermarkets are closing while Daiso keeps growing.",
+    "exko": "전문가들은 다이소가 계속 커지는 반면 작은 슈퍼마켓들은 문을 닫고 있다고 말해요."
+  },
+  "trend": {
+    "word": "trend",
+    "pos": "n.",
+    "ko": "유행, 트렌드",
+    "ex": "These days, Daiso also makes special ‘trend corners’ for young people.",
+    "exko": "요즘 다이소는 청소년을 위한 특별한 ‘트렌드 코너’도 만들고 있어요."
+  },
+  "stationery": {
+    "word": "stationery",
+    "pos": "n.",
+    "ko": "문구류",
+    "ex": "The corners are full of stationery, dolls, and beauty products that are popular online.",
+    "exko": "그 코너에는 온라인에서 인기 있는 문구류와 인형, 뷰티 상품이 가득해요."
+  },
+  "ancient": {
+    "word": "ancient",
+    "pos": "adj.",
+    "ko": "고대의, 아주 오래된",
+    "ex": "Long ago, the ancient Greeks told stories about powerful gods and goddesses.",
+    "exko": "아주 오래전 고대 그리스 사람들은 힘센 신과 여신에 관한 이야기를 지어 냈어요."
+  },
+  "goddess": {
+    "word": "goddess",
+    "pos": "n.",
+    "ko": "여신",
+    "ex": "One of the most famous is Athena, the goddess of wisdom and war.",
+    "exko": "가장 유명한 신 중 하나가 지혜와 전쟁의 여신 아테나예요."
+  },
+  "myth": {
+    "word": "myth",
+    "pos": "n.",
+    "ko": "신화",
+    "ex": "A new book, Athena: Goddess of Wisdom and War, tells many of these myths as one exciting journey.",
+    "exko": "새 책 『아테나: 지혜와 전쟁의 여신』은 이런 신화 여러 편을 아테나의 흥미진진한 여정 하나로 엮었어요."
+  },
+  "wisdom": {
+    "word": "wisdom",
+    "pos": "n.",
+    "ko": "지혜",
+    "ex": "One of the most famous is Athena, the goddess of wisdom and war.",
+    "exko": "가장 유명한 신 중 하나가 지혜와 전쟁의 여신 아테나예요."
+  },
+  "armor": {
+    "word": "armor",
+    "pos": "n.",
+    "ko": "갑옷",
+    "ex": "Out jumped Athena — already grown up and wearing shining golden armor!",
+    "exko": "그 순간 이미 어른이 된 아테나가 빛나는 황금 갑옷을 입은 채 뛰어나왔어요!"
+  },
+  "split": {
+    "word": "split",
+    "pos": "v.",
+    "ko": "쪼개다, 갈라놓다",
+    "ex": "To stop the pain, the god Hephaestus split open Zeus’s head with an axe.",
+    "exko": "통증을 멈추려고 대장장이 신 헤파이스토스가 도끼로 제우스의 머리를 쪼갰어요."
+  },
+  "contest": {
+    "word": "contest",
+    "pos": "n.",
+    "ko": "경쟁, 겨루기",
+    "ex": "So they held a contest: each one gave the city a gift.",
+    "exko": "그래서 둘은 겨루기를 벌였어요. 각자 도시에 선물을 하나씩 주기로 한 거예요."
+  },
+  "guardian": {
+    "word": "guardian",
+    "pos": "n.",
+    "ko": "수호신, 지킴이",
+    "ex": "According to the myth, Athena and Poseidon, the god of the sea, both wanted to be the city’s guardian.",
+    "exko": "신화에 따르면 아테나와 바다의 신 포세이돈은 둘 다 그 도시의 수호신이 되고 싶어 했어요."
+  },
+  "trident": {
+    "word": "trident",
+    "pos": "n.",
+    "ko": "삼지창",
+    "ex": "Poseidon struck a rock with his trident, and a salty spring of water jumped out.",
+    "exko": "포세이돈이 삼지창으로 바위를 내리치자 짠물 샘이 솟아올랐어요."
+  },
+  "olive": {
+    "word": "olive",
+    "pos": "n.",
+    "ko": "올리브",
+    "ex": "Athena planted an olive tree — a gift of food, oil, and wood.",
+    "exko": "아테나는 올리브 나무를 심었어요. 먹을 것과 기름, 나무를 주는 선물이었죠."
+  },
+  "shield": {
+    "word": "shield",
+    "pos": "n.",
+    "ko": "방패",
+    "ex": "She gave Perseus a plan — and a bright bronze shield — to defeat Medusa, a monster whose look could turn people to stone.",
+    "exko": "아테나는 사람을 돌로 만드는 괴물 메두사를 물리칠 계획과 반짝이는 청동 방패를 페르세우스에게 주었어요."
+  },
+  "owl": {
+    "word": "owl",
+    "pos": "n.",
+    "ko": "올빼미, 부엉이",
+    "ex": "She is also the goddess of wisdom, and her symbol, the owl, stands for thinking smart.",
+    "exko": "아테나는 지혜의 여신이기도 하고, 그녀의 상징인 올빼미는 똑똑하게 생각하는 것을 뜻해요."
+  },
+  "ghost": {
+    "word": "ghost",
+    "pos": "n.",
+    "ko": "귀신, 유령",
+    "ex": "She can see ghosts, but she hides her power from others.",
+    "exko": "달아는 귀신을 볼 수 있지만, 그 능력을 다른 사람에게 숨기고 지내요."
+  },
+  "kingdom": {
+    "word": "kingdom",
+    "pos": "n.",
+    "ko": "왕국",
+    "ex": "That is the world of Dalha Nopigom Dodasya, a new historical story set in the Baekje Kingdom.",
+    "exko": "그것이 백제를 배경으로 한 역사 동화 『달하 노피곰 도다샤』의 세계예요."
+  },
+  "drought": {
+    "word": "drought",
+    "pos": "n.",
+    "ko": "가뭄",
+    "ex": "For three years, a long drought has dried the land, and the people are hungry.",
+    "exko": "3년째 이어진 긴 가뭄으로 땅이 바짝 마르고 백성들은 굶주리고 있어요."
+  },
+  "village": {
+    "word": "village",
+    "pos": "n.",
+    "ko": "마을",
+    "ex": "In a village of Jeongeup lives a twelve-year-old girl named Dala.",
+    "exko": "정읍의 한 마을에는 열두 살 소녀 달아가 살고 있어요."
+  },
+  "shaman": {
+    "word": "shaman",
+    "pos": "n.",
+    "ko": "무당, 무녀",
+    "ex": "Dala was raised by Sara, an old shaman who speaks with spirits.",
+    "exko": "달아는 귀신과 이야기하는 늙은 무녀 사라 할매의 손에서 자랐어요."
+  },
+  "spirit": {
+    "word": "spirit",
+    "pos": "n.",
+    "ko": "영혼, 귀신",
+    "ex": "Dala was raised by Sara, an old shaman who speaks with spirits.",
+    "exko": "달아는 귀신과 이야기하는 늙은 무녀 사라 할매의 손에서 자랐어요."
+  },
+  "prince": {
+    "word": "prince",
+    "pos": "n.",
+    "ko": "왕자, 태자",
+    "ex": "But then a cruel prince named Doha comes to the village.",
+    "exko": "그런데 포악한 태자 도하가 마을에 나타나요."
+  },
+  "threaten": {
+    "word": "threaten",
+    "pos": "v.",
+    "ko": "위협하다",
+    "ex": "He threatens the people, and Majo, a boy who grew up with Dala, is in danger.",
+    "exko": "도하는 백성들을 위협하고, 달아와 함께 자란 소년 마로까지 위험에 빠져요."
+  },
+  "courage": {
+    "word": "courage",
+    "pos": "n.",
+    "ko": "용기",
+    "ex": "The song gives the villagers courage to stand up to unfair power.",
+    "exko": "그 노래는 백성들에게 불의한 권력에 맞설 용기를 주지요."
+  },
+  "unfair": {
+    "word": "unfair",
+    "pos": "adj.",
+    "ko": "불공평한, 부당한",
+    "ex": "The song gives the villagers courage to stand up to unfair power.",
+    "exko": "그 노래는 백성들에게 불의한 권력에 맞설 용기를 주지요."
+  },
+  "joinhands": {
+    "word": "join hands",
+    "pos": "phr.",
+    "ko": "힘을 합치다, 손을 잡다",
+    "ex": "It shows that when people join hands, they can do even the hardest things.",
+    "exko": "이 책은 사람들이 힘을 합치면 아무리 어려운 일도 해낼 수 있다는 것을 보여 줘요."
+  }
+};
+
+  var CORE = [
+  "election",
+  "democracy",
+  "item",
+  "grow",
+  "myth",
+  "goddess",
+  "drought",
+  "courage"
+];
+
+  var SHORT = {
+  "election": "선거",
+  "democracy": "민주주의",
+  "item": "물건",
+  "grow": "성장하다",
+  "myth": "신화",
+  "goddess": "여신",
+  "drought": "가뭄",
+  "courage": "용기"
+};
+
+  /* ---------------- build key-word cards ---------------- */
+  var grid = document.getElementById("kw-grid");
+  CORE.forEach(function (key) {
+    var d = WORDS[key];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "kw-item";
+    b.setAttribute("data-w", key);
+    b.innerHTML =
+      '<span class="w"><span class="ear" aria-hidden="true">🔊</span>' + d.word +
+      ' <span class="pos">' + d.pos + '</span></span>' +
+      '<span class="k">' + (SHORT[key] || d.ko) + '</span>';
+    grid.appendChild(b);
+  });
+
+  /* ---------------- speech ---------------- */
+  var synth = window.speechSynthesis || null;
+  var voices = [];
+
+  function refreshVoices() {
+    if (!synth) return;
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+  }
+  refreshVoices();
+  if (synth) {
+    if (typeof synth.addEventListener === "function") {
+      synth.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      synth.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function pickVoice() {
+    if (!voices.length) refreshVoices();
+    var us = voices.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+    var preferred = us.filter(function (v) {
+      return /samantha|ava|allison|alex|google us english|aria|jenny|zira|natural/i.test(v.name);
+    });
+    if (preferred.length) return preferred[0];
+    if (us.length) return us[0];
+    var anyEn = voices.filter(function (v) { return /^en/i.test(v.lang); });
+    return anyEn[0] || null;
+  }
+
+  function makeUtterance(text, rate) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = rate || 1;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if (v) { u.voice = v; }
+    return u;
+  }
+
+  /* ---------------- article player ---------------- */
+  var player = {
+    section: null,       // <article> element
+    bar: null,
+    sents: [],
+    i: 0,
+    rate: 1,
+    playing: false,
+    utter: null,
+    tick: null
+  };
+
+  function setBarState(bar, on) {
+    if (!bar) return;
+    bar.classList.toggle("playing", !!on);
+    var play = bar.querySelector('[data-act="play"]');
+    var stop = bar.querySelector('[data-act="stop"]');
+    var state = bar.querySelector(".state");
+    if (play) {
+      play.querySelector(".lbl").textContent = on ? "일시정지" : "기사 듣기";
+    }
+    if (stop) stop.disabled = !on;
+    if (state && on) { state.classList.add("live"); }
+    else if (state) { state.classList.remove("live"); }
+  }
+
+  function clearSpeaking() {
+    document.querySelectorAll(".s.speaking").forEach(function (el) {
+      el.classList.remove("speaking");
+    });
+  }
+
+  function reveal(el) {
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || 640;
+    if (r.top < 90 || r.bottom > vh - 40) {
+      try { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      catch (e) { el.scrollIntoView(); }
+    }
+  }
+
+  function halt(clearPos) {
+    player.playing = false;
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (player.bar) setBarState(player.bar, false);
+    clearSpeaking();
+    if (clearPos) { player.i = 0; player.sents = []; player.section = null; player.bar = null; }
+  }
+
+  function speakCurrent(retry) {
+    if (!player.playing || !synth) return;
+    if (player.i >= player.sents.length) {
+      // finished
+      player.playing = false;
+      setBarState(player.bar, false);
+      clearSpeaking();
+      var st = player.bar && player.bar.querySelector(".state");
+      if (st) { st.textContent = "읽기 끝! ✔"; st.classList.remove("live"); }
+      return;
+    }
+    var el = player.sents[player.i];
+    clearSpeaking();
+    el.classList.add("speaking");
+    reveal(el);
+
+    var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!text) { player.i += 1; speakCurrent(); return; }
+
+    var u = makeUtterance(text, player.rate);
+    var started = false;
+    u.onstart = function () { started = true; };
+    u.onend = function () {
+      started = true;
+      if (!player.playing) return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    u.onerror = function (ev) {
+      started = true;
+      var err = ev && ev.error ? ev.error : "";
+      if (err === "interrupted" || err === "canceled") return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    player.utter = u;
+    try { synth.speak(u); } catch (e) {}
+
+    // watchdog: Safari sometimes drops the very first speak() after cancel()
+    setTimeout(function () {
+      if (!player.playing || started) return;
+      var busy = false;
+      try { busy = synth.speaking || synth.pending; } catch (e) { busy = false; }
+      if (busy) return;
+      var retryU = makeUtterance(text, player.rate);
+      retryU.onstart = function () { started = true; };
+      retryU.onend = u.onend;
+      retryU.onerror = u.onerror;
+      player.utter = retryU;
+      try { synth.speak(retryU); } catch (e) {}
+    }, 400);
+  }
+
+  function startStory(section, bar, resume) {
+    if (!synth) {
+      alert("이 브라우저에서는 소리 읽기를 지원하지 않아요. 사파리나 크롬에서 열어 주세요.");
+      return;
+    }
+    var wasSame = (player.section === section);
+
+    // stop any other article first
+    if (!wasSame) {
+      halt(true);
+      player.section = section;
+      player.bar = bar;
+      player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      player.i = 0;
+      player.rate = currentRate(bar);
+      setBarState(bar, false);
+    } else {
+      player.bar = bar;
+      player.rate = currentRate(bar);
+      if (!player.sents.length) {
+        player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      }
+    }
+    if (!resume) { player.i = 0; }
+
+    // iOS Safari: cancel() then speak() from inside the user gesture
+    try { synth.cancel(); } catch (e) {}
+    player.playing = true;
+    setBarState(bar, true);
+    var st = bar.querySelector(".state");
+    if (st) { st.textContent = "읽는 중…"; }
+
+    speakCurrent();
+  }
+
+  function currentRate(bar) {
+    var on = bar.querySelector(".speed button.on");
+    return on ? parseFloat(on.getAttribute("data-rate")) : 1;
+  }
+
+  /* ---------------- listen bar wiring ---------------- */
+  document.querySelectorAll(".listen").forEach(function (bar) {
+    var section = document.getElementById(bar.getAttribute("data-story"));
+    if (!section) return;
+    if (!synth) { bar.style.display = "none"; return; }
+
+    bar.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest("button") : null;
+      if (!btn) return;
+
+      if (btn.hasAttribute("data-rate")) {
+        bar.querySelectorAll(".speed button").forEach(function (b) { b.classList.remove("on"); });
+        btn.classList.add("on");
+        var rate = parseFloat(btn.getAttribute("data-rate"));
+        if (player.playing && player.section === section) {
+          player.rate = rate;
+          // restart the current sentence at the new speed
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setTimeout(function () { if (player.playing) speakCurrent(); }, 40);
+        }
+        return;
+      }
+
+      var act = btn.getAttribute("data-act");
+      if (act === "stop") {
+        halt(true);
+        var st = bar.querySelector(".state");
+        if (st) st.textContent = bar.getAttribute("data-count") || "정지됨";
+        return;
+      }
+      if (act === "play") {
+        var sameSection = (player.section === section);
+        if (sameSection && player.playing) {
+          // pause: keep position, so resume re-reads the current sentence
+          player.playing = false;
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setBarState(bar, false);
+          var s2 = bar.querySelector(".state");
+          if (s2) { s2.textContent = "일시정지"; s2.classList.remove("live"); }
+          return;
+        }
+        // resume only in the middle of an article; a finished article starts over
+        var midArticle = sameSection && player.i > 0 && player.sents.length > 0 &&
+                         player.i < player.sents.length;
+        startStory(section, bar, midArticle);
+      }
+    });
+  });
+
+  /* ---------------- word popup ---------------- */
+  var pop = document.getElementById("pop");
+  var popWord = pop.querySelector("#pop-word .w");
+  var popPos = pop.querySelector("#pop-word .pos");
+  var popKo = pop.querySelector(".pop-ko");
+  var popExEn = pop.querySelector(".pop-ex .en");
+  var popExKo = pop.querySelector(".pop-ex .pop-exko");
+  var popKey = null;
+
+  function speakWord(key, rate) {
+    if (!synth) return;
+    var d = WORDS[key];
+    if (!d) return;
+    try { synth.cancel(); } catch (e) {}
+    var u = makeUtterance(d.word, rate || 0.95);
+    u.pitch = 1.0;
+    setTimeout(function () {
+      try { synth.speak(u); } catch (e) {}
+    }, 60);
+  }
+
+  function openPop(el) {
+    var key = el.getAttribute("data-w");
+    var d = WORDS[key];
+    if (!d) return;
+
+    // if narration is running, pause it so the word can be heard
+    if (player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+      if (player.bar) {
+        var st = player.bar.querySelector(".state");
+        if (st) { st.textContent = "일시정지"; st.classList.remove("live"); }
+      }
+    }
+
+    popKey = key;
+    popWord.textContent = d.word;
+    popPos.textContent = d.pos;
+    popKo.textContent = d.ko;
+    popExEn.textContent = "“" + d.ex + "”";
+    popExKo.textContent = d.exko;
+    pop.classList.add("show");
+    pop.setAttribute("aria-hidden", "false");
+
+    placePop(el);
+    speakWord(key, 0.95);
+
+    el.classList.add("kw-visited");
+  }
+
+  function placePop(el) {
+    var r = el.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    if (vw < 700) {
+      pop.style.left = "12px";
+      pop.style.right = "12px";
+      pop.style.width = "auto";
+      pop.style.top = "auto";
+      pop.style.bottom = "calc(12px + env(safe-area-inset-bottom, 0px))";
+    } else {
+      pop.style.width = "";
+      pop.style.right = "auto";
+      pop.style.bottom = "auto";
+      var w = pop.offsetWidth || 360;
+      var h = pop.offsetHeight || 220;
+      var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+      var top = r.bottom + 10;
+      if (top + h > vh - 12) { top = Math.max(12, r.top - h - 10); }
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+  }
+
+  function closePop() {
+    pop.classList.remove("show");
+    pop.setAttribute("aria-hidden", "true");
+    popKey = null;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var kw = t.closest ? t.closest(".kw, .kw-item") : null;
+    if (kw) {
+      ev.preventDefault();
+      openPop(kw);
+      return;
+    }
+    if (pop.classList.contains("show")) {
+      if (t.closest && t.closest("#pop")) {
+        if (t.closest(".pop-close")) closePop();
+        var sp = t.closest("[data-speak]");
+        if (sp && popKey) speakWord(popKey, parseFloat(sp.getAttribute("data-speak")));
+        return;
+      }
+      closePop();
+    }
+  }, false);
+
+  // keyboard support
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && pop.classList.contains("show")) closePop();
+  });
+
+  document.querySelectorAll(".kw").forEach(function (el) {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPop(el); }
+    });
+  });
+
+  /* stop narration when the tab is hidden, so it does not talk alone */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+    }
+  });
+
+  /* ---------------- quiz hints ---------------- */
+  document.querySelectorAll(".quiz .hintbtn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ans = btn.parentNode.querySelector(".answer");
+      if (!ans) return;
+      var open = ans.classList.toggle("show");
+      btn.textContent = open ? "힌트 · 예시 답 숨기기" : "힌트 · 예시 답 보기";
+    });
+  });
+
+  /* ---------------- Korean translation toggles ---------------- */
+  function krBox(id) {
+    return document.querySelector('.kr-box[data-kr="' + id + '"]');
+  }
+  function krButtons(id) {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('[data-act="kr"][data-for="' + id + '"]')
+    );
+  }
+  function syncKrAll() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+    var g = document.getElementById('kr-all');
+    if (!g || !boxes.length) return;
+    var allOpen = boxes.every(function (b) { return b.classList.contains('open'); });
+    if (allOpen) { g.classList.add('on'); g.textContent = '🇰🇷 전체 번역 숨기기'; }
+    else { g.classList.remove('on'); g.textContent = '🇰🇷 전체 번역 보기'; }
+  }
+  function setKr(id, on) {
+    var box = krBox(id);
+    if (!box) return;
+    box.classList.toggle('open', !!on);
+    krButtons(id).forEach(function (b) {
+      b.classList.toggle('on', !!on);
+      b.textContent = on ? '🇰🇷 한글 번역 닫기' : '🇰🇷 한글 번역';
+    });
+    syncKrAll();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    var krBtn = t.closest('[data-act="kr"]');
+    if (krBtn) {
+      var id = krBtn.getAttribute('data-for');
+      var box = krBox(id);
+      setKr(id, box ? !box.classList.contains('open') : true);
+      return;
+    }
+
+    if (t.closest('#kr-all')) {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+      var openAll = !boxes.every(function (b) { return b.classList.contains('open'); });
+      boxes.forEach(function (b) { setKr(b.getAttribute('data-kr'), openAll); });
+      return;
+    }
+
+    var qbtn = t.closest('.krq-btn');
+    if (qbtn) {
+      var q = qbtn.closest('.q');
+      var kq = q ? q.querySelector('.krq') : null;
+      if (!kq) return;
+      var opened = kq.classList.toggle('open');
+      qbtn.textContent = opened ? '🇰🇷 문제 뜻 숨기기' : '🇰🇷 문제 뜻 보기';
+      return;
+    }
+
+    if (t.closest('#print-btn')) {
+      try { window.print(); } catch (e) {}
+    }
+  }, false);
+
+  /* ---------------- 3-line writing: save + print mirror ---------------- */
+  var WKEY = "kidchosun-writing-2026-12-27";
+  var winputs = Array.prototype.slice.call(document.querySelectorAll(".winput"));
+  function mirrorWriting() {
+    winputs.forEach(function (inp) {
+      var p = inp.parentNode.querySelector(".wprint");
+      if (p) p.textContent = (inp.value || "").trim();
+    });
+  }
+  function saveWriting() {
+    try { localStorage.setItem(WKEY, JSON.stringify(winputs.map(function (i) { return i.value; }))); } catch (e) {}
+  }
+  try {
+    var savedW = JSON.parse(localStorage.getItem(WKEY) || "null");
+    if (savedW && savedW.length) {
+      winputs.forEach(function (inp, i) { if (typeof savedW[i] === "string") inp.value = savedW[i]; });
+    }
+  } catch (e) {}
+  mirrorWriting();
+  var wTimer = null;
+  winputs.forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      mirrorWriting();
+      clearTimeout(wTimer);
+      wTimer = setTimeout(saveWriting, 500);
+    });
+  });
+  window.addEventListener("beforeprint", mirrorWriting);
+  var clearW = document.querySelector(".writing .wclear");
+  if (clearW) {
+    clearW.addEventListener("click", function () {
+      winputs.forEach(function (i) { i.value = ""; });
+      mirrorWriting(); saveWriting();
+    });
+  }
+
+  /* count sentences per article into the bar label */
+  document.querySelectorAll(".story").forEach(function (sec) {
+    var bar = sec.querySelector(".listen");
+    if (!bar) return;
+    var n = sec.querySelectorAll(".s").length;
+    bar.setAttribute("data-count", n + "문장");
+    var st = bar.querySelector(".state");
+    if (st && !bar.classList.contains("playing")) st.textContent = n + "문장";
+  });
+})();
+</script>
+<script id="kid-news-archive" type="application/json">{"latest":"2026-12-27","editions":[{"date":"2026-12-17","file":"kid-chosun-2026-12-17.html","title":"가성비 ‘미니멀 트리’ 유행 · 대방어 가격 차이 · 올해의 사자성어 ‘무치지치’ · 재키 량 추모 행진","headline":"“Minimal Trees” Become a Holiday Hit as Prices Rise"},{"date":"2026-12-18","file":"kid-chosun-2026-12-18.html","title":"아틀라스 로봇 공장 투입 · AI 가짜 사진 ‘블랙 컨슈머’ · 1914년 크리스마스 휴전 · 올림픽 종목 인기도 개편","headline":"Oops! This Robot Picks Up Its Own Mistake — Atlas Is Heading to the Factory"},{"date":"2026-12-19","file":"kid-chosun-2026-12-19.html","title":"먹을 수 있는 로봇 · Q데이와 양자컴퓨터 · 루이바오·후이바오 중국 반환 · 겨울 길거리 간식","headline":"Crash! Rubble! Then a Cookie Rolls In — Meet the Edible Robot"},{"date":"2026-12-20","file":"kid-chosun-2026-12-20.html","title":"모두의 AI · 다람쥐와 부엉이 니콘 사진전 · 유물 굿즈 ‘유물Z’ · 도쿄 염소 제초","headline":"“AI for Everyone” Is Here — Korea’s New Helper Can Call, Text, and Plan for You"},{"date":"2026-12-21","file":"kid-chosun-2026-12-21.html","title":"치이카와 열풍 · 12월 반바지와 포근한 겨울 · 블랙베리 자동차 소프트웨어 · 모네와 인상주의","headline":"Move Over, Hamburgers! People Are Lining Up for the Chiikawa Toy"},{"date":"2026-12-22","file":"kid-chosun-2026-12-22.html","title":"펀치와 오랑우탄 인형 · 바닷속 프랙털 산호 · 금값 하락과 한국은행의 금 매입 · 김만중과 구운몽","headline":"Why Did Little Monkey Punch Hug an Orangutan Toy?"},{"date":"2026-12-23","file":"kid-chosun-2026-12-23.html","title":"불의 고리와 동시다발 지진 · 브라질 고함원숭이 신종 · 홍대 올리브영·무신사 뷰티 전쟁 · 아시아나항공 38년 만에 통합","headline":"Three Earthquakes in One Day: Is the Ring of Fire Waking Up?"},{"date":"2026-12-24","file":"kid-chosun-2026-12-24.html","title":"우주정거장 러닝머신 · 260만 년 전 코끼리 사냥 · AI 독순술 · 갤럭시 군용폰","headline":"Run, Float, Run! Why Astronauts Strap Themselves to a Treadmill"},{"date":"2026-12-25","file":"kid-chosun-2026-12-25.html","title":"습설과 수퍼 엘니뇨 · 5000년 전 보드게임 · 순천만 흑두루미 · 크리스마스 특수 실종","headline":"Heavy Snow! Why Wet Snow Weighs Twice as Much as Dry Snow"},{"date":"2026-12-26","file":"kid-chosun-2026-12-26.html","title":"도시로 내려오는 야생동물 · 크리스마스 단골 영화 · 중고생 출판 · 청소년 모두의 카드","headline":"Wild Neighbors! Why Cougars, Coyotes, and Monkeys Are Coming to Town"},{"date":"2026-12-27","file":"kid-chosun-2026-12-27.html","title":"영국 16세 투표권 확대 · 방과 후 다이소 · 아테나와 그리스 신화 · 백제의 노래 정읍사","headline":"Votes at 16! Britain Plans to Let Teenagers Have Their Say"}],"updated":"2026-12-27"}</script>
+<script defer src="assets/kid-news/sentence-tts.js"></script>
+<script src="assets/kid-news/calendar.js" defer></script>
+</body>
+</html>
