@@ -434,6 +434,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="./assets/polpol-sync.js"></script>
 <script>
 (function () {
   "use strict";
@@ -984,6 +985,7 @@
     els.storageNote.textContent = "⚠️ 이 브라우저에서는 기록 저장소를 쓸 수 없어요(사파리 비공개 모드일 수 있어요). 지금은 보기만 돼요.";
   }
 
+  window.addEventListener("polpol-sync-updated", render);
   render();
 })();
 </script>

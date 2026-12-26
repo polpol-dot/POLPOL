@@ -229,6 +229,7 @@
   .book-card.is-done .cta:active{box-shadow:0 1px 0 #86AE97;}
   .bc-done-date{display:flex; align-items:center; gap:5px; margin:9px 0 0; font-size:11.5px; font-weight:700; color:#1E7A4B; line-height:1.4;}
   .bc-done-date svg{width:14px; height:14px; flex:0 0 14px; display:block;}
+  .bc-quiz-date{display:flex; align-items:center; gap:5px; margin:6px 0 0; font-size:11.5px; font-weight:700; color:#2F6A8E; line-height:1.4;}
 </style>
 </head>
 <body data-tone="xmas" data-occasion="xmas" data-season="winter">
@@ -283,6 +284,7 @@
 
   <p class="foot">POLPOL · polpol-dot.github.io/POLPOL · <a href="./hub.html">허브로</a></p>
 
+<script src="./assets/polpol-sync.js"></script>
 <script id="korean-books-data" type="application/json">
 [
  {
@@ -324,19 +326,54 @@
   if (!BOOKS.length && empty) empty.hidden = false;
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
-  function todayKey() {
+  function kstParts(iso) {
+    var d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) { return null; }
     try {
-      var f = new Intl.DateTimeFormat('en-US', { timeZone: KST, year: 'numeric', month: '2-digit', day: '2-digit' });
+      var f = new Intl.DateTimeFormat('en-US', { timeZone: KST, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
       var p = {};
-      f.formatToParts(new Date()).forEach(function (x) { if (x.type !== 'literal') p[x.type] = x.value; });
-      if (p.year && p.month && p.day) return p.year + '-' + p.month + '-' + p.day;
+      f.formatToParts(d).forEach(function (x) { if (x.type !== 'literal') p[x.type] = x.value; });
+      if (p.year && p.month && p.day && p.hour && p.minute) {
+        return { y: p.year, m: p.month, d: p.day, hh: (p.hour === '24' ? '00' : p.hour), mm: p.minute };
+      }
     } catch (e) {}
-    var d = new Date();
-    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    return { y: String(d.getFullYear()), m: pad2(d.getMonth() + 1), d: pad2(d.getDate()), hh: pad2(d.getHours()), mm: pad2(d.getMinutes()) };
   }
-  function dateLabel(ymd) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ''));
-    return m ? (m[1] + '.' + m[2] + '.' + m[3]) : String(ymd || '');
+  /* 새 완료 기록: 한국 시간 'YYYY-MM-DDTHH:MM' (예전 'YYYY-MM-DD' 값도 그대로 읽는다) */
+  function todayKey() {
+    var p = kstParts(null);
+    if (!p) { return ''; }
+    return p.y + '-' + p.m + '-' + p.d + 'T' + p.hh + ':' + p.mm;
+  }
+  function parseDoneValue(v) {
+    var s = String(v || '');
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(s);
+    if (!m) { return { label: s, time: '' }; }
+    var date = m[1] + '.' + m[2] + '.' + m[3];
+    if (m[4] && m[5]) { var t = date + ' ' + m[4] + ':' + m[5]; return { label: t, time: t }; }
+    return { label: date, time: '' };
+  }
+  function dateLabel(ymd) { return parseDoneValue(ymd).label; }
+  function fmtIsoKst(iso) {
+    var p = kstParts(iso);
+    return p ? (p.y + '.' + p.m + '.' + p.d + ' ' + p.hh + ':' + p.mm) : '';
+  }
+  /* 단권 퀴즈(sugar-cubes / curitiba)가 채점한 시각을 남기는 새 저장 키 */
+  var QUIZ_KEY = 'polpol_korean_quiz_last_v1';
+  var quizLast = {};
+  function loadQuizLast() {
+    var raw = null;
+    try { raw = window.localStorage ? localStorage.getItem(QUIZ_KEY) : null; } catch (e) { raw = null; }
+    var obj = null;
+    try { obj = raw ? JSON.parse(raw) : null; } catch (e) { obj = null; }
+    var out = {};
+    if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+      Object.keys(obj).forEach(function (k) {
+        var r = obj[k];
+        if (r && typeof r === 'object' && typeof r.at === 'string' && r.at) out[k] = r;
+      });
+    }
+    quizLast = out;
   }
 
   // ── 완료 표시 저장소: localStorage['polpol_korean_books_done_v1'] = { "<book.id>": "YYYY-MM-DD" } ──
@@ -397,7 +434,7 @@
     if (doneNow) {
       var badge = document.createElement('span');
       badge.className = 'done-badge';
-      badge.setAttribute('title', '완료 표시한 책');
+      badge.setAttribute('title', '완료 표시한 책' + (parseDoneValue(done[k]).time ? ' · ' + parseDoneValue(done[k]).time + ' (한국 시간)' : ''));
       badge.innerHTML = ICON_CHECK + '<span>완료</span>';
       top.appendChild(badge);
     }
@@ -407,11 +444,22 @@
     desc.className = 'bc-desc'; desc.textContent = book.desc || '';
     card.appendChild(desc);
 
+    var dInfo = doneNow ? parseDoneValue(done[k]) : null;
     if (doneNow) {
       var dline = document.createElement('p');
       dline.className = 'bc-done-date';
-      dline.innerHTML = ICON_CHECK + '<span>' + dateLabel(done[k]) + ' 완료</span>';
+      dline.innerHTML = ICON_CHECK + '<span>' + (dInfo.time ? '🕒 ' + dInfo.label + ' 완료' : dInfo.label + ' 완료 · 시간 기록 없음') + '</span>';
+      if (dInfo.time) { dline.setAttribute('title', '한국 시간 기준 · ' + dInfo.time); }
       card.appendChild(dline);
+    }
+    var qrec = quizLast[k];
+    var qlabel = qrec ? fmtIsoKst(qrec.at) : '';
+    if (qlabel && !(dInfo && dInfo.time && dInfo.time === qlabel)) {
+      var qline = document.createElement('p');
+      qline.className = 'bc-quiz-date';
+      qline.textContent = '🕒 마지막으로 푼 때 · ' + qlabel;
+      qline.setAttribute('title', '한국 시간 기준 · ' + qlabel);
+      card.appendChild(qline);
     }
 
     var actions = document.createElement('div');
@@ -461,8 +509,13 @@
   }
 
   loadDone();
+  loadQuizLast();
   render();
-  window.addEventListener('storage', function (ev) { if (ev.key === DONE_KEY) { loadDone(); render(); } });
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === DONE_KEY) { loadDone(); render(); }
+    else if (ev.key === QUIZ_KEY) { loadQuizLast(); render(); }
+  });
+  window.addEventListener('polpol-sync-updated', function () { loadDone(); loadQuizLast(); render(); });
 })();
 </script>
 

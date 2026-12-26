@@ -393,6 +393,12 @@
   .prog-note{ flex:0 0 auto; font-size:10.5px; font-weight:800; color:rgba(246,226,187,.62); white-space:nowrap; }
   .result .score-table{ margin-top:14px; }
 </style>
+<style id="polpol-solved-at-css">
+  .solved-at{margin:0 2px 13px; padding:9px 12px; border-radius:12px; font-size:11.5px; font-weight:800; line-height:1.45; text-align:center; color:#f3d79b; background:rgba(255,255,255,.06); border:1px solid rgba(229,173,85,.28);}
+  .solved-at.is-off{display:none !important;}
+  .solved-at-result{display:block; margin:11px 0 0; font-size:12px; font-weight:800; color:#f3d79b;}
+  .solved-at-result:empty{display:none;}
+</style>
 </head>
 <body>
 
@@ -431,6 +437,8 @@
     <span>7권에서 읽은 내용을 바탕으로 냈어요. 정답과 해설은 <b>채점하기</b>를 누른 뒤에 보여요. 고른 답은 이 기기에 저장되어 다음에 열어도 그대로 남아 있어요.</span>
   </p>
 
+  <p class="solved-at is-off" id="solvedAt" aria-live="polite"></p>
+
   <section class="result" id="result" aria-live="polite">
     <div class="score-line"><span class="score-num" id="scoreNum">0</span><span class="score-den" id="scoreDen">/ 25</span></div>
     <div><span class="score-pct" id="scorePct">정답률 0%</span></div>
@@ -441,6 +449,7 @@
     </div>
     <p class="score-note" id="scoreNote"></p>
     <p class="score-total is-off" id="scoreTotal"></p>
+    <p class="solved-at-result" id="resultSolvedAt"></p>
     <div><a class="score-table" href="./samgukji-workbook.html">⚔️ 삼국지 워크북에서 보기</a></div>
   </section>
 
@@ -463,6 +472,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="./assets/polpol-sync.js"></script>
 <script>
 (function () {
   "use strict";
@@ -676,6 +686,56 @@
   }
 
   /* ================= 화면 만들기 ================= */
+  /* ================= 푼 날짜·시간 표시 (한국 시간 기준) ================= */
+  function polpolTimeParts(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) { return null; }
+    try {
+      var f = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+      var p = {};
+      f.formatToParts(d).forEach(function (x) { if (x.type !== "literal") { p[x.type] = x.value; } });
+      if (p.year && p.month && p.day && p.hour && p.minute) {
+        return { y: p.year, m: p.month, d: p.day, hh: (p.hour === "24" ? "00" : p.hour), mm: p.minute };
+      }
+    } catch (e) {}
+    return { y: String(d.getFullYear()), m: pad2(d.getMonth() + 1), d: pad2(d.getDate()), hh: pad2(d.getHours()), mm: pad2(d.getMinutes()) };
+  }
+  function polpolFull(iso) {
+    var p = polpolTimeParts(iso);
+    return p ? (p.y + "." + p.m + "." + p.d + " " + p.hh + ":" + p.mm) : "";
+  }
+  function solvedScoreRec() {
+    var data = readScores();
+    if (typeof PART !== "undefined" && PART && data.parts && data.parts[PART.id]) { return data.parts[PART.id]; }
+    if (typeof BOOK !== "undefined" && BOOK && data.books && data.books[BOOK.id]) { return data.books[BOOK.id]; }
+    return null;
+  }
+  function lastSolvedIso() {
+    var rec = solvedScoreRec();
+    return rec && typeof rec.updatedAt === "string" ? rec.updatedAt : "";
+  }
+  function hasScoreRecord() { return !!solvedScoreRec(); }
+  function renderSolvedAt() {
+    var full = polpolFull(lastSolvedIso());
+    var top = document.getElementById("solvedAt");
+    if (top) {
+      if (full) {
+        top.textContent = "🕒 마지막으로 푼 때 · " + full;
+        top.setAttribute("title", "한국 시간 기준 · " + full);
+        top.classList.remove("is-off");
+      } else if (hasScoreRecord()) {
+        top.textContent = "🕒 시간 기록 없음";
+        top.setAttribute("title", "예전 기록이라 푼 시간이 저장되어 있지 않아요");
+        top.classList.remove("is-off");
+      } else {
+        top.textContent = "";
+        top.classList.add("is-off");
+      }
+    }
+    var res = document.getElementById("resultSolvedAt");
+    if (res) { res.textContent = full ? ("🕒 푼 날짜 · " + full) : ""; }
+  }
+
   function makeEl(tag, className, text) {
     var el = document.createElement(tag);
     if (className) { el.className = className; }
@@ -829,6 +889,7 @@
   }
 
   function showResult(correct, answered, scroll) {
+    renderSolvedAt();
     var pct = Math.round(correct / TOTAL * 100);
     if (!els.result) { return; }
     els.scoreNum.textContent = String(correct);
@@ -980,6 +1041,7 @@
   }
 
   function init() {
+    renderSolvedAt();
     els.progressText = document.getElementById("progressText");
     els.progressFill = document.getElementById("progressFill");
     els.progressBar = document.getElementById("progressBar");
@@ -1009,6 +1071,7 @@
     if (!restoreBookState()) { showResumeNote(); }
   }
 
+  window.addEventListener("polpol-sync-updated", function () { renderSolvedAt(); });
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
