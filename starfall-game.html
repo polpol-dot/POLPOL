@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-<title>별똥별 줍기 대작전 — 게임 설계도 v0.4 · POLPOL</title>
+<title>별똥별 줍기 대작전 — 게임 설계도 v0.4.2 · POLPOL</title>
 <meta name="description" content="초4 아드님이 직접 떠올린 로블록스 게임 「별똥별 줍기 대작전」 설계도 v0.4 대확장 — 계훔처럼 내 베이스 7개, 지역 8곳(크리스마스 마을은 포탈), 지역별 전용 팩·펫 104종·보스 9마리, 슈팅스타 꼬리, 보라 세모 별빛 조각, 빠따 트레일·아우라·휘두르는 모션, 러닝 트레일·아우라, 돌연변이 교체 상점, 눈송이 그물(30 → 눈 돌연변이), 로벅스 왕창, 어드민 어뷰즈 주간 이벤트(토 17:00 KST), 스타트 코드 v0.4, 업로드 체크리스트">
 <style>
   @font-face{font-family:'Galmuri11';font-style:normal;font-weight:400;font-display:swap;
@@ -507,6 +507,30 @@
   .creatorbox .cb-t{margin:0 0 5px; font-size:12.6px; font-weight:700; line-height:1.5; color:#A3164F;}
   .creatorbox .cb-p{margin:0; font-size:11.2px; line-height:1.65; color:#5A2440;}
   .creatorbox .cb-p b{color:#A3164F; font-weight:700;}
+  /* 🌌 v0.4.2 — 8대 우주 신수(로벅스 에그 전용) 표 */
+  .mtab{margin:10px 0 0; border:2.5px solid var(--border); border-radius:13px; overflow:hidden; background:#FFFDF7; box-shadow:0 3px 0 var(--border);}
+  .mtab-row{display:grid; grid-template-columns:minmax(0,1.2fr) 36px 48px 38px minmax(0,0.95fr); gap:4px; align-items:center; padding:8px 7px; border-bottom:2px dashed var(--line); font-size:10.4px; line-height:1.4; color:var(--ink); font-weight:700;}
+  .mtab-row:last-child{border-bottom:0;}
+  .mtab-head{background:#F3F0E6; font-size:9.3px; font-weight:700; color:var(--muted); border-bottom:2px solid var(--border);}
+  .mtab-row .m-name{display:flex; align-items:center; gap:4px; min-width:0;}
+  .mtab-row .m-dot{flex:0 0 auto; width:11px; height:11px; border-radius:3px; border:1.5px solid var(--border);}
+  .mtab-row .m-name small{display:block; font-size:8.8px; font-weight:700; color:var(--muted); line-height:1.3;}
+  .mtab-row .m-pct{text-align:right; color:#B5175A; white-space:nowrap;}
+  .mtab-row .m-mult{text-align:right; white-space:nowrap;}
+  .mtab-row .m-val{text-align:right; white-space:nowrap;}
+  .mtab-row .m-val small{display:block; font-size:8.4px; font-weight:700; color:var(--muted); line-height:1.3;}
+  .vtab{margin:10px 0 0; border:2.5px solid var(--border); border-radius:13px; overflow:hidden; background:#FFFDF7; box-shadow:0 3px 0 var(--border);}
+  .vtab-row{display:grid; grid-template-columns:minmax(0,1fr) 72px 100px minmax(0,1fr); gap:4px; align-items:center; padding:8px 7px; border-bottom:2px dashed var(--line); font-size:10.2px; line-height:1.4; color:var(--ink); font-weight:700;}
+  .vtab-row:last-child{border-bottom:0;}
+  .vtab-head{background:#F3F0E6; font-size:9.2px; font-weight:700; color:var(--muted); border-bottom:2px solid var(--border);}
+  .vtab-row .v-val{text-align:right; color:#B5175A; white-space:nowrap;}
+  .vtab-row .v-inc{text-align:right; white-space:nowrap;}
+  .vtab-row .v-top{font-size:9.4px; font-weight:700; color:#4A3F6B; line-height:1.4; min-width:0;}
+  .vtab-row .v-top small{display:block; font-size:8.6px; color:var(--muted); line-height:1.3;}
+  .vtab-row.vsecret{background:#F1E8FF;}
+  .mtab-row .m-aura{font-size:9.4px; font-weight:700; color:#4A3F6B; line-height:1.4; min-width:0;}
+  .mtab-row.secret{background:#F1E8FF;}
+  .mtab-row.secret .m-pct{color:#6B2FB5;}
 </style>
 </head>
 <body data-tone="xmas" data-occasion="xmas" data-season="winter">
@@ -528,7 +552,7 @@
         <span class="brand"><span class="brand-tag" id="brandTag" aria-hidden="true"></span>STARFALL GAME DESIGN</span>
         <h1>별똥별 줍기 대작전</h1>
         <p class="lead">아드님이 직접 떠올린 게임 아이디어를<br>이제 <b>누구나 자기 베이스를 가진 한 판</b>으로 확장했어요!</p>
-        <span class="version-chip">v0.4 · 대확장 · 내 베이스 · 지역 8곳 · 크리스마스 마을 · 보스 · 로벅스 왕창</span>
+        <span class="version-chip">v0.4.2 · 대확장 · 내 베이스 · 지역 8곳 · 크리스마스 마을 · 보스 · 로벅스 왕창</span>
         <div class="badge-row">
           <span class="theme-badge en" id="themeBadge" data-kind="occasion">MERRY XMAS</span>
           <span class="weather-badge" id="weatherBadge" hidden></span>
@@ -540,7 +564,7 @@
   </header>
 
   <p class="note"><b>「별똥별 줍기 대작전」 v0.4 대확장</b> — 아드님이 음성으로 요청한 <b>계훔처럼 내 베이스 · 슈팅스타 꼬리 · 보라 세모 별빛 조각 · 🎄 크리스마스 지역 · 지역 8곳 전용 팩·펫·보스 · 빠따 트레일/아우라 · 러닝 트레일/아우라 · 돌연변이 교체 · 눈송이 그물 · 로벅스 왕창 · 어드민 어뷰즈 주간 이벤트 · 서버 7명</b>을 v0.3 규칙 위에 전부 얹었어요. <b>한눈에 보기 → v0.4 새 기능 → 규칙 설계표 → v0.3 기능 → 크리스마스 → 합성 → 어드민 → 로벅스 → 스타트 코드 → 로드맵</b> 순서!</p>
-  <p class="note"><b>🎟️ v0.4.1 가격·기부 업데이트</b> — 로벅스 에그 <b>1개 80 로벅스</b>, 50알 한정 팩 <b>2,000 로벅스</b> (100알 5,000 유지) · 광장 <b>💖 기부함</b>(50·100·500·1,000·5,000·10,000 + 직접 입력) · <b>TOP 3 동상 · 💖 기부 최강자(4~10위) · 💰 돈 순위(코인 TOP 10)</b> · <b>로벅스는 언제나 플레이어 → 나(제작자) 방향으로만 들어와요!</b></p>
+  <p class="note"><b>🎟️ v0.4.2 가격 수정 · 8대 우주 신수</b> — 로벅스 에그 <b>1개 80 로벅스</b> · <b>60알 한정 팩 3,000 로벅스</b>(알당 50, 37.5% 할인) · <b>100알 한정 팩 4,500 로벅스</b>(알당 45, 43.75% 할인) · 로벅스 에그 전용 <b>8대 우주 신수 8종</b>(🦊 별빛 여우 36.8% ~ 🐉 영원한 우주룡 0.5% · 확률 합계 100.0%) · 광장 <b>💖 기부함</b>(50·100·500·1,000·5,000·10,000 + 직접 입력) · <b>TOP 3 동상 · 💖 기부 최강자(4~10위) · 💰 돈 순위(코인 TOP 10)</b> · <b>로벅스는 언제나 플레이어 → 나(제작자) 방향으로만 들어와요!</b></p>
 
   <nav class="toc" aria-label="목차">
     <h2>목차 — 보고 싶은 곳을 눌러요</h2>
@@ -610,7 +634,7 @@
       </div>
     </div>
     <div class="step-body">
-      <div class="v4grid"><div class="v4c"><span class="v4ic" aria-hidden="true">🏠</span><div class="v4b"><p class="v4t">계훔처럼 <b>내 베이스</b></p>플레이어마다 자기 베이스 7개! 둥지 4개·러닝머신·꾸미기 4칸·내 이름 간판. 첫 스폰도 내 베이스에서.</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">☄️</span><div class="v4b"><p class="v4t"><b>슈팅스타</b> 꼬리 + 별똥별</p>낙하하는 별에 빛나는 꼬리(Trail)와 별가루가 따라와요. 모양은 진짜 ★ 별(WedgePart).</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">🔺</span><div class="v4b"><p class="v4t">보라색 <b>살짝 세모</b> 별빛 조각</p>조그맣고 보라색인 세모(WedgePart)! 10개 → 돌연변이 · 주울 때마다 로벅스 +5.</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">🎄</span><div class="v4b"><p class="v4t"><b>크리스마스 마을</b> (R8)</p>포탈로 입장! 크리스마스 한정 별똥별(신화·전설·비밀 그대로)이 내리고, 눈송이를 그물(R)로 잡아 30개 → 눈 돌연변이.</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">👹</span><div class="v4b"><p class="v4t"><b>지역별 전용 팩·펫·보스</b></p>우주는 트롤·스켈레톤 보스, 블랙홀은 디바인 대박 팩, 크리스마스는 눈괴물 보스! 부활하면 그 지역 전용 펫이 나와요.</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">⚾</span><div class="v4b"><p class="v4t"><b>빠따</b> 휘두르는 모션 + 트레일 + 아우라</p>빠따마다 화이트 → 그린 → 갤럭시 → 아이스… 궤적이 달라요. 높은 지역 빠따일수록 더 멀리!</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">🏃</span><div class="v4b"><p class="v4t">러닝 <b>트레일·아우라</b></p>러닝머신 레벨업 속도를 빠르게! 뛰는 동안 궤적·아우라가 번쩍 — "저 사람 고수다"!</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">🧬</span><div class="v4b"><p class="v4t"><b>돌연변이 교체</b> 상점</p>✦ 일반(×2.5) / 🎄 크리스마스(×3.0) / ❄️ 눈(×2.8)을 상점에서 골라서 다음 팩에 붙여요.</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">🎟️</span><div class="v4b"><p class="v4t"><b>로벅스 왕창!</b></p>부화 +25 · 일일 보상 +500 · 보스 +500~2,000 · 도전 과제 +300~1,500 · 별빛 조각 +5 · 눈송이 +10.</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">🎉</span><div class="v4b"><p class="v4t">어드민 어뷰즈 <b>주간 이벤트</b></p>매주 토요일 17:00 KST (2027-01-02 첫 시작) · 남은 시간 표시 · 시간 되면 자동 발동!</div></div></div>
+      <div class="v4grid"><div class="v4c"><span class="v4ic" aria-hidden="true">🏠</span><div class="v4b"><p class="v4t">계훔처럼 <b>내 베이스</b></p>플레이어마다 자기 베이스 7개! 둥지 4개·러닝머신·꾸미기 4칸·🐾 펫 자리 3칸(설치 → 초당 코인!)·내 이름 간판. 첫 스폰도 내 베이스에서.</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">☄️</span><div class="v4b"><p class="v4t"><b>슈팅스타</b> 꼬리 + 별똥별</p>낙하하는 별에 빛나는 꼬리(Trail)와 별가루가 따라와요. 모양은 진짜 ★ 별(WedgePart).</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">🔺</span><div class="v4b"><p class="v4t">보라색 <b>살짝 세모</b> 별빛 조각</p>조그맣고 보라색인 세모(WedgePart)! 10개 → 돌연변이 · 주울 때마다 로벅스 +5.</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">🎄</span><div class="v4b"><p class="v4t"><b>크리스마스 마을</b> (R8)</p>포탈로 입장! 크리스마스 한정 별똥별(신화·전설·비밀 그대로)이 내리고, 눈송이를 그물(R)로 잡아 30개 → 눈 돌연변이.</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">👹</span><div class="v4b"><p class="v4t"><b>지역별 전용 팩·펫·보스</b></p>우주는 트롤·스켈레톤 보스, 블랙홀은 디바인 대박 팩, 크리스마스는 눈괴물 보스! 부활하면 그 지역 전용 펫이 나와요.</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">⚾</span><div class="v4b"><p class="v4t"><b>빠따</b> 휘두르는 모션 + 트레일 + 아우라</p>빠따마다 화이트 → 그린 → 갤럭시 → 아이스… 궤적이 달라요. 높은 지역 빠따일수록 더 멀리!</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">🏃</span><div class="v4b"><p class="v4t">러닝 <b>트레일·아우라</b></p>러닝머신 레벨업 속도를 빠르게! 뛰는 동안 궤적·아우라가 번쩍 — "저 사람 고수다"!</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">🧬</span><div class="v4b"><p class="v4t"><b>돌연변이 교체</b> 상점</p>✦ 일반(×2.5) / 🎄 크리스마스(×3.0) / ❄️ 눈(×2.8)을 상점에서 골라서 다음 팩에 붙여요.</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">🎟️</span><div class="v4b"><p class="v4t"><b>로벅스 왕창!</b></p>부화 +25 · 일일 보상 +500 · 보스 +500~2,000 · 도전 과제 +300~1,500 · 별빛 조각 +5 · 눈송이 +10.</div></div><div class="v4c"><span class="v4ic" aria-hidden="true">🎉</span><div class="v4b"><p class="v4t">어드민 어뷰즈 <b>주간 이벤트</b></p>매주 토요일 17:00 KST (2027-01-02 첫 시작) · 남은 시간 표시 · 시간 되면 자동 발동!</div></div></div>
       <h3>① 🏠 내 베이스 — 계훔처럼 플레이어마다 자기 베이스!</h3>
       <div class="plan" role="table" aria-label="v0.4 내 베이스 — 계훔처럼"><div class="plan-row"><span class="plan-k">내 베이스</span><span class="plan-v"><b>플레이어마다 자기 베이스 7개</b> (한 서버 최대 7명). 빈 베이스를 먼저 들어온 순서대로 받아요. 났을 때 첫 스폰도 <b>내 베이스</b>에서!</span></div><div class="plan-row"><span class="plan-k">베이스 모양</span><span class="plan-v">계훔처럼 <b>파란 베이스 46×46</b> · 밝은 테두리 네온 4줄 · 모서리 기둥 4개 · 머리 위 <b>내 이름 간판</b></span></div><div class="plan-row"><span class="plan-k">안에 있는 것</span><span class="plan-v">🥚 <b>내 둥지 4개</b> · 🏃 <b>내 러닝머신</b> · 🏠 <b>꾸미기 자리 4칸</b> · 바닥에 닿으면 별똥별 넣기</span></div><div class="plan-row"><span class="plan-k">공용 시설은 광장에</span><span class="plan-v">별빛 광장(96×96): 상점 진열대 16 + 6개 · 📖 도감 발판 · 🏆🗺️🎉 게시판 3개 · 🎁 크리스마스 포탈 · 회전식 스폰</span></div><div class="plan-row"><span class="plan-k">서버 인원</span><span class="plan-v"><b>최대 7명</b> — 8번째로 들어오면 친절하게 안내하고 나가요. Studio 게임 설정(Game Settings → Players → Max Players)도 <b>7</b>로 맞춰 주세요!</span></div></div>
       <h3>② 🗺️ 지역 8곳 — 지역별 전용 팩 · 👹 보스 · 보상 빠따</h3>
@@ -633,11 +657,11 @@
         <li><b>🔺 보라 세모 별빛 조각</b> — 조그맣고 <b>보라색</b>인 <b>살짝 세모</b>(WedgePart 세모 + 보라 보석) 모양. 빛기둥·표지도 보라색! 10개 → 돌연변이 · 주울 때마다 로벅스 +5.</li>
         <li><b>🥅 눈송이 그물</b> — 크리스마스 마을에 들어가면 왼손에 <b>그물</b>이 들려요. <span class="kbd">R</span>을 누르면 <b>반지름 12 스터드</b> 안의 눈송이를 한 번에! 눈송이에 가까이 지나가도 자동 포획(3.5 스터드). 눈송이 1개마다 <b>🎟️ 로벅스 +10</b> · 30개 → 상점에서 <b>눈 돌연변이</b>!</li>
       </ul>
-      <h3>⑧ 📖 도감 113칸 (스크롤)</h3>
-      <div class="dtab" role="table" aria-label="별똥별 도감 113칸 — 별똥별 6종 + 로벅스 3종 + 지역 전용 펫 104종"><div class="dtab-row dtab-head"><span></span><span>칸</span><span>부활 · 코인</span><span>얻는 법</span></div><div class="dtab-row"><i style="background:#F0F0F5"></i><span>1. 보통</span><span>30초 · 1코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#50A0FF"></i><span>2. 희귀</span><span>10분 · 5코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#AA6EFF"></i><span>3. 영웅</span><span>6시간 · 20코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#FFC828"></i><span>4. 전설</span><span>1일 · 100코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#FF5AC8"></i><span>5. 신화(디바인)</span><span>3일 · 500코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#00E5C0"></i><span>6. 비밀(시크릿)</span><span>10일 · 2,000코인</span><span>별똥별 부활</span></div><div class="dtab-row robux"><i style="background:#FF5A6E"></i><span>7. 루비 별똥별</span><span>로벅스 에그 전용</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#5AAAFF"></i><span>8. 사파이어 별똥별</span><span>로벅스 에그 전용</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#FFD73C"></i><span>9. 골든 로벅스 별똥별</span><span>로벅스 에그 전용</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row"><i style="background:#8CDCAA"></i><span>R1 전용 펫 8종</span><span>들꽃 아기토끼 … 들판 수호자 사슴</span><span>R1 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#6E7DBE"></i><span>R2 전용 펫 8종</span><span>달먼지 슬라임 … 달의 여신 루나</span><span>R2 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#D7825F"></i><span>R3 전용 펫 8종</span><span>붉은 모래 벌레 … 불의 정령 이그니스</span><span>R3 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#1E286E"></i><span>R4 전용 펫 16종</span><span>우주 먼지 몽글 … 창조신 아스트라</span><span>R4 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#783CC8"></i><span>R5 전용 펫 16종</span><span>대장의 시종 … 대장군 오리온</span><span>R5 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#E682D2"></i><span>R6 전용 펫 16종</span><span>별가루 솜사탕 … 밀키웨이 여왕</span><span>R6 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#140E28"></i><span>R7 전용 펫 16종</span><span>암흑 먼지 … 종말의 디바인</span><span>R7 별똥별·전용 팩 부활</span></div><div class="dtab-row"><i style="background:#78AAE6"></i><span>R8 전용 펫 16종</span><span>꼬마 눈사람 … 산타클로스</span><span>R8 별똥별·전용 팩 부활</span></div></div>
-      <div class="note small"><b>여는 법</b> — 별빛 광장 <b>📖 도감 발판</b> 위에 서면 화면 가운데에 113칸 도감이 열려요(위아래로 밀어 보기). 별똥별 6종 · 로벅스 에그 3종 · <b>지역 전용 펫 104종</b>이 지역별로 정리돼 있어요.</div>
+      <h3>⑧ 📖 도감 118칸 (스크롤)</h3>
+      <div class="dtab" role="table" aria-label="별똥별 도감 118칸 — 별똥별 6종 + 8대 우주 신수 8종 + 지역 전용 펫 104종"><div class="dtab-row dtab-head"><span></span><span>칸</span><span>부활 · 코인</span><span>얻는 법</span></div><div class="dtab-row"><i style="background:#F0F0F5"></i><span>1. 보통</span><span>30초 · 1코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#50A0FF"></i><span>2. 희귀</span><span>10분 · 5코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#AA6EFF"></i><span>3. 영웅</span><span>6시간 · 20코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#FFC828"></i><span>4. 전설</span><span>1일 · 100코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#FF5AC8"></i><span>5. 신화(디바인)</span><span>3일 · 500코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#00E5C0"></i><span>6. 비밀(시크릿)</span><span>10일 · 2,000코인</span><span>별똥별 부활</span></div><div class="dtab-row robux"><i style="background:#FFE88A"></i><span>7. 🦊 별빛 여우 <small>(일반)</small></span><span>36.8% · 10K</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#7FA8FF"></i><span>8. 🐺 달빛 늑대 <small>(레어)</small></span><span>24.0% · 10M</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#3FE0C5"></i><span>9. 🐢 혜성 거북 <small>(에픽)</small></span><span>14.0% · 50M</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#FF9A3C"></i><span>10. 🦁 유성 사자 <small>(영웅)</small></span><span>12.0% · 500M</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#FFB84D"></i><span>11. 🦄 은하 페가수스 <small>(레전더리)</small></span><span>7.0% · 5B</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#B07CFF"></i><span>12. 🐋 성운 고래 <small>(코스믹)</small></span><span>4.2% · 20B</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#FF8A2B"></i><span>13. 🔥 태양 불사조 <small>(디바인)</small></span><span>1.5% · 50B</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#7DF9FF"></i><span>14. 🐉 영원한 우주룡 <small>(영원한 비밀)</small></span><span>0.5% · 150B</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row"><i style="background:#8CDCAA"></i><span>R1 전용 펫 8종</span><span>들꽃 아기토끼 … 들판 수호자 사슴</span><span>R1 부활 · 가치 500→2K</span></div><div class="dtab-row"><i style="background:#6E7DBE"></i><span>R2 전용 펫 8종</span><span>달먼지 슬라임 … 달의 여신 루나</span><span>R2 부활 · 가치 2.5K→10K</span></div><div class="dtab-row"><i style="background:#D7825F"></i><span>R3 전용 펫 8종</span><span>붉은 모래 벌레 … 불의 정령 이그니스</span><span>R3 부활 · 가치 12K→45K</span></div><div class="dtab-row"><i style="background:#1E286E"></i><span>R4 전용 펫 16종</span><span>우주 먼지 몽글 … 창조신 아스트라</span><span>R4 부활 · 가치 60K→1.2M</span></div><div class="dtab-row"><i style="background:#783CC8"></i><span>R5 전용 펫 16종</span><span>대장의 시종 … 대장군 오리온</span><span>R5 부활 · 가치 1.5M→25M</span></div><div class="dtab-row"><i style="background:#E682D2"></i><span>R6 전용 펫 16종</span><span>별가루 솜사탕 … 밀키웨이 여왕</span><span>R6 부활 · 가치 30M→400M</span></div><div class="dtab-row"><i style="background:#140E28"></i><span>R7 전용 펫 16종</span><span>암흑 먼지 … 종말의 디바인</span><span>R7 부활 · 가치 500M→6B</span></div><div class="dtab-row"><i style="background:#78AAE6"></i><span>R8 전용 펫 16종</span><span>꼬마 눈사람 … 산타클로스</span><span>R8 부활 · 가치 8B→130B</span></div></div>
+      <div class="note small"><b>여는 법</b> — 별빛 광장 <b>📖 도감 발판</b> 위에 서면 화면 가운데에 118칸 도감이 열려요(위아래로 밀어 보기). 별똥별 6종 · 로벅스 에그 전용 <b>8대 우주 신수 8종</b> · <b>지역 전용 펫 104종</b>이 지역별로 정리돼 있어요.</div>
       <h3>⑨ v0.4에서 추가된 것 · 아직 안 된 것</h3>
-      <div class="chk"><div class="chk-item"><span class="ck">추가 ✓</span><span>계훔처럼 내 베이스 — 플레이어마다 파란 베이스 7개(46×46) · 내 둥지 4개 · 내 러닝머신 · 꾸미기 4칸 · 내 이름 간판 · 첫 스폰이 내 베이스</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 8곳 — R1~R7 일자 길 + 🎄 R8 크리스마스 마을(광장 북동쪽 선물 상자 포탈로 입장, 돌아가는 초록 포탈)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역별 전용 팩·펫·보스 — 펫 104종(8/16종) · 별똥별 등급이 높을수록 희귀 지역 펫 · 보스 9마리(우주 트롤·스켈레톤) · 보스 전용 팩 부활 30초~3일</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 완주 → 그 지역 빠따 장착(9종, 높은 지역일수록 사거리 8→18·넉백 12→70) + 로벅스 보상 · 빠따마다 휘두르는 모션 + 트레일 9종 + 아우라</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 러닝 트레일 4종 + 러닝 아우라 4종 — 장착하면 레벨업 속도 최고 ×3.00 · 코인 러닝머신 강화 유지</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>☄️ 슈팅스타 꼬리(Trail + 별가루) · 🔺 보라 세모 별빛 조각(WedgePart) · 🥅 눈송이 그물(R) 30개 → 상점 눈 돌연변이 교환</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🧬 돌연변이 교체 상점(✦ ×2.5 / 🎄 ×3.0 / ❄️ ×2.8) · 🎄 크리스마스 별똥별 점수 30점 · 로벅스 왕창(부화 +25 · 일일 +500 · 보스 +500~2,000)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>📖 도감 113칸(스크롤) — 별똥별 6 + 로벅스 3 + 지역 전용 펫 104</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎉 어드민 어뷰즈 주간 이벤트 — 매주 토요일 17:00 KST(2027-01-02 시작) · 남은 시간 표시 · 자동 발동 · !boss !snow 추가</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>서버 최대 7명 (MAX_PLAYERS = 7 · 8번째는 안내 후 나가기) · HUD 4줄 + 상태 4줄</span></div><div class="chk-item no"><span class="ck">다음에</span><span>데이터 저장(DataStore) — 나갔다 들어오면 코인·도감·펫이 초기화돼요 (다음 업데이트 추천)</span></div><div class="chk-item no"><span class="ck">다음에</span><span>진짜 로벅스 게임패스·개발자 상품 — 로블록스 정책·조건이 필요해 결제 코드는 넣지 않았어요</span></div><div class="chk-item no"><span class="ck">다음에</span><span>배경음악(BGM) 오디오 id — Studio Toolbox → Audio에서 골라 MUSIC_SOUND_ID에 붙여넣기</span></div><div class="chk-item no"><span class="ck">다음에</span><span>Roblox Studio 실제 실행 — 파싱·숫자 대조·페이지 일치만 검증했어요 (▶ Play에서 한 번 확인해 주세요!)</span></div></div>
+      <div class="chk"><div class="chk-item"><span class="ck">추가 ✓</span><span>계훔처럼 내 베이스 — 플레이어마다 파란 베이스 7개(46×46) · 내 둥지 4개 · 내 러닝머신 · 꾸미기 4칸 · 🐾 펫 자리 3칸 · 내 이름 간판 · 첫 스폰이 내 베이스</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 8곳 — R1~R7 일자 길 + 🎄 R8 크리스마스 마을(광장 북동쪽 선물 상자 포탈로 입장, 돌아가는 초록 포탈)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역별 전용 팩·펫·보스 — 펫 104종(8/16종) · 별똥별 등급이 높을수록 희귀 지역 펫 · 보스 9마리(우주 트롤·스켈레톤) · 보스 전용 팩 부활 30초~3일</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 완주 → 그 지역 빠따 장착(9종, 높은 지역일수록 사거리 8→18·넉백 12→70) + 로벅스 보상 · 빠따마다 휘두르는 모션 + 트레일 9종 + 아우라</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 러닝 트레일 4종 + 러닝 아우라 4종 — 장착하면 레벨업 속도 최고 ×3.00 · 코인 러닝머신 강화 유지</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>☄️ 슈팅스타 꼬리(Trail + 별가루) · 🔺 보라 세모 별빛 조각(WedgePart) · 🥅 눈송이 그물(R) 30개 → 상점 눈 돌연변이 교환</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🧬 돌연변이 교체 상점(✦ ×2.5 / 🎄 ×3.0 / ❄️ ×2.8) · 🎄 크리스마스 별똥별 점수 30점 · 로벅스 왕창(부화 +25 · 일일 +500 · 보스 +500~2,000)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>📖 도감 118칸(스크롤) — 별똥별 6 + 8대 우주 신수 8 + 지역 전용 펫 104</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🌌 8대 우주 신수 (로벅스 에그 전용) — 🦊 별빛 여우 10K(36.8%) · 🐺 달빛 늑대 10M(24%) · 🐢 혜성 거북 50M(14%) · 🦁 유성 사자 500M(12%·영웅) · 🦄 은하 페가수스 5B(7%) · 🐋 성운 고래 20B(4.2%) · 🔥 태양 불사조 50B(1.5%) · 🐉 영원한 우주룡 150B(0.5%) · 가치·초당 수익·펫 자리 설치!</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🐾 펫 가치 곡선 — 지역 펫 104종 R1 500 → R8 최고 티어(영원한 비밀) 130B · 초당 수익 = 가치 ÷ 1,000 · 내 베이스 펫 자리 3칸에 설치!</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎉 어드민 어뷰즈 주간 이벤트 — 매주 토요일 17:00 KST(2027-01-02 시작) · 남은 시간 표시 · 자동 발동 · !boss !snow 추가</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>서버 최대 7명 (MAX_PLAYERS = 7 · 8번째는 안내 후 나가기) · HUD 4줄 + 상태 4줄</span></div><div class="chk-item no"><span class="ck">다음에</span><span>데이터 저장(DataStore) — 나갔다 들어오면 코인·도감·펫이 초기화돼요 (다음 업데이트 추천)</span></div><div class="chk-item no"><span class="ck">다음에</span><span>진짜 로벅스 게임패스·개발자 상품 — 로블록스 정책·조건이 필요해 결제 코드는 넣지 않았어요</span></div><div class="chk-item no"><span class="ck">다음에</span><span>배경음악(BGM) 오디오 id — Studio Toolbox → Audio에서 골라 MUSIC_SOUND_ID에 붙여넣기</span></div><div class="chk-item no"><span class="ck">다음에</span><span>Roblox Studio 실제 실행 — 파싱·숫자 대조·페이지 일치만 검증했어요 (▶ Play에서 한 번 확인해 주세요!)</span></div></div>
     </div>
   </section>
 
@@ -714,7 +738,7 @@
       <h3>③ 🥚 내 베이스 둥지 · ⚡ 급성장</h3>
       <div class="plan" role="table" aria-label="내 베이스 둥지와 부활"><div class="plan-row"><span class="plan-k">내 베이스 둥지</span><span class="plan-v"><b>내 베이스마다 둥지 4개</b> (베이스 7개 → 둥지 총 28개). 내 베이스에 별똥별을 넣으면 <b>내 둥지</b>에만 올라가요. 내 둥지가 다 차면 줄을 서요.</span></div><div class="plan-row"><span class="plan-k">별똥별 부활 시간</span><span class="plan-v">v0.2 그대로 <b>보통 30초 ~ 비밀 10일</b> (보통 30초 · 희귀 10분 · 영웅 6시간 · 전설 1일 · 신화 3일 · 비밀 10일). <b>러닝머신 위에서 뛰는 동안 ×2</b>.</span></div><div class="plan-row"><span class="plan-k">🎁 지역 전용 팩 부활</span><span class="plan-v"><b>보스</b>를 잡으면 그 지역 전용 팩이 내 둥지로! 전용 팩의 부활 시간은 <b>30초 ~ 3일</b>: R1 들꽃 별똥별 팩(30초) · R2 달토끼 보름 팩(2분) · R3 화성 불꽃 팩(10분) · R4 우주 트롤 팩(30분) · R5 코스믹 대장의 보물 팩(1시간) · R6 밀키웨이 은하 팩(3시간) · R7 블랙홀 디바인 대박 팩(12시간) · R8 산타의 선물 대박 팩(3일)</span></div><div class="plan-row"><span class="plan-k">🐣 나오는 펫</span><span class="plan-v">부활하면 <b>그 지역 전용 펫</b>이 나와요! 별똥별 등급이 높을수록 더 희귀한 지역 펫(등급 1~6 → 펫 번호 뒤쪽), 전용 팩은 최고 등급! (지역마다 8종 또는 16종)</span></div><div class="plan-row"><span class="plan-k">보상</span><span class="plan-v">부활하면 코인 + 그 지역 팩 가격 · <b>🎟️ 로벅스 +25</b> · <b>펫이 따라다니고</b> · <b>📖 도감</b>에 등록! 돌연변이가 있으면 상점에서 고른 배율(×2.5 / ×3.0 / ×2.8).</span></div><div class="plan-row"><span class="plan-k">⚡ 급성장</span><span class="plan-v">광장 <b>급성장</b> 진열대에서 <b>코인</b>을 내면 내 둥지 중 제일 임박한 것의 남은 시간이 <b>0</b>! 가격 = 남은 1초당 <b>0.2코인</b> (최소 1코인).</span></div><div class="plan-row"><span class="plan-k">펫</span><span class="plan-v">부활한 펫은 내 주위를 빙글빙글 돌아요 (최근 8마리까지). 희귀한 펫일수록 빛도 나요.</span></div></div>
       <h3>④ 🛒 상점 — 코인 · 로벅스로 사는 것</h3>
-      <div class="plan" role="table" aria-label="v0.4 상점 — 코인·로벅스로 사는 것"><div class="plan-row"><span class="plan-k">🏃 러닝머신 강화</span><span class="plan-v"><span class="price">30코인</span>부터 +20코인씩 · 최고 20레벨 · 1레벨마다 속도 +2 — <b>번 코인으로 업그레이드!</b></span></div><div class="plan-row"><span class="plan-k">⚔️ 빠따 강화</span><span class="plan-v">1번째 <span class="price">150코인</span> → +100코인씩 · 최고 10번 · 1번마다 사거리 +1 · 넉백 +4 · 보스 데미지 +5</span></div><div class="plan-row"><span class="plan-k">🎨 스킨</span><span class="plan-v">코인 7종(0 ~ 1,500코인) · 로벅스 2종(무지개 5 · 골드 10) — 한 번 사면 계속 입어요!</span></div><div class="plan-row"><span class="plan-k">🥚 로벅스 에그</span><span class="plan-v"><b>80 로벅스</b> → 로벅스로만 얻는 전용 펫 3종 중 1마리! 도감에 등록!</span></div><div class="plan-row"><span class="plan-k">⚡ 급성장</span><span class="plan-v">코인으로 남은 부화를 바로 끝내요 (남은 1초당 0.2코인)</span></div><div class="plan-row"><span class="plan-k">🏠 내 베이스 꾸미기</span><span class="plan-v">별 깃발 200코인 · 트로피 500코인 · 무지개 아치 1,000코인 · 황금 별 조형물 2,500코인 — 사면 <b>내 베이스</b>에 <b>진짜로 생겨요</b>!</span></div><div class="plan-row"><span class="plan-k">🎁 일일 보상</span><span class="plan-v">300초(5분)마다 <b>로벅스 +500</b>!</span></div><div class="plan-row"><span class="plan-k">🧬 돌연변이 교체</span><span class="plan-v">가진 돌연변이 중 다음 팩에 붙일 것을 골라요 — ✦ 일반(×2.5) → 🎄 크리스마스(×3.0) → ❄️ 눈(×2.8)</span></div><div class="plan-row"><span class="plan-k">❄️ 눈 돌연변이 교환</span><span class="plan-v">눈송이 <b>30개</b> → ❄️ 눈 돌연변이 1개 (×2.8 · 🎟️ 로벅스 +150)</span></div><div class="plan-row"><span class="plan-k">🏃 러닝 트레일</span><span class="plan-v">화이트 러닝 트레일(300코인, +25%) → … → 아이스 러닝 트레일(8 로벅스, +120%) · 사면 자동 장착, 다 모으면 <span class="kbd">E</span>로 바꾸기</span></div><div class="plan-row"><span class="plan-k">✨ 러닝 아우라</span><span class="plan-v">반짝 러닝 아우라(500코인, +15%) → … → 갤럭시 러닝 아우라(6 로벅스, +80%) · 트레일과 같이 끼면 레벨업 속도가 확 올라가요!</span></div><div class="plan-row"><span class="plan-k">⚔️ 빠따 진열대</span><span class="plan-v">가진 빠따(기본 + 지역 완주 보상 8종)를 <span class="kbd">E</span>로 바꿔요</span></div></div>
+      <div class="plan" role="table" aria-label="v0.4 상점 — 코인·로벅스로 사는 것"><div class="plan-row"><span class="plan-k">🏃 러닝머신 강화</span><span class="plan-v"><span class="price">30코인</span>부터 +20코인씩 · 최고 20레벨 · 1레벨마다 속도 +2 — <b>번 코인으로 업그레이드!</b></span></div><div class="plan-row"><span class="plan-k">⚔️ 빠따 강화</span><span class="plan-v">1번째 <span class="price">150코인</span> → +100코인씩 · 최고 10번 · 1번마다 사거리 +1 · 넉백 +4 · 보스 데미지 +5</span></div><div class="plan-row"><span class="plan-k">🎨 스킨</span><span class="plan-v">코인 7종(0 ~ 1,500코인) · 로벅스 2종(무지개 5 · 골드 10) — 한 번 사면 계속 입어요!</span></div><div class="plan-row"><span class="plan-k">🥚 로벅스 에그</span><span class="plan-v"><b>80 로벅스</b> → 로벅스로만 얻는 <b>8대 우주 신수 8종</b> 중 1마리! (일반 36.8% → 영원한 비밀 0.5%) · 가치 10K~150B · 수익 배수 ×2.0~×120.0 · 도감 등록!</span></div><div class="plan-row"><span class="plan-k">⚡ 급성장</span><span class="plan-v">코인으로 남은 부화를 바로 끝내요 (남은 1초당 0.2코인)</span></div><div class="plan-row"><span class="plan-k">🏠 내 베이스 꾸미기</span><span class="plan-v">별 깃발 200코인 · 트로피 500코인 · 무지개 아치 1,000코인 · 황금 별 조형물 2,500코인 — 사면 <b>내 베이스</b>에 <b>진짜로 생겨요</b>!</span></div><div class="plan-row"><span class="plan-k">🎁 일일 보상</span><span class="plan-v">300초(5분)마다 <b>로벅스 +500</b>!</span></div><div class="plan-row"><span class="plan-k">🧬 돌연변이 교체</span><span class="plan-v">가진 돌연변이 중 다음 팩에 붙일 것을 골라요 — ✦ 일반(×2.5) → 🎄 크리스마스(×3.0) → ❄️ 눈(×2.8)</span></div><div class="plan-row"><span class="plan-k">❄️ 눈 돌연변이 교환</span><span class="plan-v">눈송이 <b>30개</b> → ❄️ 눈 돌연변이 1개 (×2.8 · 🎟️ 로벅스 +150)</span></div><div class="plan-row"><span class="plan-k">🏃 러닝 트레일</span><span class="plan-v">화이트 러닝 트레일(300코인, +25%) → … → 아이스 러닝 트레일(8 로벅스, +120%) · 사면 자동 장착, 다 모으면 <span class="kbd">E</span>로 바꾸기</span></div><div class="plan-row"><span class="plan-k">✨ 러닝 아우라</span><span class="plan-v">반짝 러닝 아우라(500코인, +15%) → … → 갤럭시 러닝 아우라(6 로벅스, +80%) · 트레일과 같이 끼면 레벨업 속도가 확 올라가요!</span></div><div class="plan-row"><span class="plan-k">⚔️ 빠따 진열대</span><span class="plan-v">가진 빠따(기본 + 지역 완주 보상 8종)를 <span class="kbd">E</span>로 바꿔요</span></div></div>
       <h3>⑤ 🎨 스킨 9종 — 몸 색 + 반짝 발자국</h3>
       <div class="sk-list"><div class="sk"><i style="background:#F5CD30"></i><span class="sk-name">기본 <span class="sw" style="background:#0D69AC; display:inline-block; vertical-align:-2px"></span><small>처음 모습 그대로! 언제든 돌아올 수 있어요</small></span><span class="sk-price coin">무료</span></div><div class="sk"><i style="background:#82B9FF"></i><span class="sk-name">별빛 블루 <span class="sw" style="background:#285FC8; display:inline-block; vertical-align:-2px"></span><small>별빛처럼 파란 몸 + 하늘색 반짝 발자국</small></span><span class="sk-price coin">120코인</span></div><div class="sk"><i style="background:#FFAFD7"></i><span class="sk-name">벚꽃 핑크 <span class="sw" style="background:#E15FA5; display:inline-block; vertical-align:-2px"></span><small>봄 벚꽃처럼 분홍분홍</small></span><span class="sk-price coin">250코인</span></div><div class="sk"><i style="background:#D7E1F5"></i><span class="sk-name">달빛 실버 <span class="sw" style="background:#7887B4; display:inline-block; vertical-align:-2px"></span><small>달빛처럼 은은한 은색</small></span><span class="sk-price coin">400코인</span></div><div class="sk"><i style="background:#FF875F"></i><span class="sk-name">화성 레드 <span class="sw" style="background:#AF372D; display:inline-block; vertical-align:-2px"></span><small>화성의 뜨거운 빨강</small></span><span class="sk-price coin">600코인</span></div><div class="sk"><i style="background:#B487FF"></i><span class="sk-name">우주 퍼플 <span class="sw" style="background:#5F37B9; display:inline-block; vertical-align:-2px"></span><small>우주 한가운데 보라빛</small></span><span class="sk-price coin">900코인</span></div><div class="sk"><i style="background:#FF9BE6"></i><span class="sk-name">밀키웨이 <span class="sw" style="background:#914BB9; display:inline-block; vertical-align:-2px"></span><small>은하수처럼 분홍·보라</small></span><span class="sk-price coin">1,500코인</span></div><div class="sk"><i style="background:#FF7878"></i><span class="sk-name">무지개 <span class="sw" style="background:#7878FF; display:inline-block; vertical-align:-2px"></span><small>무지개빛 몸 + 무지개 반짝 발자국 (로벅스 전용!)</small></span><span class="sk-price robux">5 로벅스</span></div><div class="sk"><i style="background:#FFD73C"></i><span class="sk-name">골드 <span class="sw" style="background:#B99119; display:inline-block; vertical-align:-2px"></span><small>반짝반짝 황금 (로벅스 전용!)</small></span><span class="sk-price robux">10 로벅스</span></div></div>
       <h3>⑥ 🎵 음악·효과음</h3>
@@ -820,14 +844,23 @@
       </div>
     </div>
     <div class="step-body">
-      <p>아드님이 "로벅스 왕창 벌게 해 주세요"라고 해서 v0.4에서 보상을 <b>확 올렸어요</b>! HUD <b>🎟️ 로벅스</b>로 보이고, 부화·일일 보상·보스·도전 과제·지역 완주·별빛 조각·눈송이로 계속 모여요. <b>v0.4.1</b>에서는 <b>로벅스 에그 1개 80 로벅스</b> · <b>50알 한정 팩 2,000 로벅스</b>로 가격을 바꾸고, <b>💖 기부함·명예의 전당</b>을 더했어요!</p>
+      <p>아드님이 "로벅스 왕창 벌게 해 주세요"라고 해서 v0.4에서 보상을 <b>확 올렸어요</b>! HUD <b>🎟️ 로벅스</b>로 보이고, 부화·일일 보상·보스·도전 과제·지역 완주·별빛 조각·눈송이로 계속 모여요. <b>v0.4.2</b>에서는 <b>로벅스 에그 1개 80 로벅스</b> · <b>60알 한정 팩 3,000 로벅스</b>(알당 50) · <b>100알 한정 팩 4,500 로벅스</b>(알당 45)로 가격을 정했고, v0.4.1에서 <b>💖 기부함·명예의 전당</b>을 더했어요!</p>
       <div class="creatorbox" id="robux-creator"><p class="cb-t">💖 로벅스는 언제나 플레이어 → 나(제작자) 방향으로만 들어와요!</p><p class="cb-p">친구들이 상점에서 <b>로벅스로 사거나 💖 기부함에 기부하면</b> → <b>제작자 금고(creatorEarned)</b>가 차곡차곡 쌓여요. 반대로 <b>내가 친구에게 로벅스를 주는 명령·버튼은 없어요</b> (앞으로도 안 만들어요!). 진짜 로블록스에 <b>공개(Publish)</b>한 뒤에는 게임패스·개발자 상품 판매 수익의 <b>70%</b>가 제작자(Robux)에게 들어와요 — 이것도 <b>플레이어 → 나</b> 방향! 내가 다른 사람에게 줄 일은 없어요.</p></div>
       <div class="plan" role="table" aria-label="게임 안 로벅스 왕창 버는 법과 쓰는 곳"><div class="plan-row"><span class="plan-k">부화할 때마다</span><span class="plan-v">팩 1개가 부활하면 <b>🎟️ 로벅스 +25</b>! (v0.4 로벅스 왕창!)</span></div><div class="plan-row"><span class="plan-k">일일 보상</span><span class="plan-v">5분마다 <b>🎟️ 로벅스 +500</b> (별빛 광장 서쪽 🎁 일일 보상 진열대)</span></div><div class="plan-row"><span class="plan-k">별빛 조각·돌연변이</span><span class="plan-v">별빛 조각 1개마다 <b>+5</b> · 일반 돌연변이 만들면 <b>+50</b> · 크리스마스 <b>+100</b> · 눈 <b>+150</b></span></div><div class="plan-row"><span class="plan-k">눈송이</span><span class="plan-v">눈송이 1개를 잡을 때마다 <b>🎟️ 로벅스 +10</b>! (그물로 한 번에 여러 개 잡으면 한꺼번에!)</span></div><div class="plan-row"><span class="plan-k">👹 보스 처치</span><span class="plan-v">R1 500 / 600 / 700 / 800 → R8 2,000 로벅스! (보스 킬 패스가 있으면 <b>×2</b>)</span></div><div class="plan-row"><span class="plan-k">지역 완주</span><span class="plan-v">그 지역 팩을 다 모아 빠따를 장착하면 <b>🎟️ 로벅스 +500 / 600 / 700 / 800 / 900 / 1,000 / 1,200 / 1,500</b> (R1~R8)</span></div><div class="plan-row"><span class="plan-k">도전 과제</span><span class="plan-v">첫 별똥별 줍기(1) → +300 · 별똥별 10개 줍기(10) → +500 · 첫 팩 부화(1) → +500 · 합성 1번(1) → +500 · 러닝머신 5번 강화(5) → +700 · 첫 지역 클리어(1) → +1,500 · 첫 보스 처치(1) → +1,000 · 눈송이 30개 잡기(30) → +1,000 · 크리스마스 별똥별 줍기(1) → +500 — 별빛 광장 게시판에 진행 상황이 보여요!</span></div><div class="plan-row"><span class="plan-k">로벅스 쓰기</span><span class="plan-v">무지개 스킨 5 · 골드 스킨 10 · <b>로벅스 에그 80</b> · 갤럭시/아이스 러닝 트레일 4/8 · 번개/갤럭시 러닝 아우라 3/6</span></div></div>
       <div class="note small"><b>진짜 로블록스 계정 Robux는 정책상 스크립트로 지급할 수 없고, 이 로벅스는 게임 안 재화예요.</b> 진짜 Robux는 게임을 <b>공개(Publish)</b>한 뒤 다른 플레이어가 <b>게임패스</b>를 구매하면 들어와요. 그래서 이 코드에는 결제(<code>DeveloperProduct</code>·<code>MarketplaceService</code>) 코드가 전혀 없어요!</div>
       <h3 id="robux-shop">🛒 로벅스 상점 — 새 가격표 (로벅스 에그 · 업그레이드 · 한정 팩 · 보스 킬 패스)</h3>
-      <p><b>🥚 로벅스 에그는 1개 80 로벅스</b> · 러닝머신·팩 업그레이드는 <b>1단계 100 로벅스 → 10단계 1,000 로벅스</b>, 한정 팩은 <b>50알 2,000 로벅스 · 100알 5,000 로벅스</b> (10알 700 · 25알 1,600은 그대로), 게임패스는 <b>보스 킬 패스 1,100 로벅스</b>! 전부 게임 안 로벅스(🎟️)로 사요 — 별빛 광장 <b>동쪽·남쪽 줄 진열대</b>에서 <span class="kbd">E</span>. 로벅스로 사면 <b>제작자 금고(creatorEarned)</b>에도 쌓여요!</p>
-      <div class="note small"><b>🥚 로벅스 에그 — 1개 80 로벅스</b> · 로벅스 전용 펫 3종 중 1마리! (별빛 광장 동쪽 줄 「로벅스 에그」 진열대)</div><div class="note small"><b>① 러닝머신·팩 업그레이드 — 로벅스 가격 곡선</b> · 1단계 100 → 10단계 1,000 로벅스 · 1단계마다 러닝 레벨 +1 · 팩 코인 +10%</div><div class="rbchips" role="table" aria-label="로벅스 업그레이드 가격표 — 1단계 100 로벅스 → 10단계 1,000 로벅스"><div class="rbchip" role="row"><span class="rb-step">1단계</span><span class="rb-cost">100 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">2단계</span><span class="rb-cost">200 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">3단계</span><span class="rb-cost">300 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">4단계</span><span class="rb-cost">400 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">5단계</span><span class="rb-cost">500 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">6단계</span><span class="rb-cost">600 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">7단계</span><span class="rb-cost">700 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">8단계</span><span class="rb-cost">800 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">9단계</span><span class="rb-cost">900 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">10단계</span><span class="rb-cost">1,000 로벅스</span></div></div><div class="note small"><b>② 한정 팩(알 묶음) — 로벅스 가격표</b> · 알 1개 = 로벅스 전용 펫 1마리 (50알 2,000 · 100알 5,000은 아드님 숫자 그대로!)</div><div class="rbtab" role="table" aria-label="한정 팩(알 묶음) 로벅스 가격표"><div class="rbtab-row rbtab-head" role="row"><span>한정 팩</span><span>로벅스 가격</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 10알 한정 팩</span><span class="rb-cost">700 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 25알 한정 팩</span><span class="rb-cost">1,600 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 50알 한정 팩</span><span class="rb-cost">2,000 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 100알 한정 팩</span><span class="rb-cost">5,000 로벅스</span></div></div><div class="rbtab" role="table" aria-label="③ 게임패스 — 보스 킬 패스 1,100 로벅스"><div class="rbtab-row rbtab-head" role="row"><span>③ 게임패스</span><span>로벅스 가격</span></div><div class="rbtab-row" role="row"><span class="rb-pack">👑 보스 킬 패스<small>보스가 나타나면 한 방에 처치! 보스 보상 2배</small></span><span class="rb-cost">1,100 로벅스</span></div></div>
+      <p><b>🥚 로벅스 에그는 1개 80 로벅스</b> · 러닝머신·팩 업그레이드는 <b>1단계 100 로벅스 → 10단계 1,000 로벅스</b>, 한정 팩은 <b>60알 3,000 로벅스 · 100알 4,500 로벅스</b> (10알 700 · 25알 1,600은 그대로), 게임패스는 <b>보스 킬 패스 1,100 로벅스</b>! 알 1개(80) &gt; 60알(알당 50) &gt; 100알(알당 45)로 많이 살수록 알당 싸져요. 전부 게임 안 로벅스(🎟️)로 사요 — 별빛 광장 <b>동쪽·남쪽 줄 진열대</b>에서 <span class="kbd">E</span>. 로벅스로 사면 <b>제작자 금고(creatorEarned)</b>에도 쌓여요!</p>
+      <div class="note small"><b>🥚 로벅스 에그 — 1개 80 로벅스</b> · 로벅스 에그 전용 <b>8대 우주 신수 8종</b> 중 1마리! (별빛 광장 동쪽 줄 「로벅스 에그」 진열대)</div><div class="note small"><b>① 러닝머신·팩 업그레이드 — 로벅스 가격 곡선</b> · 1단계 100 → 10단계 1,000 로벅스 · 1단계마다 러닝 레벨 +1 · 팩 코인 +10%</div><div class="rbchips" role="table" aria-label="로벅스 업그레이드 가격표 — 1단계 100 로벅스 → 10단계 1,000 로벅스"><div class="rbchip" role="row"><span class="rb-step">1단계</span><span class="rb-cost">100 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">2단계</span><span class="rb-cost">200 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">3단계</span><span class="rb-cost">300 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">4단계</span><span class="rb-cost">400 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">5단계</span><span class="rb-cost">500 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">6단계</span><span class="rb-cost">600 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">7단계</span><span class="rb-cost">700 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">8단계</span><span class="rb-cost">800 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">9단계</span><span class="rb-cost">900 로벅스</span></div><div class="rbchip" role="row"><span class="rb-step">10단계</span><span class="rb-cost">1,000 로벅스</span></div></div><div class="note small"><b>② 한정 팩(알 묶음) — 로벅스 가격표</b> · 알 1개 = 로벅스 전용 펫 1마리 · 알 1개(80 로벅스)보다 많이 살수록 알당 싸져요! <b>1개 80 &gt; 60알 알당 50 &gt; 100알 알당 45</b> (60알 3,000 로벅스 · 37.5% 할인 / 100알 4,500 로벅스 · 43.75% 할인)</div><div class="rbtab" role="table" aria-label="한정 팩(알 묶음) 로벅스 가격표"><div class="rbtab-row rbtab-head" role="row"><span>한정 팩</span><span>로벅스 가격</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 10알 한정 팩<small>알당 70 로벅스 · 12.5% 할인</small></span><span class="rb-cost">700 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 25알 한정 팩<small>알당 64 로벅스 · 20% 할인</small></span><span class="rb-cost">1,600 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 60알 한정 팩<small>알당 50 로벅스 · 37.5% 할인</small></span><span class="rb-cost">3,000 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">🎁 100알 한정 팩<small>알당 45 로벅스 · 43.75% 할인</small></span><span class="rb-cost">4,500 로벅스</span></div></div><div class="rbtab" role="table" aria-label="③ 게임패스 — 보스 킬 패스 1,100 로벅스"><div class="rbtab-row rbtab-head" role="row"><span>③ 게임패스</span><span>로벅스 가격</span></div><div class="rbtab-row" role="row"><span class="rb-pack">👑 보스 킬 패스<small>보스가 나타나면 한 방에 처치! 보스 보상 2배</small></span><span class="rb-cost">1,100 로벅스</span></div></div>
       <div class="note small">가격 숫자는 <b>제안값</b>이에요 — <code>ROBUX_EGG_PRICE</code> · <code>UPGRADE_ROBUX_COSTS</code> · <code>LIMITED_PACK_BUNDLES</code> · <code>BOSS_KILL_PASS_PRICE</code> 상수만 바꾸면 돼요.</div>
+      <h3 id="robux-mythic">🌌 로벅스 에그 전용 — 8대 우주 신수 8종 (확률 100.0%)</h3>
+      <p>로벅스 에그에서만 나오는 <b>현질 전용 별똥별 펫</b> 8종! 아드님이 정한 8단계 희귀도 — <b>일반 · 레어 · 에픽 · 영웅(Heroic) · 레전더리 · 코스믹 · 디바인 · 영원한 비밀</b> — 로 정리했어요. 지역마다 8마리씩이니까 우주 신수도 8종! 확률을 다 더하면 딱 <b>100.0%</b>!</p>
+      <div class="mtab" role="table" aria-label="로벅스 에그 전용 8대 우주 신수 8종 — 확률·가치·수익 배수·아우라"><div class="mtab-row mtab-head" role="row"><span>신수 · 등급</span><span class="m-pct">확률</span><span class="m-val">가치</span><span class="m-mult">배수</span><span>아우라</span></div><div class="mtab-row" role="row"><span class="m-name"><i class="m-dot" style="background:#FFE88A"></i><span>🦊 별빛 여우<small>1. 일반 · Common · Star Fox</small></span></span><span class="m-pct">36.8%</span><span class="m-val">10K<small>+10/초</small></span><span class="m-mult">×2.0</span><span class="m-aura">연노랑 별가루 아우라</span></div><div class="mtab-row" role="row"><span class="m-name"><i class="m-dot" style="background:#7FA8FF"></i><span>🐺 달빛 늑대<small>2. 레어 · Rare · Moon Wolf</small></span></span><span class="m-pct">24.0%</span><span class="m-val">10M<small>+10K/초</small></span><span class="m-mult">×3.5</span><span class="m-aura">은하수 블루 아우라</span></div><div class="mtab-row" role="row"><span class="m-name"><i class="m-dot" style="background:#3FE0C5"></i><span>🐢 혜성 거북<small>3. 에픽 · Epic · Comet Turtle</small></span></span><span class="m-pct">14.0%</span><span class="m-val">50M<small>+50K/초</small></span><span class="m-mult">×6.0</span><span class="m-aura">청록 크리스탈 아우라</span></div><div class="mtab-row" role="row"><span class="m-name"><i class="m-dot" style="background:#FF9A3C"></i><span>🦁 유성 사자<small>4. 영웅 · Heroic · Meteor Lion</small></span></span><span class="m-pct">12.0%</span><span class="m-val">500M<small>+500K/초</small></span><span class="m-mult">×9.0</span><span class="m-aura">황금 유성 갈기 + 주황빛 불꽃 아우라</span></div><div class="mtab-row" role="row"><span class="m-name"><i class="m-dot" style="background:#FFB84D"></i><span>🦄 은하 페가수스<small>5. 레전더리 · Legendary · Galaxy Pegasus</small></span></span><span class="m-pct">7.0%</span><span class="m-val">5B<small>+5M/초</small></span><span class="m-mult">×12.0</span><span class="m-aura">무지개·황금 번개 아우라</span></div><div class="mtab-row" role="row"><span class="m-name"><i class="m-dot" style="background:#B07CFF"></i><span>🐋 성운 고래<small>6. 코스믹 · Cosmic · Nebula Whale</small></span></span><span class="m-pct">4.2%</span><span class="m-val">20B<small>+20M/초</small></span><span class="m-mult">×25.0</span><span class="m-aura">보라·분홍 성운 소용돌이 아우라</span></div><div class="mtab-row" role="row"><span class="m-name"><i class="m-dot" style="background:#FF8A2B"></i><span>🔥 태양 불사조<small>7. 디바인 · Divine · Solar Phoenix</small></span></span><span class="m-pct">1.5%</span><span class="m-val">50B<small>+50M/초</small></span><span class="m-mult">×55.0</span><span class="m-aura">금빛 불꽃 기둥 아우라</span></div><div class="mtab-row secret" role="row"><span class="m-name"><i class="m-dot" style="background:#7DF9FF"></i><span>🐉 영원한 우주룡<small>8. 영원한 비밀 · Eternal Secret · Eternal Star Dragon</small></span></span><span class="m-pct">0.5%</span><span class="m-val">150B<small>+150M/초</small></span><span class="m-mult">×120.0</span><span class="m-aura">오로라 시공간 균열 아우라 + 서버 전체 공지</span></div></div>
+      <div class="note small"><b>🌌 8대 우주 신수 — 로벅스 에그 전용(현질) 별똥별 펫 8종</b> · 확률 합계 <b>100.0%</b> · 확률 <b>🦊 별빛 여우 36.8%</b> → <b>🐉 영원한 우주룡 0.5%</b>. <b>가치</b>는 <b>10K</b>(초당 +10) → <b>150B</b>(초당 +150M) · 내 베이스 <b>🐾 펫 자리</b>에 설치하면 <b>초당 수익 = 가치 × 0.1%</b> 코인! 가진 신수 중 <b>가장 높은 수익 배수 1마리</b>가 팩 코인 수익에 영영 붙어요(돌연변이·로벅스 업그레이드와 곱해져요!). <b>🐉 영원한 우주룡</b>가 나오면 <b>서버 전체 공지</b>가 떠요!</div>
+      <div class="plan" role="table" aria-label="8대 우주 신수 8종 — 등급 · 확률 · 가치 · 수익 배수 · 아우라"><div class="plan-row"><span class="plan-k">🦊 별빛 여우</span><span class="plan-v">(<b>Star Fox</b>) · <b>일반</b> (Common) · 확률 <b>36.8%</b> · 가치 <b>10K</b> (+10/초) · 수익 배수 <b>×2.0</b> · 연노랑 별가루 아우라</span></div><div class="plan-row"><span class="plan-k">🐺 달빛 늑대</span><span class="plan-v">(<b>Moon Wolf</b>) · <b>레어</b> (Rare) · 확률 <b>24.0%</b> · 가치 <b>10M</b> (+10K/초) · 수익 배수 <b>×3.5</b> · 은하수 블루 아우라</span></div><div class="plan-row"><span class="plan-k">🐢 혜성 거북</span><span class="plan-v">(<b>Comet Turtle</b>) · <b>에픽</b> (Epic) · 확률 <b>14.0%</b> · 가치 <b>50M</b> (+50K/초) · 수익 배수 <b>×6.0</b> · 청록 크리스탈 아우라</span></div><div class="plan-row"><span class="plan-k">🦁 유성 사자</span><span class="plan-v">(<b>Meteor Lion</b>) · <b>영웅</b> (Heroic) · 확률 <b>12.0%</b> · 가치 <b>500M</b> (+500K/초) · 수익 배수 <b>×9.0</b> · 황금 유성 갈기 + 주황빛 불꽃 아우라</span></div><div class="plan-row"><span class="plan-k">🦄 은하 페가수스</span><span class="plan-v">(<b>Galaxy Pegasus</b>) · <b>레전더리</b> (Legendary) · 확률 <b>7.0%</b> · 가치 <b>5B</b> (+5M/초) · 수익 배수 <b>×12.0</b> · 무지개·황금 번개 아우라</span></div><div class="plan-row"><span class="plan-k">🐋 성운 고래</span><span class="plan-v">(<b>Nebula Whale</b>) · <b>코스믹</b> (Cosmic) · 확률 <b>4.2%</b> · 가치 <b>20B</b> (+20M/초) · 수익 배수 <b>×25.0</b> · 보라·분홍 성운 소용돌이 아우라</span></div><div class="plan-row"><span class="plan-k">🔥 태양 불사조</span><span class="plan-v">(<b>Solar Phoenix</b>) · <b>디바인</b> (Divine) · 확률 <b>1.5%</b> · 가치 <b>50B</b> (+50M/초) · 수익 배수 <b>×55.0</b> · 금빛 불꽃 기둥 아우라</span></div><div class="plan-row"><span class="plan-k">🐉 영원한 우주룡</span><span class="plan-v">(<b>Eternal Star Dragon</b>) · <b>영원한 비밀</b> (Eternal Secret) · 확률 <b>0.5%</b> · 가치 <b>150B</b> (+150M/초) · 수익 배수 <b>×120.0</b> · 오로라 시공간 균열 아우라 + 서버 전체 공지 — <b>서버 전체 공지 연출!</b></span></div></div>
+      <h3 id="pet-value">🐾 펫 가치 곡선 — 지역 펫 104종 (R1 500 → R8 130B) · 🐾 펫 자리 3칸</h3>
+      <p>지역 펫도 단계(티어)가 높을수록 값이 점점 올라가요. <b>초당 코인 수익 = 가치 ÷ 1,000</b> — 가치 <b>10K</b>면 <b>+10/초</b>, <b>150B</b>면 <b>+150M/초</b>!</p>
+      <div class="vtab" role="table" aria-label="지역 펫 104종 가치 곡선 — R1 500 → R8 130B · 초당 수익 = 가치 ÷ 1,000"><div class="vtab-row vtab-head" role="row"><span>지역</span><span class="v-val">펫 가치</span><span class="v-inc">수익/초</span><span>최고 티어 펫</span></div><div class="vtab-row" role="row"><span>R1 별똥별 들판</span><span class="v-val">500 → 2K</span><span class="v-inc">+0.5 → +2/초</span><span class="v-top">들판 수호자 사슴</span></div><div class="vtab-row" role="row"><span>R2 달</span><span class="v-val">2.5K → 10K</span><span class="v-inc">+2.5 → +10/초</span><span class="v-top">달의 여신 루나</span></div><div class="vtab-row" role="row"><span>R3 화성</span><span class="v-val">12K → 45K</span><span class="v-inc">+12 → +45/초</span><span class="v-top">불의 정령 이그니스</span></div><div class="vtab-row" role="row"><span>R4 우주</span><span class="v-val">60K → 1.2M</span><span class="v-inc">+60 → +1.2K/초</span><span class="v-top">창조신 아스트라</span></div><div class="vtab-row" role="row"><span>R5 코스믹 대장</span><span class="v-val">1.5M → 25M</span><span class="v-inc">+1.5K → +25K/초</span><span class="v-top">대장군 오리온</span></div><div class="vtab-row" role="row"><span>R6 밀키웨이</span><span class="v-val">30M → 400M</span><span class="v-inc">+30K → +400K/초</span><span class="v-top">밀키웨이 여왕</span></div><div class="vtab-row" role="row"><span>R7 블랙홀</span><span class="v-val">500M → 6B</span><span class="v-inc">+500K → +6M/초</span><span class="v-top">종말의 디바인</span></div><div class="vtab-row vsecret" role="row"><span>R8 크리스마스 마을</span><span class="v-val">8B → 130B</span><span class="v-inc">+8M → +130M/초</span><span class="v-top">산타클로스<small>영원한 비밀 · 130B</small></span></div></div>
+      <div class="note small"><b>🐾 펫 가치 · 초당 수익 · 펫 자리</b> — 가치(값)는 단계·지역이 높을수록 커져요. 지역 펫 104종은 <b>R1 500</b>부터 <b>R8 최고 티어(영원한 비밀) 130B</b>까지 — 로벅스 전용 <b>🐉 영원한 우주룡 150B</b>보다 쪼금 낮고 일반 펫 중 최고가! <b>초당 코인 수익 = 가치 × 0.1% (가치 ÷ 1,000)</b>. 내 베이스의 <b>🐾 펫 자리 3칸</b>에 가진 펫을 <span class="kbd">E</span>로 설치하면 1초마다 코인이 차곡차곡! (E를 또 누르면 다음 펫으로 바뀌어요)</div>
       <h3 id="robux-donation">💖 기부 시스템 — 7단계 기부함 · 명예의 전당 (TOP 3 동상 · 기부 최강자 · 돈 순위)</h3>
       <p>아드님이 "나한테 기부를 해 주는 시스템을 만들어 줘"라고 해서 만들었어요! 광장 서쪽 줄 <b>💖 기부함</b> 진열대에서 <span class="kbd">E</span>를 누르면 <b>기부 화면</b>이 열려요. 기부한 로벅스는 <b>제작자 금고</b>로 쏙 들어가고, 기부한 친구에게는 <b>머리 위 반짝 하트·별빛 파티클 + 따뜻한 감사 토스트</b>가 떠올라요!</p>
       <div class="rbtab" role="table" aria-label="기부 7단계 — 1~6번 버튼 + 7번 직접 입력"><div class="rbtab-row rbtab-head" role="row"><span>기부 버튼</span><span>로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">💖 1번 기부</span><span class="rb-cost">50 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">💖 2번 기부</span><span class="rb-cost">100 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">💖 3번 기부</span><span class="rb-cost">500 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">💖 4번 기부</span><span class="rb-cost">1,000 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">💖 5번 기부</span><span class="rb-cost">5,000 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">💖 6번 기부</span><span class="rb-cost">10,000 로벅스</span></div><div class="rbtab-row" role="row"><span class="rb-pack">✏️ 7번 직접 입력<small>TextBox에 숫자를 써서 그만큼 기부! (1 로벅스 이상 · 가지고 있는 로벅스 이하만)</small></span><span class="rb-cost">1 ~ 내 로벅스</span></div></div>
@@ -884,7 +917,9 @@
 --   · ⚾ 빠따 — 휘두르는 모션 + 빠따별 트레일 9종 + 아우라 / 🏃 러닝 트레일·아우라로 러닝 레벨업 가속
 --   · 🎉 어드민 어뷰즈 이벤트 — 매주 토요일 17:00 KST (2027-01-02 시작) · 남은 시간 표시 · 자동 발동
 --   · 서버 최대 7명 (BASE_COUNT = 7 · 8번째로 들어오면 안내하고 나가요)
---   · v0.4.1 — 로벅스 에그 80 · 50알 한정 팩 2,000 · 💖 7단계 기부함(50~10,000 + 직접 입력)
+--   · v0.4.1 — 로벅스 에그 80 · 💖 7단계 기부함(50~10,000 + 직접 입력)
+--   · v0.4.2 — 로벅스 가격 수정: 에그 80 · 60알 한정 팩 3,000(알당 50) · 100알 한정 팩 4,500(알당 45) · 10알 700 · 25알 1,600
+--     · 🌌 로벅스 에그 전용 「8대 우주 신수」 8종 (확률 합계 100.0%) — 별빛 여우 36.8% ×2.0 … 유성 사자 12.0% ×9.0(영웅) · 은하 페가수스 7.0% ×12.0 … 영원한 우주룡 0.5% ×120.0(서버 전체 공지)
 --     · TOP 3 동상 + 💖 기부 최강자(4~10위) + 💰 돈 많이 버는 사람 순위(코인 TOP 10) · 제작자 금고(플레이어 → 제작자 방향만!)
 -- ═══════════════════════════════════════════════════════════════
 
@@ -1191,12 +1226,60 @@ local MUSIC_SOUND_ID = ""
 local MUSIC_VOLUME = 0.3
 local SFX_VOLUME = 0.6
 
--- 로벅스 에그에서만 나오는 전용 펫 3종 (도감 7~9번째 칸, 로벅스로만 얻을 수 있어요!)
-local ROBUX_PETS = {
-	{ name = "루비 별똥별", color = Color3.fromRGB(255, 90, 110) },
-	{ name = "사파이어 별똥별", color = Color3.fromRGB(90, 170, 255) },
-	{ name = "골든 로벅스 별똥별", color = Color3.fromRGB(255, 215, 60) },
+-- 🌌 v0.4.2 「8대 우주 신수」 — 로벅스 에그 전용(현질) 별똥별 펫 8종 (도감 7~14번째 칸, 로벅스로만 얻을 수 있어요!)
+--   확률 합계 100.0% (36.8·24.0·14.0·12.0·7.0·4.2·1.5·0.5) · weight = 1000분율(36.8% = 368) · mult = 팩 수익 배수 · 가치 10K~150B · aura 1~8
+local ROBUX_MYTHIC_PETS = {
+	{ grade = "일반", gradeEn = "Common", name = "별빛 여우", nameEn = "Star Fox", emoji = "🦊", chance = 36.8, weight = 368, mult = 2.0, value = 10000, aura = 1, auraLabel = "연노랑 별가루 아우라", color = Color3.fromRGB(255, 232, 138) },
+	{ grade = "레어", gradeEn = "Rare", name = "달빛 늑대", nameEn = "Moon Wolf", emoji = "🐺", chance = 24.0, weight = 240, mult = 3.5, value = 10000000, aura = 2, auraLabel = "은하수 블루 아우라", color = Color3.fromRGB(127, 168, 255) },
+	{ grade = "에픽", gradeEn = "Epic", name = "혜성 거북", nameEn = "Comet Turtle", emoji = "🐢", chance = 14.0, weight = 140, mult = 6.0, value = 50000000, aura = 3, auraLabel = "청록 크리스탈 아우라", color = Color3.fromRGB(63, 224, 197) },
+	{ grade = "영웅", gradeEn = "Heroic", name = "유성 사자", nameEn = "Meteor Lion", emoji = "🦁", chance = 12.0, weight = 120, mult = 9.0, value = 500000000, aura = 4, auraLabel = "황금 유성 갈기 + 주황빛 불꽃 아우라", color = Color3.fromRGB(255, 154, 60) },
+	{ grade = "레전더리", gradeEn = "Legendary", name = "은하 페가수스", nameEn = "Galaxy Pegasus", emoji = "🦄", chance = 7.0, weight = 70, mult = 12.0, value = 5000000000, aura = 5, auraLabel = "무지개·황금 번개 아우라", color = Color3.fromRGB(255, 184, 77) },
+	{ grade = "코스믹", gradeEn = "Cosmic", name = "성운 고래", nameEn = "Nebula Whale", emoji = "🐋", chance = 4.2, weight = 42, mult = 25.0, value = 20000000000, aura = 6, auraLabel = "보라·분홍 성운 소용돌이 아우라", color = Color3.fromRGB(176, 124, 255) },
+	{ grade = "디바인", gradeEn = "Divine", name = "태양 불사조", nameEn = "Solar Phoenix", emoji = "🔥", chance = 1.5, weight = 15, mult = 55.0, value = 50000000000, aura = 7, auraLabel = "금빛 불꽃 기둥 아우라", color = Color3.fromRGB(255, 138, 43) },
+	{ grade = "영원한 비밀", gradeEn = "Eternal Secret", name = "영원한 우주룡", nameEn = "Eternal Star Dragon", emoji = "🐉", chance = 0.5, weight = 5, mult = 120.0, value = 150000000000, aura = 8, auraLabel = "오로라 시공간 균열 아우라 + 서버 전체 공지", color = Color3.fromRGB(125, 249, 255), secret = true },
 }
+local ROBUX_MYTHIC_WEIGHT_TOTAL = 1000
+
+-- 🐾 v0.4.2 펫 가치 · 초당 수익 · 펫 자리(전시 슬롯)
+--   가치(값): 신수 10K → 10M → 50M → 500M → 5B → 20B → 50B → 150B · 지역 펫 R1 500 → … → R8 최고 티어(영원한 비밀) 130B
+--   초당 코인 수익 = 가치 × PET_INCOME_RATE (0.1% = 가치 ÷ 1,000) · 신수 10K → +10/초 · 우주룡 150B → +150M/초
+local PET_INCOME_RATE = 0.001
+local PET_SLOT_COUNT = 3
+local REGION_PET_VALUE_MIN = { 500, 2500, 12000, 60000, 1500000, 30000000, 500000000, 8000000000 }
+local REGION_PET_VALUE_MAX = { 2000, 10000, 45000, 1200000, 25000000, 400000000, 6000000000, 130000000000 }
+local REGION_PET_TOP_SECRET_NAME = "영원한 비밀"
+
+-- 🐾 지역 펫 가치 — 지역 min→max 사이 로그 직선 보간 후 3자리 유효숫자 반올림 (starfall_data.region_pet_value와 같은 식)
+local function regionPetValue(regionIndex, tierIndex)
+	local r = REGIONS[regionIndex]
+	local n = r and #r.pets or 1
+	local lo = REGION_PET_VALUE_MIN[regionIndex] or 500
+	local hi = REGION_PET_VALUE_MAX[regionIndex] or lo
+	if n &lt;= 1 then
+		return hi
+	end
+	local t = math.clamp(tierIndex or 1, 1, n)
+	local v = lo * ((hi / lo) ^ ((t - 1) / (n - 1)))
+	local mag = 10 ^ (math.floor(math.log10(v)) - 2)
+	return math.floor(v / mag + 0.5) * mag
+end
+
+local function petIncome(value)
+	return (tonumber(value) or 0) * PET_INCOME_RATE
+end
+
+-- 🌌 로벅스 에그 추첨: weight(1000분율)로 8대 우주 신수 8종 중 1마리 (확률 합계 100.0%)
+local function pickRobuxEggPet()
+	local roll = math.random(1, ROBUX_MYTHIC_WEIGHT_TOTAL)
+	local acc = 0
+	for i, p in ipairs(ROBUX_MYTHIC_PETS) do
+		acc = acc + p.weight
+		if roll &lt;= acc then
+			return i, p
+		end
+	end
+	return #ROBUX_MYTHIC_PETS, ROBUX_MYTHIC_PETS[#ROBUX_MYTHIC_PETS]
+end
 
 -- 홈 베이스 꾸미기 4종 (코인으로 사서 베이스에 진짜로 생겨요)
 local BASE_DECORS = {
@@ -1236,12 +1319,13 @@ local CHALLENGES = {
 --    러닝머신·팩 업그레이드: 로벅스로 한 단계씩 (1단계 100 → 10단계 1,000 로벅스)
 local UPGRADE_ROBUX_COSTS = { 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000 }
 local UPGRADE_ROBUX_PACK_BONUS = 0.1  -- 업그레이드 1단계마다 부화 팩 코인 +10%
--- 한정 팩(알 묶음) — v0.4.1 아드님 숫자: 로벅스 에그 80 · 50알 2,000 · 100알 5,000! (10알·25알은 그대로)
+-- 한정 팩(알 묶음) — v0.4.2 아드님 숫자: 로벅스 에그 80 · 60알 3,000(알당 50) · 100알 4,500(알당 45)! (10알·25알은 그대로)
+--   알당 가격: 1개 80 &gt; 10알 70 &gt; 25알 64 &gt; 60알 50 &gt; 100알 45 — 많이 살수록 알당 싸져요!
 local LIMITED_PACK_BUNDLES = {
 	{ name = "10알 한정 팩", eggs = 10, price = 700 },
 	{ name = "25알 한정 팩", eggs = 25, price = 1600 },
-	{ name = "50알 한정 팩", eggs = 50, price = 2000 },
-	{ name = "100알 한정 팩", eggs = 100, price = 5000 },
+	{ name = "60알 한정 팩", eggs = 60, price = 3000 },
+	{ name = "100알 한정 팩", eggs = 100, price = 4500 },
 }
 -- 게임패스 — 보스 킬 패스 (게임 안 로벅스로 사요!)
 local BOSS_KILL_PASS_NAME = "보스 킬 패스"
@@ -1499,6 +1583,11 @@ local runAuraOwned = {}       -- [player][no] = 러닝 아우라 가지고 있�
 local runAuraEquipped = {}    -- [player] = 지금 장착한 러닝 아우라 번호 (0 = 없음)
 local adminEventAnnouncedFor = nil   -- 어느 이벤트 시작 시각을 이미 알렸나?
 local adminEventBurstFor = nil       -- 어느 이벤트에서 자동 어드민 어뷰즈를 이미 발동했나?
+-- 🐾 v0.4.2 펫 자리(전시 슬롯) 상태 — 내 베이스에 펫을 설치하면 초당 코인 수익!
+local petSlots = {}           -- [i] = { baseSlot, localSlot, pad, petPart, label, prompt, installed, light }
+local petSlotPick = {}        -- [player][localSlot] = 다음에 설치할 펫 번호 (E를 누를 때마다 다음 펫!)
+local petIncomeAcc = {}       -- [player] = 초당 수익 소수 누적
+local onPetSlotPrompt         -- 아래 🐾 펫 자리 섹션에서 만들어요 (베이스 만들 때 먼저 불러도 되게 미리 이름만!)
 local startNight           -- 아래 낭·밤 섹션에서 만들어요 (!night 어드민 명령이 먼저 불러도 되게 미리 이름만!)
 
 -- ── 작은 도우미 ─────────────────────────────────
@@ -1867,6 +1956,42 @@ local function showToast(player, text, seconds)
 	end)
 end
 
+-- 🌌 서버 전체 공지 (영원한 우주룡 같은 영원한 비밀 신수 등장 연출!) — 서버의 모든 플레이어 토스트에 띄워요
+local function announceServer(text, seconds)
+	for _, plr in ipairs(Players:GetPlayers()) do
+		showToast(plr, text, seconds or 8)
+	end
+	print("[서버 공지] " .. text)
+end
+
+-- 🔢 K/M/B 숫자 표기 — 10K · 10M · 5B · 130B · 150B 처럼 깔끔하게! (가치·초당 수익·HUD 표시용)
+local function trimBig(v)
+	if math.abs(v - math.floor(v + 0.5)) &lt; 1e-6 then
+		return string.format("%d", math.floor(v + 0.5))
+	end
+	return string.format("%.1f", v)
+end
+
+local function formatBigNum(n)
+	n = tonumber(n) or 0
+	if n &lt; 0 then
+		return "-" .. formatBigNum(-n)
+	end
+	if n &gt;= 1e12 then
+		return trimBig(n / 1e12) .. "T"
+	elseif n &gt;= 1e9 then
+		return trimBig(n / 1e9) .. "B"
+	elseif n &gt;= 1e6 then
+		return trimBig(n / 1e6) .. "M"
+	elseif n &gt;= 1e3 then
+		return trimBig(n / 1e3) .. "K"
+	end
+	if n &gt;= 100 or math.abs(n - math.floor(n + 0.5)) &lt; 1e-6 then
+		return string.format("%d", math.floor(n + 0.5))
+	end
+	return string.format("%.1f", n)
+end
+
 -- ── 좌표 기준: 스폰 위치에서 안전지대·길을 만들어요 ──────────────
 Workspace.FallenPartsDestroyHeight = -60   -- 길 밖으로 떨어지면 바닥 아래에서 빠르게 리스폰!
 
@@ -2168,6 +2293,49 @@ local function buildBasePlot(slot)
 	for idx = 1, #BASE_DECORS do
 		local dx = c.X - 15 + (idx - 1) * 10
 		makeMapPart("꾸미기자리_" .. slot .. "_" .. idx, Vector3.new(3.4, 0.2, 3.4), Vector3.new(dx, GROUND_Y + 0.1, c.Z + 18), Color3.fromRGB(150, 200, 255), Enum.Material.Neon)
+	end
+	-- 🐾 v0.4.2 내 베이스 펫 자리(전시 슬롯) 3칸 — 가진 펫을 설치하면 초당 코인 수익!
+	for k = 1, PET_SLOT_COUNT do
+		local px = c.X - 14 + (k - 1) * 8
+		local pz = c.Z + 11
+		local pad = makeMapPart("펫자리_" .. slot .. "_" .. k, Vector3.new(4, 0.3, 4), Vector3.new(px, GROUND_Y + 0.15, pz), Color3.fromRGB(180, 140, 255), Enum.Material.Neon, stationFolder)
+		local petPart = Instance.new("Part")
+		petPart.Name = "펫자리별_" .. slot .. "_" .. k
+		petPart.Anchored = true
+		petPart.CanCollide = false
+		petPart.CanTouch = false
+		petPart.CanQuery = false
+		petPart.Material = Enum.Material.Neon
+		petPart.Color = Color3.fromRGB(255, 255, 255)
+		petPart.Size = Vector3.new(1.6, 1.6, 1.6)
+		petPart.Position = Vector3.new(px, GROUND_Y + 2.8, pz)
+		petPart.Transparency = 1
+		buildStarShape(petPart, 0.7)
+		for _, ch in ipairs(petPart:GetChildren()) do
+			if ch:IsA("BasePart") then
+				ch.Transparency = 1
+			end
+		end
+		petPart.Parent = stationFolder
+		local sign = makeMapPart("펫자리표지_" .. slot .. "_" .. k, Vector3.new(1, 1, 1), Vector3.new(px, GROUND_Y + 5.6, pz), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, stationFolder, 1)
+		sign.CanCollide = false
+		sign.CanTouch = false
+		sign.CanQuery = false
+		local _, label = addBillboard(sign, 0, 220, 50, "🐾 펫 자리 " .. k .. "\n비어 있음 — E로 가진 펫 설치!", Color3.fromRGB(230, 220, 255), 12)
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.ActionText = "펫 설치"
+		prompt.ObjectText = "🐾 펫 자리 " .. k
+		prompt.HoldDuration = 0
+		prompt.MaxActivationDistance = 8
+		prompt.RequiresLineOfSight = false
+		prompt.Parent = pad
+		local myBaseSlot, mySlotNo = slot, k
+		prompt.Triggered:Connect(function(player)
+			if onPetSlotPrompt then
+				onPetSlotPrompt(player, myBaseSlot, mySlotNo)
+			end
+		end)
+		table.insert(petSlots, { baseSlot = slot, localSlot = k, pad = pad, petPart = petPart, label = label, prompt = prompt, installed = nil, light = nil })
 	end
 end
 
@@ -2491,7 +2659,7 @@ local function buildWorld()
 		local skinStand = makeStand("스킨_" .. skin.name, standX, nextStandZ(), skin.torso, "🎨 " .. skin.name .. "\n" .. priceText, "사기")
 		table.insert(shopStands, { kind = "skin", index = i, stand = skinStand })
 	end
-	st = makeStand("로벅스 에그", standX, nextStandZ(), Color3.fromRGB(255, 90, 140), "🥚 로벅스 에그\n" .. ROBUX_EGG_PRICE .. " 로벅스 (전용 펫 3종!)", "에그 열기")
+	st = makeStand("로벅스 에그", standX, nextStandZ(), Color3.fromRGB(255, 90, 140), "🥚 로벅스 에그\n" .. ROBUX_EGG_PRICE .. " 로벅스 (8대 우주 신수 8종!)", "에그 열기")
 	table.insert(shopStands, { kind = "robuxegg", stand = st })
 	st = makeStand("돌연변이 교체", standX, nextStandZ(), Color3.fromRGB(255, 155, 224), "🧬 돌연변이 교체\n다음 팩에 붙일 돌연변이 바꾸기", "교체")
 	table.insert(shopStands, { kind = "mutationswap", stand = st })
@@ -2530,7 +2698,7 @@ local function buildWorld()
 
 	-- 📖 도감 발판 (광장 서쪽)
 	dexPadPart = makeMapPart("도감발판", DEX_PAD_SIZE, DEX_PAD_POS, Color3.fromRGB(120, 170, 255), Enum.Material.Neon, stationFolder)
-	addBillboard(dexPadPart, 2.2, 240, 50, "📖 별똥별 도감 발판\n위에 서면 113칸 도감이 열려요!", Color3.fromRGB(220, 235, 255), 15)
+	addBillboard(dexPadPart, 2.2, 240, 50, "📖 별똥별 도감 발판\n위에 서면 118칸 도감이 열려요!", Color3.fromRGB(220, 235, 255), 15)
 
 	-- 🏆 도전 과제 게시판 · 🗺️ 지역 도전 게시판 · 🎉 어드민 이벤트 게시판 (서쪽 북쪽)
 	local chAnchor = makeMapPart("도전과제표지", Vector3.new(1, 1, 1), Vector3.new(safeCenter.X - 36, GROUND_Y + 7, safeCenter.Z - 24), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, mapFolder, 1)
@@ -3062,7 +3230,7 @@ local function fuseList(list)
 	return fused, fusedCount
 end
 
--- ── 도감(펫 인덱스) — 별똥별 6종 + 로벅스 에그 전용 3종 + 지역 전용 펫 104종 = 113칸! ──────────────
+-- ── 도감(펫 인덱스) — 별똥별 6종 + 8대 우주 신수 8종 + 지역 전용 펫 104종 = 118칸! ──────────────
 local function dexStarKey(index)
 	return "s" .. index
 end
@@ -3073,9 +3241,67 @@ local function dexPetKey(regionIndex, petIndex)
 	return "r" .. regionIndex .. "p" .. petIndex
 end
 local function dexTotal()
-	local total = #STAR_TYPES + #ROBUX_PETS
+	local total = #STAR_TYPES + #ROBUX_MYTHIC_PETS
 	for _, r in ipairs(REGIONS) do
 		total = total + #r.pets
+	end
+	return total
+end
+
+-- 🌌 8대 우주 신수 수익 배수 — 가진 신수 중 가장 높은 배수 1마리만 적용! (돌연변이·로벅스 업그레이드와 곱해져요)
+local function bestMythicPetMult(player)
+	local d = dex[player]
+	if not d then
+		return 1, nil
+	end
+	local best, bestPet = 1, nil
+	for i, p in ipairs(ROBUX_MYTHIC_PETS) do
+		if (d[dexRobuxKey(i)] or 0) &gt; 0 and p.mult &gt; best then
+			best, bestPet = p.mult, p
+		end
+	end
+	return best, bestPet
+end
+
+-- 🐾 v0.4.2 내가 가진 펫 목록 (로벅스 에그 8대 우주 신수 + 지역 펫 104종) — 가치 높은 순! (펫 자리에 설치할 때 써요)
+local function ownedPetList(player)
+	local d = dex[player] or {}
+	local out = {}
+	for i, p in ipairs(ROBUX_MYTHIC_PETS) do
+		local n = d[dexRobuxKey(i)] or 0
+		if n &gt; 0 then
+			table.insert(out, { name = p.emoji .. " " .. p.name, shortName = p.name, color = p.color, aura = p.aura, value = p.value, count = n, source = "로벅스 에그 · " .. p.grade })
+		end
+	end
+	for ri, r in ipairs(REGIONS) do
+		for pi, petInfo in ipairs(r.pets) do
+			local n = d[dexPetKey(ri, pi)] or 0
+			if n &gt; 0 then
+				local aura = 1 + math.floor((pi - 1) * 5 / math.max(1, #r.pets))
+				local grade = ""
+				if ri == #REGIONS and pi == #r.pets then
+					grade = REGION_PET_TOP_SECRET_NAME .. " · "
+				end
+				table.insert(out, { name = petInfo.name, shortName = petInfo.name, color = petInfo.color, aura = aura, value = regionPetValue(ri, pi), count = n, source = "R" .. ri .. " " .. r.name .. " · " .. grade })
+			end
+		end
+	end
+	table.sort(out, function(a, b)
+		if a.value ~= b.value then
+			return a.value &gt; b.value
+		end
+		return a.name &lt; b.name
+	end)
+	return out
+end
+
+-- 🐾 펫 자리에 설치된 펫들의 초당 코인 수익 합계 (한 플레이어 기준)
+local function petIncomePerSec(player)
+	local total = 0
+	for _, s in ipairs(petSlots) do
+		if s.installed and s.installed.owner == player then
+			total = total + petIncome(s.installed.value)
+		end
 	end
 	return total
 end
@@ -3328,6 +3554,11 @@ local function completeNest(slot)
 	if upLv &gt; 0 then
 		price = math.floor(price * (1 + UPGRADE_ROBUX_PACK_BONUS * upLv))
 	end
+	-- 🌌 8대 우주 신수 수익 배수: 가진 신수 중 가장 높은 배수 1마리만! (×2.0 ~ ×120.0)
+	local beastMult, beastPet = bestMythicPetMult(owner)
+	if beastMult &gt; 1 then
+		price = math.floor(price * beastMult)
+	end
 	if packs then
 		packs.Value = packs.Value + 1
 	end
@@ -3383,6 +3614,9 @@ local function completeNest(slot)
 	end
 	if usedKind then
 		text = text .. " (" .. usedKind.badge .. " " .. usedKind.name .. " ×" .. usedKind.mult .. ")"
+	end
+	if beastPet then
+		text = text .. " · " .. beastPet.emoji .. " " .. beastPet.name .. " 수익 ×" .. beastMult .. "!"
 	end
 	if firstTime or petFirstTime then
 		text = text .. " · 📖 도감 신규 등록!"
@@ -3609,7 +3843,7 @@ local function refreshShopLabels()
 				local rv = getStat(first, "로벅스")
 				robux = rv and rv.Value or 0
 			end
-			label.Text = "🥚 로벅스 에그 · " .. ROBUX_EGG_PRICE .. " 로벅스\n전용 펫 3종 중 1마리! (내 로벅스: " .. robux .. ")"
+			label.Text = "🥚 로벅스 에그 · " .. ROBUX_EGG_PRICE .. " 로벅스\n8대 우주 신수 8종 중 1마리! (내 로벅스: " .. robux .. ")"
 			prompt.ActionText = "에그 열기 (" .. ROBUX_EGG_PRICE .. " 로벅스)"
 		elseif entry.kind == "robuxupgrade" then
 			local lv = 0
@@ -3807,15 +4041,17 @@ local function onShopPrompt(player, entry)
 		end
 		robux.Value = robux.Value - ROBUX_EGG_PRICE
 		addCreatorEarned(player, ROBUX_EGG_PRICE, "로벅스 에그")
-		local pick = math.random(1, #ROBUX_PETS)
-		local petInfo = ROBUX_PETS[pick]
+		local pick, petInfo = pickRobuxEggPet()
 		local dexKey = dexRobuxKey(pick)
 		dex[player] = dex[player] or {}
 		dex[player][dexKey] = (dex[player][dexKey] or 0) + 1
-		addPet(player, { name = petInfo.name, color = petInfo.color, aura = 2 })
+		addPet(player, { name = petInfo.name, color = petInfo.color, aura = petInfo.aura })
 		playSfx("hatch")
-		showToast(player, "🥚 로벅스 에그 열기! → ★ " .. petInfo.name .. " 펫! 도감 등록!", 5)
-		print("[로벅스 에그] " .. player.Name .. " → " .. petInfo.name)
+		showToast(player, "🥚 로벅스 에그 열기! → " .. petInfo.emoji .. " " .. petInfo.grade .. " · " .. petInfo.name .. " (확률 " .. string.format("%.1f%%", petInfo.chance) .. " · 수익 ×" .. string.format("%.1f", petInfo.mult) .. ") 펫! 도감 등록!", 5)
+		print("[로벅스 에그] " .. player.Name .. " → " .. petInfo.grade .. " " .. petInfo.name .. " (×" .. petInfo.mult .. ")")
+		if petInfo.secret then
+			announceServer("🌌✨ 영원한 비밀!! " .. player.Name .. " 님이 로벅스 에그에서 " .. petInfo.emoji .. " " .. petInfo.name .. " (" .. petInfo.gradeEn .. " · 확률 " .. string.format("%.1f%%", petInfo.chance) .. " · 수익 ×" .. string.format("%.1f", petInfo.mult) .. ")을 얻었어요!", 8)
+		end
 		refreshDexPanel(player)
 	elseif entry.kind == "robuxupgrade" then
 		local lv = robuxUpgradeLevel[player] or 0
@@ -3849,27 +4085,34 @@ local function onShopPrompt(player, entry)
 		end
 		robux.Value = robux.Value - bundle.price
 		addCreatorEarned(player, bundle.price, bundle.name)
-		-- 알 묶음 열기: 알 1개 = 로벅스 에그 전용 펫(루비·사파이어·골든 별똥별) 중 1마리!
+		-- 알 묶음 열기: 알 1개 = 로벅스 에그 전용 8대 우주 신수 8종 중 1마리! (weight 추첨)
 		dex[player] = dex[player] or {}
 		local counts = {}
 		for _ = 1, bundle.eggs do
-			local pick = math.random(1, #ROBUX_PETS)
+			local pick = pickRobuxEggPet()
 			counts[pick] = (counts[pick] or 0) + 1
 			local dexKey = dexRobuxKey(pick)
 			dex[player][dexKey] = (dex[player][dexKey] or 0) + 1
 		end
 		local parts = {}
-		for pick = 1, #ROBUX_PETS do
+		local gotSecret = false
+		for pick = 1, #ROBUX_MYTHIC_PETS do
 			local n = counts[pick] or 0
 			if n &gt; 0 then
-				local petInfo = ROBUX_PETS[pick]
-				table.insert(parts, petInfo.name .. " ×" .. n)
-				addPet(player, { name = petInfo.name, color = petInfo.color, aura = 2 })
+				local petInfo = ROBUX_MYTHIC_PETS[pick]
+				table.insert(parts, petInfo.emoji .. " " .. petInfo.name .. " ×" .. n)
+				addPet(player, { name = petInfo.name, color = petInfo.color, aura = petInfo.aura })
+				if petInfo.secret then
+					gotSecret = true
+				end
 			end
 		end
 		playSfx("hatch")
 		showToast(player, "🎁 " .. bundle.name .. " 열기! " .. table.concat(parts, " · ") .. " (도감 등록!)", 5)
 		print("[한정 팩] " .. player.Name .. " → " .. bundle.name .. " (알 " .. bundle.eggs .. "개)")
+		if gotSecret then
+			announceServer("🌌✨ 영원한 비밀!! " .. player.Name .. " 님이 " .. bundle.name .. "에서 " .. ROBUX_MYTHIC_PETS[#ROBUX_MYTHIC_PETS].emoji .. " 영원한 우주룡 (Eternal Secret · 확률 0.5% · 수익 ×120.0)을 얻었어요!", 8)
+		end
 		refreshDexPanel(player)
 	elseif entry.kind == "bosspass" then
 		if bossKillPass[player] then
@@ -4183,6 +4426,93 @@ local function onDecorPrompt(player)
 end
 
 decorStand.prompt.Triggered:Connect(onDecorPrompt)
+
+-- ── 🐾 v0.4.2 펫 자리(전시 슬롯) — 내 베이스에 가진 펫을 설치하면 초당 코인 수익! ──────────────
+local function tintPetPart(part, color)
+	part.Color = color
+	for _, ch in ipairs(part:GetChildren()) do
+		if ch:IsA("BasePart") then
+			ch.Color = color
+		end
+	end
+end
+
+local function setPetPartVisible(part, visible)
+	local tr = visible and 0 or 1
+	part.Transparency = tr
+	for _, ch in ipairs(part:GetChildren()) do
+		if ch:IsA("BasePart") then
+			ch.Transparency = tr
+		end
+	end
+end
+
+local function refreshPetSlotVisual(slotEntry)
+	local inst = slotEntry.installed
+	if inst then
+		setPetPartVisible(slotEntry.petPart, true)
+		tintPetPart(slotEntry.petPart, inst.color)
+		local aura = inst.aura or 1
+		if not slotEntry.light then
+			local light = Instance.new("PointLight")
+			light.Color = inst.color
+			light.Range = 6 + aura * 2
+			light.Brightness = 1.4 + aura * 0.4
+			light.Parent = slotEntry.petPart
+			slotEntry.light = light
+		else
+			slotEntry.light.Color = inst.color
+			slotEntry.light.Range = 6 + aura * 2
+			slotEntry.light.Brightness = 1.4 + aura * 0.4
+		end
+		slotEntry.label.Text = "🐾 펫 자리 " .. slotEntry.localSlot .. " · " .. inst.owner.Name .. "\n" .. inst.name .. " · " .. formatBigNum(inst.value) .. "\n✨ +" .. formatBigNum(petIncome(inst.value)) .. " 코인/초"
+		slotEntry.label.TextColor3 = inst.color
+		slotEntry.prompt.ActionText = "다음 펫으로 바꾸기"
+	else
+		setPetPartVisible(slotEntry.petPart, false)
+		if slotEntry.light then
+			slotEntry.light:Destroy()
+			slotEntry.light = nil
+		end
+		slotEntry.label.Text = "🐾 펫 자리 " .. slotEntry.localSlot .. "\n비어 있음 — E로 가진 펫 설치!"
+		slotEntry.label.TextColor3 = Color3.fromRGB(230, 220, 255)
+		slotEntry.prompt.ActionText = "펫 설치"
+	end
+end
+
+onPetSlotPrompt = function(player, baseSlot, localSlot)
+	if playerBase[player] ~= baseSlot then
+		showToast(player, "🐾 펫 자리는 내 베이스에서만 설치할 수 있어요!", 3)
+		return
+	end
+	local slotEntry = nil
+	for _, s in ipairs(petSlots) do
+		if s.baseSlot == baseSlot and s.localSlot == localSlot then
+			slotEntry = s
+			break
+		end
+	end
+	if not slotEntry then
+		return
+	end
+	local list = ownedPetList(player)
+	if #list == 0 then
+		showToast(player, "🐾 아직 가진 펫이 없어요! 별똥별을 부화하거나 로벅스 에그를 열어 펫을 모아요!", 4)
+		return
+	end
+	petSlotPick[player] = petSlotPick[player] or {}
+	local idx = (petSlotPick[player][localSlot] or 0) + 1
+	if idx &gt; #list then
+		idx = 1
+	end
+	petSlotPick[player][localSlot] = idx
+	local pick = list[idx]
+	slotEntry.installed = { owner = player, name = pick.name, color = pick.color, aura = pick.aura, value = pick.value }
+	refreshPetSlotVisual(slotEntry)
+	playSfx("buy")
+	showToast(player, "🐾 펫 자리 " .. localSlot .. "에 " .. pick.name .. " 설치! 가치 " .. formatBigNum(pick.value) .. " · 초당 +" .. formatBigNum(petIncome(pick.value)) .. " 코인 (" .. idx .. "/" .. #list .. " — E를 또 누르면 다음 펫!)", 5)
+	print("[펫 자리] " .. player.Name .. " → 자리 " .. localSlot .. " · " .. pick.shortName .. " (가치 " .. pick.value .. " · +" .. petIncome(pick.value) .. "/초)")
+end
 
 -- ── 게시판 새로 고침: 도전 과제 · 지역 도전 ──────────────
 -- ── 💖 v0.4.1 기부 순위 도우미 — 지금 서버에 있는 플레이어 기준 실시간 정렬 (DataStore 아직 없음!) ──
@@ -4618,13 +4948,13 @@ refreshDexPanel = function(player)
 			cards.star[i].TextColor3 = Color3.fromRGB(120, 115, 150)
 		end
 	end
-	for i, petInfo in ipairs(ROBUX_PETS) do
+	for i, petInfo in ipairs(ROBUX_MYTHIC_PETS) do
 		local count = d[dexRobuxKey(i)] or 0
 		if count &gt; 0 then
-			cards.robux[i].Text = "★ " .. petInfo.name .. " · 로벅스 에그 전용 · 등록 ✓ · " .. count .. "마리"
+			cards.robux[i].Text = petInfo.emoji .. " " .. petInfo.name .. " · " .. petInfo.grade .. " · " .. formatBigNum(petInfo.value) .. " · 등록 ✓ · " .. count .. "마리 · 수익 ×" .. string.format("%.1f", petInfo.mult)
 			cards.robux[i].TextColor3 = petInfo.color
 		else
-			cards.robux[i].Text = "★ " .. petInfo.name .. " · 로벅스 에그에서만! (???)"
+			cards.robux[i].Text = petInfo.emoji .. " " .. petInfo.name .. " · " .. petInfo.grade .. " (" .. string.format("%.1f%%", petInfo.chance) .. " · " .. formatBigNum(petInfo.value) .. " · 수익 ×" .. string.format("%.1f", petInfo.mult) .. ") · ???"
 			cards.robux[i].TextColor3 = Color3.fromRGB(120, 115, 150)
 		end
 	end
@@ -4636,10 +4966,10 @@ refreshDexPanel = function(player)
 			if label then
 				if count &gt; 0 then
 					got = got + 1
-					label.Text = petInfo.name .. "  ·  등록 ✓  ·  " .. count .. "마리"
+					label.Text = petInfo.name .. "  ·  " .. formatBigNum(regionPetValue(ri, pi)) .. "  ·  등록 ✓  ·  " .. count .. "마리"
 					label.TextColor3 = petInfo.color
 				else
-					label.Text = petInfo.name .. "  ·  ??? (아직 못 만났어요)"
+					label.Text = petInfo.name .. "  ·  " .. formatBigNum(regionPetValue(ri, pi)) .. "  ·  ??? (아직 못 만났어요)"
 					label.TextColor3 = Color3.fromRGB(120, 115, 150)
 				end
 			end
@@ -4678,7 +5008,7 @@ local function buildDexGui(player)
 	title.Size = UDim2.new(1, -24, 0, 34)
 	title.Position = UDim2.new(0, 12, 0, 8)
 	title.BackgroundTransparency = 1
-	title.Text = "📖 별똥별 도감 (펫 인덱스 113칸)"
+	title.Text = "📖 별똥별 도감 (펫 인덱스 118칸)"
 	title.Font = Enum.Font.GothamBold
 	title.TextSize = 20
 	title.TextColor3 = Color3.fromRGB(255, 240, 170)
@@ -4768,8 +5098,8 @@ local function buildDexGui(player)
 	for i, starType in ipairs(STAR_TYPES) do
 		dexCards[player].star[i] = addRow(starType.color)
 	end
-	addHeader("🥚 로벅스 에그 전용 3종", Color3.fromRGB(255, 225, 120))
-	for i, petInfo in ipairs(ROBUX_PETS) do
+	addHeader("🌌 로벅스 에그 전용 — 8대 우주 신수 8종", Color3.fromRGB(255, 225, 120))
+	for i, petInfo in ipairs(ROBUX_MYTHIC_PETS) do
 		dexCards[player].robux[i] = addRow(petInfo.color)
 	end
 	for ri, r in ipairs(REGIONS) do
@@ -6240,6 +6570,10 @@ local function updateStatusHud(player)
 	local kind = mutationKindByKey(activeMutation[player] or "normal")
 	local have = (mutStock[player] and mutStock[player][kind.key]) or 0
 	local line3 = "🧬 다음 팩: " .. kind.badge .. " " .. kind.name .. " ×" .. kind.mult .. " (보유 " .. have .. ") · 📖 " .. dexCount(player) .. "/" .. dexTotal()
+	local petInc = petIncomePerSec(player)
+	if petInc &gt; 0 then
+		line3 = line3 .. " · 🐾 +" .. formatBigNum(petInc) .. "/초"
+	end
 	local line4 = adminAbuseText(os.time())
 	local text = "🏃 러닝 " .. level .. "/" .. TREADMILL_MAX_LEVEL .. " · 레벨업 ×" .. string.format("%.2f", gain) .. " · ⚾ " .. batName .. "\n" .. line2 .. extra .. "\n" .. line3 .. "\n" .. line4
 	if label.Text ~= text then
@@ -6462,6 +6796,21 @@ RunService.Heartbeat:Connect(function(dt)
 						pet.part.CFrame = CFrame.new(root.Position + Vector3.new(math.cos(ang) * radius, h, math.sin(ang) * radius)) * CFrame.Angles(0, t * 2 + k, 0)
 					end
 				end
+			end
+		end
+		-- 🐾 v0.4.2 펫 자리 초당 수익: 설치한 펫 가치 × 0.1% 를 매 프레임 모아 1코인 이상이면 지급!
+		local incPerSec = petIncomePerSec(player)
+		if incPerSec &gt; 0 then
+			local acc = (petIncomeAcc[player] or 0) + incPerSec * dt
+			if acc &gt;= 1 then
+				local add = math.floor(acc)
+				petIncomeAcc[player] = acc - add
+				local coins = getStat(player, "코인")
+				if coins then
+					coins.Value = coins.Value + add
+				end
+			else
+				petIncomeAcc[player] = acc
 			end
 		end
 		-- 블랙홀 사기 방망이: 2초 동안 공격자 쪽으로 끌려와요
@@ -6689,7 +7038,7 @@ local function updateBaseSigns()
 		if label then
 			local owner = baseOwner[slot]
 			if owner then
-				label.Text = "🏠 " .. owner.Name .. "의 베이스 (" .. slot .. "/" .. BASE_COUNT .. ")\n내 둥지 4개 · 내 러닝머신 · 꾸미기 4칸"
+				label.Text = "🏠 " .. owner.Name .. "의 베이스 (" .. slot .. "/" .. BASE_COUNT .. ")\n내 둥지 4개 · 내 러닝머신 · 꾸미기 4칸 · 펫 자리 " .. PET_SLOT_COUNT .. "칸"
 				label.TextColor3 = Color3.fromRGB(255, 240, 170)
 			else
 				label.Text = "🏠 베이스 " .. slot .. "\n빈 베이스 — 들어오면 내 베이스가 돼요!"
@@ -6911,6 +7260,15 @@ Players.PlayerRemoving:Connect(function(player)
 			freeNest(i)
 		end
 	end
+	-- 🐾 펫 자리 비우기 (이 플레이어가 설치한 펫)
+	for _, s in ipairs(petSlots) do
+		if s.installed and s.installed.owner == player then
+			s.installed = nil
+			refreshPetSlotVisual(s)
+		end
+	end
+	petSlotPick[player] = nil
+	petIncomeAcc[player] = nil
 	carrying[player] = nil
 	invulnUntil[player] = nil
 	batReadyAt[player] = nil
@@ -7010,14 +7368,16 @@ print("🌠 별똥별 줍기 대작전 v0.4 준비 완료! — 내 베이스 " .
       <div class="note small"><b>코드가 길면</b> 코드 칸을 손가락으로 좌우로 밀어서 볼 수 있어요. 숫자를 바꾸고 싶으면 맨 위 <b>상수</b>만 고치면 돼요 (예: <code>NORMAL_SPEED</code> · <code>MAX_PLAYERS</code> · <code>BOSS_HIT_DAMAGE</code> · <code>ADMIN_ABUSE_START_EPOCH</code> · <code>MUSIC_SOUND_ID</code>).</div>
       <div class="warn"><b>실제 Roblox Studio 실행은 아직 확인하지 못했어요</b> — 구문 파싱(luaparser), 모든 상수·표 대조, 페이지 코드 상자 바이트 일치까지만 검증했어요. ▶ Play 했을 때 Output 창에 빨간 오류가 뜨면 알려 주세요!</div>
 
-      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.4 준비 완료!」</b> 가 보이고 빨간 오류가 없어요. 기본 Baseplate는 사라지고 <b>별빛 광장(96×96)</b>·<b>내 베이스 7개</b>·<b>일자 길</b>·<b>크리스마스 마을</b>이 생겨요.</li><li>첫 스폰이 <b>내 베이스</b>로 가요! 둥지 4개·러닝머신이 보이고, 내려오면 광장 상점·도감·🎁 포탈이 있어요.</li><li>길로 나가면 <b>꼬리를 단 ★ 별똥별</b>이 지금 지역 길 위로 떨어져요. 내 베이스로 가져오면 <b>내 둥지</b>에서 부활 → <b>그 지역 전용 펫</b>! (로벅스 +25)</li><li>지역에 들어가면 <b>보스</b>가 나타나요 — ⚾ 빠따(<span class="kbd">E</span>)로 때려 잡으면 <b>전용 팩</b>이 내 둥지로! (킬 패스가 있으면 한 방 + 보상 2배)</li><li>광장 북동쪽 <b>🎁 선물 상자 포탈</b> → <b>R8 크리스마스 마을</b>! 크리스마스 별똥별이 내리고, <span class="kbd">R</span> <b>그물</b>로 눈송이를 잡아 30개 → 상점에서 <b>눈 돌연변이</b>!</li><li><b>🏃 러닝 트레일·아우라</b>를 사서 내 베이스 러닝머신 위에서 뛰면 레벨업이 빨라져요! 상점 <b>🧬 돌연변이 교체</b>에서 ✦/🎄/❄️를 바꿔요.</li><li>지역 팩(펫)을 <b>8/16종</b> 다 모으면 <b>그 지역 빠따</b>가 실제로 장착되고, 높은 지역 빠따일수록 더 멀리 날아가요! 휘두르면 <b>트레일 궤적 + 아우라</b>!</li><li>HUD 왼쪽 위 3줄 + 상태 4줄(<b>어드민 이벤트 남은 시간</b> 포함)이 뜨고, 🎟️ 로벅스는 부화 +25 · 일일 +500 · 보스 +500~2,000으로 <b>왕창</b>!</li><li>광장 서쪽 <b>💖 기부함</b>에서 <span class="kbd">E</span> → 기부 화면(1~6번 <b>50·100·500·1,000·5,000·10,000 로벅스</b> · 7번 <b>직접 입력</b>)! 기부하면 <b>감사 토스트 + 머리 위 반짝 하트</b>가 뜨고, <b>TOP 3 동상</b>·<b>💖 기부 최강자 게시판</b>·<b>💰 돈 많이 버는 사람 순위</b>가 실시간으로 바뀌어요. <b>로벅스 에그 80 로벅스 · 50알 2,000 로벅스</b>!</li></ul></div>
+      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.4 준비 완료!」</b> 가 보이고 빨간 오류가 없어요. 기본 Baseplate는 사라지고 <b>별빛 광장(96×96)</b>·<b>내 베이스 7개</b>·<b>일자 길</b>·<b>크리스마스 마을</b>이 생겨요.</li><li>첫 스폰이 <b>내 베이스</b>로 가요! 둥지 4개·러닝머신이 보이고, 내려오면 광장 상점·도감·🎁 포탈이 있어요.</li><li>길로 나가면 <b>꼬리를 단 ★ 별똥별</b>이 지금 지역 길 위로 떨어져요. 내 베이스로 가져오면 <b>내 둥지</b>에서 부활 → <b>그 지역 전용 펫</b>! (로벅스 +25)</li><li>지역에 들어가면 <b>보스</b>가 나타나요 — ⚾ 빠따(<span class="kbd">E</span>)로 때려 잡으면 <b>전용 팩</b>이 내 둥지로! (킬 패스가 있으면 한 방 + 보상 2배)</li><li>광장 북동쪽 <b>🎁 선물 상자 포탈</b> → <b>R8 크리스마스 마을</b>! 크리스마스 별똥별이 내리고, <span class="kbd">R</span> <b>그물</b>로 눈송이를 잡아 30개 → 상점에서 <b>눈 돌연변이</b>!</li><li><b>🏃 러닝 트레일·아우라</b>를 사서 내 베이스 러닝머신 위에서 뛰면 레벨업이 빨라져요! 상점 <b>🧬 돌연변이 교체</b>에서 ✦/🎄/❄️를 바꿔요.</li><li>지역 팩(펫)을 <b>8/16종</b> 다 모으면 <b>그 지역 빠따</b>가 실제로 장착되고, 높은 지역 빠따일수록 더 멀리 날아가요! 휘두르면 <b>트레일 궤적 + 아우라</b>!</li><li>HUD 왼쪽 위 3줄 + 상태 4줄(<b>어드민 이벤트 남은 시간</b> 포함)이 뜨고, 🎟️ 로벅스는 부화 +25 · 일일 +500 · 보스 +500~2,000으로 <b>왕창</b>!</li><li>광장 서쪽 <b>💖 기부함</b>에서 <span class="kbd">E</span> → 기부 화면(1~6번 <b>50·100·500·1,000·5,000·10,000 로벅스</b> · 7번 <b>직접 입력</b>)! 기부하면 <b>감사 토스트 + 머리 위 반짝 하트</b>가 뜨고, <b>TOP 3 동상</b>·<b>💖 기부 최강자 게시판</b>·<b>💰 돈 많이 버는 사람 순위</b>가 실시간으로 바뀌어요. <b>로벅스 에그 80 로벅스 · 60알 3,000 로벅스 · 100알 4,500 로벅스</b>!</li></ul></div>
 
       <h3>이 스타트 코드에 들어 있는 것</h3>
       <ul class="bullet">
         <li><b>리더보드 9개 + 화면 HUD</b> — <b>💰 코인 · ⭐ 별똥별 · 📦 팩 · ✨ 별빛조각 · 🧬 돌연변이 · 🎟️ 로벅스 · 🏃 러닝 · ❄️ 눈송이 · 🎄 크리스마스점수</b>. HUD 상태줄에 지역·속도·다음 돌연변이·러닝 배율·도감·<b>어드민 이벤트 남은 시간</b>이 보여요.</li>
-        <li><b>내 베이스 7개</b> — <code>buildBasePlot</code>: 파란 베이스 46×46 · 테두리 · 기둥 · 이름 간판 · 둥지 4개 · 러닝머신 · 꾸미기 자리 4칸. 첫 스폰은 내 베이스, 바닥에 닿으면 넣기!</li>
+        <li><b>내 베이스 7개</b> — <code>buildBasePlot</code>: 파란 베이스 46×46 · 테두리 · 기둥 · 이름 간판 · 둥지 4개 · 러닝머신 · 꾸미기 자리 4칸 · 🐾 펫 자리 3칸. 첫 스폰은 내 베이스, 바닥에 닿으면 넣기!</li>
+        <li><b>🐾 펫 자리 3칸 · 펫 가치 · 초당 수익</b> — <code>onPetSlotPrompt</code>·<code>ownedPetList</code>·<code>petIncomePerSec</code>·<code>regionPetValue</code>·<code>formatBigNum</code>: 내 베이스 펫 자리에 가진 펫을 E로 설치(다시 누르면 다음 펫) → 초당 수익 = 가치 ÷ 1,000 코인! 가치는 <b>K/M/B</b> 표기(10K · 10M · 5B · 130B · 150B).</li>
         <li><b>지역 8곳 + 보스</b> — R1~R7 일자 길 + R8 크리스마스 마을(포탈). <code>spawnBoss</code>·<code>hitBosses</code>·<code>defeatBoss</code>: 보스 9마리(우주 트롤·스켈레톤), HP 바, 다가오기, 별똥별 뺏기, 처치 → 전용 팩+코인+로벅스!</li>
-        <li><b>지역 전용 펫 104종</b> — <code>pickRegionPet</code>: 부활하면 그 지역 펫이 나와요(등급이 높을수록 희귀). 도감 113칸(스크롤).</li>
+        <li><b>지역 전용 펫 104종</b> — <code>pickRegionPet</code>: 부활하면 그 지역 펫이 나와요(등급이 높을수록 희귀). 도감 118칸(스크롤).</li>
+        <li><b>🌌 8대 우주 신수 8종 (로벅스 에그 전용)</b> — <code>ROBUX_MYTHIC_PETS</code>·<code>pickRobuxEggPet</code>·<code>bestMythicPetMult</code>: 확률 100.0%(36.8/24/14/12/7/4.2/1.5/0.5%) · 가치 10K~150B · 수익 ×2.0~×120.0 · 아우라 8단계 · 영원한 우주룡은 <code>announceServer</code> 서버 전체 공지!</li>
         <li><b>⚾ 빠따 9종 + 모션·트레일·아우라</b> — <code>attachBat</code>·<code>swingBatVisual</code>: 뒤로 당기기→크게 휘두르기→제자리 모션, <code>빠따트레일</code>, 아우라 입자.</li>
         <li><b>🏃 러닝 트레일·아우라 · 코인 러닝머신 강화</b> — <code>runGainMultiplier</code>·<code>applyRunVisual</code>: 레벨업 속도 최고 ×3.00.</li>
         <li><b>☄️ 슈팅스타 꼬리 · 🔺 보라 세모 조각 · 🥅 그물/눈송이</b> — <code>addStarTrail</code>·<code>spawnShard</code>(WedgePart 세모)·<code>swingNet</code>·<code>spawnSnowflake</code>.</li>
