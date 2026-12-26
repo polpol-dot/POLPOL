@@ -84,6 +84,7 @@
       var s = v;
       if (/^\d{4}-\d{2}-\d{2}$/.test(s)) { s = s + "T00:00:00+09:00"; }
       else if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}$/.test(s)) { s = s.replace(" ", "T") + ":00+09:00"; }
+      else if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}$/.test(s)) { s = s.replace(" ", "T") + "+09:00"; }
       var t = Date.parse(s);
       return isFinite(t) ? t : 0;
     }
