@@ -330,20 +330,20 @@
     var d = iso ? new Date(iso) : new Date();
     if (isNaN(d.getTime())) { return null; }
     try {
-      var f = new Intl.DateTimeFormat('en-US', { timeZone: KST, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+      var f = new Intl.DateTimeFormat('en-US', { timeZone: KST, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
       var p = {};
       f.formatToParts(d).forEach(function (x) { if (x.type !== 'literal') p[x.type] = x.value; });
       if (p.year && p.month && p.day && p.hour && p.minute) {
-        return { y: p.year, m: p.month, d: p.day, hh: (p.hour === '24' ? '00' : p.hour), mm: p.minute };
+        return { y: p.year, m: p.month, d: p.day, hh: (p.hour === '24' ? '00' : p.hour), mm: p.minute, ss: (p.second || '00') };
       }
     } catch (e) {}
-    return { y: String(d.getFullYear()), m: pad2(d.getMonth() + 1), d: pad2(d.getDate()), hh: pad2(d.getHours()), mm: pad2(d.getMinutes()) };
+    return { y: String(d.getFullYear()), m: pad2(d.getMonth() + 1), d: pad2(d.getDate()), hh: pad2(d.getHours()), mm: pad2(d.getMinutes()), ss: pad2(d.getSeconds()) };
   }
-  /* 새 완료 기록: 한국 시간 'YYYY-MM-DDTHH:MM' (예전 'YYYY-MM-DD' 값도 그대로 읽는다) */
+  /* 새 완료 기록: 한국 시간 'YYYY-MM-DDTHH:MM:SS' (예전 'YYYY-MM-DD'·'...THH:MM' 값도 그대로 읽는다) */
   function todayKey() {
     var p = kstParts(null);
     if (!p) { return ''; }
-    return p.y + '-' + p.m + '-' + p.d + 'T' + p.hh + ':' + p.mm;
+    return p.y + '-' + p.m + '-' + p.d + 'T' + p.hh + ':' + p.mm + ':' + p.ss;
   }
   function parseDoneValue(v) {
     var s = String(v || '');
