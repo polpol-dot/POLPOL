@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-<title>별똥별 줍기 대작전 — 게임 설계도 v0.4.2 · POLPOL</title>
-<meta name="description" content="초4 아드님이 직접 떠올린 로블록스 게임 「별똥별 줍기 대작전」 설계도 v0.4 대확장 — 계훔처럼 내 베이스 7개, 지역 8곳(크리스마스 마을은 포탈), 지역별 전용 팩·펫 104종·보스 9마리, 슈팅스타 꼬리, 보라 세모 별빛 조각, 빠따 트레일·아우라·휘두르는 모션, 러닝 트레일·아우라, 돌연변이 교체 상점, 눈송이 그물(30 → 눈 돌연변이), 로벅스 왕창, 어드민 어뷰즈 주간 이벤트(토 17:00 KST), 스타트 코드 v0.4, 업로드 체크리스트">
+<title>별똥별 줍기 대작전 — 게임 설계도 v0.5 · POLPOL</title>
+<meta name="description" content="초4 아드님이 직접 떠올린 로블록스 게임 「별똥별 줍기 대작전」 설계도 v0.5 전체 통합판 — v0.4.2 기능 전부 + 안전지대 리디자인(넓은 직사각형 + 긴 노란색 선 + 안전지대 큰 글씨), 지역별 테마 간판·바닥과 테마 별똥별 낙하, 한정 묶음 번들 팩(5알/10알/30알 · 비밀 등급 확정 펫 · 별똥별 조각 50 · 돌연변이 캡슐 · 새해 돌연변이 제외), 갤럭시 돌연변이(×3.2) & 은하 제단(보라 별빛 조각 15 + 은하 먼지 5), 돌연변이 부착 확률표(별똥별 10% · 눈 25% · 갤럭시 50% · 번들 100%), 💎 다이아몬드(로열) 특성(×4.0 · 100% 확정 · 금빛 왕관 + 다이아몬드 결정 회전 아우라), 2027 새해 업데이트(해돋이 지역 · 보름달 토끼 · 새해 돌연변이 · 금빛 폭죽·카운트다운), 🎆 특별 새해 카운트다운 어드민 어뷰즈(2026-12-31 23:59:50 카운트다운 → 2027-01-01 00:00 딱 자정 발동), 스타트 코드 v0.5, 업로드 체크리스트">
 <style>
   @font-face{font-family:'Galmuri11';font-style:normal;font-weight:400;font-display:swap;
     src:url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2') format('woff2');}
@@ -552,7 +552,7 @@
         <span class="brand"><span class="brand-tag" id="brandTag" aria-hidden="true"></span>STARFALL GAME DESIGN</span>
         <h1>별똥별 줍기 대작전</h1>
         <p class="lead">아드님이 직접 떠올린 게임 아이디어를<br>이제 <b>누구나 자기 베이스를 가진 한 판</b>으로 확장했어요!</p>
-        <span class="version-chip">v0.4.2 · 대확장 · 내 베이스 · 지역 8곳 · 크리스마스 마을 · 보스 · 로벅스 왕창</span>
+        <span class="version-chip">v0.5 전체 통합판 · 안전지대 리디자인 · 한정 묶음 번들 · 갤럭시 돌연변이 · 💎 다이아몬드 · 🌅 2027 새해</span>
         <div class="badge-row">
           <span class="theme-badge en" id="themeBadge" data-kind="occasion">MERRY XMAS</span>
           <span class="weather-badge" id="weatherBadge" hidden></span>
@@ -563,21 +563,22 @@
     <p class="date-line" id="dateLine">오늘은 2026년 12월 26일 토요일 · 크리스마스 다음 날!</p>
   </header>
 
-  <p class="note"><b>「별똥별 줍기 대작전」 v0.4 대확장</b> — 아드님이 음성으로 요청한 <b>계훔처럼 내 베이스 · 슈팅스타 꼬리 · 보라 세모 별빛 조각 · 🎄 크리스마스 지역 · 지역 8곳 전용 팩·펫·보스 · 빠따 트레일/아우라 · 러닝 트레일/아우라 · 돌연변이 교체 · 눈송이 그물 · 로벅스 왕창 · 어드민 어뷰즈 주간 이벤트 · 서버 7명</b>을 v0.3 규칙 위에 전부 얹었어요. <b>한눈에 보기 → v0.4 새 기능 → 규칙 설계표 → v0.3 기능 → 크리스마스 → 합성 → 어드민 → 로벅스 → 스타트 코드 → 로드맵</b> 순서!</p>
+  <p class="note"><b>「별똥별 줍기 대작전」 v0.5 전체 통합판</b> — v0.4.2 기능 <b>전부 그대로</b> + 12월 26일 아드님이 추가로 말한 <b>⭐ 안전지대 리디자인(넓은 직사각형 + 긴 노란색 선 + 「안전지대」 큰 글씨) · 🗺️ 지역별 테마 간판·바닥과 테마 별똥별 낙하 · 🎁 한정 묶음 번들 팩(5알/10알/30알 · 새해 돌연변이 제외) · 🌌 갤럭시 돌연변이(×3.2) &amp; 은하 제단 · 🎲 돌연변이 부착 확률표 · 💎 다이아몬드(로열) 특성(×4.0 · 100% 확정) · 🌅 2027 해돋이 지역 &amp; 🌕 보름달 토끼 · 🎆 특별 새해 카운트다운 어드민 어뷰즈(자정 00:00 발동!)</b>를 <b>한 파일 안에</b> 전부 합쳤어요. <b>한눈에 보기 → v0.5 새 기능 → v0.4 대확장 → 규칙 설계표 → v0.3 기능 → 크리스마스 → 합성 → 어드민 → 로벅스 → 스타트 코드 → 로드맵</b> 순서!</p>
   <p class="note"><b>🎟️ v0.4.2 가격 수정 · 8대 우주 신수</b> — 로벅스 에그 <b>1개 80 로벅스</b> · <b>60알 한정 팩 3,000 로벅스</b>(알당 50, 37.5% 할인) · <b>100알 한정 팩 4,500 로벅스</b>(알당 45, 43.75% 할인) · 로벅스 에그 전용 <b>8대 우주 신수 8종</b>(🦊 별빛 여우 36.8% ~ 🐉 영원한 우주룡 0.5% · 확률 합계 100.0%) · 광장 <b>💖 기부함</b>(50·100·500·1,000·5,000·10,000 + 직접 입력) · <b>TOP 3 동상 · 💖 기부 최강자(4~10위) · 💰 돈 순위(코인 TOP 10)</b> · <b>로벅스는 언제나 플레이어 → 나(제작자) 방향으로만 들어와요!</b></p>
 
   <nav class="toc" aria-label="목차">
     <h2>목차 — 보고 싶은 곳을 눌러요</h2>
     <ol>
       <li><a href="#loop"><span class="n">FLOW</span><span>한눈에 보기 — 한 판 승리 루틴</span></a></li>
-      <li><a href="#v04"><span class="n">NEW</span><span>v0.4 대확장 — 내 베이스·보스·트레일·로벅스 왕창</span></a></li>
+      <li><a href="#v05"><span class="n">NEW</span><span>v0.5 전체 통합판 — 안전지대·테마 맵·번들·갤럭시·다이아몬드·새해</span></a></li>
+      <li><a href="#v04"><span class="n">V04</span><span>v0.4 대확장 — 내 베이스·보스·트레일·로벅스 왕창</span></a></li>
       <li><a href="#rules"><span class="n">RULE</span><span>규칙 설계표 — 별똥별·지역 8곳·빠따·합성 숫자</span></a></li>
       <li><a href="#v03"><span class="n">V03</span><span>v0.3 기능 — 일자 길·별 모양·상점·도감·음악</span></a></li>
       <li><a href="#xmas"><span class="n bonus">XMAS</span><span>🎄 크리스마스 마을 &amp; 눈송이 그물 &amp; 돌연변이</span></a></li>
       <li><a href="#fusion"><span class="n bonus">FUSE</span><span>합성(Fusion) — 5/4/3/3/3개 → 한 등급 위</span></a></li>
       <li><a href="#admin"><span class="n tipn">ADMIN</span><span>어드민 어뷰즈 &amp; 토요일 17시 이벤트</span></a></li>
       <li><a href="#robux"><span class="n bonus">R$</span><span>🎟️ 로벅스 왕창 &amp; 상점 가격표</span></a></li>
-      <li><a href="#code"><span class="n">CODE</span><span>스타트 코드 v0.4 — 붙여넣고 바로 올리기</span></a></li>
+      <li><a href="#code"><span class="n">CODE</span><span>스타트 코드 v0.5 — 붙여넣고 바로 올리기</span></a></li>
       <li><a href="#roadmap"><span class="n bonus">PLAN</span><span>로드맵 &amp; 로블록스에 올리기 전 체크리스트</span></a></li>
     </ol>
   </nav>
@@ -597,7 +598,7 @@
       <div class="flow" role="list" aria-label="별똥별 줍기 대작전 승리 루틴">
         <div class="flow-item" role="listitem"><span class="flow-num">1</span><div class="flow-body"><p class="flow-t">🏠 내 베이스에서 시작!</p><p class="flow-p">첫 스폰이 <b>내 베이스(파란 46×46)</b>! 내 둥지 <b>4개</b> · 내 러닝머신 · 꾸미기 4칸이 있어요. 상점·도감·포탈은 바로 옆 <b>별빛 광장</b>에!</p></div></div>
         <div class="flow-arrow" aria-hidden="true">▼</div>
-        <div class="flow-item alt" role="listitem"><span class="flow-num">2</span><div class="flow-body"><p class="flow-t">🌠 슈팅스타가 떨어진다!</p><p class="flow-p">별똥별은 보통~비밀 <b>6종</b>, 진짜 ★ 별 모양 + <b>빛나는 꼬리(트레일)</b>! 낮 <b>4분</b> · 밤 <b>15초</b> 피버. 지금 서 있는 지역의 길 위로 떨어져요.</p></div></div>
+        <div class="flow-item alt" role="listitem"><span class="flow-num">2</span><div class="flow-body"><p class="flow-t">🌠 슈팅스타가 떨어진다!</p><p class="flow-p">별똥별은 보통~비밀 <b>6종</b>, 진짜 ★ 별 모양 + <b>빛나는 꼬리(트레일)</b>! 낮 <b>4분</b> · 밤 <b>30초</b> 피버. 지금 서 있는 지역의 길 위로 떨어져요.</p></div></div>
         <div class="flow-arrow" aria-hidden="true">▼</div>
         <div class="flow-item" role="listitem"><span class="flow-num">3</span><div class="flow-body"><p class="flow-t">✋ 줍는다! (무거워짐)</p><p class="flow-p">주우면 속도 <b>-4</b>. 길은 <b>별똥별 들판 → 블랙홀</b> 7구간, 갈수록 좁아지고 장애물이 늘어요. 가끔 <b>🔺 보라 세모 별빛 조각</b>도!</p></div></div>
         <div class="flow-arrow" aria-hidden="true">▼</div>
@@ -624,10 +625,45 @@
     </div>
   </section>
 
-  <!-- 2. v0.4 대확장 -->
-  <section class="step bonus" id="v04" aria-labelledby="v04-h">
+  <!-- 2. v0.5 전체 통합판 -->
+  <section class="step bonus" id="v05" aria-labelledby="v05-h">
     <div class="step-head">
-      <span class="num bonus">V0.4<b>2</b></span>
+      <span class="num bonus">V0.5<b>2</b></span>
+      <div>
+        <h2 id="v05-h">v0.5 전체 통합판 — 안전지대 리디자인 · 한정 묶음 번들 · 갤럭시 돌연변이 · 💎 다이아몬드 · 🌅 2027 새해</h2>
+        <p>v0.4.2 기능 전부 그대로 + 12월 26일 아드님이 추가로 말한 것 전부를 한 파일에!</p>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="v4grid"><div class="v4c v5c"><span class="v4ic" aria-hidden="true">⭐</span><div class="v4b"><p class="v4t"><b>안전지대 리디자인</b></p>통째로 노란 바닥 X → 엄청 넓은 직사각형 <b>104×88</b> + 경계에 <b>긴 노란색 선</b> + 선·바닥에 <b>「안전지대」</b> 큰 글씨!</div></div><div class="v4c v5c"><span class="v4ic" aria-hidden="true">🗺️</span><div class="v4b"><p class="v4t"><b>지역별 테마 간판·바닥</b></p>별똥별 지역 · 달 지역 · 화성 지역 · 우주 보스 지역 · 코스믹 대장 지역 · 밀키웨이 지역 · 블랙홀 지역 · 크리스마스 마을 · 해돋이 지역 — 구역마다 그 테마의 별똥별이 직접 낙하!</div></div><div class="v4c v5c"><span class="v4ic" aria-hidden="true">🎁</span><div class="v4b"><p class="v4t"><b>한정 묶음 번들 팩</b></p>5알 <b>1,000 로벅스</b>부터! 비밀 등급(50B급) 확정 펫 1마리 · 별똥별 조각 50개 · 로벅스 에그 5/10/30개 · 돌연변이 캡슐(눈·별똥별·갤럭시·💎) — <b>새해 돌연변이는 번들 제외!</b></div></div><div class="v4c v5c"><span class="v4ic" aria-hidden="true">🌌</span><div class="v4b"><p class="v4t"><b>갤럭시 돌연변이 ×3.2</b> & 은하 제단</p>코스믹 대장·밀키웨이·블랙홀에서 <b>보라 별빛 조각 15개 + 은하 먼지 5개</b> → 밀키웨이 옆 「은하 제단」에서 조합 → 갤럭시 돌연변이 캡슐!</div></div><div class="v4c v5c"><span class="v4ic" aria-hidden="true">🎲</span><div class="v4b"><p class="v4t"><b>돌연변이 부착 확률표</b></p>별똥별 돌연변이 <b>10%</b> · 눈 <b>25%</b> · 갤럭시 <b>50%</b> · 현질 번들 특권(다이아몬드 포함) <b>100% 확정!</b></div></div><div class="v4c v5c"><span class="v4ic" aria-hidden="true">💎</span><div class="v4b"><p class="v4t"><b>다이아몬드(로열) 특성 ×4.0</b></p>로벅스 번들·상점 전용 현질 한정 특성! <b>100% 확정 부착</b> · 금빛 왕관 + 다이아몬드 결정 회전 아우라!</div></div><div class="v4c v5c"><span class="v4ic" aria-hidden="true">🌅</span><div class="v4b"><p class="v4t"><b>2027 새해 업데이트</b></p>해돋이 지역(R9) 포탈(날짜 스위치로 1월 1일 당일만!) · 🌕 <b>보름달 토끼(달토끼)</b> · 새해 돌연변이 · 밤마다 금빛 폭죽·카운트다운!</div></div><div class="v4c v5c"><span class="v4ic" aria-hidden="true">🎆</span><div class="v4b"><p class="v4t"><b>특별 새해 카운트다운 어드민 어뷰즈</b></p>2026-12-31 23:59:50 KST 카운트다운 10→1초 → <b>2027-01-01 00:00:00 KST 딱 자정에 어드민 어뷰즈 + 새해 업데이트 동시 시작!</b></div></div></div>
+      <h3>① ⭐ 안전지대 리디자인 — 통째로 노란 바닥 X → 넓은 직사각형 + 긴 노란색 선 + 「안전지대」 큰 글씨 (#11578)</h3>
+      <div class="plan" role="table" aria-label="v0.5 안전지대 리디자인 — 넓은 직사각형 + 긴 노란색 선 + 안전지대 큰 글씨"><div class="plan-row"><span class="plan-k">안전지대 모양</span><span class="plan-v">통째로 노란 바닥 <b>X</b> → <b>엄청 넓은 직사각형 104×88</b>! (별빛 광장 = 안전지대)</span></div><div class="plan-row"><span class="plan-k">바닥색</span><span class="plan-v"><span class="sw" style="background:#E2E9FC; display:inline-block; vertical-align:-2px"></span> 밝은 광장 바닥 — 노란색은 경계선에만!</span></div><div class="plan-row"><span class="plan-k">경계 긴 노란색 선</span><span class="plan-v"><span class="sw" style="background:#FFD632; display:inline-block; vertical-align:-2px"></span> <b>4줄</b> (가로 2 + 세로 2) · 두께 2.4 · 높이 0.5 · 길이는 안전지대 한 변 전체!</span></div><div class="plan-row"><span class="plan-k">「안전지대」 큰 글씨</span><span class="plan-v">경계 <b>노란 선 위에 표지 4개</b>(글자 크기 26) + <b>바닥에 큰 글씨</b> — 「안전지대」</span></div><div class="plan-row"><span class="plan-k">안전지대 안</span><span class="plan-v">별빛 광장 — 상점 진열대 · 도감 발판 · 게시판 · 🎁 크리스마스 포탈 · 🌅 해돋이 포탈 · 💖 기부함이 전부 안에!</span></div></div>
+      <h3>② 🗺️ 지역별 테마 간판·바닥 &amp; 테마 별똥별 낙하 (#11578)</h3>
+      <p>갈수록 살짝 좁아지는 일직선 길 — 단계마다 단순 하얀 박스 대신 <b>지역별 테마 간판/바닥</b>을 세우고, <b>각 지역 구역에는 그 지역 테마에 맞는 별똥별이 직접 낙하</b>해요!</p>
+      <div class="rtab" role="table" aria-label="v0.5 지역별 테마 간판·바닥과 테마 별똥별 낙하"><div class="rtab-row rtab-head" role="row"><span>지역</span><span class="rt-cell"><b>테마 간판</b></span><span class="rt-cell"><b>낙하하는 별똥별</b></span><span class="rt-cell"><b>입장</b></span></div><div class="rtab-row" role="row"><span class="rt-name"><span class="rt-no">R1</span>별똥별 들판</span><span class="rt-cell"><b>🌠 별똥별 지역</b></span><span class="rt-cell"><b>🌠 별똥별</b></span><span class="rt-cell"><b>일자 길</b><small>폭 60 · 장애물 3개 · 한정 20</small></span></div><div class="rtab-row" role="row"><span class="rt-name"><span class="rt-no">R2</span>달</span><span class="rt-cell"><b>🌙 달 지역</b></span><span class="rt-cell"><b>🌙 달빛 별똥별</b></span><span class="rt-cell"><b>일자 길</b><small>폭 52 · 장애물 5개 · 한정 26</small></span></div><div class="rtab-row" role="row"><span class="rt-name"><span class="rt-no">R3</span>화성</span><span class="rt-cell"><b>🔥 화성 지역</b></span><span class="rt-cell"><b>🔥 화성 불꽃 별똥별</b></span><span class="rt-cell"><b>일자 길</b><small>폭 44 · 장애물 7개 · 한정 32</small></span></div><div class="rtab-row" role="row"><span class="rt-name"><span class="rt-no">R4</span>우주</span><span class="rt-cell"><b>🪐 우주 보스 지역</b></span><span class="rt-cell"><b>🪐 우주 별똥별</b></span><span class="rt-cell"><b>일자 길</b><small>폭 38 · 장애물 9개 · 한정 38</small></span></div><div class="rtab-row" role="row"><span class="rt-name"><span class="rt-no">R5</span>코스믹 대장</span><span class="rt-cell"><b>👑 코스믹 대장 지역</b></span><span class="rt-cell"><b>👑 코스믹 별똥별</b></span><span class="rt-cell"><b>일자 길</b><small>폭 32 · 장애물 11개 · 한정 44</small></span></div><div class="rtab-row" role="row"><span class="rt-name"><span class="rt-no">R6</span>밀키웨이</span><span class="rt-cell"><b>🌌 밀키웨이 지역</b></span><span class="rt-cell"><b>🌌 밀키웨이 별똥별</b></span><span class="rt-cell"><b>일자 길</b><small>폭 26 · 장애물 13개 · 한정 50</small></span></div><div class="rtab-row" role="row"><span class="rt-name"><span class="rt-no">R7</span>블랙홀</span><span class="rt-cell"><b>🕳️ 블랙홀 지역</b></span><span class="rt-cell"><b>🕳️ 블랙홀 별똥별</b></span><span class="rt-cell"><b>일자 길</b><small>폭 20 · 장애물 15개 · 한정 56</small></span></div><div class="rtab-row" role="row"><span class="rt-name"><span class="rt-no">R8</span>크리스마스 마을</span><span class="rt-cell"><b>🎄 크리스마스 마을</b></span><span class="rt-cell"><b>🎄 크리스마스 별똥별</b></span><span class="rt-cell"><b>🎁 포탈</b><small>폭 70 · 장애물 4개 · 한정 56</small></span></div><div class="rtab-row" role="row"><span class="rt-name"><span class="rt-no">R9</span>해돋이 지역</span><span class="rt-cell"><b>🌅 해돋이 지역</b></span><span class="rt-cell"><b>🌅 해돋이 별똥별</b></span><span class="rt-cell"><b>🌅 포탈 (날짜 스위치)</b><small>폭 80 · 장애물 6개 · 한정 60</small></span></div></div>
+      <h3>③ 🎁 한정 묶음 번들 팩 (현질 패키지) — 5알 1,000 로벅스부터 (#11643·#11654·#11677)</h3>
+      <div class="btab" role="table" aria-label="v0.5 한정 묶음 번들 팩 3단계 — 5알 1,000 로벅스 · 10알 1,800 · 30알 4,500"><div class="btab-row btab-head" role="row"><span class="bn">한정 묶음 번들</span><span class="bv">로벅스</span><span class="bv">에그</span><span class="bv">비밀 펫</span><span class="bv">별똥별 조각</span></div><div class="btab-row" role="row"><span class="bn">🌟 5알 묶음 번들<span class="bfrom">5알 묶음 · 돌연변이 캡슐: ❄️2 🌠5 🌌2 💎1</span></span><span class="bv">1,000</span><span class="bv">5개</span><span class="bv">1마리</span><span class="bv">50개</span></div><div class="btab-row" role="row"><span class="bn">🌠 10알 묶음 번들<span class="bfrom">10알 묶음 · 돌연변이 캡슐: ❄️3 🌠8 🌌3 💎1</span></span><span class="bv">1,800</span><span class="bv">10개</span><span class="bv">1마리</span><span class="bv">50개</span></div><div class="btab-row" role="row"><span class="bn">🌌 30알 묶음 번들<span class="bfrom">30알 묶음 · 돌연변이 캡슐: ❄️5 🌠10 🌌5 💎2</span></span><span class="bv">4,500</span><span class="bv">30개</span><span class="bv">1마리</span><span class="bv">50개</span></div></div>
+      <div class="plan" role="table" aria-label="v0.5 한정 묶음 번들 팩 — 비밀 등급 확정 펫·별똥별 조각 50·에그·돌연변이 캡슐(새해 제외)"><div class="plan-row"><span class="plan-k">번들 예시</span><span class="plan-v">🌟 5알 묶음 번들 <b>1,000 로벅스</b> → 🌠 10알 <b>1,800</b> · 🌌 30알 <b>4,500 로벅스</b> — 클수록 에그·캡슐이 더 많이!</span></div><div class="plan-row"><span class="plan-k">① 비밀 등급(50B급) 확정 펫 1마리</span><span class="plan-v">🌟 <b>비밀 수호자 루미</b> (비밀 · Secret) — 가치 <b>50B</b> (+50M/초) · 수익 배수 <b>×55.0</b> · 가치 표시를 3마리까지 모아요</span></div><div class="plan-row"><span class="plan-k">② 별똥별 조각 50개</span><span class="plan-v">모든 번들에 <b>별똥별 조각 50개</b>가 같이 와요!</span></div><div class="plan-row"><span class="plan-k">③ 로벅스 에그 5 / 10 / 30개</span><span class="plan-v">번들 에그 1개 = 로벅스 에그 전용 <b>8대 우주 신수 8종</b> 중 1마리 추첨 (확률 100.0%)</span></div><div class="plan-row"><span class="plan-k">④ 한정 돌연변이 캡슐</span><span class="plan-v">❄️ 눈 돌연변이(최대 5개) + 🌠 별똥별 돌연변이(최대 10개) + 🌌 갤럭시 돌연변이(최대 5개) + 💎 다이아몬드(로열) — <b>번들 특권: 100% 확정 부착!</b></span></div><div class="plan-row"><span class="plan-k">🚫 새해 돌연변이는 절대 제외!</span><span class="plan-v"><b>새해 돌연변이(newyear)는 번들에 절대 안 들어요!</b> — 1월 1일/연말 새해 당일 이벤트에서만 별도 오픈!</span></div><div class="plan-row"><span class="plan-k">어디서 사요?</span><span class="plan-v">별빛 광장 남쪽 줄 <b>🎁 묶음 번들</b> 진열대 <span class="kbd">E</span> — 게임 안 로벅스(🎟️)로 사요 (진짜 결제 코드 없음 · 로벅스는 제작자 금고로!)</span></div></div>
+      <h3>④ 🌌 갤럭시 돌연변이(×3.2) &amp; 은하 제단 (#11665·#11677·#11693)</h3>
+      <div class="plan" role="table" aria-label="v0.5 갤럭시 돌연변이(×3.2) &amp; 은하 제단 — 보라 별빛 조각 15 + 은하 먼지 5"><div class="plan-row"><span class="plan-k">모으는 곳</span><span class="plan-v"><b>코스믹 대장(R5) · 밀키웨이(R6) · 블랙홀(R7)</b> 지역을 돌아다니며 모아요!</span></div><div class="plan-row"><span class="plan-k">재료</span><span class="plan-v"><span class="sw" style="background:#9650FF; display:inline-block; vertical-align:-2px"></span> <b>보라 별빛 조각 15개</b> + <span class="sw" style="background:#CDA5FF; display:inline-block; vertical-align:-2px"></span> <b>은하 먼지 5개</b></span></div><div class="plan-row"><span class="plan-k">밤 피버 드랍</span><span class="plan-v">그 지역에 플레이어가 있을 때 밤이 되면 <b>보라 별빛 조각 3개</b>가 땅에 나타나요!</span></div><div class="plan-row"><span class="plan-k">지역 보스 드랍</span><span class="plan-v">코스믹 대장·밀키웨이·블랙홀 <b>지역 보스를 처치하면 은하 먼지 5개</b>가 떨어져요!</span></div><div class="plan-row"><span class="plan-k">🌌 은하 제단</span><span class="plan-v"><b>밀키웨이 구역 옆</b>에 있는 「은하 제단」에서 <span class="kbd">E</span> → 보라 별빛 조각 15 + 은하 먼지 5 → <b>갤럭시 돌연변이 캡슐 1개</b>!</span></div><div class="plan-row"><span class="plan-k">갤럭시 돌연변이</span><span class="plan-v">×3.2 · <b>붙을 확률 50%</b> · 🎟️ 로벅스 +250 · 은하수 소용돌이 + 별가루 회전 아우라</span></div><div class="plan-row"><span class="plan-k">HUD</span><span class="plan-v">HUD 4번째 줄에 🌌 보라조각 · ✨ 은하먼지 · 🧧 복주머니 개수가 보여요!</span></div></div>
+      <h3>⑤ 🎲 돌연변이 특성 부착 확률표 (#11688)</h3>
+      <div class="mtab" role="table" aria-label="v0.5 돌연변이 특성 부착 확률표 — 별똥별 10% · 눈 25% · 갤럭시 50% · 번들 100%"><div class="mtab-row mtab-head" role="row"><span>돌연변이 특성</span><span class="m-pct">배율</span><span class="m-val">붙을 확률</span><span class="m-mult">번들</span><span>어디서 얻어요?</span></div><div class="mtab-row" role="row"><span class="m-name"><span>🌠 별똥별 돌연변이</span></span><span class="m-pct">×2.5</span><span class="m-val">10%</span><span class="m-mult">✅ 가능</span><span class="m-aura">별빛 조각(보라 세모) 10개를 모으면 자동으로 1개 (+50 로벅스) — 많이 얻는 것! 붙을 확률 10%</span></div><div class="mtab-row" role="row"><span class="m-name"><span>🎄 크리스마스 돌연변이</span></span><span class="m-pct">×3.0</span><span class="m-val">30%</span><span class="m-mult">🚫 제외</span><span class="m-aura">크리스마스 마을에서 별똥별 점수 30점 (+100 로벅스) — 붙을 확률 30%</span></div><div class="mtab-row" role="row"><span class="m-name"><span>❄️ 눈(스노우) 돌연변이</span></span><span class="m-pct">×2.8</span><span class="m-val">25%</span><span class="m-mult">✅ 가능</span><span class="m-aura">크리스마스 마을 눈송이를 그물로 30개 잡아 상점에서 교환 (+150 로벅스 · 번들 캡슐 최대 5개) — 붙을 확률 25%</span></div><div class="mtab-row" role="row"><span class="m-name"><span>🌌 갤럭시 돌연변이</span></span><span class="m-pct">×3.2</span><span class="m-val">50%</span><span class="m-mult">✅ 가능</span><span class="m-aura">코스믹 대장·밀키웨이·블랙홀에서 보라 별빛 조각 15개 + 은하 먼지 5개 → 밀키웨이 옆 「은하 제단」에서 조합 (번들 캡슐 최대 5개) — 귀한 것! 붙을 확률 50%</span></div><div class="mtab-row secret" role="row"><span class="m-name"><span>💎 다이아몬드(로열) 특성</span></span><span class="m-pct">×4.0</span><span class="m-val">100%</span><span class="m-mult">✅ 가능</span><span class="m-aura">로벅스 번들 · 상점 전용 (현질 전용 한정 특성!) — 100% 확정 부착 · 금빛 왕관 + 회전 다이아몬드 결정 아우라</span></div><div class="mtab-row secret" role="row"><span class="m-name"><span>🌅 새해 돌연변이</span></span><span class="m-pct">×4.5</span><span class="m-val">70%</span><span class="m-mult">🚫 제외</span><span class="m-aura">2027-01-01 새해 당일 이벤트에서만! 해돋이 지역 복주머니 30개 → 새해 돌연변이 캡슐 (번들에는 절대 제외!) — 붙을 확률 70%</span></div><div class="mtab-row secret" role="row"><span class="m-name"><span>💎 현질 번들 특권 (다이아몬드 포함)</span></span><span class="m-pct">×</span><span class="m-val">100%</span><span class="m-mult">✅ 확정</span><span class="m-aura">번들로 받은 돌연변이 캡슐은 <b>100% 확정 부착!</b></span></div></div>
+      <h3>⑥ 💎 현질 전용 한정 특성: 다이아몬드(로열) (×4.0) (#11693)</h3>
+      <div class="plan" role="table" aria-label="v0.5 💎 다이아몬드(로열) 특성 ×4.0 — 현질 전용 · 100% 확정 · 금빛 왕관 + 다이아몬드 결정 회전 아우라"><div class="plan-row"><span class="plan-k">💎 다이아몬드(로열) 특성</span><span class="plan-v"><b>×4.0</b> · <b>100% 확정 부착</b> · 현질 전용 한정 특성!</span></div><div class="plan-row"><span class="plan-k">어디서?</span><span class="plan-v">로벅스 <b>묶음 번들</b> 캡슐 · 별빛 광장 남쪽 줄 <b>💎 다이아몬드 특성</b> 진열대 (<b>300 로벅스</b>)</span></div><div class="plan-row"><span class="plan-k">연출</span><span class="plan-v"><b>금빛 왕관</b> + <b>다이아몬드 결정 회전 아우라</b> — 머리 위 금빛 왕관이 빙글빙글 돌고, 다이아몬드 결정이 주위를 회전하며 반짝여요!</span></div><div class="plan-row"><span class="plan-k">일반 드랍 없음</span><span class="plan-v">별빛 조각·눈송이·은하 제단 같은 무료 경로로는 <b>나오지 않아요</b> — 로벅스 번들/상점 전용!</span></div></div>
+      <h3>⑦ 🌅 새해 업데이트 — 2027 해돋이 지역 &amp; 🌕 보름달 토끼 (#11572·#11632·#11654)</h3>
+      <div class="plan" role="table" aria-label="v0.5 2027 새해 업데이트 — 해돋이 지역 &amp; 보름달 토끼 &amp; 새해 돌연변이"><div class="plan-row"><span class="plan-k">오픈 날짜</span><span class="plan-v"><b>2027-01-01 00:00 ~ 2027-01-02 00:00 KST</b> 하루! (1월 1일 당일만)</span></div><div class="plan-row"><span class="plan-k">날짜 스위치</span><span class="plan-v">코드 맨 위 <code>NEW_YEAR_EVENT_ENABLED = false</code> 기본값 — <b>true</b> 로 바꿔야 위 날짜에만 자동 오픈돼요! (상수: NEW_YEAR_EVENT_OPEN_EPOCH = 1798729200 · CLOSE = 1798815600)</span></div><div class="plan-row"><span class="plan-k">🌅 해돋이 지역 (R9)</span><span class="plan-v">별빛 광장 남서쪽 <b>🌅 해돋이 포탈</b> → 80×80 해돋이 언덕! 해돋이 별똥별 낙하 · 복주머니 장애물 6개 · 금빛 해(42 스터드) · 돌아가는 초록 포탈</span></div><div class="plan-row"><span class="plan-k">🌕 보름달 토끼 (달토끼)</span><span class="plan-v"><b>보름달 토끼</b> — 새해 한정 펫 최고 티어(가치 80B · +80M/초)! 해돋이 지역 팩 <b>🌕 새해 보름달 팩</b> 부활 1시간 · 새해 펫 8종</span></div><div class="plan-row"><span class="plan-k">🌅 해돋이 지역 완주 보상</span><span class="plan-v">해돋이 지역 팩 8종을 다 모으면 <b>해돋이 방망이</b> 획득 + R9 완주 보너스 로벅스!</span></div><div class="plan-row"><span class="plan-k">🌅 새해 돌연변이</span><span class="plan-v">×4.5 · 붙을 확률 70% · <b>새해 당일 이벤트에서만!</b> 해돋이 지역 <b>🧧 복주머니 30개</b> → 새해 돌연변이 캡슐 1개 (+🎟️ 로벅스 +300)</span></div><div class="plan-row"><span class="plan-k">🚫 번들 제외</span><span class="plan-v"><b>새해 돌연변이는 묶음 번들에서 절대 제외!</b> 번들 캡슐은 눈·별똥별·갤럭시·💎 다이아몬드만!</span></div><div class="plan-row"><span class="plan-k">🎆 금빛 폭죽 · 카운트다운</span><span class="plan-v">이벤트 중 밤마다 <b>금빛 폭죽</b>(NEW_YEAR_FIREWORK_INTERVAL = 8초) · 자정 직전 <b>10→1 카운트다운</b>(NEW_YEAR_COUNTDOWN_SECONDS = 10)</span></div></div>
+      <div class="vtab" role="table" aria-label="v0.5 🌕 새해 한정 펫 8종 — 보름달 토끼(달토끼) 최고 티어 80B"><div class="vtab-row vtab-head" role="row"><span>새해 한정 펫</span><span class="v-val">가치</span><span class="v-inc">수익/초</span><span>비고</span></div><div class="vtab-row" role="row"><span>1. <span class="sw" style="background:#FFF0D2; display:inline-block; vertical-align:-2px"></span> 떡국 요정</span><span class="v-val">5B</span><span class="v-inc">+5M/초</span><span class="v-top">R9 해돋이 지역</span></div><div class="vtab-row" role="row"><span>2. <span class="sw" style="background:#E6465A; display:inline-block; vertical-align:-2px"></span> 복주머니 도깨비</span><span class="v-val">8B</span><span class="v-inc">+8M/초</span><span class="v-top">R9 해돋이 지역</span></div><div class="vtab-row" role="row"><span>3. <span class="sw" style="background:#FFD75A; display:inline-block; vertical-align:-2px"></span> 해돋이 병아리</span><span class="v-val">12B</span><span class="v-inc">+12M/초</span><span class="v-top">R9 해돋이 지역</span></div><div class="vtab-row" role="row"><span>4. <span class="sw" style="background:#FFBE3C; display:inline-block; vertical-align:-2px"></span> 금빛 소원별</span><span class="v-val">20B</span><span class="v-inc">+20M/초</span><span class="v-top">R9 해돋이 지역</span></div><div class="vtab-row" role="row"><span>5. <span class="sw" style="background:#AA7850; display:inline-block; vertical-align:-2px"></span> 윷놀이 말</span><span class="v-val">30B</span><span class="v-inc">+30M/초</span><span class="v-top">R9 해돋이 지역</span></div><div class="vtab-row" role="row"><span>6. <span class="sw" style="background:#78B4FF; display:inline-block; vertical-align:-2px"></span> 연날리기 매</span><span class="v-val">45B</span><span class="v-inc">+45M/초</span><span class="v-top">R9 해돋이 지역</span></div><div class="vtab-row" role="row"><span>7. <span class="sw" style="background:#FF825A; display:inline-block; vertical-align:-2px"></span> 해돋이 해룡</span><span class="v-val">60B</span><span class="v-inc">+60M/초</span><span class="v-top">R9 해돋이 지역</span></div><div class="vtab-row vsecret" role="row"><span>8. <span class="sw" style="background:#FFF5E1; display:inline-block; vertical-align:-2px"></span> 보름달 토끼</span><span class="v-val">80B</span><span class="v-inc">+80M/초</span><span class="v-top">R9 해돋이 지역<small>🌕 보름달 토끼(달토끼) · 새해 한정 최고 티어!</small></span></div></div>
+      <h3>⑧ 🎆 특별 새해 카운트다운 어드민 어뷰즈 — 자정 딱 00:00에!</h3>
+      <div class="plan" role="table" aria-label="v0.5 특별 새해 카운트다운 어드민 어뷰즈 — 2026-12-31 23:59:50 KST 카운트다운 → 2027-01-01 00:00 딱 자정 발동"><div class="plan-row"><span class="plan-k">평소 주간 일정 (그대로 유지!)</span><span class="plan-v"><b>매주 토요일 17:00 KST · 30분</b> — 첫 시작 <b>2027-01-02 (토) 17:00 KST</b> (ADMIN_ABUSE_START_EPOCH = 1798876800)</span></div><div class="plan-row"><span class="plan-k">🎆 특별 새해 카운트다운 어드민 어뷰즈</span><span class="plan-v"><b>2026-12-31 (목) 23:59:50 KST</b> 카운트다운 시작 → <b>2027-01-01 (금) 00:00:00 KST 딱 자정</b>에 발동! (SPECIAL_NEW_YEAR_ADMIN_EVENT)</span></div><div class="plan-row"><span class="plan-k">카운트다운</span><span class="plan-v">23:59:50부터 <b>10 → 9 → … → 1초</b> 카운트다운 토스트 (countdownStartEpoch = 1798729190 · midnightEpoch = 1798729200 · countdownSeconds = 10)</span></div><div class="plan-row"><span class="plan-k">딱 00:00에</span><span class="plan-v">🎆 <b>어드민 어뷰즈 + 새해 업데이트(해돋이 지역 · 새해 돌연변이 · 보름달 토끼) 동시 시작!</b> 서버 전체 공지 + 금빛 폭죽 12발 + 30분 동안 (!legend + !night + !speed + !shard + !boss + !snow)</span></div><div class="plan-row"><span class="plan-k">자동 발동</span><span class="plan-v">어드민(ADMIN_USER_IDS)이 게임에 있으면 자동으로 <b>!legend · !night · !speed · !shard · !boss</b> 발동! 어드민이 없으면 들어올 때까지 기다려요.</span></div><div class="plan-row"><span class="plan-k">HUD 표시</span><span class="plan-v">자정 전후 30분 동안 HUD 넷째 줄에 「🎆 새해 카운트다운까지 00:00:07」 / 「🎆 새해 어드민 어뷰즈 진행 중! 남은 00:29:59」가 보여요!</span></div></div>
+      <h3>⑨ v0.5에서 추가된 것 · 아직 안 된 것</h3>
+      <div class="chk"><div class="chk-item"><span class="ck">추가 ✓</span><span>⭐ 안전지대 리디자인 (#11578) — 통째로 노란 바닥 X → 넓은 직사각형 104×88 · 경계 긴 노란색 선 4줄 · 선/바닥에 「안전지대」 큰 글씨</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🗺️ 지역별 테마 간판·바닥 — 별똥별 지역 · 달 지역 · 화성 지역 · 우주 보스 지역 · 코스믹 대장 지역 · 밀키웨이 지역 · 블랙홀 지역 · 크리스마스 마을 · 해돋이 지역 · 구역마다 그 테마 별똥별이 직접 낙하</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎁 한정 묶음 번들 3단계 (5알 1,000 · 10알 1,800 · 30알 4,500 로벅스) — 비밀 등급(50B급) 확정 펫 1마리 · 별똥별 조각 50 · 로벅스 에그 5/10/30 · 돌연변이 캡슐(눈 최대 5 · 별똥별 최대 10 · 갤럭시 최대 5 · 💎) · 새해 돌연변이 제외!</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🌌 갤럭시 돌연변이 ×3.2 & 은하 제단 — 코스믹 대장·밀키웨이·블랙홀 밤 피버(보라 별빛 조각) + 지역 보스(은하 먼지) · 밀키웨이 옆 은하 제단 E 조합 (보라조각 15 + 은하먼지 5)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎲 돌연변이 부착 확률표 — 별똥별 10% · 눈 25% · 갤럭시 50% · 💎 다이아몬드/현질 번들 특권 100% 확정</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>💎 다이아몬드(로열) 특성 ×4.0 — 로벅스 번들/상점 전용 · 100% 확정 부착 · 금빛 왕관 + 다이아몬드 결정 회전 아우라</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🌅 2027 새해 업데이트 — 해돋이 지역(R9) 포탈 · 새해 한정 펫 8종(🌕 보름달 토끼=달토끼 · 🌕 새해 보름달 팩) · 새해 돌연변이(복주머니 30 → ×4.5 · 번들 제외) · NEW_YEAR_EVENT_ENABLED/날짜 스위치(2027-01-01 하루) · 밤마다 금빛 폭죽·카운트다운</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎆 특별 새해 카운트다운 어드민 어뷰즈 — 2026-12-31 23:59:50 KST 카운트다운 10→1초 → 2027-01-01 00:00:00 KST 딱 자정에 어드민 어뷰즈 + 새해 업데이트 동시 시작! (평소 매주 토요일 17:00 일정은 그대로)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 HUD 4번째 줄 추가 — 🌌 보라조각 · ✨ 은하먼지 · 🧧 복주머니 · 도감 126칸(새해 한정 펫 8종 추가)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🌙 밤 피버 시간 15초 → 30초 (NIGHT_DURATION = NIGHT_SECONDS = 30 · 낮 4분=240초는 그대로)</span></div><div class="chk-item no"><span class="ck">다음에</span><span>Roblox Studio 실제 실행 — 파싱·수치 대조·페이지 일치만 검증했어요 (▶ Play에서 한 번 확인해 주세요!)</span></div><div class="chk-item no"><span class="ck">다음에</span><span>새해 이벤트 실제 오픈 — NEW_YEAR_EVENT_ENABLED = false 기본값이라 1월 1일에 쓰려면 true로 바꿔야 해요!</span></div><div class="chk-item no"><span class="ck">다음에</span><span>데이터 저장(DataStore)은 아직 없어요 — 나갔다 들어오면 초기화!</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3. v0.4 대확장 -->
+  <section class="step" id="v04" aria-labelledby="v04-h">
+    <div class="step-head">
+      <span class="num">V0.4<b>3</b></span>
       <div>
         <h2 id="v04-h">v0.4 대확장 — 계훔처럼 내 베이스 · 지역 8곳 · 보스 · 트레일</h2>
         <p>아드님이 음성으로 말한 것 전부 + "디테일 엄청 많이"</p>
@@ -657,18 +693,18 @@
         <li><b>🔺 보라 세모 별빛 조각</b> — 조그맣고 <b>보라색</b>인 <b>살짝 세모</b>(WedgePart 세모 + 보라 보석) 모양. 빛기둥·표지도 보라색! 10개 → 돌연변이 · 주울 때마다 로벅스 +5.</li>
         <li><b>🥅 눈송이 그물</b> — 크리스마스 마을에 들어가면 왼손에 <b>그물</b>이 들려요. <span class="kbd">R</span>을 누르면 <b>반지름 12 스터드</b> 안의 눈송이를 한 번에! 눈송이에 가까이 지나가도 자동 포획(3.5 스터드). 눈송이 1개마다 <b>🎟️ 로벅스 +10</b> · 30개 → 상점에서 <b>눈 돌연변이</b>!</li>
       </ul>
-      <h3>⑧ 📖 도감 118칸 (스크롤)</h3>
-      <div class="dtab" role="table" aria-label="별똥별 도감 118칸 — 별똥별 6종 + 8대 우주 신수 8종 + 지역 전용 펫 104종"><div class="dtab-row dtab-head"><span></span><span>칸</span><span>부활 · 코인</span><span>얻는 법</span></div><div class="dtab-row"><i style="background:#F0F0F5"></i><span>1. 보통</span><span>30초 · 1코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#50A0FF"></i><span>2. 희귀</span><span>10분 · 5코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#AA6EFF"></i><span>3. 영웅</span><span>6시간 · 20코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#FFC828"></i><span>4. 전설</span><span>1일 · 100코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#FF5AC8"></i><span>5. 신화(디바인)</span><span>3일 · 500코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#00E5C0"></i><span>6. 비밀(시크릿)</span><span>10일 · 2,000코인</span><span>별똥별 부활</span></div><div class="dtab-row robux"><i style="background:#FFE88A"></i><span>7. 🦊 별빛 여우 <small>(일반)</small></span><span>36.8% · 10K</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#7FA8FF"></i><span>8. 🐺 달빛 늑대 <small>(레어)</small></span><span>24.0% · 10M</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#3FE0C5"></i><span>9. 🐢 혜성 거북 <small>(에픽)</small></span><span>14.0% · 50M</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#FF9A3C"></i><span>10. 🦁 유성 사자 <small>(영웅)</small></span><span>12.0% · 500M</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#FFB84D"></i><span>11. 🦄 은하 페가수스 <small>(레전더리)</small></span><span>7.0% · 5B</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#B07CFF"></i><span>12. 🐋 성운 고래 <small>(코스믹)</small></span><span>4.2% · 20B</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#FF8A2B"></i><span>13. 🔥 태양 불사조 <small>(디바인)</small></span><span>1.5% · 50B</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#7DF9FF"></i><span>14. 🐉 영원한 우주룡 <small>(영원한 비밀)</small></span><span>0.5% · 150B</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row"><i style="background:#8CDCAA"></i><span>R1 전용 펫 8종</span><span>들꽃 아기토끼 … 들판 수호자 사슴</span><span>R1 부활 · 가치 500→2K</span></div><div class="dtab-row"><i style="background:#6E7DBE"></i><span>R2 전용 펫 8종</span><span>달먼지 슬라임 … 달의 여신 루나</span><span>R2 부활 · 가치 2.5K→10K</span></div><div class="dtab-row"><i style="background:#D7825F"></i><span>R3 전용 펫 8종</span><span>붉은 모래 벌레 … 불의 정령 이그니스</span><span>R3 부활 · 가치 12K→45K</span></div><div class="dtab-row"><i style="background:#1E286E"></i><span>R4 전용 펫 16종</span><span>우주 먼지 몽글 … 창조신 아스트라</span><span>R4 부활 · 가치 60K→1.2M</span></div><div class="dtab-row"><i style="background:#783CC8"></i><span>R5 전용 펫 16종</span><span>대장의 시종 … 대장군 오리온</span><span>R5 부활 · 가치 1.5M→25M</span></div><div class="dtab-row"><i style="background:#E682D2"></i><span>R6 전용 펫 16종</span><span>별가루 솜사탕 … 밀키웨이 여왕</span><span>R6 부활 · 가치 30M→400M</span></div><div class="dtab-row"><i style="background:#140E28"></i><span>R7 전용 펫 16종</span><span>암흑 먼지 … 종말의 디바인</span><span>R7 부활 · 가치 500M→6B</span></div><div class="dtab-row"><i style="background:#78AAE6"></i><span>R8 전용 펫 16종</span><span>꼬마 눈사람 … 산타클로스</span><span>R8 부활 · 가치 8B→130B</span></div></div>
-      <div class="note small"><b>여는 법</b> — 별빛 광장 <b>📖 도감 발판</b> 위에 서면 화면 가운데에 118칸 도감이 열려요(위아래로 밀어 보기). 별똥별 6종 · 로벅스 에그 전용 <b>8대 우주 신수 8종</b> · <b>지역 전용 펫 104종</b>이 지역별로 정리돼 있어요.</div>
+      <h3>⑧ 📖 도감 126칸 (스크롤)</h3>
+      <div class="dtab" role="table" aria-label="별똥별 도감 126칸 — 별똥별 6종 + 8대 우주 신수 8종 + 지역 전용 펫 104종 + 새해 한정 펫 8종"><div class="dtab-row dtab-head"><span></span><span>칸</span><span>부활 · 코인</span><span>얻는 법</span></div><div class="dtab-row"><i style="background:#F0F0F5"></i><span>1. 보통</span><span>30초 · 1코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#50A0FF"></i><span>2. 희귀</span><span>10분 · 5코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#AA6EFF"></i><span>3. 영웅</span><span>6시간 · 20코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#FFC828"></i><span>4. 전설</span><span>1일 · 100코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#FF5AC8"></i><span>5. 신화(디바인)</span><span>3일 · 500코인</span><span>별똥별 부활</span></div><div class="dtab-row"><i style="background:#00E5C0"></i><span>6. 비밀(시크릿)</span><span>10일 · 2,000코인</span><span>별똥별 부활</span></div><div class="dtab-row robux"><i style="background:#FFE88A"></i><span>7. 🦊 별빛 여우 <small>(일반)</small></span><span>36.8% · 10K</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#7FA8FF"></i><span>8. 🐺 달빛 늑대 <small>(레어)</small></span><span>24.0% · 10M</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#3FE0C5"></i><span>9. 🐢 혜성 거북 <small>(에픽)</small></span><span>14.0% · 50M</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#FF9A3C"></i><span>10. 🦁 유성 사자 <small>(영웅)</small></span><span>12.0% · 500M</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#FFB84D"></i><span>11. 🦄 은하 페가수스 <small>(레전더리)</small></span><span>7.0% · 5B</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#B07CFF"></i><span>12. 🐋 성운 고래 <small>(코스믹)</small></span><span>4.2% · 20B</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#FF8A2B"></i><span>13. 🔥 태양 불사조 <small>(디바인)</small></span><span>1.5% · 50B</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row robux"><i style="background:#7DF9FF"></i><span>14. 🐉 영원한 우주룡 <small>(영원한 비밀)</small></span><span>0.5% · 150B</span><span>로벅스 에그 (80 로벅스)</span></div><div class="dtab-row"><i style="background:#8CDCAA"></i><span>R1 전용 펫 8종</span><span>들꽃 아기토끼 … 들판 수호자 사슴</span><span>R1 부활 · 가치 500→2K</span></div><div class="dtab-row"><i style="background:#6E7DBE"></i><span>R2 전용 펫 8종</span><span>달먼지 슬라임 … 달의 여신 루나</span><span>R2 부활 · 가치 2.5K→10K</span></div><div class="dtab-row"><i style="background:#D7825F"></i><span>R3 전용 펫 8종</span><span>붉은 모래 벌레 … 불의 정령 이그니스</span><span>R3 부활 · 가치 12K→45K</span></div><div class="dtab-row"><i style="background:#1E286E"></i><span>R4 전용 펫 16종</span><span>우주 먼지 몽글 … 창조신 아스트라</span><span>R4 부활 · 가치 60K→1.2M</span></div><div class="dtab-row"><i style="background:#783CC8"></i><span>R5 전용 펫 16종</span><span>대장의 시종 … 대장군 오리온</span><span>R5 부활 · 가치 1.5M→25M</span></div><div class="dtab-row"><i style="background:#E682D2"></i><span>R6 전용 펫 16종</span><span>별가루 솜사탕 … 밀키웨이 여왕</span><span>R6 부활 · 가치 30M→400M</span></div><div class="dtab-row"><i style="background:#140E28"></i><span>R7 전용 펫 16종</span><span>암흑 먼지 … 종말의 디바인</span><span>R7 부활 · 가치 500M→6B</span></div><div class="dtab-row"><i style="background:#78AAE6"></i><span>R8 전용 펫 16종</span><span>꼬마 눈사람 … 산타클로스</span><span>R8 부활 · 가치 8B→130B</span></div><div class="dtab-row newyear"><i style="background:#FF965A"></i><span>R9 해돋이 지역 펫 8종</span><span>떡국 요정 … 보름달 토끼</span><span>R9 해돋이 지역 · 가치 5B→80B</span></div></div>
+      <div class="note small"><b>여는 법</b> — 별빛 광장 <b>📖 도감 발판</b> 위에 서면 화면 가운데에 126칸 도감이 열려요(위아래로 밀어 보기). 별똥별 6종 · 로벅스 에그 전용 <b>8대 우주 신수 8종</b> · <b>지역 전용 펫 104종</b> · <b>🌅 새해 한정 펫 8종(보름달 토끼!)</b>이 지역별로 정리돼 있어요.</div>
       <h3>⑨ v0.4에서 추가된 것 · 아직 안 된 것</h3>
-      <div class="chk"><div class="chk-item"><span class="ck">추가 ✓</span><span>계훔처럼 내 베이스 — 플레이어마다 파란 베이스 7개(46×46) · 내 둥지 4개 · 내 러닝머신 · 꾸미기 4칸 · 🐾 펫 자리 3칸 · 내 이름 간판 · 첫 스폰이 내 베이스</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 8곳 — R1~R7 일자 길 + 🎄 R8 크리스마스 마을(광장 북동쪽 선물 상자 포탈로 입장, 돌아가는 초록 포탈)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역별 전용 팩·펫·보스 — 펫 104종(8/16종) · 별똥별 등급이 높을수록 희귀 지역 펫 · 보스 9마리(우주 트롤·스켈레톤) · 보스 전용 팩 부활 30초~3일</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 완주 → 그 지역 빠따 장착(9종, 높은 지역일수록 사거리 8→18·넉백 12→70) + 로벅스 보상 · 빠따마다 휘두르는 모션 + 트레일 9종 + 아우라</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 러닝 트레일 4종 + 러닝 아우라 4종 — 장착하면 레벨업 속도 최고 ×3.00 · 코인 러닝머신 강화 유지</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>☄️ 슈팅스타 꼬리(Trail + 별가루) · 🔺 보라 세모 별빛 조각(WedgePart) · 🥅 눈송이 그물(R) 30개 → 상점 눈 돌연변이 교환</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🧬 돌연변이 교체 상점(✦ ×2.5 / 🎄 ×3.0 / ❄️ ×2.8) · 🎄 크리스마스 별똥별 점수 30점 · 로벅스 왕창(부화 +25 · 일일 +500 · 보스 +500~2,000)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>📖 도감 118칸(스크롤) — 별똥별 6 + 8대 우주 신수 8 + 지역 전용 펫 104</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🌌 8대 우주 신수 (로벅스 에그 전용) — 🦊 별빛 여우 10K(36.8%) · 🐺 달빛 늑대 10M(24%) · 🐢 혜성 거북 50M(14%) · 🦁 유성 사자 500M(12%·영웅) · 🦄 은하 페가수스 5B(7%) · 🐋 성운 고래 20B(4.2%) · 🔥 태양 불사조 50B(1.5%) · 🐉 영원한 우주룡 150B(0.5%) · 가치·초당 수익·펫 자리 설치!</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🐾 펫 가치 곡선 — 지역 펫 104종 R1 500 → R8 최고 티어(영원한 비밀) 130B · 초당 수익 = 가치 ÷ 1,000 · 내 베이스 펫 자리 3칸에 설치!</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎉 어드민 어뷰즈 주간 이벤트 — 매주 토요일 17:00 KST(2027-01-02 시작) · 남은 시간 표시 · 자동 발동 · !boss !snow 추가</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>서버 최대 7명 (MAX_PLAYERS = 7 · 8번째는 안내 후 나가기) · HUD 4줄 + 상태 4줄</span></div><div class="chk-item no"><span class="ck">다음에</span><span>데이터 저장(DataStore) — 나갔다 들어오면 코인·도감·펫이 초기화돼요 (다음 업데이트 추천)</span></div><div class="chk-item no"><span class="ck">다음에</span><span>진짜 로벅스 게임패스·개발자 상품 — 로블록스 정책·조건이 필요해 결제 코드는 넣지 않았어요</span></div><div class="chk-item no"><span class="ck">다음에</span><span>배경음악(BGM) 오디오 id — Studio Toolbox → Audio에서 골라 MUSIC_SOUND_ID에 붙여넣기</span></div><div class="chk-item no"><span class="ck">다음에</span><span>Roblox Studio 실제 실행 — 파싱·숫자 대조·페이지 일치만 검증했어요 (▶ Play에서 한 번 확인해 주세요!)</span></div></div>
+      <div class="chk"><div class="chk-item"><span class="ck">추가 ✓</span><span>계훔처럼 내 베이스 — 플레이어마다 파란 베이스 7개(46×46) · 내 둥지 4개 · 내 러닝머신 · 꾸미기 4칸 · 🐾 펫 자리 3칸 · 내 이름 간판 · 첫 스폰이 내 베이스</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 8곳 — R1~R7 일자 길 + 🎄 R8 크리스마스 마을(광장 북동쪽 선물 상자 포탈로 입장, 돌아가는 초록 포탈)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역별 전용 팩·펫·보스 — 펫 104종(8/16종) · 별똥별 등급이 높을수록 희귀 지역 펫 · 보스 9마리(우주 트롤·스켈레톤) · 보스 전용 팩 부활 30초~3일</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>지역 완주 → 그 지역 빠따 장착(9종, 높은 지역일수록 사거리 8→18·넉백 12→70) + 로벅스 보상 · 빠따마다 휘두르는 모션 + 트레일 9종 + 아우라</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 러닝 트레일 4종 + 러닝 아우라 4종 — 장착하면 레벨업 속도 최고 ×3.00 · 코인 러닝머신 강화 유지</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>☄️ 슈팅스타 꼬리(Trail + 별가루) · 🔺 보라 세모 별빛 조각(WedgePart) · 🥅 눈송이 그물(R) 30개 → 상점 눈 돌연변이 교환</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🧬 돌연변이 교체 상점(✦ ×2.5 / 🎄 ×3.0 / ❄️ ×2.8) · 🎄 크리스마스 별똥별 점수 30점 · 로벅스 왕창(부화 +25 · 일일 +500 · 보스 +500~2,000)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>📖 도감 126칸(스크롤) — 별똥별 6 + 8대 우주 신수 8 + 지역 전용 펫 104 + 🌅 새해 한정 펫 8</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🌌 8대 우주 신수 (로벅스 에그 전용) — 🦊 별빛 여우 10K(36.8%) · 🐺 달빛 늑대 10M(24%) · 🐢 혜성 거북 50M(14%) · 🦁 유성 사자 500M(12%·영웅) · 🦄 은하 페가수스 5B(7%) · 🐋 성운 고래 20B(4.2%) · 🔥 태양 불사조 50B(1.5%) · 🐉 영원한 우주룡 150B(0.5%) · 가치·초당 수익·펫 자리 설치!</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🐾 펫 가치 곡선 — 지역 펫 104종 R1 500 → R8 최고 티어(영원한 비밀) 130B · 초당 수익 = 가치 ÷ 1,000 · 내 베이스 펫 자리 3칸에 설치!</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎉 어드민 어뷰즈 주간 이벤트 — 매주 토요일 17:00 KST(2027-01-02 시작) · 남은 시간 표시 · 자동 발동 · !boss !snow 추가</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>서버 최대 7명 (MAX_PLAYERS = 7 · 8번째는 안내 후 나가기) · HUD 4줄 + 상태 4줄</span></div><div class="chk-item no"><span class="ck">다음에</span><span>데이터 저장(DataStore) — 나갔다 들어오면 코인·도감·펫이 초기화돼요 (다음 업데이트 추천)</span></div><div class="chk-item no"><span class="ck">다음에</span><span>진짜 로벅스 게임패스·개발자 상품 — 로블록스 정책·조건이 필요해 결제 코드는 넣지 않았어요</span></div><div class="chk-item no"><span class="ck">다음에</span><span>배경음악(BGM) 오디오 id — Studio Toolbox → Audio에서 골라 MUSIC_SOUND_ID에 붙여넣기</span></div><div class="chk-item no"><span class="ck">다음에</span><span>Roblox Studio 실제 실행 — 파싱·숫자 대조·페이지 일치만 검증했어요 (▶ Play에서 한 번 확인해 주세요!)</span></div></div>
     </div>
   </section>
 
   <!-- 3. 규칙 설계표 -->
   <section class="step" id="rules" aria-labelledby="rules-h">
     <div class="step-head">
-      <span class="num">RULE<b>3</b></span>
+      <span class="num">RULE<b>4</b></span>
       <div>
         <h2 id="rules-h">규칙 설계표 — 숫자 전부</h2>
         <p>별똥별 6종 · 밤낮 · 별빛 조각 · 지역 8곳 · 한정 속도 · 빠따 9종 · 러닝머신</p>
@@ -685,9 +721,9 @@
       <ul class="bullet"><li><b>희귀</b> <i class="sw" style="background:#50A0FF; vertical-align:-1px"></i> — 옅은 파란 불빛 + 작은 반짝</li><li><b>영웅</b> <i class="sw" style="background:#AA6EFF; vertical-align:-1px"></i> — 보라 불빛 + 반짝 입자</li><li><b>전설</b> <i class="sw" style="background:#FFC828; vertical-align:-1px"></i> — 금빛 소용돌이 + 회전 고리</li><li><b>신화(디바인)</b> <i class="sw" style="background:#FF5AC8; vertical-align:-1px"></i> — 분홍 소용돌이 + 더 큰 회전 고리</li><li><b>비밀(시크릿)</b> <i class="sw" style="background:#00E5C0; vertical-align:-1px"></i> — 민트빛 소용돌이 + 가장 큰 회전 고리</li></ul>
       <div class="note small"><b>아우라 만드는 법 (Roblox)</b> — ① <code>PointLight</code>로 빛 ② <code>ParticleEmitter</code>로 반짝이는 입자 ③ 전설 이상은 회전 고리 + 맥동하는 빛구 + 궤도 위성 2~6개. 스타트 코드에 들어 있어요.</div>
 
-      <h3>② 밤낮 주기 — 낮 4분, 밤 15초!</h3>
-      <div class="plan" role="table" aria-label="밤낮 주기"><div class="plan-row"><span class="plan-k">낮 4분</span><span class="plan-v">하늘이 밝아요 (ClockTime 14). <b>기본 확률</b>로 별똥별이 떨어져요. <b>240초</b> 동안!</span></div><div class="plan-row"><span class="plan-k">밤 15초</span><span class="plan-v">하늘이 어두워져요 (ClockTime 0). <b>짧은 피버 타임!</b> 희귀·영웅·전설·신화·비밀 확률이 확 올라가요. <b>10~15초 사이</b>에서 고를 수 있어요.</span></div><div class="plan-row"><span class="plan-k">밤이 끝나면</span><span class="plan-v">낮으로 바뀌는 순간 별빛 광장 근처에 <b>🔺 보라 세모 별빛 조각 1개</b>가 빛기둥과 함께 나타나요! (게임 시작 첫 낮에도 1개!)</span></div><div class="plan-row"><span class="plan-k">한 바퀴</span><span class="plan-v">낮 240초 + 밤 15초 = <b>255초</b> (4분 15초)마다 낮과 밤이 한 번씩 바뀌어요.</span></div><div class="plan-row"><span class="plan-k">밤 피버 예시</span><span class="plan-v">들판 — 희귀 22%→50% · 전설 0.9%→3% · 신화 0.1%→0.7% · 비밀 0.1%→0.3% / 블랙홀 밤엔 <b>보통 0%</b>!</span></div></div>
-      <div class="note small">밤은 <b>10~15초 사이</b>에서 고를 수 있어요 (<code>NIGHT_DURATION</code>). 밤에는 희귀·영웅·전설·신화·비밀 확률이 확 올라가요!</div>
+      <h3>② 밤낮 주기 — 낮 4분, 밤 30초!</h3>
+      <div class="plan" role="table" aria-label="밤낮 주기"><div class="plan-row"><span class="plan-k">낮 4분</span><span class="plan-v">하늘이 밝아요 (ClockTime 14). <b>기본 확률</b>로 별똥별이 떨어져요. <b>240초</b> 동안!</span></div><div class="plan-row"><span class="plan-k">밤 30초</span><span class="plan-v">하늘이 어두워져요 (ClockTime 0). <b>짧은 피버 타임!</b> 희귀·영웅·전설·신화·비밀 확률이 확 올라가요. <b>10~30초 사이</b>에서 고를 수 있어요.</span></div><div class="plan-row"><span class="plan-k">밤이 끝나면</span><span class="plan-v">낮으로 바뀌는 순간 별빛 광장 근처에 <b>🔺 보라 세모 별빛 조각 1개</b>가 빛기둥과 함께 나타나요! (게임 시작 첫 낮에도 1개!)</span></div><div class="plan-row"><span class="plan-k">한 바퀴</span><span class="plan-v">낮 240초 + 밤 30초 = <b>270초</b> (4분 30초)마다 낮과 밤이 한 번씩 바뀌어요.</span></div><div class="plan-row"><span class="plan-k">밤 피버 예시</span><span class="plan-v">들판 — 희귀 22%→50% · 전설 0.9%→3% · 신화 0.1%→0.7% · 비밀 0.1%→0.3% / 블랙홀 밤엔 <b>보통 0%</b>!</span></div></div>
+      <div class="note small">밤은 <b>10~30초 사이</b>에서 고를 수 있어요 (<code>NIGHT_DURATION</code> · <code>NIGHT_SECONDS</code> = 30 — v0.5: 15초 → 30초!). 밤에는 희귀·영웅·전설·신화·비밀 확률이 확 올라가요!</div>
 
       <h3>③ 별빛 조각 &amp; 돌연변이 — 보라 세모 10개 → 1개, 수익 2.5배!</h3>
       <div class="plan" role="table" aria-label="별빛 조각과 돌연변이"><div class="plan-row"><span class="plan-k">생김새</span><span class="plan-v">조그맣고 <b>보라색</b>인 <b>살짝 세모</b> 모양! (WedgePart 세모 조각 + 보라 보석 · 외부 메시 없음) <span class="sw" style="background:#B978FF; display:inline-block; vertical-align:-2px"></span></span></div><div class="plan-row"><span class="plan-k">떨어질 때</span><span class="plan-v">낮으로 바뀔 때마다 별빛 광장 근처에 <b>빛기둥(높이 70)</b>과 함께 <b>별빛 조각 1개</b>! 주울 때마다 <b>🎟️ 로벅스 +5</b>도 같이 와요.</span></div><div class="plan-row"><span class="plan-k">모으기</span><span class="plan-v">별빛 조각 <b>10개</b>를 모으면 <b>일반 돌연변이 1개</b>로 자동 교환! (+🎟️ 로벅스 <b>+50</b>)</span></div><div class="plan-row"><span class="plan-k">돌연변이</span><span class="plan-v">상점에서 고른 돌연변이가 다음에 부활하는 팩 1개에 붙어요 → 팩 수익 <b>×2.5배</b>! (상점 <b>🧬 돌연변이 교체</b>에서 바꿔요)</span></div><div class="plan-row"><span class="plan-k">예시</span><span class="plan-v">들판 팩 <span class="price">100코인</span> → <span class="price">250코인</span> · 블랙홀 팩 <span class="price">8,000코인</span> → <span class="price">20,000코인</span> · 크리스마스 마을 팩 <span class="price">12,000코인</span> → <span class="price">30,000코인</span></span></div><div class="plan-row"><span class="plan-k">아우라</span><span class="plan-v">돌연변이가 붙은 팩은 <b>무지개빛 소용돌이 아우라</b>가 반짝반짝!</span></div><div class="plan-row"><span class="plan-k">빠르게 모으기</span><span class="plan-v">어드민 명령 <code>!shard</code>로 모든 플레이어 머리 위에 별빛 조각을 떨어뜨릴 수 있어요 (아래 <b>어드민 어뷰즈</b> 섹션!).</span></div></div>
@@ -722,7 +758,7 @@
   <!-- 4. v0.3 기능 -->
   <section class="step bonus" id="v03" aria-labelledby="v03-h">
     <div class="step-head">
-      <span class="num bonus">V03<b>4</b></span>
+      <span class="num bonus">V03<b>5</b></span>
       <div>
         <h2 id="v03-h">v0.3 기능 그대로 — 일자 길 · 별 모양 · 상점 · 러닝머신 · 음악</h2>
         <p>v0.4는 v0.3의 숫자 규칙을 전부 유지하고 그 위에 새 기능을 얹었어요</p>
@@ -730,7 +766,7 @@
     </div>
     <div class="step-body">
       <h3>① 일자 길 지도 — 별빛 광장에서 앞으로 쭉!</h3>
-      <div class="plan" role="table" aria-label="일자 길 지도 — 지역 8곳의 길이·폭·장애물·색"><div class="plan-row"><span class="plan-k">전체</span><span class="plan-v">별빛 광장(<b>96×96</b>) + 내 베이스 7개(46×46) → 일자 길 <b>678 스터드</b>(R1~R7) · 🎄 R8 크리스마스 마을(80×80)은 <b>포탈</b>로! 별똥별은 지금 서 있는 지역의 길 위(높이 70)로 떨어져요.</span></div><div class="plan-row"><span class="plan-k">R1</span><span class="plan-v"><b>R1 별똥별 들판</b> — 일자 길 · 길이 <b>120</b> · 폭 <b>60</b> · 장애물 <b>3개</b> (바위)<br><span class="sw" style="background:#58B46E; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#8CDCAA; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 620 · 한정 속도 20 · 전용 팩 8종</span></div><div class="plan-row"><span class="plan-k">R2</span><span class="plan-v"><b>R2 달</b> — 일자 길 · 길이 <b>110</b> · 폭 <b>52</b> · 장애물 <b>5개</b> (크레이터 바위)<br><span class="sw" style="background:#BEC3D7; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#6E7DBE; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 560 · 한정 속도 26 · 전용 팩 8종</span></div><div class="plan-row"><span class="plan-k">R3</span><span class="plan-v"><b>R3 화성</b> — 일자 길 · 길이 <b>100</b> · 폭 <b>44</b> · 장애물 <b>7개</b> (운석)<br><span class="sw" style="background:#C86441; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#D7825F; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 520 · 한정 속도 32 · 전용 팩 8종</span></div><div class="plan-row"><span class="plan-k">R4</span><span class="plan-v"><b>R4 우주</b> — 일자 길 · 길이 <b>96</b> · 폭 <b>38</b> · 장애물 <b>9개</b> (유성 기둥)<br><span class="sw" style="background:#303A78; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#1E286E; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 480 · 한정 속도 38 · 전용 팩 16종</span></div><div class="plan-row"><span class="plan-k">R5</span><span class="plan-v"><b>R5 코스믹 대장</b> — 일자 길 · 길이 <b>90</b> · 폭 <b>32</b> · 장애물 <b>11개</b> (에너지 탑)<br><span class="sw" style="background:#6034A0; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#783CC8; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 440 · 한정 속도 44 · 전용 팩 16종</span></div><div class="plan-row"><span class="plan-k">R6</span><span class="plan-v"><b>R6 밀키웨이</b> — 일자 길 · 길이 <b>84</b> · 폭 <b>26</b> · 장애물 <b>13개</b> (별구름)<br><span class="sw" style="background:#9650AA; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#E682D2; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 400 · 한정 속도 50 · 전용 팩 16종</span></div><div class="plan-row"><span class="plan-k">R7</span><span class="plan-v"><b>R7 블랙홀</b> — 일자 길 · 길이 <b>78</b> · 폭 <b>20</b> · 장애물 <b>15개</b> (암흑 결정)<br><span class="sw" style="background:#1E1830; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#140E28; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 360 · 한정 속도 56 · 전용 팩 16종</span></div><div class="plan-row"><span class="plan-k">R8</span><span class="plan-v"><b>R8 크리스마스 마을</b> — 🎁 포탈 입장 (광장 북동쪽 선물 상자) · 길이 <b>70</b> · 폭 <b>70</b> · 장애물 <b>4개</b> (선물 상자)<br><span class="sw" style="background:#EBF2FF; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#78AAE6; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 520 · 한정 속도 56 · 전용 팩 16종</span></div></div>
+      <div class="plan" role="table" aria-label="일자 길 지도 — 지역 8곳의 길이·폭·장애물·색"><div class="plan-row"><span class="plan-k">전체</span><span class="plan-v">별빛 광장(<b>104×88</b>) + 내 베이스 7개(46×46) → 일자 길 <b>678 스터드</b>(R1~R7) · 🎄 R8 크리스마스 마을(80×80)은 <b>포탈</b>로! 별똥별은 지금 서 있는 지역의 길 위(높이 70)로 떨어져요.</span></div><div class="plan-row"><span class="plan-k">R1</span><span class="plan-v"><b>R1 별똥별 들판</b> — 일자 길 · 길이 <b>120</b> · 폭 <b>60</b> · 장애물 <b>3개</b> (바위)<br><span class="sw" style="background:#58B46E; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#8CDCAA; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 620 · 한정 속도 20 · 전용 팩 8종</span></div><div class="plan-row"><span class="plan-k">R2</span><span class="plan-v"><b>R2 달</b> — 일자 길 · 길이 <b>110</b> · 폭 <b>52</b> · 장애물 <b>5개</b> (크레이터 바위)<br><span class="sw" style="background:#BEC3D7; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#6E7DBE; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 560 · 한정 속도 26 · 전용 팩 8종</span></div><div class="plan-row"><span class="plan-k">R3</span><span class="plan-v"><b>R3 화성</b> — 일자 길 · 길이 <b>100</b> · 폭 <b>44</b> · 장애물 <b>7개</b> (운석)<br><span class="sw" style="background:#C86441; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#D7825F; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 520 · 한정 속도 32 · 전용 팩 8종</span></div><div class="plan-row"><span class="plan-k">R4</span><span class="plan-v"><b>R4 우주</b> — 일자 길 · 길이 <b>96</b> · 폭 <b>38</b> · 장애물 <b>9개</b> (유성 기둥)<br><span class="sw" style="background:#303A78; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#1E286E; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 480 · 한정 속도 38 · 전용 팩 16종</span></div><div class="plan-row"><span class="plan-k">R5</span><span class="plan-v"><b>R5 코스믹 대장</b> — 일자 길 · 길이 <b>90</b> · 폭 <b>32</b> · 장애물 <b>11개</b> (에너지 탑)<br><span class="sw" style="background:#6034A0; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#783CC8; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 440 · 한정 속도 44 · 전용 팩 16종</span></div><div class="plan-row"><span class="plan-k">R6</span><span class="plan-v"><b>R6 밀키웨이</b> — 일자 길 · 길이 <b>84</b> · 폭 <b>26</b> · 장애물 <b>13개</b> (별구름)<br><span class="sw" style="background:#9650AA; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#E682D2; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 400 · 한정 속도 50 · 전용 팩 16종</span></div><div class="plan-row"><span class="plan-k">R7</span><span class="plan-v"><b>R7 블랙홀</b> — 일자 길 · 길이 <b>78</b> · 폭 <b>20</b> · 장애물 <b>15개</b> (암흑 결정)<br><span class="sw" style="background:#1E1830; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#140E28; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 360 · 한정 속도 56 · 전용 팩 16종</span></div><div class="plan-row"><span class="plan-k">R8</span><span class="plan-v"><b>R8 크리스마스 마을</b> — 🎁 포탈 입장 (광장 북동쪽 선물 상자) · 길이 <b>70</b> · 폭 <b>70</b> · 장애물 <b>4개</b> (선물 상자)<br><span class="sw" style="background:#EBF2FF; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#78AAE6; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 520 · 한정 속도 56 · 전용 팩 16종</span></div></div>
       <div class="note small">기본 <code>Baseplate</code>는 코드가 지워요. 별빛 광장(96×96)과 <b>내 베이스 7개(46×46)</b>가 있고, 광장 앞쪽에서부터 일곱 지역 길이 차례로 이어져요. 장애물은 길 한쪽 가장자리에 붙어 있어서 반대쪽에 최소 <b>7 스터드</b> 통로가 남아요. 길 밖으로 떨어지면 바닥 아래에서 빠르게 리스폰!</div>
 
       <h3>② 🏃 러닝머신 — 위에서 뛰면 빨라지고 부화도 빨라져요!</h3>
@@ -750,7 +786,7 @@
   <!-- 5. 크리스마스 마을 -->
   <section class="step bonus" id="xmas" aria-labelledby="xmas-h">
     <div class="step-head">
-      <span class="num bonus">XMAS<b>5</b></span>
+      <span class="num bonus">XMAS<b>6</b></span>
       <div>
         <h2 id="xmas-h">🎄 크리스마스 마을(R8) &amp; 눈송이 그물 &amp; 돌연변이</h2>
         <p>포탈로 입장 · 크리스마스 한정 별똥별 · 그물로 눈송이 30개 → 눈 돌연변이</p>
@@ -774,8 +810,8 @@
       <div class="note small"><b>이벤트 보상</b></div>
       <div class="plan" role="table" aria-label="크리스마스 마을 보상"><div class="plan-row"><span class="plan-k">별똥별 점수 30점</span><span class="plan-v">🎄 <b>크리스마스 돌연변이</b> 1개 → 팩 수익 <b>×3.0배</b>! (빨강·초록·금빛 반짝이 아우라 · 🎟️ 로벅스 +100)</span></div><div class="plan-row"><span class="plan-k">눈송이 30개</span><span class="plan-v">❄️ <b>눈(스노우) 돌연변이</b> 1개 → 팩 수익 <b>×2.8배</b>! (하양·하늘색 눈꽃 소용돌이 아우라 · 🎟️ 로벅스 +150) — 광장 <b>❄️ 눈 돌연변이 교환</b> 진열대에서 교환!</span></div><div class="plan-row"><span class="plan-k">어디서 모아요?</span><span class="plan-v">크리스마스 마을(R8) 안에서만! 별똥별 점수는 크리스마스 별똥별을 주울 때(보통 1점 … 비밀 6점), 눈송이는 하늘에서 내려오는 눈송이를 <b>그물(<span class="kbd">R</span>)</b>로 잡을 때 쌓여요.</span></div><div class="plan-row"><span class="plan-k">누르고 교환</span><span class="plan-v">상점 <b>🧬 돌연변이 교체</b>에서 다음 팩에 붙일 돌연변이를 고르고(<span class="kbd">E</span>), <b>❄️ 눈 돌연변이 교환</b>에서 눈송이 30개를 눈 돌연변이로 바꿔요.</span></div></div>
 
-      <h3>③ 돌연변이 3종 비교 — 상점에서 교체!</h3>
-      <div class="muts"><div class="mut"><div class="mut-head"><span class="mut-b" aria-hidden="true">✦</span><span class="mut-name">일반 돌연변이</span><span class="mut-rate">×2.5</span></div><p><b>아우라</b> 보라·파랑 소용돌이 아우라 · <b>얻는 법</b> 별빛 조각(보라 세모) 10개를 모으면 자동으로 1개 (+50 로벅스) · <b>만들면</b> 🎟️ 로벅스 +50</p></div><div class="mut xmas"><div class="mut-head"><span class="mut-b" aria-hidden="true">🎄</span><span class="mut-name">크리스마스 돌연변이</span><span class="mut-rate">×3.0</span></div><p><b>아우라</b> 빨강·초록·금빛 반짝이 아우라 · <b>얻는 법</b> 크리스마스 마을에서 별똥별 점수 30점 (+100 로벅스) · <b>만들면</b> 🎟️ 로벅스 +100</p></div><div class="mut snow"><div class="mut-head"><span class="mut-b" aria-hidden="true">❄️</span><span class="mut-name">눈(스노우) 돌연변이</span><span class="mut-rate">×2.8</span></div><p><b>아우라</b> 하양·하늘색 눈꽃 소용돌이 아우라 · <b>얻는 법</b> 크리스마스 마을 눈송이를 그물로 30개 잡아 상점에서 교환 (+150 로벅스) · <b>만들면</b> 🎟️ 로벅스 +150</p></div></div>
+      <h3>③ 돌연변이 6종 비교 — 붙을 확률 &amp; 상점에서 교체!</h3>
+      <div class="muts"><div class="mut"><div class="mut-head"><span class="mut-b" aria-hidden="true">🌠</span><span class="mut-name">별똥별 돌연변이</span><span class="mut-rate">×2.5 · 붙을 확률 10%</span></div><p><b>아우라</b> 보라·파랑 소용돌이 아우라 · <b>얻는 법</b> 별빛 조각(보라 세모) 10개를 모으면 자동으로 1개 (+50 로벅스) — 많이 얻는 것! 붙을 확률 10% · <b>만들면</b> 🎟️ 로벅스 +50</p></div><div class="mut xmas"><div class="mut-head"><span class="mut-b" aria-hidden="true">🎄</span><span class="mut-name">크리스마스 돌연변이</span><span class="mut-rate">×3.0 · 붙을 확률 30%</span></div><p><b>아우라</b> 빨강·초록·금빛 반짝이 아우라 · <b>얻는 법</b> 크리스마스 마을에서 별똥별 점수 30점 (+100 로벅스) — 붙을 확률 30% · <b>만들면</b> 🎟️ 로벅스 +100</p></div><div class="mut snow"><div class="mut-head"><span class="mut-b" aria-hidden="true">❄️</span><span class="mut-name">눈(스노우) 돌연변이</span><span class="mut-rate">×2.8 · 붙을 확률 25%</span></div><p><b>아우라</b> 하양·하늘색 눈꽃 소용돌이 아우라 · <b>얻는 법</b> 크리스마스 마을 눈송이를 그물로 30개 잡아 상점에서 교환 (+150 로벅스 · 번들 캡슐 최대 5개) — 붙을 확률 25% · <b>만들면</b> 🎟️ 로벅스 +150</p></div><div class="mut galaxy"><div class="mut-head"><span class="mut-b" aria-hidden="true">🌌</span><span class="mut-name">갤럭시 돌연변이</span><span class="mut-rate">×3.2 · 붙을 확률 50%</span></div><p><b>아우라</b> 은하수 소용돌이 + 별가루 회전 아우라 · <b>얻는 법</b> 코스믹 대장·밀키웨이·블랙홀에서 보라 별빛 조각 15개 + 은하 먼지 5개 → 밀키웨이 옆 「은하 제단」에서 조합 (번들 캡슐 최대 5개) — 귀한 것! 붙을 확률 50% · <b>만들면</b> 🎟️ 로벅스 +250</p></div><div class="mut diamond"><div class="mut-head"><span class="mut-b" aria-hidden="true">💎</span><span class="mut-name">다이아몬드(로열) 특성</span><span class="mut-rate">×4.0 · 붙을 확률 100%</span></div><p><b>아우라</b> 금빛 왕관 + 다이아몬드 결정 회전 아우라 · <b>얻는 법</b> 로벅스 번들 · 상점 전용 (현질 전용 한정 특성!) — 100% 확정 부착 · 금빛 왕관 + 회전 다이아몬드 결정 아우라 · <b>현질 전용 · 100% 확정</b></p></div><div class="mut newyear"><div class="mut-head"><span class="mut-b" aria-hidden="true">🌅</span><span class="mut-name">새해 돌연변이</span><span class="mut-rate">×4.5 · 붙을 확률 70%</span></div><p><b>아우라</b> 금빛 해돋이 + 폭죽 반짝 아우라 · <b>얻는 법</b> 2027-01-01 새해 당일 이벤트에서만! 해돋이 지역 복주머니 30개 → 새해 돌연변이 캡슐 (번들에는 절대 제외!) — 붙을 확률 70% · <b>만들면</b> 🎟️ 로벅스 +300 · <b>새해 당일 이벤트에서만 (번들 제외!)</b></p></div></div>
       <div class="tip"><b>예시</b> — 들판 팩 100코인 → ✦ 일반 <b>250</b> / 🎄 크리스마스 <b>300</b> / ❄️ 눈 <b>280</b>코인!</div>
     </div>
   </section>
@@ -783,7 +819,7 @@
   <!-- 6. 합성 -->
   <section class="step bonus" id="fusion" aria-labelledby="fusion-h">
     <div class="step-head">
-      <span class="num bonus">FUSE<b>6</b></span>
+      <span class="num bonus">FUSE<b>7</b></span>
       <div>
         <h2 id="fusion-h">합성(Fusion) — 같은 등급 5/4/3/3/3개 → 한 등급 위!</h2>
         <p>실패 확률 0% 확정 합성 · 모아서 한 등급 위로 쑥!</p>
@@ -801,7 +837,7 @@
   <!-- 7. 어드민 -->
   <section class="step tipstep" id="admin" aria-labelledby="admin-h">
     <div class="step-head">
-      <span class="num tipn">ADMIN<b>7</b></span>
+      <span class="num tipn">ADMIN<b>8</b></span>
       <div>
         <h2 id="admin-h">어드민 어뷰즈(Admin Abuse) &amp; 토요일 17시 이벤트</h2>
         <p>「별똥별 줍기」 전용 채팅 명령 — 내 게임에서만, UserId 체크해서 본인만!</p>
@@ -817,7 +853,7 @@
       <h3>「별똥별 줍기」 어드민 명령어</h3>
       <div class="cmd-list">
         <div class="cmd"><code>!legend</code><span>지금 있는 지역에 <b>전설 별똥별 8개 + 신화 별똥별 2개</b>가 비처럼! (<code>!star</code>도 같은 명령)</span></div>
-        <div class="cmd"><code>!night</code><span>지금 바로 <b>밤 피버 타임 15초</b>!</span></div>
+        <div class="cmd"><code>!night</code><span>지금 바로 <b>밤 피버 타임 30초</b>!</span></div>
         <div class="cmd"><code>!shard</code><span><b>모든 플레이어</b> 머리 위에 별빛 조각 1개!</span></div>
         <div class="cmd"><code>!speed</code><span><b>모든 플레이어 속도 2배</b>! 10초 동안!</span></div>
         <div class="cmd"><code>!boss</code><span>지금 있는 지역에 <b>보스를 바로 소환</b>! (R4 우주는 트롤 ↔ 스켈레톤 번갈아)</span></div>
@@ -837,7 +873,7 @@
   <!-- 8. 로벅스 -->
   <section class="step bonus" id="robux" aria-labelledby="robux-h">
     <div class="step-head">
-      <span class="num bonus">R$<b>8</b></span>
+      <span class="num bonus">R$<b>9</b></span>
       <div>
         <h2 id="robux-h">🎟️ 로벅스 왕창 — 게임 안 재화 &amp; 상점 가격표</h2>
         <p>부화 +25 · 일일 +500 · 보스 +500~2,000 · 도전 과제 +300~1,500!</p>
@@ -880,10 +916,10 @@
   <!-- 9. 스타트 코드 -->
   <section class="step" id="code" aria-labelledby="code-h">
     <div class="step-head">
-      <span class="num">CODE<b>9</b></span>
+      <span class="num">CODE<b>10</b></span>
       <div>
-        <h2 id="code-h">스타트 코드 v0.4 — 통째로 붙여넣고 ▶ Play!</h2>
-        <p>Script 1개에 통째로! 내 베이스 · 지역 8곳 · 보스 · 트레일 · 크리스마스 마을 · 로벅스 왕창</p>
+        <h2 id="code-h">스타트 코드 v0.5 — 통째로 붙여넣고 ▶ Play!</h2>
+        <p>Script 1개에 통째로! v0.5 전체 통합판 — 안전지대·테마 맵·번들·갤럭시·다이아몬드·2027 새해·특별 새해 카운트다운 어드민 어뷰즈</p>
       </div>
     </div>
     <div class="step-body">
@@ -901,8 +937,8 @@
         <li>오른쪽 위 <b>복사</b> 버튼을 누르고, 스튜디오 코드 창에서 <b>Ctrl+V</b> 로 붙여넣어요.</li>
         <li>맨 왼쪽 위 <b>▶ Play</b> (또는 <b>F5</b>)! Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.4 준비 완료!」</b>가 보이고 빨간 오류가 없어야 해요.</li>
       </ul>
-      <div class="codebox"><div class="codebar"><span class="file"><span class="dot" aria-hidden="true"></span>ServerScriptService ▸ Script 「별똥별 v0.4」</span><button type="button" class="copy-btn" aria-label="ServerScriptService ▸ Script 「별똥별 v0.4」 코드 복사">복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
---  🌠 별똥별 줍기 대작전 · 스타트 코드 v0.4
+      <div class="codebox"><div class="codebar"><span class="file"><span class="dot" aria-hidden="true"></span>ServerScriptService ▸ Script 「별똥별 v0.5」</span><button type="button" class="copy-btn" aria-label="ServerScriptService ▸ Script 「별똥별 v0.5」 코드 복사">복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
+--  🌠 별똥별 줍기 대작전 · 스타트 코드 v0.5 (전체 통합판)
 --  ServerScriptService 에 Script 1개를 만들고 통째로 붙여넣어요!
 --
 --  v0.4 대확장 (v0.3 규칙은 전부 그대로 위에 붙였어요)
@@ -921,6 +957,7 @@
 --   · v0.4.2 — 로벅스 가격 수정: 에그 80 · 60알 한정 팩 3,000(알당 50) · 100알 한정 팩 4,500(알당 45) · 10알 700 · 25알 1,600
 --     · 🌌 로벅스 에그 전용 「8대 우주 신수」 8종 (확률 합계 100.0%) — 별빛 여우 36.8% ×2.0 … 유성 사자 12.0% ×9.0(영웅) · 은하 페가수스 7.0% ×12.0 … 영원한 우주룡 0.5% ×120.0(서버 전체 공지)
 --     · TOP 3 동상 + 💖 기부 최강자(4~10위) + 💰 돈 많이 버는 사람 순위(코인 TOP 10) · 제작자 금고(플레이어 → 제작자 방향만!)
+--   · v0.5 전체 통합판 — #11578 맵·안전지대 리디자인: 통째로 노란 바닥 X → 넓은 직사각형(104×88) + 경계 긴 노란색 선 + 「안전지대」 큰 글씨 · 지역별 테마 간판/바닥 + 지역별 테마 별똥별 낙하 · #11643/#11654/#11677 한정 묶음 번들 팩(5알/10알/30알 — 비밀 등급(50B급) 확정 펫 · 별똥별 조각 50 · 에그 · 돌연변이 캡슐 · 새해 돌연변이 제외!) · #11665/#11677/#11693 갤럭시 돌연변이(×3.2) &amp; 은하 제단(보라 별빛 조각 15 + 은하 먼지 5) · #11688 돌연변이 부착 확률표(별똥별 10% · 눈 25% · 갤럭시 50% · 번들 100%) · 💎 다이아몬드(로열) 특성 ×4.0(현질 전용 · 100% 확정 · 금빛 왕관 + 회전 다이아몬드 아우라) · 🌅 새해 업데이트(2027 해돋이 지역 · 보름달 토끼 · 새해 돌연변이 · 금빛 폭죽/카운트다운 · NEW_YEAR_EVENT_ENABLED/날짜 스위치) · 🎆 특별 새해 카운트다운 어드민 어뷰즈(2026-12-31 23:59:50 카운트다운 → 2027-01-01 00:00 딱 자정에 어드민 어뷰즈 + 새해 업데이트 동시 시작! 평소 토요일 17:00 일정은 그대로)
 -- ═══════════════════════════════════════════════════════════════
 
 -- ① 설계표 숫자 — 여기만 바꾸면 게임이 바뀌어요
@@ -934,11 +971,12 @@ local INVULN_TIME = 2         -- 방망이에 맞은 뒤 무적 시간 (초)
 local STAR_INTERVAL = 1.2     -- 별똥별이 떨어지는 간격 (초)
 local MAX_STARS = 30          -- 맵에 동시에 있을 수 있는 별똥별 (개)
 local SAFE_ZONE_OFFSET = Vector3.new(0, 0, -24)  -- 스폰 지점 → 안전지대 중심 (거리)
-local SAFE_ZONE_SIZE = Vector3.new(96, 0.6, 96)  -- 노란 안전지대 크기 (v0.3: 96×96 넓은 광장!)
+local SAFE_ZONE_SIZE = Vector3.new(104, 0.6, 88)  -- v0.5 #11578: 엄청 넓은 직사각형 안전지대 (96×96 → 104×88 · 노란 선 + 「안전지대」 글씨)
 
 -- ② v0.2 새 규칙 숫자 (그대로!)
 local DAY_DURATION = 240      -- 낮 4분 (초)
-local NIGHT_DURATION = 15     -- 밤 15초 (10~15초 사이에서 고를 수 있어요!)
+local NIGHT_DURATION = 30     -- v0.5: 밤 30초 (15 → 30 · 10~30초 사이에서 고를 수 있어요!)
+local NIGHT_SECONDS = 30      -- 별칭 — NIGHT_DURATION 과 같은 값 (밤 피버 30초)
 local DAY_CLOCK_TIME = 14     -- 낮의 조명 (Lighting.ClockTime)
 local NIGHT_CLOCK_TIME = 0    -- 밤의 조명 (Lighting.ClockTime)
 local SHARDS_FOR_MUTATION = 10   -- 별빛 조각 10개 → 돌연변이 1개
@@ -1248,9 +1286,16 @@ local PET_SLOT_COUNT = 3
 local REGION_PET_VALUE_MIN = { 500, 2500, 12000, 60000, 1500000, 30000000, 500000000, 8000000000 }
 local REGION_PET_VALUE_MAX = { 2000, 10000, 45000, 1200000, 25000000, 400000000, 6000000000, 130000000000 }
 local REGION_PET_TOP_SECRET_NAME = "영원한 비밀"
+-- 🌅 v0.5 새해 한정 「해돋이 지역」(R9) — 지역 번호·펫 가치 8종 (상세 정의는 아래 ⑮ v0.5 상수 블록!)
+local NEW_YEAR_REGION_INDEX = 9
+local NEW_YEAR_PET_VALUES = { 5000000000, 8000000000, 12000000000, 20000000000, 30000000000, 45000000000, 60000000000, 80000000000 }
 
 -- 🐾 지역 펫 가치 — 지역 min→max 사이 로그 직선 보간 후 3자리 유효숫자 반올림 (starfall_data.region_pet_value와 같은 식)
 local function regionPetValue(regionIndex, tierIndex)
+	if regionIndex == NEW_YEAR_REGION_INDEX then
+		local t = math.clamp(tierIndex or 1, 1, #NEW_YEAR_PET_VALUES)
+		return NEW_YEAR_PET_VALUES[t]
+	end
 	local r = REGIONS[regionIndex]
 	local n = r and #r.pets or 1
 	local lo = REGION_PET_VALUE_MIN[regionIndex] or 500
@@ -1401,12 +1446,20 @@ local ADMIN_ABUSE_HOUR_KST = 17
 local ADMIN_ABUSE_WDAY = 7                   -- os.date("!*t").wday: 1=일요일 … 7=토요일
 local KST_OFFSET = 32400                     -- UTC + 9시간
 
--- 🧬 돌연변이 3종 — 상점에서 교체할 수 있어요 (mult = 팩 수익 배율)
+-- 🧬 v0.5 돌연변이 6종 — 상점에서 교체! (mult = 팩 수익 배율 · attach = 부착 확률 · bundle = 번들 캡슐 가능 · eventOnly = 새해 당일 이벤트 전용)
+local GALAXY_MUTATION_MULTIPLIER = 3.2
+local DIAMOND_MUTATION_MULTIPLIER = 4.0
+local NEW_YEAR_MUTATION_MULTIPLIER = 4.5
 local MUTATION_KINDS = {
-	{ key = "normal", name = "일반 돌연변이", badge = "✦", mult = 2.5, reward = 50 },
-	{ key = "xmas", name = "크리스마스 돌연변이", badge = "🎄", mult = 3, reward = 100 },
-	{ key = "snow", name = "눈(스노우) 돌연변이", badge = "❄️", mult = 2.8, reward = 150 },
+	{ key = "normal", name = "별똥별 돌연변이", badge = "🌠", mult = 2.5, attach = 0.10, reward = 50, bundle = true, eventOnly = false },
+	{ key = "xmas", name = "크리스마스 돌연변이", badge = "🎄", mult = 3, attach = 0.30, reward = 100, bundle = false, eventOnly = false },
+	{ key = "snow", name = "눈(스노우) 돌연변이", badge = "❄️", mult = 2.8, attach = 0.25, reward = 150, bundle = true, eventOnly = false },
+	{ key = "galaxy", name = "갤럭시 돌연변이", badge = "🌌", mult = GALAXY_MUTATION_MULTIPLIER, attach = 0.50, reward = 250, bundle = true, eventOnly = false },
+	{ key = "diamond", name = "다이아몬드(로열) 특성", badge = "💎", mult = DIAMOND_MUTATION_MULTIPLIER, attach = 1.00, reward = 0, bundle = true, eventOnly = false, paidOnly = true },
+	{ key = "newyear", name = "새해 돌연변이", badge = "🌅", mult = NEW_YEAR_MUTATION_MULTIPLIER, attach = 0.70, reward = 300, bundle = false, eventOnly = true },
 }
+-- #11688 돌연변이 특성 부착 확률표: 별똥별 10% · 눈 25% · 갤럭시 50% · 현질 번들 특권(다이아몬드 포함) 100% 확정!
+local MUTATION_ATTACH_CHANCE = { normal = 0.10, xmas = 0.30, snow = 0.25, galaxy = 0.50, diamond = 1.00, newyear = 0.70 }
 
 -- ⚾ 빠따 트레일 9종 (0~8번 빠따마다 하나씩 — 휘두를 때 궤적이 빛나요)
 local BAT_TRAILS = {
@@ -1468,6 +1521,126 @@ local REGION_BOSSES = {
 
 -- 🎟️ v0.4 로벅스 왕창! 지역 완주(그 지역 빠따 잠금 해제) 보상 로벅스 (R1~R8)
 local REGION_CLEAR_ROBUX = { 500, 600, 700, 800, 900, 1000, 1200, 1500 }
+
+-- ═══════════════════════════════════════════════════════════════
+-- ⑮ v0.5 전체 통합판 — 맵·안전지대 리디자인 · 한정 묶음 번들 · 갤럭시 돌연변이 · 은하 제단 · 다이아몬드 특성 · 새해 업데이트
+-- ═══════════════════════════════════════════════════════════════
+-- ⑮-a #11578 안전지대 리디자인: 통째로 노란 바닥 X → 엄청 넓은 직사각형 + 경계에 긴 노란색 선 + 「안전지대」 큰 글씨!
+--      (SAFE_ZONE_SIZE = 104×88 · SAFE_ZONE_OFFSET = (0, 0, -24) · 안전지대 = 별빛 광장)
+local SAFE_ZONE_FLOOR_COLOR = Color3.fromRGB(226, 233, 252)   -- 밝은 광장 바닥 (노란 바닥 아님!)
+local SAFE_ZONE_LINE_COLOR = Color3.fromRGB(255, 214, 50)     -- 경계에 긋는 긴 노란색 선
+local SAFE_ZONE_LINE_THICK = 2.4
+local SAFE_ZONE_LINE_HEIGHT = 0.5
+local SAFE_ZONE_LABEL_TEXT = "안전지대"
+local SAFE_ZONE_LABEL_TEXT_SIZE = 26
+local SAFE_ZONE_FLOOR_TEXT_SIZE = 60
+local SAFE_ZONE_LINE_LABEL_COUNT = 4
+-- ⑮-b 지역별 테마 간판/바닥 이름 (#11578) — theme = 간판, starTheme = 그 지역 별똥별 이름, starEmoji = 이모지
+local REGION_THEMES = {
+	{ theme = "별똥별 지역", starTheme = "별똥별", starEmoji = "🌠" },
+	{ theme = "달 지역", starTheme = "달빛 별똥별", starEmoji = "🌙" },
+	{ theme = "화성 지역", starTheme = "화성 불꽃 별똥별", starEmoji = "🔥" },
+	{ theme = "우주 보스 지역", starTheme = "우주 별똥별", starEmoji = "🪐" },
+	{ theme = "코스믹 대장 지역", starTheme = "코스믹 별똥별", starEmoji = "👑" },
+	{ theme = "밀키웨이 지역", starTheme = "밀키웨이 별똥별", starEmoji = "🌌" },
+	{ theme = "블랙홀 지역", starTheme = "블랙홀 별똥별", starEmoji = "🕳️" },
+	{ theme = "크리스마스 마을", starTheme = "크리스마스 별똥별", starEmoji = "🎄" },
+}
+for i, t in ipairs(REGION_THEMES) do
+	REGIONS[i].theme = t.theme
+	REGIONS[i].starTheme = t.starTheme
+	REGIONS[i].starEmoji = t.starEmoji
+end
+
+-- ⑮-c 🌅 2027 새해 한정 「해돋이 지역」(R9) — 광장 남서쪽 해돋이 포탈로 입장 · 날짜 스위치로 1월 1일 당일만 오픈!
+--      ★ NEW_YEAR_EVENT_ENABLED = false 기본값 → true 로 바꾸면 2027-01-01 00:00 ~ 2027-01-02 00:00 KST 에만 자동 오픈!
+local NEW_YEAR_THEME = "해돋이 지역"
+local NEW_YEAR_EVENT_ENABLED = false           -- ★ 기본값 false — true 로 바꾸면 아래 날짜(2027-01-01 KST 하루)에만 자동 오픈!
+local NEW_YEAR_EVENT_OPEN_EPOCH = 1798729200    -- 2027-01-01 00:00:00 KST (UTC 2026-12-31 15:00)
+local NEW_YEAR_EVENT_CLOSE_EPOCH = 1798815600   -- 2027-01-02 00:00:00 KST
+local NEW_YEAR_FIREWORK_INTERVAL = 8           -- 이벤트 중 밤마다 금빛 폭죽 쏘는 간격 (초)
+local NEW_YEAR_COUNTDOWN_SECONDS = 10          -- 자정 직전 카운트다운 10 → 1초
+local NEW_YEAR_POCKETS_FOR_MUTATION = 30       -- 해돋이 지역 복주머니 30개 → 새해 돌연변이 캡슐 (이벤트 당일만!)
+local NEW_YEAR_GOLD_COLOR = Color3.fromRGB(255, 200, 70)
+local NEW_YEAR_PET_NAME = "보름달 토끼"
+local NEW_YEAR_PET_ALIAS = "달토끼"
+local NEW_YEAR_PACK_NAME = "🌕 새해 보름달 팩"
+local NEW_YEAR_BAT_NAME = "해돋이 방망이"
+local NEW_YEAR_AREA_SIZE = 80
+local NEW_YEAR_HALF = 40
+local NEW_YEAR_VILLAGE_OFFSET = { x = 520, z = 220 }
+local NEW_YEAR_PORTAL_OFFSET = { x = -42, z = 36 }
+local NEW_YEAR_REGION = {
+	no = NEW_YEAR_REGION_INDEX, name = "해돋이 지역", theme = "해돋이 지역", starTheme = "해돋이 별똥별", starEmoji = "🌅",
+	newyear = true, portal = true,
+	limitSpeed = 60, slowSpeed = 6, packPrice = 20000, packGoal = 8, rewardBat = "해돋이 방망이",
+	day = { 12, 26, 30, 20, 8, 4 }, night = { 2, 16, 30, 30, 14, 8 },
+	roadLen = 80, roadWidth = 80, obstacles = 6, obstacleKind = "복주머니",
+	floor = Color3.fromRGB(255, 196, 120), ambient = Color3.fromRGB(255, 210, 160), sky = Color3.fromRGB(255, 150, 90), fogEnd = 560, obstacleColor = Color3.fromRGB(220, 90, 60),
+	packName = "🌕 새해 보름달 팩", packHatch = 3600,
+	pets = {
+		{ name = "떡국 요정", color = Color3.fromRGB(255, 240, 210) },
+		{ name = "복주머니 도깨비", color = Color3.fromRGB(230, 70, 90) },
+		{ name = "해돋이 병아리", color = Color3.fromRGB(255, 215, 90) },
+		{ name = "금빛 소원별", color = Color3.fromRGB(255, 190, 60) },
+		{ name = "윷놀이 말", color = Color3.fromRGB(170, 120, 80) },
+		{ name = "연날리기 매", color = Color3.fromRGB(120, 180, 255) },
+		{ name = "해돋이 해룡", color = Color3.fromRGB(255, 130, 90) },
+		{ name = "보름달 토끼", color = Color3.fromRGB(255, 245, 225) },
+	},
+}
+do
+	local dsum, nsum = 0, 0
+	for i = 1, #STAR_TYPES do
+		dsum = dsum + NEW_YEAR_REGION.day[i]
+		nsum = nsum + NEW_YEAR_REGION.night[i]
+	end
+	assert(math.abs(dsum - 100) &lt; 0.01 and math.abs(nsum - 100) &lt; 0.01, "해돋이 지역 확률 합이 100이 아니에요")
+end
+-- 지역 번호(1~8 = REGIONS · 9 = 해돋이 지역)로 지역 정보를 가져와요!
+local function regionInfo(regionIndex)
+	if regionIndex == NEW_YEAR_REGION_INDEX then
+		return NEW_YEAR_REGION
+	end
+	return REGIONS[regionIndex] or REGIONS[1]
+end
+
+-- ⑯ #11643·#11654·#11677 한정 묶음 번들 팩 (현질 패키지) — ★ 새해 돌연변이는 번들에서 절대 제외!
+local BUNDLE_CAPSULE_MAX = { snow = 5, normal = 10, galaxy = 5 }
+local BUNDLE_EXCLUDED_MUTATIONS = { "newyear" }
+local BUNDLE_ATTACH_CHANCE = 1.0
+local BUNDLE_SECRET_GRADE_LABEL = "비밀 등급(50B급)"
+local BUNDLE_SECRET_PET = { name = "비밀 수호자 루미", nameEn = "Secret Guardian Lumi", grade = "비밀", gradeEn = "Secret", emoji = "🌟", value = 50000000000, mult = 55.0, aura = 7, auraLabel = "황금 별빛 왕관 아우라", color = Color3.fromRGB(255, 224, 102) }
+local DIAMOND_MUTATION_PRICE = 300
+local LIMITED_BUNDLE_PACKS = {
+	{ no = 1, name = "🌟 5알 묶음 번들", eggs = 5, price = 1000, secretPet = 1, shards = 50, capsules = { snow = 2, normal = 5, galaxy = 2, diamond = 1 } },
+	{ no = 2, name = "🌠 10알 묶음 번들", eggs = 10, price = 1800, secretPet = 1, shards = 50, capsules = { snow = 3, normal = 8, galaxy = 3, diamond = 1 } },
+	{ no = 3, name = "🌌 30알 묶음 번들", eggs = 30, price = 4500, secretPet = 1, shards = 50, capsules = { snow = 5, normal = 10, galaxy = 5, diamond = 2 } },
+}
+
+-- ⑰ #11665·#11677·#11693 🌌 갤럭시 돌연변이 &amp; 은하 제단 — 보라 별빛 조각 15개 + 은하 먼지 5개
+local GALAXY_SHARDS_NEED = 15
+local GALAXY_DUST_NEED = 5
+local GALAXY_SHARD_STAT = "보라조각"
+local GALAXY_DUST_STAT = "은하먼지"
+local GALAXY_REGIONS = { 5, 6, 7 }   -- 코스믹 대장 · 밀키웨이 · 블랙홀
+local GALAXY_NIGHT_SHARDS = 3
+local GALAXY_BOSS_DUST = 5
+local GALAXY_SHARD_COLOR = Color3.fromRGB(150, 80, 255)
+local GALAXY_DUST_COLOR = Color3.fromRGB(205, 165, 255)
+local GALAXY_ALTAR_NAME = "은하 제단"
+local GALAXY_ALTAR_OFFSET = { x = 30, z = -4 }
+
+-- ⑱ 🎆 특별 새해 카운트다운 어드민 어뷰즈 (평소 주간 토요일 17:00 일정은 그대로!)
+--      2026-12-31(목) 23:59:50 KST 카운트다운 10→1초 → 2027-01-01(금) 00:00:00 KST 딱 자정에 어드민 어뷰즈 + 새해 업데이트 동시 시작!
+local SPECIAL_NEW_YEAR_ADMIN_EVENT = {
+	name = "새해 카운트다운 어드민 어뷰즈",
+	countdownStartEpoch = 1798729190,   -- 2026-12-31 23:59:50 KST (목)
+	midnightEpoch = 1798729200,          -- 2027-01-01 00:00:00 KST (금) — 딱 자정!
+	countdownSeconds = 10,
+	duration = 1800,                     -- 00:00 ~ 00:30 KST (30분)
+	burstCommands = "!legend + !night + !speed + !shard + !boss + !snow",
+}
 
 -- 확률표가 꼭 100% 인지 스스로 검사해요
 for _, region in ipairs(REGIONS) do
@@ -1567,8 +1740,17 @@ local regionBoardLabel     -- 지역 도전 게시판 글자
 -- v0.4 상태 표
 local baseOwner = {}          -- [baseSlot] = player (베이스 주인)
 local playerBase = {}         -- [player] = baseSlot (내 베이스 번호)
-local mutStock = {}           -- [player] = { normal=.., xmas=.., snow=.. } 돌연변이 보유량
-local activeMutation = {}     -- [player] = "normal"/"xmas"/"snow" (다음 팩에 붙일 돌연변이)
+local mutStock = {}           -- [player] = { normal=.., xmas=.., snow=.., galaxy=.., diamond=.., newyear=.. } 돌연변이 보유량
+local activeMutation = {}     -- [player] = "normal"/"xmas"/"snow"/"galaxy"/"diamond"/"newyear" (다음 팩에 붙일 돌연변이)
+local mutGuaranteed = {}      -- [player][key] = 번들 특권(현질 번들·다이아몬드 포함) — 100% 확정 부착 재고!
+local lastMutationAura = {}   -- [player] = 마지막으로 부착된 돌연변이 key (💎 금빛 왕관 + 회전 다이아몬드 아우라 유지)
+local bundleSecretPets = {}   -- [player] = 번들 비밀 등급(50B급) 확정 펫 마릿수
+local galaxyPickups = {}      -- [i] = 지금 떠 있는 보라 별빛 조각·은하 먼지·복주머니 픽업
+local galaxyNightFor = nil    -- 밤 피버가 시작된 시각 (그 밤에 한 번만 보라 조각 뿌리기)
+local newYearPocketAcc = 0    -- 해돋이 지역 복주머니 생성 누적 시간
+local newYearCountdownShown = nil   -- 자정 카운트다운 어느 초를 이미 알렸나
+local newYearMidnightFired = nil     -- 자정에 한 번만 발동했나
+local newYearFireworkAt = 0          -- 마지막 금빛 폭죽 시각
 local bosses = {}             -- [regionIndex] = 지금 살아 있는 보스
 local bossNextAt = {}         -- [regionIndex] = 다음 보스가 나올 수 있는 시각 (tick)
 local bossCycle = {}          -- [regionIndex] = 다음에 낼 보스 번호 (우주: 트롤 ↔ 스켈레톤)
@@ -1796,7 +1978,46 @@ local function adminAbuseText(now)
 	return "🎉 어드민 어뷰즈 이벤트까지 " .. fmtCountdown(remain)
 end
 
--- ── v0.4 🧬 돌연변이 보유량/교체 도우미 ──
+-- ── v0.5 🌅 새해 이벤트 (2027 해돋이 지역 · 새해 돌연변이 · 보름달 토끼) — 날짜 스위치 ──
+--    NEW_YEAR_EVENT_ENABLED = false 기본값 → true 로 바꿔야 아래 날짜(2027-01-01 00:00 ~ 2027-01-02 00:00 KST)에만 자동 오픈!
+local function newYearEventOpen(now)
+	if not NEW_YEAR_EVENT_ENABLED then
+		return false
+	end
+	now = now or os.time()
+	return now &gt;= NEW_YEAR_EVENT_OPEN_EPOCH and now &lt; NEW_YEAR_EVENT_CLOSE_EPOCH
+end
+local function newYearEventText(now)
+	now = now or os.time()
+	if newYearEventOpen(now) then
+		return "🌅 새해 이벤트 진행 중! 남은 " .. fmtCountdown(NEW_YEAR_EVENT_CLOSE_EPOCH - now)
+	elseif not NEW_YEAR_EVENT_ENABLED then
+		return "🌅 새해 이벤트 꺼짐 — NEW_YEAR_EVENT_ENABLED = true 로 켜면 2027-01-01 00:00 KST에 열려요!"
+	elseif now &lt; NEW_YEAR_EVENT_OPEN_EPOCH then
+		return "🌅 새해 이벤트까지 " .. fmtCountdown(NEW_YEAR_EVENT_OPEN_EPOCH - now)
+	end
+	return "🌅 2027 새해 이벤트는 끝났어요 (1월 1일 하루)"
+end
+local function newYearPortalLabel(now)
+	if newYearEventOpen(now) then
+		return "지금 열려 있어요! 닿으면 해돋이 지역(R9)으로!"
+	end
+	return "2027-01-01 00:00 KST 당일 오픈! (NEW_YEAR_EVENT_ENABLED 날짜 스위치)"
+end
+-- 🎆 특사 새해 카운트다운 안내: 2026-12-31 23:59:50 KST → 2027-01-01 00:00:00 KST
+local function newYearSpecialInfo(now)
+	local sp = SPECIAL_NEW_YEAR_ADMIN_EVENT
+	now = now or os.time()
+	if now &lt; sp.midnightEpoch then
+		return sp.midnightEpoch, false, sp.midnightEpoch - now
+	end
+	if now &lt; sp.midnightEpoch + sp.duration then
+		return sp.midnightEpoch, true, (sp.midnightEpoch + sp.duration) - now
+	end
+	return sp.midnightEpoch, false, 0
+end
+
+-- ── v0.4 🧬 돌연변이 보유량/교체 도우미 (v0.5: 6종 + 부착 확률 + 번들 100% 확정) ──
 local function mutationKindByKey(key)
 	for _, kind in ipairs(MUTATION_KINDS) do
 		if kind.key == key then
@@ -1805,16 +2026,33 @@ local function mutationKindByKey(key)
 	end
 	return MUTATION_KINDS[1]
 end
+local function newMutationStock()
+	local stock = {}
+	for _, kind in ipairs(MUTATION_KINDS) do
+		stock[kind.key] = 0
+	end
+	return stock
+end
 local function mutationTotal(player)
 	local stock = mutStock[player]
 	if not stock then
 		return 0
 	end
-	return (stock.normal or 0) + (stock.xmas or 0) + (stock.snow or 0)
+	local n = 0
+	for _, kind in ipairs(MUTATION_KINDS) do
+		n = n + (stock[kind.key] or 0)
+	end
+	return n
 end
-local function addMutation(player, key, count)
-	mutStock[player] = mutStock[player] or { normal = 0, xmas = 0, snow = 0 }
-	mutStock[player][key] = (mutStock[player][key] or 0) + (count or 1)
+local function addMutation(player, key, count, guaranteed)
+	local n = count or 1
+	mutStock[player] = mutStock[player] or newMutationStock()
+	mutStock[player][key] = (mutStock[player][key] or 0) + n
+	if guaranteed then
+		-- 현질 번들 특권(다이아몬드 포함) = 100% 확정 부착 재고!
+		mutGuaranteed[player] = mutGuaranteed[player] or {}
+		mutGuaranteed[player][key] = (mutGuaranteed[player][key] or 0) + n
+	end
 	if key == "normal" then
 		local mv = getStat(player, "돌연변이")
 		if mv then
@@ -1822,11 +2060,19 @@ local function addMutation(player, key, count)
 		end
 	end
 end
+-- 부착 확률: 번들 특권이면 무조건 100% 확정! 아니면 kind.attach (별똥별 10% · 눈 25% · 갤럭시 50% · 다이아몬드 100%)
+local function mutationAttachChance(kind, guaranteed)
+	if guaranteed then
+		return BUNDLE_ATTACH_CHANCE
+	end
+	return (kind and kind.attach) or MUTATION_ATTACH_CHANCE[kind and kind.key] or 0
+end
 local function consumeMutation(player)
 	-- 지금 고른 돌연변이(activeMutation)부터 쓰고, 없으면 가진 것 중 첫 번째를 써요
+	-- 돌려주는 값: kind, guaranteed(번들 특권 100% 확정인가?)
 	local stock = mutStock[player]
 	if not stock or mutationTotal(player) &lt;= 0 then
-		return nil
+		return nil, false
 	end
 	local key = activeMutation[player] or "normal"
 	if (stock[key] or 0) &lt;= 0 then
@@ -1839,7 +2085,7 @@ local function consumeMutation(player)
 		end
 	end
 	if not key then
-		return nil
+		return nil, false
 	end
 	stock[key] = stock[key] - 1
 	if key == "normal" then
@@ -1848,8 +2094,13 @@ local function consumeMutation(player)
 			mv.Value = stock.normal
 		end
 	end
+	local guaranteed = false
+	if mutGuaranteed[player] and (mutGuaranteed[player][key] or 0) &gt; 0 then
+		mutGuaranteed[player][key] = mutGuaranteed[player][key] - 1
+		guaranteed = true
+	end
 	activeMutation[player] = key
-	return mutationKindByKey(key)
+	return mutationKindByKey(key), guaranteed
 end
 
 -- ── 속도 계산: 러닝머신 레벨 + 지역 한정 속도 + 운반 + 슬로우 + 러닝머신 보너스 + !speed ──
@@ -1861,7 +2112,7 @@ local function speedTargetFor(player)
 	if idx &lt;= 0 then
 		speed = runSpeed                                    -- 안전지대는 한정 속도 없음
 	else
-		local r = REGIONS[idx]
+		local r = regionInfo(idx)
 		if runSpeed &gt;= r.limitSpeed then
 			speed = r.limitSpeed + WINS_BONUS               -- 한정 속도 달성! +4 보너스
 		else
@@ -1964,6 +2215,118 @@ local function announceServer(text, seconds)
 	print("[서버 공지] " .. text)
 end
 
+-- ── 💎 v0.5 돌연변이 부착 연출 — 다이아몬드(로열): 금빛 왕관 + 다이아몬드 결정 회전 아우라! / 갤럭시: 은하수 소용돌이 / 새해: 금빛 해돋이 ──
+local mutationAuraFx = {}   -- [player] = 돌연변이 아우라 폴더 (파트들)
+local function clearMutationAura(player)
+	local fx = mutationAuraFx[player]
+	if fx then
+		if fx.Parent then
+			fx:Destroy()
+		end
+		mutationAuraFx[player] = nil
+	end
+end
+local function applyMutationAura(player, kind)
+	clearMutationAura(player)
+	if not kind or not kind.key then
+		return
+	end
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not character or not root then
+		return
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = "돌연변이아우라_" .. tostring(kind.key)
+	folder.Parent = character
+	mutationAuraFx[player] = folder
+	local function piece(name, size, color, material, shape)
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Size = size
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanTouch = false
+		p.CanQuery = false
+		p.Material = material or Enum.Material.Neon
+		p.Color = color
+		if shape then
+			p.Shape = shape
+		end
+		p.Parent = folder
+		return p
+	end
+	if kind.key == "diamond" then
+		-- 💎 다이아몬드(로열) 특성 — 금빛 왕관 + 다이아몬드 결정 회전 아우라!
+		local crown = piece("금빛왕관", Vector3.new(2.2, 0.55, 2.2), Color3.fromRGB(255, 215, 60))
+		local spikeA = piece("왕관뾰족A", Vector3.new(0.4, 0.9, 0.4), Color3.fromRGB(255, 230, 120))
+		local spikeB = piece("왕관뾰족B", Vector3.new(0.4, 0.9, 0.4), Color3.fromRGB(255, 230, 120))
+		local spikeC = piece("왕관뾰족C", Vector3.new(0.4, 0.9, 0.4), Color3.fromRGB(255, 230, 120))
+		local crystal = piece("다이아몬드결정", Vector3.new(1.4, 1.4, 1.4), Color3.fromRGB(150, 230, 255), Enum.Material.Neon, Enum.PartType.Ball)
+		local light = Instance.new("PointLight")
+		light.Color = Color3.fromRGB(255, 225, 120)
+		light.Range = 16
+		light.Brightness = 3
+		light.Parent = crystal
+		local spark = Instance.new("ParticleEmitter")
+		spark.Name = "다이아반짝"
+		spark.Color = ColorSequence.new(Color3.fromRGB(255, 235, 150))
+		spark.LightEmission = 1
+		spark.Rate = 26
+		spark.Lifetime = NumberRange.new(0.4, 0.8)
+		spark.Speed = NumberRange.new(1, 2.5)
+		spark.SpreadAngle = Vector2.new(180, 180)
+		spark.Size = NumberSequence.new(0.3)
+		spark.Parent = crystal
+		task.spawn(function()
+			local t0 = tick()
+			while folder.Parent and root.Parent do
+				local t = tick() - t0
+				local head = root.Position + Vector3.new(0, 2.6, 0)
+				crown.CFrame = CFrame.new(head + Vector3.new(0, 1.15, 0)) * CFrame.Angles(0, t * 1.5, 0)
+				spikeA.CFrame = CFrame.new(head + Vector3.new(-0.7, 1.7, -0.7))
+				spikeB.CFrame = CFrame.new(head + Vector3.new(0.7, 1.7, -0.7))
+				spikeC.CFrame = CFrame.new(head + Vector3.new(0, 1.7, 0.85))
+				local ang = t * 2.6
+				crystal.CFrame = CFrame.new(head + Vector3.new(math.cos(ang) * 2.0, 0.9 + math.sin(t * 3) * 0.25, math.sin(ang) * 2.0)) * CFrame.Angles(t * 2, t * 3, 0)
+				task.wait(0.03)
+			end
+			if folder.Parent then
+				folder:Destroy()
+			end
+		end)
+	elseif kind.key == "galaxy" or kind.key == "newyear" then
+		local col = Color3.fromRGB(170, 110, 255)
+		if kind.key == "newyear" then
+			col = NEW_YEAR_GOLD_COLOR
+		end
+		local orb = piece(kind.key == "galaxy" and "은하수아우라" or "해돋이아우라", Vector3.new(0.8, 0.8, 0.8), col, Enum.Material.Neon, Enum.PartType.Ball)
+		orb.Transparency = 0.35
+		local spark = Instance.new("ParticleEmitter")
+		spark.Name = "돌연변이반짝"
+		spark.Color = ColorSequence.new(col)
+		spark.LightEmission = 1
+		spark.Rate = 20
+		spark.Lifetime = NumberRange.new(0.5, 1.0)
+		spark.Speed = NumberRange.new(0.5, 1.5)
+		spark.SpreadAngle = Vector2.new(180, 180)
+		spark.Size = NumberSequence.new(0.4)
+		spark.Parent = orb
+		task.spawn(function()
+			local t0 = tick()
+			while folder.Parent and root.Parent do
+				local t = tick() - t0
+				local ang = t * 2.2
+				orb.CFrame = CFrame.new(root.Position + Vector3.new(math.cos(ang) * 2.2, 1.4 + math.sin(t * 2) * 0.3, math.sin(ang) * 2.2))
+				task.wait(0.03)
+			end
+			if folder.Parent then
+				folder:Destroy()
+			end
+		end)
+	end
+end
+
 -- 🔢 K/M/B 숫자 표기 — 10K · 10M · 5B · 130B · 150B 처럼 깔끔하게! (가치·초당 수익·HUD 표시용)
 local function trimBig(v)
 	if math.abs(v - math.floor(v + 0.5)) &lt; 1e-6 then
@@ -2022,9 +2385,13 @@ end
 local XMAS_CENTER = Vector3.new(safeCenter.X + XMAS_VILLAGE_OFFSET.x, GROUND_Y, safeCenter.Z + XMAS_VILLAGE_OFFSET.z)
 local XMAS_SPAWN = Vector3.new(XMAS_CENTER.X, GROUND_Y + 4, XMAS_CENTER.Z + 22)
 local PORTAL_POS = Vector3.new(safeCenter.X + 36, GROUND_Y + 0.5, safeCenter.Z - 42)   -- 광장 북동쪽 선물 상자 포탈
+-- v0.5: 🌅 해돋이 지역(R9 · 2027 새해 한정) 좌표 — 광장 남서쪽 해돋이 포탈로 입장!
+local NEW_YEAR_CENTER = Vector3.new(safeCenter.X + NEW_YEAR_VILLAGE_OFFSET.x, GROUND_Y, safeCenter.Z + NEW_YEAR_VILLAGE_OFFSET.z)
+local NEW_YEAR_SPAWN = Vector3.new(NEW_YEAR_CENTER.X, GROUND_Y + 4, NEW_YEAR_CENTER.Z + 22)
+local NEW_YEAR_PORTAL_POS = Vector3.new(safeCenter.X + NEW_YEAR_PORTAL_OFFSET.x, GROUND_Y + 0.5, safeCenter.Z + NEW_YEAR_PORTAL_OFFSET.z)
 local ROAD_REGION_COUNT = #REGIONS - 1   -- R1~R7 이 일자 길 · R8 크리스마스 마을은 포탈로 입장
 
-local REGION_Z = {}   -- [i] = { top = 입구 z, bottom = 끝 z } — R8은 마을 범위
+local REGION_Z = {}   -- [i] = { top = 입구 z, bottom = 끝 z } — R8은 마을 범위 · R9 해돋이 지역은 따로 범위
 do
 	local cursor = ROAD_START_Z
 	for i = 1, ROAD_REGION_COUNT do
@@ -2033,6 +2400,7 @@ do
 		cursor = cursor - r.roadLen
 	end
 	REGION_Z[#REGIONS] = { top = XMAS_CENTER.Z + XMAS_HALF, bottom = XMAS_CENTER.Z - XMAS_HALF }
+	REGION_Z[NEW_YEAR_REGION_INDEX] = { top = NEW_YEAR_CENTER.Z + NEW_YEAR_HALF, bottom = NEW_YEAR_CENTER.Z - NEW_YEAR_HALF }
 end
 
 local function regionAtZ(z)
@@ -2054,6 +2422,10 @@ end
 
 local function inXmasVillage(pos)   -- 🎄 R8 크리스마스 마을
 	return math.abs(pos.X - XMAS_CENTER.X) &lt;= XMAS_HALF and math.abs(pos.Z - XMAS_CENTER.Z) &lt;= XMAS_HALF
+end
+
+local function inNewYearArea(pos)   -- 🌅 R9 해돋이 지역 (2027 새해 한정)
+	return math.abs(pos.X - NEW_YEAR_CENTER.X) &lt;= NEW_YEAR_HALF and math.abs(pos.Z - NEW_YEAR_CENTER.Z) &lt;= NEW_YEAR_HALF
 end
 
 local function baseSlotAt(pos)   -- 어느 베이스 위에 있나? (없으면 nil)
@@ -2081,6 +2453,9 @@ local function regionAtPosition(pos)
 	end
 	if baseSlotAt(pos) then
 		return 0
+	end
+	if inNewYearArea(pos) then
+		return NEW_YEAR_REGION_INDEX   -- 🌅 R9 해돋이 지역!
 	end
 	if inXmasVillage(pos) then
 		return #REGIONS   -- R8 크리스마스 마을!
@@ -2221,6 +2596,8 @@ local baseFloors = {}    -- [slot] = 베이스 바닥 파트
 local baseSignLabels = {}-- [slot] = 베이스 간판 TextLabel
 local baseTreadmills = {}-- [slot] = { pos, size, pad } 내 베이스 러닝머신
 local portalIn, portalOut -- 🎁 크리스마스 포탈 / 돌아가는 포탈
+local portalNewYear, portalNewYearOut -- 🌅 v0.5 2027 새해 해돋이 포탈 / 돌아가는 포탈
+local galaxyAltarStand -- 🌌 v0.5 은하 제단 진열대 (밀키웨이 옆)
 local eventBoardLabel     -- 🎉 어드민 어뷰즈 이벤트 게시판
 
 -- ── 내 베이스 하나 만들기 (계훔처럼 파란 베이스: 바닥·테두리·기둥·간판·둥지 4개·러닝머신·꾸미기 자리) ──
@@ -2437,6 +2814,59 @@ local function buildXmasVillage()
 	snow.Parent = cloud
 end
 
+-- ── 🌅 v0.5 R9 해돋이 지역 만들기 (2027 새해 한정 · 광장 남서쪽 해돋이 포탈로 입장 · 날짜 스위치로만 오픈!) ──
+local function buildNewYearArea()
+	local cx, cz = NEW_YEAR_CENTER.X, NEW_YEAR_CENTER.Z
+	-- 해돋이 바닥 80×80 (노란 해돋이 색)
+	makeMapPart("해돋이지역바닥", Vector3.new(NEW_YEAR_AREA_SIZE, 0.6, NEW_YEAR_AREA_SIZE), Vector3.new(cx, GROUND_Y - 0.3, cz), NEW_YEAR_REGION.floor, Enum.Material.SmoothPlastic, mapFolder)
+	-- 금빛 테두리 4줄
+	makeMapPart("해돋이테두리", Vector3.new(NEW_YEAR_AREA_SIZE, 0.25, 1.4), Vector3.new(cx, GROUND_Y + 0.12, cz - NEW_YEAR_HALF + 0.7), NEW_YEAR_GOLD_COLOR, Enum.Material.Neon)
+	makeMapPart("해돋이테두리", Vector3.new(NEW_YEAR_AREA_SIZE, 0.25, 1.4), Vector3.new(cx, GROUND_Y + 0.12, cz + NEW_YEAR_HALF - 0.7), NEW_YEAR_GOLD_COLOR, Enum.Material.Neon)
+	makeMapPart("해돋이테두리", Vector3.new(1.4, 0.25, NEW_YEAR_AREA_SIZE), Vector3.new(cx - NEW_YEAR_HALF + 0.7, GROUND_Y + 0.12, cz), NEW_YEAR_GOLD_COLOR, Enum.Material.Neon)
+	makeMapPart("해돋이테두리", Vector3.new(1.4, 0.25, NEW_YEAR_AREA_SIZE), Vector3.new(cx + NEW_YEAR_HALF - 0.7, GROUND_Y + 0.12, cz), NEW_YEAR_GOLD_COLOR, Enum.Material.Neon)
+	-- 해돋이 해: 해가 뜨는 듯한 큰 금빛 원
+	local sun = Instance.new("Part")
+	sun.Name = "해돋이해"
+	sun.Shape = Enum.PartType.Ball
+	sun.Anchored = true
+	sun.CanCollide = false
+	sun.CanTouch = false
+	sun.CanQuery = false
+	sun.Material = Enum.Material.Neon
+	sun.Color = NEW_YEAR_GOLD_COLOR
+	sun.Transparency = 0.1
+	sun.Size = Vector3.new(42, 42, 42)
+	sun.Position = Vector3.new(cx, GROUND_Y + 4, cz - NEW_YEAR_HALF + 2)
+	sun.Parent = mapFolder
+	local sunLight = Instance.new("PointLight")
+	sunLight.Color = NEW_YEAR_GOLD_COLOR
+	sunLight.Range = 120
+	sunLight.Brightness = 2
+	sunLight.Parent = sun
+	-- 복주머니 장애물
+	for k = 1, NEW_YEAR_REGION.obstacles do
+		local t = (k - 0.5) / NEW_YEAR_REGION.obstacles
+		local z = cz + NEW_YEAR_HALF - 8 - t * (NEW_YEAR_AREA_SIZE - 16)
+		local side = -1
+		if k % 2 == 1 then
+			side = 1
+		end
+		local x = cx + side * (NEW_YEAR_AREA_SIZE / 2 - 6)
+		local pocket = makeMapPart("복주머니_" .. k, Vector3.new(5, 6, 5), Vector3.new(x, GROUND_Y + 3, z), Color3.fromRGB(220, 60, 80), Enum.Material.SmoothPlastic, mapFolder)
+		pocket:SetAttribute("장애물", true)
+		makeMapPart("복주머니끈", Vector3.new(5.4, 1, 5.4), Vector3.new(x, GROUND_Y + 6.2, z), NEW_YEAR_GOLD_COLOR, Enum.Material.Neon, mapFolder)
+	end
+	-- 돌아가는 포탈 (별빛 광장으로!)
+	portalNewYearOut = makeMapPart("해돋이돌아가기포탈", Vector3.new(8, 0.4, 8), Vector3.new(cx, GROUND_Y + 0.25, cz + 34), Color3.fromRGB(70, 210, 120), Enum.Material.Neon, stationFolder)
+	addBillboard(portalNewYearOut, 3.0, 240, 44, "🏠 별빛 광장으로 돌아가기", Color3.fromRGB(200, 255, 220), 15)
+	-- 해돋이 지역 큰 간판: 해돋이 지역 + 보름달 토끼 + 이벤트 날짜
+	local sign = makeMapPart("해돋이간판", Vector3.new(1, 1, 1), Vector3.new(cx, GROUND_Y + 20, cz + NEW_YEAR_HALF - 2), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, mapFolder, 1)
+	sign.CanCollide = false
+	sign.CanTouch = false
+	sign.CanQuery = false
+	addBillboard(sign, 0, 380, 84, "🌅 R9 해돋이 지역 — 2027 새해 한정!\n🌅 해돋이 별똥별 낙하 · 🌕 새해 보름달 팩 · " .. NEW_YEAR_PET_NAME .. "(" .. NEW_YEAR_PET_ALIAS .. ") · 새해 돌연변이 (번들 제외!)\n" .. newYearPortalLabel(), Color3.fromRGB(255, 240, 170), 14)
+end
+
 -- ── 💖 v0.4.1 기부 명예의 전당: TOP 1~3위 동상(금·은·동 받침대 + 미니 동상 + 간판) · 랭킹 판 2개 ──
 --    · 동상은 전부 로블록스 기본 파트 조합(외부 메시 없음!) · 이름·금액 간판은 refreshBoards 가 0.5초마다 갱신
 --    · 기부 최강자 게시판 = 4~10위 (나머지 7명) · 💰 돈 많이 버는 사람 순위 = 코인 TOP 10
@@ -2498,38 +2928,73 @@ local function buildWorld()
 		baseplate:Destroy()
 	end
 
-	-- ② 별빛 광장 (96×96 넓은 광장! — 상점·도감·게시판·크리스마스 포탈이 모여 있어요)
+	-- ② ⭐ 안전지대 (v0.5 #11578 리디자인 — 통째로 노란 바닥 X → 엄청 넓은 직사각형 104×88 + 경계에 긴 노란색 선 + 「안전지대」 큰 글씨!)
 	safeZone = Instance.new("Part")
-	safeZone.Name = "별빛광장"
+	safeZone.Name = "안전지대"
 	safeZone.Anchored = true
 	safeZone.CanCollide = true
 	safeZone.Size = SAFE_ZONE_SIZE
 	safeZone.Position = safeCenter
 	safeZone.Material = Enum.Material.SmoothPlastic
-	safeZone.Color = SAFE_ZONE_COLOR
+	safeZone.Color = SAFE_ZONE_FLOOR_COLOR   -- 통째로 노란 바닥 X — 밝은 광장 바닥
 	safeZone.TopSurface = Enum.SurfaceType.Smooth
 	safeZone.BottomSurface = Enum.SurfaceType.Smooth
 	safeZone.Parent = mapFolder
 
-	-- 테두리 네온 선 4개 (밝은 파랑)
-	makeMapPart("광장테두리", Vector3.new(SAFE_ZONE_SIZE.X, 0.25, 1.4), Vector3.new(safeCenter.X, GROUND_Y + 0.12, safeCenter.Z - SAFE_HALF_Z + 0.7), SAFE_ZONE_BORDER, Enum.Material.Neon)
-	makeMapPart("광장테두리", Vector3.new(SAFE_ZONE_SIZE.X, 0.25, 1.4), Vector3.new(safeCenter.X, GROUND_Y + 0.12, safeCenter.Z + SAFE_HALF_Z - 0.7), SAFE_ZONE_BORDER, Enum.Material.Neon)
-	makeMapPart("광장테두리", Vector3.new(1.4, 0.25, SAFE_ZONE_SIZE.Z), Vector3.new(safeCenter.X - SAFE_HALF_X + 0.7, GROUND_Y + 0.12, safeCenter.Z), SAFE_ZONE_BORDER, Enum.Material.Neon)
-	makeMapPart("광장테두리", Vector3.new(1.4, 0.25, SAFE_ZONE_SIZE.Z), Vector3.new(safeCenter.X + SAFE_HALF_X - 0.7, GROUND_Y + 0.12, safeCenter.Z), SAFE_ZONE_BORDER, Enum.Material.Neon)
+	-- 바닥에 「안전지대」 큰 글씨 (SurfaceGui — 위에서 내려다보면 크게 보여요!)
+	local floorGui = Instance.new("SurfaceGui")
+	floorGui.Name = "안전지대글씨"
+	floorGui.Face = Enum.NormalId.Top
+	floorGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	floorGui.PixelsPerStud = 8
+	floorGui.Parent = safeZone
+	local floorText = Instance.new("TextLabel")
+	floorText.Size = UDim2.new(1, 0, 1, 0)
+	floorText.BackgroundTransparency = 1
+	floorText.Text = SAFE_ZONE_LABEL_TEXT .. "  " .. SAFE_ZONE_LABEL_TEXT
+	floorText.TextColor3 = SAFE_ZONE_LINE_COLOR
+	floorText.TextTransparency = 0.12
+	floorText.Font = Enum.Font.GothamBold
+	floorText.TextSize = SAFE_ZONE_FLOOR_TEXT_SIZE
+	floorText.Parent = floorGui
+
+	-- 경계에 긴 노란색 선 4줄 (가로 2줄 + 세로 2줄 · 두꺼움 SAFE_ZONE_LINE_THICK)
+	local lineW = SAFE_ZONE_SIZE.X + SAFE_ZONE_LINE_THICK * 2
+	local lineD = SAFE_ZONE_SIZE.Z + SAFE_ZONE_LINE_THICK * 2
+	makeMapPart("안전지대노란선", Vector3.new(lineW, SAFE_ZONE_LINE_HEIGHT, SAFE_ZONE_LINE_THICK), Vector3.new(safeCenter.X, GROUND_Y + SAFE_ZONE_LINE_HEIGHT / 2, safeCenter.Z - SAFE_HALF_Z), SAFE_ZONE_LINE_COLOR, Enum.Material.Neon)
+	makeMapPart("안전지대노란선", Vector3.new(lineW, SAFE_ZONE_LINE_HEIGHT, SAFE_ZONE_LINE_THICK), Vector3.new(safeCenter.X, GROUND_Y + SAFE_ZONE_LINE_HEIGHT / 2, safeCenter.Z + SAFE_HALF_Z), SAFE_ZONE_LINE_COLOR, Enum.Material.Neon)
+	makeMapPart("안전지대노란선", Vector3.new(SAFE_ZONE_LINE_THICK, SAFE_ZONE_LINE_HEIGHT, lineD), Vector3.new(safeCenter.X - SAFE_HALF_X, GROUND_Y + SAFE_ZONE_LINE_HEIGHT / 2, safeCenter.Z), SAFE_ZONE_LINE_COLOR, Enum.Material.Neon)
+	makeMapPart("안전지대노란선", Vector3.new(SAFE_ZONE_LINE_THICK, SAFE_ZONE_LINE_HEIGHT, lineD), Vector3.new(safeCenter.X + SAFE_HALF_X, GROUND_Y + SAFE_ZONE_LINE_HEIGHT / 2, safeCenter.Z), SAFE_ZONE_LINE_COLOR, Enum.Material.Neon)
+
+	-- 선 위에 「안전지대」 큰 글씨 표지 4개 (SAFE_ZONE_LINE_LABEL_COUNT = 4)
+	local lineLabelSpots = {
+		{ x = safeCenter.X, z = safeCenter.Z - SAFE_HALF_Z },
+		{ x = safeCenter.X, z = safeCenter.Z + SAFE_HALF_Z },
+		{ x = safeCenter.X - SAFE_HALF_X, z = safeCenter.Z },
+		{ x = safeCenter.X + SAFE_HALF_X, z = safeCenter.Z },
+	}
+	for k = 1, SAFE_ZONE_LINE_LABEL_COUNT do
+		local sp = lineLabelSpots[k]
+		local labelAnchor = makeMapPart("안전지대표지_" .. k, Vector3.new(1, 1, 1), Vector3.new(sp.x, GROUND_Y + 5, sp.z), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, mapFolder, 1)
+		labelAnchor.CanCollide = false
+		labelAnchor.CanTouch = false
+		labelAnchor.CanQuery = false
+		addBillboard(labelAnchor, 0, 300, 54, SAFE_ZONE_LABEL_TEXT, SAFE_ZONE_LINE_COLOR, SAFE_ZONE_LABEL_TEXT_SIZE)
+	end
 
 	-- 모서리 기둥 4개
 	for _, sx in ipairs({ -1, 1 }) do
 		for _, sz in ipairs({ -1, 1 }) do
-			makeMapPart("광장기둥", Vector3.new(2.4, 18, 2.4), Vector3.new(safeCenter.X + sx * (SAFE_HALF_X - 2), GROUND_Y + 9, safeCenter.Z + sz * (SAFE_HALF_Z - 2)), SAFE_ZONE_BORDER, Enum.Material.Neon)
+			makeMapPart("광장기둥", Vector3.new(2.4, 18, 2.4), Vector3.new(safeCenter.X + sx * (SAFE_HALF_X - 2), GROUND_Y + 9, safeCenter.Z + sz * (SAFE_HALF_Z - 2)), SAFE_ZONE_LINE_COLOR, Enum.Material.Neon)
 		end
 	end
 
-	-- 별빛 광장 간판
+	-- 안전지대 간판
 	local signPart = makeMapPart("광장간판", Vector3.new(1, 1, 1), Vector3.new(safeCenter.X, GROUND_Y + 13, safeCenter.Z + 30), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, mapFolder, 1)
 	signPart.CanCollide = false
 	signPart.CanTouch = false
 	signPart.CanQuery = false
-	addBillboard(signPart, 0, 360, 62, "★ 별빛 광장 ★\n내 베이스에서 별똥별을 부화! 상점·도감·🎁 포탈은 여기!", Color3.fromRGB(255, 240, 170), 16)
+	addBillboard(signPart, 0, 360, 62, "⭐ " .. SAFE_ZONE_LABEL_TEXT .. " (별빛 광장) ⭐\n내 베이스에서 별똥별을 부화! 상점·도감·🎁 포탈은 여기에!", Color3.fromRGB(255, 225, 120), 16)
 
 	-- ③ 내 베이스 7개 (계훔처럼 플레이어마다 자기 베이스!)
 	for slot = 1, BASE_COUNT do
@@ -2579,7 +3044,15 @@ local function buildWorld()
 		gateSign.CanCollide = false
 		gateSign.CanTouch = false
 		gateSign.CanQuery = false
-		addBillboard(gateSign, 0, 320, 60, "R" .. i .. " · " .. r.name .. "\n한정 속도 " .. r.limitSpeed .. " · 폭 " .. r.roadWidth .. " · 장애물 " .. r.obstacles .. "개 · 보스 " .. REGION_BOSSES[i][1].name, Color3.fromRGB(255, 255, 255), 14)
+		addBillboard(gateSign, 0, 320, 60, "R" .. i .. " · " .. r.theme .. "\n" .. r.starTheme .. " · 한정 속도 " .. r.limitSpeed .. " · 폭 " .. r.roadWidth .. " · 장애물 " .. r.obstacles .. "개 · 보스 " .. REGION_BOSSES[i][1].name, Color3.fromRGB(255, 255, 255), 14)
+		-- v0.5 #11578: 단순 하얀 박스 대신 — 지역별 테마 간판/바닥을 확실히 표시! + 그 지역 테마 별똥별이 직접 낙하
+		local themeSign = makeMapPart("지역테마간판_R" .. i, Vector3.new(1, 1, 1), Vector3.new(safeCenter.X, GROUND_Y + 11, centerZ), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, mapFolder, 1)
+		themeSign.CanCollide = false
+		themeSign.CanTouch = false
+		themeSign.CanQuery = false
+		addBillboard(themeSign, 0, 340, 66, r.starEmoji .. " " .. r.theme .. "\n" .. r.starTheme .. "이(가) 이 구역에 직접 내려요!", r.floor, 18)
+		local themeMat = makeMapPart("지역테마바닥_R" .. i, Vector3.new(math.min(r.roadWidth - 8, 34), 0.12, 12), Vector3.new(safeCenter.X, GROUND_Y + 0.06, centerZ), r.obstacleColor, Enum.Material.Neon, mapFolder, 0.35)
+		themeMat:SetAttribute("테마바닥", r.theme)
 
 		-- 배경: 큰 행성 + 작은 위성 + 반짝이는 별들 (지역마다 다른 색!)
 		local planetSize = 44 + i * 5
@@ -2639,10 +3112,28 @@ local function buildWorld()
 	makeMapPart("포탈리본Z", Vector3.new(1.4, 8.4, 8.4), Vector3.new(PORTAL_POS.X, GROUND_Y + 3, PORTAL_POS.Z), Color3.fromRGB(255, 215, 60), Enum.Material.Neon, stationFolder)
 	addBillboard(portalIn, 5.4, 300, 54, "🎁 크리스마스 마을 포탈\n닿으면 R8 크리스마스 마을로! (크리스마스 별똥별 · 눈송이)", Color3.fromRGB(255, 240, 170), 14)
 
+	-- ⑤-b 🌅 v0.5 해돋이 지역(R9 · 2027 새해 한정) + 해돋이 포탈 (광장 남서쪽) — 날짜 스위치로만 오픈!
+	buildNewYearArea()
+	portalNewYear = makeMapPart("해돋이포탈", Vector3.new(8, 6, 8), Vector3.new(NEW_YEAR_PORTAL_POS.X, GROUND_Y + 3, NEW_YEAR_PORTAL_POS.Z), Color3.fromRGB(255, 160, 60), Enum.Material.SmoothPlastic, stationFolder)
+	makeMapPart("해돋이포탈빛", Vector3.new(8.6, 0.8, 8.6), Vector3.new(NEW_YEAR_PORTAL_POS.X, GROUND_Y + 6.2, NEW_YEAR_PORTAL_POS.Z), NEW_YEAR_GOLD_COLOR, Enum.Material.Neon, stationFolder)
+	addBillboard(portalNewYear, 5.4, 320, 60, "🌅 해돋이 지역 포탈 (R9 · 2027 새해 한정)\n" .. newYearPortalLabel(), Color3.fromRGB(255, 235, 170), 14)
+
+	-- ⑤-c 🌌 v0.5 은하 제단 — 밀키웨이(R6) 입구 옆! 보라 별빛 조각 15개 + 은하 먼지 5개 → 갤럭시 돌연변이 캡슐!
+	do
+		local r6 = REGIONS[6]
+		local b6 = REGION_Z[6]
+		local altarX = safeCenter.X + r6.roadWidth / 2 + GALAXY_ALTAR_OFFSET.x
+		local altarZ = b6.top + GALAXY_ALTAR_OFFSET.z
+		makeMapPart("은하제단발판", Vector3.new(12, 0.5, 12), Vector3.new(altarX, GROUND_Y - 0.25, altarZ), Color3.fromRGB(90, 50, 170), Enum.Material.SmoothPlastic, stationFolder)
+		galaxyAltarStand = makeStand(GALAXY_ALTAR_NAME, altarX, altarZ, GALAXY_SHARD_COLOR, "🌌 " .. GALAXY_ALTAR_NAME .. "\n보라 별빛 조각 " .. GALAXY_SHARDS_NEED .. " + 은하 먼지 " .. GALAXY_DUST_NEED .. " → 갤럭시 돌연변이 캡슐 (×3.2 · 붙을 확률 50%)", "조합하기")
+		addBillboard(galaxyAltarStand.part, 6.4, 320, 46, "🌌 은하 제단 — 밀키웨이 옆", Color3.fromRGB(220, 190, 255), 15)
+		table.insert(shopStands, { kind = "galaxyaltar", stand = galaxyAltarStand })
+	end
+
 	-- ⑥ 별빛 광장 시설 — 🛒 상점 진열대 (동쪽 줄 16개: z 18 → -57)
 	local order = 0
 	local function nextStandZ()
-		local z = safeCenter.Z + 42 - order * 5.0
+		local z = safeCenter.Z + 36 - order * 4.6
 		order = order + 1
 		return z
 	end
@@ -2670,10 +3161,10 @@ local function buildWorld()
 	st = makeStand("러닝 아우라", standX, nextStandZ(), Color3.fromRGB(255, 235, 150), "✨ 러닝 아우라\n러닝 레벨업 속도 UP!", "사기 / 바꾸기")
 	table.insert(shopStands, { kind = "runaura", stand = st })
 
-	-- 🎟️ 로벅스 상점 (남쪽 줄 6개) — 게임 안 로벅스로 사는 업그레이드 · 한정 팩 · 보스 킬 패스
+	-- 🎟️ 로벅스 상점 (남쪽 줄) — 게임 안 로벅스로 사는 업그레이드 · 한정 팩 · 보스 킬 패스 · v0.5 한정 묶음 번들 · 💎 다이아몬드 특성
 	local rbOrder = 0
 	local function nextRobuxX()
-		local x = safeCenter.X - 20 + rbOrder * 8
+		local x = safeCenter.X - 30 + rbOrder * 8
 		rbOrder = rbOrder + 1
 		return x
 	end
@@ -2686,6 +3177,13 @@ local function buildWorld()
 	end
 	st = makeStand("보스 킬 패스", nextRobuxX(), rbZ, Color3.fromRGB(150, 90, 255), "👑 " .. BOSS_KILL_PASS_NAME .. "\n" .. BOSS_KILL_PASS_PRICE .. " 로벅스 · 보스 한 방 처치!", "패스 사기")
 	table.insert(shopStands, { kind = "bosspass", stand = st })
+	-- 🎁 v0.5 한정 묶음 번들 팩 (현질 패키지 #11643·#11654·#11677) — 새해 돌연변이는 번들에서 절대 제외!
+	for i, bundle in ipairs(LIMITED_BUNDLE_PACKS) do
+		local bundleStand = makeStand(bundle.name, nextRobuxX(), rbZ, Color3.fromRGB(255, 200, 90), "🎁 " .. bundle.name .. "\n" .. bundle.price .. " 로벅스 · 에그 " .. bundle.eggs .. "개 · 비밀 등급(50B급) 확정 펫 1 · 별빛 조각 50 · 돌연변이 캡슐", "번들 열기")
+		table.insert(shopStands, { kind = "bundle", index = i, stand = bundleStand })
+	end
+	st = makeStand("다이아몬드 특성", nextRobuxX(), rbZ, Color3.fromRGB(120, 220, 255), "💎 다이아몬드(로열) 특성 \n" .. DIAMOND_MUTATION_PRICE .. " 로벅스 · ×" .. DIAMOND_MUTATION_MULTIPLIER .. " · 100% 확정 부착!", "특성 사기")
+	table.insert(shopStands, { kind = "diamondmutation", stand = st })
 
 	-- 🎁 일일 보상 · ⚔️ 빠따 진열대 · 🎵 음악 상자 · ⚡ 급성장 · 🏠 내 베이스 꾸미기 (서쪽 줄)
 	dailyStand = makeStand("일일 보상", safeCenter.X - 36, safeCenter.Z + 16, Color3.fromRGB(255, 90, 160), "🎁 일일 보상\n로벅스 +" .. ROBUX_DAILY_REWARD .. " 받기", "받기")
@@ -2698,7 +3196,7 @@ local function buildWorld()
 
 	-- 📖 도감 발판 (광장 서쪽)
 	dexPadPart = makeMapPart("도감발판", DEX_PAD_SIZE, DEX_PAD_POS, Color3.fromRGB(120, 170, 255), Enum.Material.Neon, stationFolder)
-	addBillboard(dexPadPart, 2.2, 240, 50, "📖 별똥별 도감 발판\n위에 서면 118칸 도감이 열려요!", Color3.fromRGB(220, 235, 255), 15)
+	addBillboard(dexPadPart, 2.2, 240, 50, "📖 별똥별 도감 발판\n위에 서면 " .. dexTotal() .. "칸 도감이 열려요!", Color3.fromRGB(220, 235, 255), 15)
 
 	-- 🏆 도전 과제 게시판 · 🗺️ 지역 도전 게시판 · 🎉 어드민 이벤트 게시판 (서쪽 북쪽)
 	local chAnchor = makeMapPart("도전과제표지", Vector3.new(1, 1, 1), Vector3.new(safeCenter.X - 36, GROUND_Y + 7, safeCenter.Z - 24), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, mapFolder, 1)
@@ -2749,7 +3247,7 @@ local function toneColor(rgb, factor)
 end
 
 local function applyWorldMood(regionIndex, night)
-	local r = REGIONS[regionIndex] or REGIONS[1]
+	local r = regionInfo(regionIndex)
 	local f = 1
 	if night then
 		f = 0.32
@@ -3003,8 +3501,8 @@ local function collectShard(player)
 		if robux and kind.reward &gt; 0 then
 			robux.Value = robux.Value + kind.reward
 		end
-		showToast(player, "🧬 별빛 조각 " .. SHARDS_FOR_MUTATION .. "개 → 일반 돌연변이 1개! (×" .. kind.mult .. " · 🎟️ 로벅스 +" .. kind.reward .. ") 상점에서 교체할 수 있어요!", 4)
-		print("[돌연변이] 별빛 조각 " .. SHARDS_FOR_MUTATION .. "개 → 일반 돌연변이 1개! (+로벅스 " .. kind.reward .. ")")
+		showToast(player, "🧬 별빛 조각 " .. SHARDS_FOR_MUTATION .. "개 → " .. kind.name .. " 1개! (×" .. kind.mult .. " · 🎟️ 로벅스 +" .. kind.reward .. " · 붙을 확률 " .. math.floor((kind.attach or 0) * 100 + 0.5) .. "%) 상점에서 교체할 수 있어요!", 4)
+		print("[돌연변이] 별빛 조각 " .. SHARDS_FOR_MUTATION .. "개 → " .. kind.name .. " 1개! (+로벅스 " .. kind.reward .. ")")
 		playSfx("unlock")
 	end
 end
@@ -3230,7 +3728,7 @@ local function fuseList(list)
 	return fused, fusedCount
 end
 
--- ── 도감(펫 인덱스) — 별똥별 6종 + 8대 우주 신수 8종 + 지역 전용 펫 104종 = 118칸! ──────────────
+-- ── 도감(펫 인덱스) — 별똥별 6종 + 8대 우주 신수 8종 + 지역 전용 펫 104종 + 🌅 새해 한정 펫 8종 = 126칸! ──────────────
 local function dexStarKey(index)
 	return "s" .. index
 end
@@ -3245,6 +3743,8 @@ local function dexTotal()
 	for _, r in ipairs(REGIONS) do
 		total = total + #r.pets
 	end
+	-- 🌅 v0.5: 해돋이 지역 새해 한정 펫은 덧붙여요 (118 → 126칸)
+	total = total + #NEW_YEAR_REGION.pets
 	return total
 end
 
@@ -3286,6 +3786,22 @@ local function ownedPetList(player)
 			end
 		end
 	end
+	-- 🌅 v0.5 해돋이 지역(R9) 새해 한정 펫 8종 (보름달 토끼 = 최고 티어 80B)
+	for pi, petInfo in ipairs(NEW_YEAR_REGION.pets) do
+		local n = d[dexPetKey(NEW_YEAR_REGION_INDEX, pi)] or 0
+		if n &gt; 0 then
+			local aura = 1 + math.floor((pi - 1) * 5 / math.max(1, #NEW_YEAR_REGION.pets))
+			local grade = ""
+			if pi == #NEW_YEAR_REGION.pets then
+				grade = "새해 한정 · "
+			end
+			table.insert(out, { name = petInfo.name, shortName = petInfo.name, color = petInfo.color, aura = aura, value = regionPetValue(NEW_YEAR_REGION_INDEX, pi), count = n, source = "R9 " .. NEW_YEAR_REGION.name .. " · " .. grade })
+		end
+	end
+	-- 🌟 v0.5 번들 비밀 등급(50B급) 확정 펫
+	if (bundleSecretPets[player] or 0) &gt; 0 then
+		table.insert(out, { name = BUNDLE_SECRET_PET.emoji .. " " .. BUNDLE_SECRET_PET.name, shortName = BUNDLE_SECRET_PET.name, color = BUNDLE_SECRET_PET.color, aura = BUNDLE_SECRET_PET.aura, value = BUNDLE_SECRET_PET.value, count = bundleSecretPets[player], source = "현질 번들 · " .. BUNDLE_SECRET_PET.grade .. " (" .. BUNDLE_SECRET_GRADE_LABEL .. ")" })
+	end
 	table.sort(out, function(a, b)
 		if a.value ~= b.value then
 			return a.value &gt; b.value
@@ -3322,7 +3838,7 @@ end
 
 local function regionPetCount(player, regionIndex)
 	local d = dex[player]
-	local r = REGIONS[regionIndex]
+	local r = regionInfo(regionIndex)
 	if not d or not r then
 		return 0
 	end
@@ -3417,6 +3933,21 @@ local function unlockBat(player, batNo)
 		return
 	end
 	batUnlocked[player][batNo] = true
+	if batNo &gt;= #REWARD_BATS then
+		-- 🌅 v0.5 R9 해돋이 지역 완주 — 해돋이 방망이! (REWARD_BATS 9종 밖 · 보너스 로벅스 지급)
+		local robuxNewYear = getStat(player, "로벅스")
+		local clearBonus = REGION_CLEAR_ROBUX[#REGION_CLEAR_ROBUX] or 1500
+		if robuxNewYear then
+			robuxNewYear.Value = robuxNewYear.Value + clearBonus
+		end
+		showToast(player, "🌅 해돋이 지역 완주! 🌅 " .. NEW_YEAR_BAT_NAME .. " 획득! · 🎟️ 로벅스 +" .. clearBonus, 6)
+		print("[지역 완주] " .. player.Name .. " → " .. NEW_YEAR_BAT_NAME .. " (R9 해돋이 지역 · 로벅스 +" .. clearBonus .. ")")
+		chStats[player] = chStats[player] or {}
+		chStats[player].bat = (chStats[player].bat or 0) + 1
+		checkChallenges(player)
+		playSfx("unlock")
+		return
+	end
 	activeBat[player] = batNo
 	if refreshBatVisual then
 		refreshBatVisual(player)
@@ -3514,7 +4045,7 @@ end
 
 -- v0.4 그 지역 전용 펫 뽑기: 별똥별 등급이 높을수록 더 희귀한 펫이 나와요! (등급 1~6 → 펫 번호 범위)
 local function pickRegionPet(regionIndex, gradeIndex)
-	local r = REGIONS[regionIndex] or REGIONS[1]
+	local r = regionInfo(regionIndex)
 	local n = #r.pets
 	if n &lt;= 0 then
 		return nil, 0
@@ -3545,9 +4076,15 @@ local function completeNest(slot)
 	local coins = getStat(owner, "코인")
 	local packs = getStat(owner, "팩")
 	local robux = getStat(owner, "로벅스")
-	local usedKind = consumeMutation(owner)     -- 🧬 상점에서 고른 돌연변이를 먼저 써요!
+	local usedKind, guaranteed = consumeMutation(owner)     -- 🧬 상점에서 고른 돌연변이를 먼저 써요! (guaranteed = 번들 특권 100% 확정)
+	local attachedKind = nil
 	if usedKind then
-		price = math.floor(price * usedKind.mult)
+		-- #11688 부착 확률표: 별똥별 10% · 눈 25% · 갤럭시 50% · 💎 다이아몬드/번들 특권 100% 확정!
+		local chance = mutationAttachChance(usedKind, guaranteed)
+		if chance &gt;= 1 or math.random() &lt; chance then
+			attachedKind = usedKind
+			price = math.floor(price * usedKind.mult)
+		end
 	end
 	-- 🎟️ 로벅스 업그레이드: 단계마다 부화 팩 코인 +10%!
 	local upLv = robuxUpgradeLevel[owner] or 0
@@ -3573,7 +4110,7 @@ local function completeNest(slot)
 	if regionIndex &lt; 1 then
 		regionIndex = 1
 	end
-	local region = REGIONS[regionIndex] or REGIONS[1]
+	local region = regionInfo(regionIndex)
 	local isPack = nest.isRegionPack == true
 
 	-- 📖 도감(인덱스)에 별똥별 등록 (별똥별만)
@@ -3612,8 +4149,10 @@ local function completeNest(slot)
 	if ROBUX_PER_HATCH &gt; 0 then
 		text = text .. " · 🎟️ 로벅스 +" .. ROBUX_PER_HATCH
 	end
-	if usedKind then
-		text = text .. " (" .. usedKind.badge .. " " .. usedKind.name .. " ×" .. usedKind.mult .. ")"
+	if attachedKind then
+		text = text .. " (" .. attachedKind.badge .. " " .. attachedKind.name .. " ×" .. attachedKind.mult .. (guaranteed and " · 번들 100% 확정!" or " · 부착 성공!") .. ")"
+	elseif usedKind then
+		text = text .. " (" .. usedKind.badge .. " " .. usedKind.name .. " 부착 실패 — 확률 " .. math.floor(mutationAttachChance(usedKind, guaranteed) * 100 + 0.5) .. "% · 다음에 또!)"
 	end
 	if beastPet then
 		text = text .. " · " .. beastPet.emoji .. " " .. beastPet.name .. " 수익 ×" .. beastMult .. "!"
@@ -3623,7 +4162,11 @@ local function completeNest(slot)
 	end
 	showToast(owner, text, 5)
 	playSfx("hatch")
-	print("[부활 완료] " .. owner.Name .. " ← R" .. regionIndex .. " " .. starType.name .. " → 펫 " .. (petInfo and petInfo.name or "?") .. " · 코인 +" .. price .. (usedKind and (" (" .. usedKind.name .. " ×" .. usedKind.mult .. ")") or ""))
+	if attachedKind then
+		lastMutationAura[owner] = attachedKind.key
+		applyMutationAura(owner, attachedKind)
+	end
+	print("[부활 완료] " .. owner.Name .. " ← R" .. regionIndex .. " " .. starType.name .. " → 펫 " .. (petInfo and petInfo.name or "?") .. " · 코인 +" .. price .. (attachedKind and (" (" .. attachedKind.name .. " ×" .. attachedKind.mult .. (guaranteed and " · 번들 100%)" or ")")) or (usedKind and (" (" .. usedKind.name .. " 부착 실패)") or "")))
 
 	freeNest(slot)
 
@@ -3650,7 +4193,7 @@ local function deposit(player)
 	local lastRegionIndex = lastRegion[player] or 1
 	for _, starType in ipairs(fusedList) do
 		local regionIndex = starType.regionIndex or lastRegionIndex
-		local region = REGIONS[regionIndex] or REGIONS[1]
+		local region = regionInfo(regionIndex)
 		earned = earned + starType.value
 		table.insert(hatchQueue[player], { starType = starType, hatch = starType.hatch, packPrice = region.packPrice, regionIndex = regionIndex, isRegionPack = false })
 	end
@@ -3875,14 +4418,18 @@ local function refreshShopLabels()
 			end
 		elseif entry.kind == "mutationswap" then
 			local activeKey = "normal"
-			local stockLine = "보유 ✦0 🎄0 ❄️0"
+			local stockLine = "보유 🌠0 🎄0 ❄️0 🌌0 💎0 🌅0"
 			if first then
 				activeKey = activeMutation[first] or "normal"
 				local stock = mutStock[first] or {}
-				stockLine = "보유 ✦" .. (stock.normal or 0) .. " 🎄" .. (stock.xmas or 0) .. " ❄️" .. (stock.snow or 0)
+				local parts = {}
+				for _, k in ipairs(MUTATION_KINDS) do
+					table.insert(parts, k.badge .. (stock[k.key] or 0))
+				end
+				stockLine = "보유 " .. table.concat(parts, " ")
 			end
 			local kind = mutationKindByKey(activeKey)
-			label.Text = "🧬 돌연변이 교체\n다음 팩: " .. kind.badge .. " " .. kind.name .. " ×" .. kind.mult .. "\n" .. stockLine
+			label.Text = "🧬 돌연변이 교체\n다음 팩: " .. kind.badge .. " " .. kind.name .. " ×" .. kind.mult .. " (붙을 확률 " .. math.floor((kind.attach or 0) * 100 + 0.5) .. "%)\n" .. stockLine
 			prompt.ActionText = "다음 돌연변이로 교체"
 		elseif entry.kind == "snowswap" then
 			local snow = 0
@@ -3934,6 +4481,23 @@ local function refreshShopLabels()
 				label.Text = "✨ 러닝 아우라\n장착: " .. eqText .. "\n전부 보유 ✓ — 눌러서 바꾸기"
 				prompt.ActionText = "아우라 바꾸기"
 			end
+		elseif entry.kind == "galaxyaltar" then
+			local ns, nd = 0, 0
+			if first then
+				local sv = getStat(first, GALAXY_SHARD_STAT)
+				local dv = getStat(first, GALAXY_DUST_STAT)
+				ns = sv and sv.Value or 0
+				nd = dv and dv.Value or 0
+			end
+			label.Text = "🌌 " .. GALAXY_ALTAR_NAME .. "\n보라 별빛 조각 " .. ns .. "/" .. GALAXY_SHARDS_NEED .. " · 은하 먼지 " .. nd .. "/" .. GALAXY_DUST_NEED .. "\n→ 갤럭시 돌연변이 캡슐 (×" .. GALAXY_MUTATION_MULTIPLIER .. " · 50%)"
+			prompt.ActionText = "조합하기 (" .. GALAXY_SHARDS_NEED .. " 보라조각 + " .. GALAXY_DUST_NEED .. " 은하먼지)"
+		elseif entry.kind == "bundle" then
+			local bundle = LIMITED_BUNDLE_PACKS[entry.index]
+			label.Text = "🎁 " .. bundle.name .. " · " .. bundle.price .. " 로벅스\n에그 " .. bundle.eggs .. " · 비밀 등급(50B급) 확정 펫 " .. bundle.secretPet .. " · 별빛 조각 " .. bundle.shards .. "\n돌연변이 캡슐: 눈 " .. bundle.capsules.snow .. " · 별똥별 " .. bundle.capsules.normal .. " · 갤럭시 " .. bundle.capsules.galaxy .. " · 💎 " .. bundle.capsules.diamond .. " (새해 제외!)"
+			prompt.ActionText = "번들 열기 (" .. bundle.price .. " 로벅스)"
+		elseif entry.kind == "diamondmutation" then
+			label.Text = "💎 다이아몬드(로열) 특성 · " .. DIAMOND_MUTATION_PRICE .. " 로벅스\n×" .. DIAMOND_MUTATION_MULTIPLIER .. " · 100% 확정 부착 · 금빛 왕관 + 회전 다이아몬드 아우라"
+			prompt.ActionText = "다이아몬드 특성 사기 (" .. DIAMOND_MUTATION_PRICE .. " 로벅스)"
 		end
 	end
 	if rushStand and first then
@@ -4276,6 +4840,101 @@ local function onShopPrompt(player, entry)
 			showToast(player, "✨ 러닝 아우라 장착 → " .. nameText, 3)
 			print("[러닝 아우라] " .. player.Name .. " 장착 → " .. nameText)
 		end
+	elseif entry.kind == "bundle" then
+		local bundle = LIMITED_BUNDLE_PACKS[entry.index]
+		local robux = getStat(player, "로벅스")
+		if not robux or robux.Value &lt; bundle.price then
+			showToast(player, "🎟️ 로벅스가 부족해요! 필요: " .. bundle.price .. " 로벅스 (가지고 있는 로벅스: " .. (robux and robux.Value or 0) .. ")", 3)
+			return
+		end
+		robux.Value = robux.Value - bundle.price
+		addCreatorEarned(player, bundle.price, bundle.name)
+		-- ① 비밀 등급(50B급) 확정 펫 1마리
+		for _ = 1, bundle.secretPet do
+			bundleSecretPets[player] = (bundleSecretPets[player] or 0) + 1
+			addPet(player, { name = BUNDLE_SECRET_PET.name, color = BUNDLE_SECRET_PET.color, aura = BUNDLE_SECRET_PET.aura })
+		end
+		-- ② 별똥별 조각 50개
+		local shards = getStat(player, "별빛조각")
+		if shards then
+			shards.Value = shards.Value + bundle.shards
+		end
+		-- ③ 로벅스 에그 5 / 10 / 30개 (8대 우주 신수 추첨)
+		dex[player] = dex[player] or {}
+		local counts = {}
+		for _ = 1, bundle.eggs do
+			local pick = pickRobuxEggPet()
+			counts[pick] = (counts[pick] or 0) + 1
+			local dexKey = dexRobuxKey(pick)
+			dex[player][dexKey] = (dex[player][dexKey] or 0) + 1
+		end
+		local parts = {}
+		local gotSecret = false
+		for pick = 1, #ROBUX_MYTHIC_PETS do
+			local n = counts[pick] or 0
+			if n &gt; 0 then
+				local petInfo = ROBUX_MYTHIC_PETS[pick]
+				table.insert(parts, petInfo.emoji .. " " .. petInfo.name .. " ×" .. n)
+				addPet(player, { name = petInfo.name, color = petInfo.color, aura = petInfo.aura })
+				if petInfo.secret then
+					gotSecret = true
+				end
+			end
+		end
+		-- ④ 한정 돌연변이 캡슐 (눈·별똥별·갤럭시·💎 다이아몬드) — ★ 새해 돌연변이는 절대 제외!
+		local caps = bundle.capsules
+		local capText = {}
+		for _, key in ipairs({ "normal", "snow", "galaxy", "diamond" }) do
+			local n = caps[key] or 0
+			if n &gt; 0 then
+				addMutation(player, key, n, true)   -- 번들 특권 = 100% 확정 부착!
+				local kind = mutationKindByKey(key)
+				table.insert(capText, kind.badge .. " " .. kind.name .. " ×" .. n)
+			end
+		end
+		assert(not caps.newyear, "새해 돌연변이는 번들에서 절대 제외!")
+		playSfx("hatch")
+		showToast(player, "🎁 " .. bundle.name .. " 열기! 🌟 " .. BUNDLE_SECRET_PET.name .. " (" .. BUNDLE_SECRET_GRADE_LABEL .. ") 확정! · ✨ 별빛 조각 +" .. bundle.shards .. " · 🥚 " .. table.concat(parts, " · ") .. " · 🧬 " .. table.concat(capText, " · ") .. " (100% 확정!)", 8)
+		print("[묶음 번들] " .. player.Name .. " → " .. bundle.name .. " (" .. bundle.price .. " 로벅스) · 비밀 펫 " .. bundle.secretPet .. " · 별빛 조각 +" .. bundle.shards .. " · 에그 " .. bundle.eggs .. " · " .. table.concat(capText, ", "))
+		if gotSecret then
+			announceServer("🌌✨ 영원한 비밀!! " .. player.Name .. " 님이 " .. bundle.name .. "에서 " .. ROBUX_MYTHIC_PETS[#ROBUX_MYTHIC_PETS].emoji .. " 영원한 우주룡을 얻었어요!", 8)
+		end
+		refreshDexPanel(player)
+	elseif entry.kind == "diamondmutation" then
+		local robux = getStat(player, "로벅스")
+		if not robux or robux.Value &lt; DIAMOND_MUTATION_PRICE then
+			showToast(player, "🎟️ 로벅스가 부족해요! 필요: " .. DIAMOND_MUTATION_PRICE .. " 로벅스 (가지고 있는 로벅스: " .. (robux and robux.Value or 0) .. ")", 3)
+			return
+		end
+		robux.Value = robux.Value - DIAMOND_MUTATION_PRICE
+		addCreatorEarned(player, DIAMOND_MUTATION_PRICE, "다이아몬드(로열) 특성")
+		addMutation(player, "diamond", 1, true)   -- 현질 전용 · 100% 확정 부착!
+		activeMutation[player] = "diamond"
+		local kind = mutationKindByKey("diamond")
+		playSfx("unlock")
+		showToast(player, "💎 다이아몬드(로열) 특성 1개! ×" .. kind.mult .. " · 100% 확정 부착 · 금빛 왕관 + 다이아몬드 결정 회전 아우라 — 다음 부활 팩에 바로 붙어요!", 5)
+		print("[다이아몬드 특성] " .. player.Name .. " → 다이아몬드(로열) ×" .. kind.mult .. " (100% 확정 · " .. DIAMOND_MUTATION_PRICE .. " 로벅스)")
+	elseif entry.kind == "galaxyaltar" then
+		local sv = getStat(player, GALAXY_SHARD_STAT)
+		local dv = getStat(player, GALAXY_DUST_STAT)
+		local haveS = sv and sv.Value or 0
+		local haveD = dv and dv.Value or 0
+		if haveS &lt; GALAXY_SHARDS_NEED or haveD &lt; GALAXY_DUST_NEED then
+			showToast(player, "🌌 " .. GALAXY_ALTAR_NAME .. " 조합에는 보라 별빛 조각 " .. GALAXY_SHARDS_NEED .. "개 + 은하 먼지 " .. GALAXY_DUST_NEED .. "개가 필요해요! (지금: 보라조각 " .. haveS .. " · 은하먼지 " .. haveD .. ") — 코스믹 대장·밀키웨이·블랙홀에서 밤 피버/보스로 모아요!", 5)
+			return
+		end
+		sv.Value = sv.Value - GALAXY_SHARDS_NEED
+		dv.Value = dv.Value - GALAXY_DUST_NEED
+		addMutation(player, "galaxy", 1)
+		activeMutation[player] = "galaxy"
+		local kind = mutationKindByKey("galaxy")
+		local robux = getStat(player, "로벅스")
+		if robux and kind.reward &gt; 0 then
+			robux.Value = robux.Value + kind.reward
+		end
+		playSfx("unlock")
+		showToast(player, "🌌 " .. GALAXY_ALTAR_NAME .. " 조합 성공! 갤럭시 돌연변이 캡슐 1개 (×" .. kind.mult .. " · 붙을 확률 50% · 🎟️ 로벅스 +" .. kind.reward .. ") — 다음 부활 팩에 도전!", 5)
+		print("[은하 제단] " .. player.Name .. " → 갤럭시 돌연변이 캡슐 1개 (보라조각 -" .. GALAXY_SHARDS_NEED .. ", 은하먼지 -" .. GALAXY_DUST_NEED .. ")")
 	end
 end
 
@@ -4979,6 +5638,30 @@ refreshDexPanel = function(player)
 			hdr.Text = "🗺️ R" .. ri .. " " .. r.name .. " 전용 펫  " .. got .. " / " .. #r.pets .. "  → " .. r.rewardBat
 		end
 	end
+	-- 🌅 v0.5 R9 해돋이 지역 새해 한정 펫 8종
+	do
+		local ri = NEW_YEAR_REGION_INDEX
+		local r = NEW_YEAR_REGION
+		local got = 0
+		for pi, petInfo in ipairs(r.pets) do
+			local count = d[dexPetKey(ri, pi)] or 0
+			local label = cards.pet[ri] and cards.pet[ri][pi]
+			if label then
+				if count &gt; 0 then
+					got = got + 1
+					label.Text = petInfo.name .. "  ·  " .. formatBigNum(regionPetValue(ri, pi)) .. "  ·  등록 ✓  ·  " .. count .. "마리"
+					label.TextColor3 = petInfo.color
+				else
+					label.Text = petInfo.name .. "  ·  " .. formatBigNum(regionPetValue(ri, pi)) .. "  ·  ??? (새해 이벤트에서 만나요!)"
+					label.TextColor3 = Color3.fromRGB(120, 115, 150)
+				end
+			end
+		end
+		local hdr = cards.regionHeader and cards.regionHeader[ri]
+		if hdr then
+			hdr.Text = "🌅 R9 " .. r.name .. " 새해 한정 펫  " .. got .. " / " .. #r.pets .. "  → " .. r.rewardBat
+		end
+	end
 end
 
 local function buildDexGui(player)
@@ -5008,7 +5691,7 @@ local function buildDexGui(player)
 	title.Size = UDim2.new(1, -24, 0, 34)
 	title.Position = UDim2.new(0, 12, 0, 8)
 	title.BackgroundTransparency = 1
-	title.Text = "📖 별똥별 도감 (펫 인덱스 118칸)"
+	title.Text = "📖 별똥별 도감 (펫 인덱스 " .. dexTotal() .. "칸)"
 	title.Font = Enum.Font.GothamBold
 	title.TextSize = 20
 	title.TextColor3 = Color3.fromRGB(255, 240, 170)
@@ -5109,6 +5792,16 @@ local function buildDexGui(player)
 			dexCards[player].pet[ri][pi] = addRow(petInfo.color)
 		end
 	end
+	-- 🌅 v0.5 해돋이 지역(R9) 새해 한정 펫 8종
+	do
+		local ri = NEW_YEAR_REGION_INDEX
+		local r = NEW_YEAR_REGION
+		dexCards[player].regionHeader[ri] = addHeader("🌅 R9 " .. r.name .. " — 2027 새해 한정!", r.sky)
+		dexCards[player].pet[ri] = {}
+		for pi, petInfo in ipairs(r.pets) do
+			dexCards[player].pet[ri][pi] = addRow(petInfo.color)
+		end
+	end
 
 	dexPanels[player] = { gui = gui, sub = sub, open = false }
 	return gui
@@ -5176,7 +5869,7 @@ local function connectStar(star, starType)
 end
 
 local function makeStarTypeCopy(regionIndex, starIndex)
-	local region = REGIONS[regionIndex] or REGIONS[1]
+	local region = regionInfo(regionIndex)
 	local base = STAR_TYPES[starIndex] or STAR_TYPES[1]
 	local color = base.color
 	local nameText = base.name
@@ -5186,12 +5879,15 @@ local function makeStarTypeCopy(regionIndex, starIndex)
 		color = XMAS_STAR_COLORS[base.index] or base.color
 		nameText = "🎄 크리스마스 " .. base.name
 		isXmas = true
+	elseif region.starEmoji and region.starTheme then
+		-- v0.5 #11578: 각 지역 구역에는 그 지역 테마에 맞는 별똥별이 직접 낙하! (예: 🌙 달빛 별똥별 · 🔥 화성 불꽃 별똥별)
+		nameText = region.starEmoji .. " " .. region.starTheme .. " · " .. base.name
 	end
-	return { name = nameText, value = base.value, hatch = base.hatch, aura = base.aura, color = color, index = base.index, regionIndex = regionIndex, xmas = isXmas }
+	return { name = nameText, value = base.value, hatch = base.hatch, aura = base.aura, color = color, index = base.index, regionIndex = regionIndex, xmas = isXmas, newyear = region.newyear == true }
 end
 
 local function pickStarType(regionIndex, night)
-	local region = REGIONS[regionIndex] or REGIONS[1]
+	local region = regionInfo(regionIndex)
 	local chanceTable = night and region.night or region.day
 	local roll = math.random() * 100   -- 0 이상 100 미만
 	local sum = 0
@@ -5226,7 +5922,7 @@ local function pickSpawnRegion()
 end
 
 local function regionSpawnPoint(regionIndex)
-	local r = REGIONS[regionIndex] or REGIONS[1]
+	local r = regionInfo(regionIndex)
 	local bounds = REGION_Z[regionIndex] or REGION_Z[1]
 	local half = r.roadWidth / 2 - 4
 	if half &lt; 2 then
@@ -5235,6 +5931,8 @@ local function regionSpawnPoint(regionIndex)
 	local baseX = safeCenter.X
 	if r.xmas then
 		baseX = XMAS_CENTER.X
+	elseif r.newyear then
+		baseX = NEW_YEAR_CENTER.X
 	end
 	local x = baseX + math.random(-math.floor(half), math.floor(half))
 	local zMin = math.ceil(bounds.bottom + 5)
@@ -5597,7 +6295,7 @@ end
 
 -- ── 👹 v0.4 지역별 보스: 그 지역에 들어가면 보스가 나타나요! 빠따로 때려 잡으면 그 지역 전용 팩!! ──
 local function regionGroundPoint(regionIndex)
-	local r = REGIONS[regionIndex] or REGIONS[1]
+	local r = regionInfo(regionIndex)
 	local bounds = REGION_Z[regionIndex] or REGION_Z[1]
 	local half = r.roadWidth / 2 - 6
 	if half &lt; 4 then
@@ -5606,6 +6304,8 @@ local function regionGroundPoint(regionIndex)
 	local baseX = safeCenter.X
 	if r.xmas then
 		baseX = XMAS_CENTER.X
+	elseif r.newyear then
+		baseX = NEW_YEAR_CENTER.X
 	end
 	local x = baseX + math.random(-math.floor(half), math.floor(half))
 	local zMin = math.floor(bounds.bottom + 8)
@@ -5628,6 +6328,223 @@ local function playersInRegion(regionIndex)
 		end
 	end
 	return n
+end
+
+-- ═══════════════════════════════════════════════════════════════
+-- 🌌 v0.5 갤럭시 픽업: 보라 별빛 조각(밤 피버) · 은하 먼지(지역 보스 드랍) · 🧧 해돋이 복주머니(새해 이벤트)
+-- ═══════════════════════════════════════════════════════════════
+local galaxyFolder = Instance.new("Folder")
+galaxyFolder.Name = "갤럭시픽업"
+galaxyFolder.Parent = Workspace
+
+local function pickupColorAndName(kind)
+	if kind == "shard" then
+		return GALAXY_SHARD_COLOR, "🌌 보라 별빛 조각"
+	elseif kind == "dust" then
+		return GALAXY_DUST_COLOR, "✨ 은하 먼지"
+	end
+	return NEW_YEAR_GOLD_COLOR, "🧧 새해 복주머니"
+end
+
+local function collectGalaxyPickup(player, kind)
+	if kind == "shard" then
+		local sv = getStat(player, GALAXY_SHARD_STAT)
+		if not sv then
+			return
+		end
+		sv.Value = sv.Value + 1
+		showToast(player, "🌌 보라 별빛 조각 " .. sv.Value .. " / " .. GALAXY_SHARDS_NEED .. " — 은하 제단(밀키웨이 옆): 보라조각 " .. GALAXY_SHARDS_NEED .. " + 은하 먼지 " .. GALAXY_DUST_NEED .. " → 갤럭시 돌연변이 캡슐!", 2.5)
+		print("[갤럭시] " .. player.Name .. " 보라 별빛 조각 " .. sv.Value .. "/" .. GALAXY_SHARDS_NEED)
+	elseif kind == "dust" then
+		local dv = getStat(player, GALAXY_DUST_STAT)
+		if not dv then
+			return
+		end
+		dv.Value = dv.Value + 1
+		showToast(player, "✨ 은하 먼지 " .. dv.Value .. " / " .. GALAXY_DUST_NEED .. " — 은하 제단에서 갤럭시 돌연변이로!", 2.5)
+		print("[갤럭시] " .. player.Name .. " 은하 먼지 " .. dv.Value .. "/" .. GALAXY_DUST_NEED)
+	elseif kind == "pocket" then
+		local pv = getStat(player, "복주머니")
+		if not pv then
+			return
+		end
+		pv.Value = pv.Value + 1
+		if pv.Value &gt;= NEW_YEAR_POCKETS_FOR_MUTATION then
+			pv.Value = pv.Value - NEW_YEAR_POCKETS_FOR_MUTATION
+			addMutation(player, "newyear", 1)
+			local kindInfo = mutationKindByKey("newyear")
+			local robux = getStat(player, "로벅스")
+			if robux and kindInfo.reward &gt; 0 then
+				robux.Value = robux.Value + kindInfo.reward
+			end
+			showToast(player, "🌅 새해 복주머니 " .. NEW_YEAR_POCKETS_FOR_MUTATION .. "개 → 새해 돌연변이 캡슐 1개! (×" .. kindInfo.mult .. " · 붙을 확률 70% · 번들 제외!)", 5)
+			print("[새해 돌연변이] " .. player.Name .. " 복주머니 " .. NEW_YEAR_POCKETS_FOR_MUTATION .. "개 → 새해 돌연변이 1개 (±" .. kindInfo.reward .. " 로벅스)")
+		else
+			showToast(player, "🧧 새해 복주머니 " .. pv.Value .. " / " .. NEW_YEAR_POCKETS_FOR_MUTATION .. " → 새해 돌연변이!", 2)
+		end
+	end
+	playSfx("shard")
+end
+
+local function spawnGalaxyPickup(kind, position)
+	local col, nm = pickupColorAndName(kind)
+	local part = Instance.new("Part")
+	part.Name = "픽업_" .. kind
+	part.Size = Vector3.new(2.4, 2.4, 2.4)
+	if kind == "shard" then
+		part.Size = Vector3.new(SHARD_SIZE, SHARD_SIZE, SHARD_SIZE)
+	end
+	part.Position = position
+	part.Anchored = true
+	part.CanCollide = false
+	part.Material = Enum.Material.Neon
+	part.Color = col
+	part.Transparency = 1     -- 충돌·줍기용 숨은 상자 (보이는 모양은 아래 파트)
+	part.Parent = galaxyFolder
+	local visual = Instance.new("Part")
+	visual.Name = nm
+	visual.Anchored = true
+	visual.CanCollide = false
+	visual.CanTouch = false
+	visual.CanQuery = false
+	visual.Material = Enum.Material.Neon
+	visual.Color = col
+	visual.Size = Vector3.new(1.8, 1.8, 1.8)
+	visual.Position = position
+	visual.Parent = galaxyFolder
+	if kind == "dust" then
+		visual.Shape = Enum.PartType.Ball
+	else
+		buildStarShape(visual, 0.8)
+	end
+	local light = Instance.new("PointLight")
+	light.Color = col
+	light.Range = 14
+	light.Brightness = 3
+	light.Parent = visual
+	local spark = Instance.new("ParticleEmitter")
+	spark.Color = ColorSequence.new(col)
+	spark.LightEmission = 1
+	spark.Rate = 12
+	spark.Lifetime = NumberRange.new(0.4, 0.9)
+	spark.Speed = NumberRange.new(0.8, 2)
+	spark.SpreadAngle = Vector2.new(180, 180)
+	spark.Size = NumberSequence.new(0.3)
+	spark.Parent = visual
+	local entry = { kind = kind, part = part, visual = visual }
+	table.insert(galaxyPickups, entry)
+	local taken = false
+	part.Touched:Connect(function(hit)
+		if taken or not part.Parent then
+			return
+		end
+		local player = getPlayerFromPart(hit)
+		if not player then
+			return
+		end
+		local humanoid = getHumanoid(player)
+		if not humanoid or humanoid.Health &lt;= 0 then
+			return
+		end
+		taken = true
+		part:Destroy()
+		visual:Destroy()
+		collectGalaxyPickup(player, kind)
+	end)
+	task.spawn(function()
+		local t0 = tick()
+		while visual.Parent and tick() - t0 &lt; 45 do
+			local t = tick() - t0
+			visual.CFrame = CFrame.new(position + Vector3.new(0, 2.2 + math.sin(t * 3) * 0.35, 0)) * CFrame.Angles(0, t * 2, 0)
+			task.wait(0.05)
+		end
+		if visual.Parent then
+			visual:Destroy()
+		end
+		if part.Parent then
+			part:Destroy()
+		end
+	end)
+	return entry
+end
+
+-- 밤 피버가 시작되면: 코스믹 대장·밀키웨이·블랙홀 지역에 보라 별빛 조각이 나타나요!
+local function spawnGalaxyNightDrop()
+	for _, ri in ipairs(GALAXY_REGIONS) do
+		if playersInRegion(ri) &gt; 0 then
+			for _ = 1, GALAXY_NIGHT_SHARDS do
+				local p = regionGroundPoint(ri)
+				spawnGalaxyPickup("shard", Vector3.new(p.X, GROUND_Y + 0.6, p.Z))
+			end
+		end
+	end
+end
+
+-- 🌌 지역 보스 처치 → 코스믹 대장·밀키웨이·블랙홀이면 은하 먼지 5개 드랍!
+local function spawnGalaxyBossDust(regionIndex, basePos)
+	local hit = false
+	for _, ri in ipairs(GALAXY_REGIONS) do
+		if ri == regionIndex then
+			hit = true
+		end
+	end
+	if not hit then
+		return
+	end
+	for k = 1, GALAXY_BOSS_DUST do
+		local ang = (k / GALAXY_BOSS_DUST) * math.pi * 2
+		spawnGalaxyPickup("dust", Vector3.new(basePos.X + math.cos(ang) * 6, GROUND_Y + 0.6, basePos.Z + math.sin(ang) * 6))
+	end
+end
+
+-- 🧧 해돋이 지역에서 새해 복주머니가 떨어져요 (새해 이벤트가 열려 있을 때만!)
+local function spawnNewYearPocket()
+	local x = NEW_YEAR_CENTER.X + math.random(-30, 30)
+	local z = NEW_YEAR_CENTER.Z + math.random(-30, 30)
+	return spawnGalaxyPickup("pocket", Vector3.new(x, GROUND_Y + 0.6, z))
+end
+
+-- 🎆 v0.5 금빛 폭죽 연출 — NEW_YEAR_GOLD_COLOR 반짝 파티클 폭발 (밤마다 + 자정)
+local function launchFireworks(centerPos, count)
+	local base = centerPos or Vector3.new(safeCenter.X, GROUND_Y + 30, safeCenter.Z)
+	for k = 1, (count or 5) do
+		local burst = Instance.new("Part")
+		burst.Name = "금빛폭죽"
+		burst.Anchored = true
+		burst.CanCollide = false
+		burst.CanTouch = false
+		burst.CanQuery = false
+		burst.Transparency = 1
+		burst.Size = Vector3.new(1, 1, 1)
+		burst.Position = base + Vector3.new(math.random(-50, 50), math.random(10, 45), math.random(-50, 50))
+		burst.Parent = galaxyFolder
+		local fx = Instance.new("ParticleEmitter")
+		fx.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 240, 170)),
+			ColorSequenceKeypoint.new(0.5, NEW_YEAR_GOLD_COLOR),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 130, 60)),
+		})
+		fx.LightEmission = 1
+		fx.SpreadAngle = Vector2.new(180, 180)
+		fx.Lifetime = NumberRange.new(0.6, 1.3)
+		fx.Rate = 0
+		fx.Speed = NumberRange.new(14, 26)
+		fx.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.9), NumberSequenceKeypoint.new(1, 0) })
+		fx.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(1, 1) })
+		fx.Acceleration = Vector3.new(0, -18, 0)
+		fx.Parent = burst
+		fx:Emit(60)
+		local light = Instance.new("PointLight")
+		light.Color = NEW_YEAR_GOLD_COLOR
+		light.Range = 60
+		light.Brightness = 4
+		light.Parent = burst
+		task.delay(1.6, function()
+			if burst.Parent then
+				burst:Destroy()
+			end
+		end)
+	end
 end
 
 local function refreshBossLabel(boss)
@@ -5856,6 +6773,9 @@ local function defeatBoss(boss, killer)
 			end
 		end)
 	end
+
+	-- 🌌 v0.5: 코스믹 대장·밀키웨이·블랙홀 보스면 은하 먼지 5개를 떨어뜨려요! (은하 제단 조합 재료)
+	spawnGalaxyBossDust(regionIndex, basePos)
 
 	despawnBoss(boss, true)
 end
@@ -6144,6 +7064,35 @@ local function usePortal(player, toXmas)
 	playSfx("buy")
 end
 
+-- ── 🌅 v0.5 해돋이 포탈: 별빛 광장 ↔ 해돋이 지역(R9 · 2027 새해 한정 — 날짜 스위치로만 오픈!) ──
+local function useNewYearPortal(player, toNewYear)
+	local now = tick()
+	if now &lt; (portalCooldown[player] or 0) then
+		return
+	end
+	portalCooldown[player] = now + PORTAL_COOLDOWN
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return
+	end
+	if toNewYear then
+		if not newYearEventOpen(os.time()) then
+			showToast(player, "🌅 해돋이 지역은 2027-01-01 00:00 KST 새해 이벤트에 열려요! (" .. newYearEventText(os.time()) .. ")", 5)
+			print("[포탈] " .. player.Name .. " → 해돋이 포탈 잠금 (" .. newYearEventText(os.time()) .. ")")
+			return
+		end
+		root.CFrame = CFrame.new(NEW_YEAR_SPAWN)
+		showToast(player, "🌅 R9 해돋이 지역 도착! 🌅 해돋이 별똥별 · 🧧 복주머니 " .. NEW_YEAR_POCKETS_FOR_MUTATION .. "개 → 새해 돌연변이 · 🌕 " .. NEW_YEAR_PET_NAME .. "! (돌아가는 포탈은 남쪽 초록 판)", 5)
+		print("[포탈] " .. player.Name .. " → 해돋이 지역 (R9 · 2027 새해 이벤트)")
+	else
+		root.CFrame = CFrame.new(safeCenter.X, GROUND_Y + 4, safeCenter.Z + 8)
+		showToast(player, "🏠 별빛 광장(안전지대)으로 돌아왔어요!", 4)
+		print("[포탈] " .. player.Name .. " → 별빛 광장")
+	end
+	playSfx("buy")
+end
+
 -- ── 방망이 휘두르기: 지금 든 방망이의 사거리·쿨타임·넉백·특수 효과! ──────────
 -- ── 빠따 휘두르기: 지금 든 빠따의 사거리·쿨타임·넉백·특수 효과 + 👹 보스 타격! ──────────
 local function swingBat(attacker)
@@ -6347,10 +7296,52 @@ local function onAdminChatted(player, message)
 end
 
 -- ── 🎉 v0.4 어드민 어뷰즈 이벤트 자동 발동: 매주 토요일 17:00 KST (2027-01-02 시작) · 30분 ──
+-- ── 🎆 v0.5 특별 새해 카운트다운 어드민 어뷰즈: 2026-12-31 23:59:50 KST 카운트다운 → 2027-01-01 00:00 딱 자정에 발동! (평소 토요일 17:00 일정은 그대로) ──
 task.spawn(function()
 	while true do
 		task.wait(1)
 		local now = os.time()
+		-- 🎆 v0.5 특별 새해 카운트다운 어드민 어뷰즈 (SPECIAL_NEW_YEAR_ADMIN_EVENT)
+		--   자정 직전 카운트다운(10→1초) 후 딱 00:00에 어드민 어뷰즈 + 새해 업데이트(해돋이 지역 · 새해 돌연변이 · 보름달 토끼) 동시 시작!
+		local sp = SPECIAL_NEW_YEAR_ADMIN_EVENT
+		if now &gt;= sp.countdownStartEpoch and now &lt; sp.midnightEpoch then
+			local cd = sp.midnightEpoch - now
+			if cd &gt;= 1 and cd &lt;= sp.countdownSeconds and newYearCountdownShown ~= cd then
+				newYearCountdownShown = cd
+				for _, player in ipairs(Players:GetPlayers()) do
+					showToast(player, "🎆 2027 새해 카운트다운 " .. cd .. "! 자정에 새해 업데이트 + 어드민 어뷰즈 오픈!", 1.4)
+				end
+				print("[새해 카운트다운] " .. cd .. "!")
+			end
+		elseif now &gt;= sp.midnightEpoch and now &lt; sp.midnightEpoch + sp.duration then
+			if newYearMidnightFired ~= sp.midnightEpoch then
+				newYearMidnightFired = sp.midnightEpoch
+				announceServer("🎆 2027 새해가 밝았어요! 🌅 해돋이 지역 · 🌅 새해 돌연변이 · 🌕 보름달 토끼 오픈! 🎉 새해 카운트다운 어드민 어뷰즈 시작 (" .. math.floor(sp.duration / 60) .. "분)", 10)
+				launchFireworks(nil, 12)
+				print("[새해 이벤트] 2027-01-01 00:00 KST — 새해 업데이트 + 특별 새해 카운트다운 어드민 어뷰즈 시작! (" .. sp.duration .. "초 · " .. sp.burstCommands .. ")")
+			end
+			if adminEventBurstFor ~= sp.midnightEpoch then
+				local newYearAdminOnline = false
+				for _, player in ipairs(Players:GetPlayers()) do
+					if isAdmin(player) then
+						newYearAdminOnline = true
+						break
+					end
+				end
+				if newYearAdminOnline then
+					adminEventBurstFor = sp.midnightEpoch
+					adminStarRain()
+					startNight(NIGHT_DURATION)
+					adminSpeed()
+					adminShards()
+					adminBoss()
+					for _, player in ipairs(Players:GetPlayers()) do
+						showToast(player, "🎆🌅 새해 카운트다운 어드민 어뷰즈 발동! 별똥별 비 · 밤 피버 · 스피드 2배 · 별빛 조각 · 보스 소환 · 해돋이 지역 오픈!", 8)
+					end
+					print("[새해 이벤트] 특별 새해 카운트다운 어드민 어뷰즈 자동 발동! (" .. sp.burstCommands .. ")")
+				end
+			end
+		end
 		local startAt, active, remain = adminAbuseInfo(now)
 		if active and adminEventAnnouncedFor ~= startAt then
 			adminEventAnnouncedFor = startAt
@@ -6422,7 +7413,7 @@ local function makeHudStat(parent, order, icon, label, valueObject, color)
 	return text
 end
 
-local function createHud(player, coins, stars, packs, shards, mutations, robux, treadmill, snowflakesStat, xmasScoreStat)
+local function createHud(player, coins, stars, packs, shards, mutations, robux, treadmill, snowflakesStat, xmasScoreStat, galaxyShardStat, galaxyDustStat, newYearPocketStat)
 	local playerGui = player:WaitForChild("PlayerGui")
 
 	local hud = Instance.new("ScreenGui")
@@ -6462,9 +7453,9 @@ local function createHud(player, coins, stars, packs, shards, mutations, robux, 
 	rowsLayout.Padding = UDim.new(0, 2)
 	rowsLayout.Parent = panel
 
-	-- 한 줄에 3개씩 (휴대폰 390px 폭에서도 안 넘치게)
+	-- 한 줄에 3개씩 (휴대폰 390px 폭에서도 안 넘치게) — v0.5: 4줄 (보라조각·은하먼지·복주머니 추가)
 	local rowFrames = {}
-	for rowIndex = 1, 3 do
+	for rowIndex = 1, 4 do
 		local row = Instance.new("Frame")
 		row.Name = "줄" .. rowIndex
 		row.BackgroundTransparency = 1
@@ -6492,6 +7483,10 @@ local function createHud(player, coins, stars, packs, shards, mutations, robux, 
 	makeHudStat(rowFrames[3], 1, "🏃", "러닝", treadmill, Color3.fromRGB(160, 255, 200))
 	makeHudStat(rowFrames[3], 2, "❄️", "눈송이", snowflakesStat, Color3.fromRGB(210, 240, 255))
 	makeHudStat(rowFrames[3], 3, "🎄", "크리스마스점수", xmasScoreStat, Color3.fromRGB(255, 190, 200))
+	-- v0.5 4번째 줄: 갤럭시 재료 + 새해 복주머니
+	makeHudStat(rowFrames[4], 1, "🌌", GALAXY_SHARD_STAT, galaxyShardStat, Color3.fromRGB(190, 160, 255))
+	makeHudStat(rowFrames[4], 2, "✨", GALAXY_DUST_STAT, galaxyDustStat, Color3.fromRGB(225, 200, 255))
+	makeHudStat(rowFrames[4], 3, "🧧", "복주머니", newYearPocketStat, Color3.fromRGB(255, 190, 120))
 
 	-- 상태 줄: 지금 지역 · 속도 · 방망이 · 도감 · 러닝 진행
 	local status = Instance.new("TextLabel")
@@ -6553,7 +7548,7 @@ local function updateStatusHud(player)
 	if idx &lt;= 0 then
 		line2 = "🏠 내 베이스·별빛 광장 · ⚡ 속도 " .. run
 	else
-		local r = REGIONS[idx]
+		local r = regionInfo(idx)
 		if run &gt;= r.limitSpeed then
 			line2 = "📍 R" .. idx .. " " .. r.name .. " · ⚡ " .. (r.limitSpeed + WINS_BONUS) .. " (한정 OK!)"
 		else
@@ -6575,13 +7570,26 @@ local function updateStatusHud(player)
 		line3 = line3 .. " · 🐾 +" .. formatBigNum(petInc) .. "/초"
 	end
 	local line4 = adminAbuseText(os.time())
+	-- 🎆 v0.5 특별 새해 카운트다운 어드민 어뷰즈 안내 (자정 전후 30분 동안만)
+	do
+		local spNow = os.time()
+		local sp2 = SPECIAL_NEW_YEAR_ADMIN_EVENT
+		if spNow &gt;= sp2.countdownStartEpoch and spNow &lt; sp2.midnightEpoch + sp2.duration then
+			local _, spActive, spRemain = newYearSpecialInfo(spNow)
+			if spActive then
+				line4 = line4 .. " · 🎆 새해 어드민 어뷰즈 진행 중! 남은 " .. fmtCountdown(spRemain)
+			else
+				line4 = line4 .. " · 🎆 새해 카운트다운까지 " .. fmtCountdown(spRemain)
+			end
+		end
+	end
 	local text = "🏃 러닝 " .. level .. "/" .. TREADMILL_MAX_LEVEL .. " · 레벨업 ×" .. string.format("%.2f", gain) .. " · ⚾ " .. batName .. "\n" .. line2 .. extra .. "\n" .. line3 .. "\n" .. line4
 	if label.Text ~= text then
 		label.Text = text
 	end
 end
 
--- ── 낮·밤 전환: 낮 4분 → 밤 15초(피버) → 낮이 될 때 별빛 조각 1개 ──
+-- ── 낮·밤 전환: 낮 4분 → 밤 30초(피버 · v0.5: 15 → 30) → 낮이 될 때 별빛 조각 1개 ──
 startNight = function(duration)
 	local endsAt = tick() + duration
 	if endsAt &gt; nightEndsAt then
@@ -6602,6 +7610,17 @@ task.spawn(function()
 			nightEndsAt = tick() + NIGHT_DURATION
 			applyWorldMood(worldRegion, true)
 			print("[밤] 별똥별 피버 타임 " .. NIGHT_DURATION .. "초 시작! 희귀·영웅·전설·신화·비밀 확률이 확 올라가요!")
+			-- 🌌 v0.5 밤 피버: 코스믹 대장·밀키웨이·블랙홀에 보라 별빛 조각이 나타나요!
+			local nightKey = nightEndsAt
+			if galaxyNightFor ~= nightKey then
+				galaxyNightFor = nightKey
+				spawnGalaxyNightDrop()
+			end
+			-- 🎆 v0.5 새해 이벤트 중 밤마다 금빛 폭죽!
+			if newYearEventOpen(os.time()) and tick() &gt;= newYearFireworkAt then
+				newYearFireworkAt = tick() + NEW_YEAR_FIREWORK_INTERVAL
+				launchFireworks(nil, 5)
+			end
 		end
 		Lighting.ClockTime = NIGHT_CLOCK_TIME
 		while tick() &lt; nightEndsAt do
@@ -6623,10 +7642,18 @@ local function spawnStarForPlayers()
 end
 
 task.spawn(function()
+	local starDropCount = 0
 	while true do
 		task.wait(STAR_INTERVAL)
 		if #starFolder:GetChildren() &lt; MAX_STARS then
-			spawnStarForPlayers()
+			starDropCount = starDropCount + 1
+			if starDropCount % 5 == 0 then
+				-- v0.5 #11578: 가끔 플레이어가 없는 지역에도 그 지역 테마 별똥별이 직접 떨어져요! (구역마다 테마 별똥별 낙하 연출)
+				local ri = math.random(1, ROAD_REGION_COUNT)
+				spawnStar(pickStarType(ri, isNight()), regionSpawnPoint(ri))
+			else
+				spawnStarForPlayers()
+			end
 		end
 	end
 end)
@@ -6651,9 +7678,11 @@ task.spawn(function()
 					if idx &gt;= 1 then
 						lastRegion[player] = idx
 						if prev ~= idx then
-							local r = REGIONS[idx]
+							local r = regionInfo(idx)
 							local run = NORMAL_SPEED + SPEED_STEP * (treadmillLevel[player] or 0)
-							if idx == #REGIONS then
+							if idx == NEW_YEAR_REGION_INDEX then
+								showToast(player, "🌅 R9 해돋이 지역 입장! 2027 새해 한정 지역 — 해돋이 별똥별이 내려요 · 🧧 복주머니 " .. NEW_YEAR_POCKETS_FOR_MUTATION .. "개 → 새해 돌연변이! 보름달 토끼!" .. (newYearEventOpen(os.time()) and "" or " (지금은 이벤트 밖 — 구경만!)"), 4)
+							elseif idx == #REGIONS then
 								showToast(player, "🎄 R8 크리스마스 마을 입장! 크리스마스 한정 별똥별이 내려요 · 🥅 그물(R)로 눈송이를 잡아요!", 4)
 							elseif run &gt;= r.limitSpeed then
 								showToast(player, "📍 R" .. idx .. " " .. r.name .. " 입장! 한정 속도 OK → ⚡ " .. (r.limitSpeed + WINS_BONUS) .. " · 보스 " .. REGION_BOSSES[idx][1].name, 3)
@@ -6761,6 +7790,25 @@ task.spawn(function()
 			end
 		else
 			snowflakeAcc = 0
+		end
+
+		-- 🧧 v0.5 해돋이 지역에 플레이어가 있고 새해 이벤트가 열려 있으면 새해 복주머니가 떨어져요! (30개 → 새해 돌연변이)
+		if newYearEventOpen(os.time()) and playersInRegion(NEW_YEAR_REGION_INDEX) &gt; 0 then
+			newYearPocketAcc = newYearPocketAcc + 0.2
+			if newYearPocketAcc &gt;= 1.2 then
+				newYearPocketAcc = 0
+				local pocketCount = 0
+				for _, e in ipairs(galaxyPickups) do
+					if e.kind == "pocket" and e.part and e.part.Parent then
+						pocketCount = pocketCount + 1
+					end
+				end
+				if pocketCount &lt; 8 then
+					spawnNewYearPocket()
+				end
+			end
+		else
+			newYearPocketAcc = 0
 		end
 
 		-- 하늘 분위기: 지금 플레이어가 서 있는 지역에 맞게
@@ -7123,6 +8171,12 @@ local function onCharacterAdded(player, character)
 	applySkinFor(player)
 	-- 🏃 러닝 트레일·아우라
 	applyRunVisual(player)
+	-- 💎 v0.5 마지막으로 부착된 돌연변이 아우라 (금빛 왕관 + 다이아몬드 결정 등) 다시 그리기
+	if lastMutationAura[player] then
+		applyMutationAura(player, mutationKindByKey(lastMutationAura[player]))
+	else
+		clearMutationAura(player)
+	end
 	-- 🥅 크리스마스 마을이면 왼손에 그물!
 	refreshNetVisual(player)
 end
@@ -7164,9 +8218,12 @@ local function onPlayerAdded(player)
 	local treadmill = addStat("러닝머신", 0)
 	local snowflakesStat = addStat("눈송이", 0)
 	local xmasScoreStat = addStat("크리스마스점수", 0)
+	local galaxyShardStat = addStat(GALAXY_SHARD_STAT, 0)
+	local galaxyDustStat = addStat(GALAXY_DUST_STAT, 0)
+	local newYearPocketStat = addStat("복주머니", 0)
 
 	-- 화면 HUD (leaderstats 숫자를 화면 왼쪽 위에 크게 보여 줘요!) — leaderstats 구조는 그대로!
-	createHud(player, coins, stars, packs, shards, mutations, robux, treadmill, snowflakesStat, xmasScoreStat)
+	createHud(player, coins, stars, packs, shards, mutations, robux, treadmill, snowflakesStat, xmasScoreStat, galaxyShardStat, galaxyDustStat, newYearPocketStat)
 	buildDexGui(player)
 	buildDonationGui(player)
 
@@ -7203,7 +8260,10 @@ local function onPlayerAdded(player)
 	firstSpawnDone[player] = false
 	portalCooldown[player] = 0
 	netReadyAt[player] = 0
-	mutStock[player] = { normal = 0, xmas = 0, snow = 0 }
+	mutStock[player] = newMutationStock()
+	mutGuaranteed[player] = {}
+	bundleSecretPets[player] = 0
+	lastMutationAura[player] = nil
 	activeMutation[player] = "normal"
 	runTrailOwned[player] = {}
 	runTrailEquipped[player] = 0
@@ -7309,6 +8369,10 @@ Players.PlayerRemoving:Connect(function(player)
 	netReadyAt[player] = nil
 	mutStock[player] = nil
 	activeMutation[player] = nil
+	mutGuaranteed[player] = nil
+	bundleSecretPets[player] = nil
+	lastMutationAura[player] = nil
+	clearMutationAura(player)
 	runTrailOwned[player] = nil
 	runTrailEquipped[player] = nil
 	runAuraOwned[player] = nil
@@ -7354,6 +8418,23 @@ if portalOut then
 		end
 	end)
 end
+-- 🌅 v0.5 해돋이 포탈 ↔ 해돋이 지역 돌아가는 포탈
+if portalNewYear then
+	portalNewYear.Touched:Connect(function(hit)
+		local player = getPlayerFromPart(hit)
+		if player then
+			useNewYearPortal(player, true)
+		end
+	end)
+end
+if portalNewYearOut then
+	portalNewYearOut.Touched:Connect(function(hit)
+		local player = getPlayerFromPart(hit)
+		if player then
+			useNewYearPortal(player, false)
+		end
+	end)
+end
 
 -- 👹 보스 첫 출현 시각 예약
 for i = 1, #REGIONS do
@@ -7364,11 +8445,12 @@ makeSnow()
 dropStarShard()   -- 첫 낮에도 별빛 조각 1개!
 applyWorldMood(1, false)
 
-print("🌠 별똥별 줍기 대작전 v0.4 준비 완료! — 내 베이스 " .. BASE_COUNT .. "개(계훔처럼!) · 지역 " .. #REGIONS .. "곳(크리스마스 마을 🎁 포탈) · 지역별 보스 " .. #REGION_BOSSES .. "곳 · 빠따 " .. #REWARD_BATS .. "종 · 별빛 조각 " .. SHARDS_FOR_MUTATION .. "개 = 돌연변이(×" .. MUTATION_MULTIPLIER .. ") · 최대 " .. MAX_PLAYERS .. "명")</code></pre></div>
+print("🌠 별똥별 줍기 대작전 v0.5 전체 통합판 준비 완료! — 안전지대 " .. SAFE_ZONE_SIZE.X .. "×" .. SAFE_ZONE_SIZE.Z .. " + 노란 선 + 「" .. SAFE_ZONE_LABEL_TEXT .. "」 · 내 베이스 " .. BASE_COUNT .. "개 · 지역 " .. #REGIONS .. "곳 + 🌅 해돋이 지역(R9) · 테마 지역 " .. #REGION_THEMES .. "곳 · 돌연변이 " .. #MUTATION_KINDS .. "종(부착 확률: 별똥별 10% · 눈 25% · 갤럭시 50% · 💎/번들 100%) · 묶음 번들 " .. #LIMITED_BUNDLE_PACKS .. "단계 · 은하 제단(보라조각 " .. GALAXY_SHARDS_NEED .. " + 은하먼지 " .. GALAXY_DUST_NEED .. ") · 도감 " .. dexTotal() .. "칸 · 최대 " .. MAX_PLAYERS .. "명 · 🎆 새해 카운트다운 어드민 어뷰즈 " .. SPECIAL_NEW_YEAR_ADMIN_EVENT.countdownStartEpoch .. " → " .. SPECIAL_NEW_YEAR_ADMIN_EVENT.midnightEpoch)
+print("🌅 새해 이벤트: NEW_YEAR_EVENT_ENABLED = " .. tostring(NEW_YEAR_EVENT_ENABLED) .. " (true 로 바꾸면 2027-01-01 00:00 ~ 2027-01-02 00:00 KST 에만 해돋이 지역·새해 돌연변이·보름달 토끼 오픈 · 새해 돌연변이는 번들 제외!)")</code></pre></div>
       <div class="note small"><b>코드가 길면</b> 코드 칸을 손가락으로 좌우로 밀어서 볼 수 있어요. 숫자를 바꾸고 싶으면 맨 위 <b>상수</b>만 고치면 돼요 (예: <code>NORMAL_SPEED</code> · <code>MAX_PLAYERS</code> · <code>BOSS_HIT_DAMAGE</code> · <code>ADMIN_ABUSE_START_EPOCH</code> · <code>MUSIC_SOUND_ID</code>).</div>
       <div class="warn"><b>실제 Roblox Studio 실행은 아직 확인하지 못했어요</b> — 구문 파싱(luaparser), 모든 상수·표 대조, 페이지 코드 상자 바이트 일치까지만 검증했어요. ▶ Play 했을 때 Output 창에 빨간 오류가 뜨면 알려 주세요!</div>
 
-      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.4 준비 완료!」</b> 가 보이고 빨간 오류가 없어요. 기본 Baseplate는 사라지고 <b>별빛 광장(96×96)</b>·<b>내 베이스 7개</b>·<b>일자 길</b>·<b>크리스마스 마을</b>이 생겨요.</li><li>첫 스폰이 <b>내 베이스</b>로 가요! 둥지 4개·러닝머신이 보이고, 내려오면 광장 상점·도감·🎁 포탈이 있어요.</li><li>길로 나가면 <b>꼬리를 단 ★ 별똥별</b>이 지금 지역 길 위로 떨어져요. 내 베이스로 가져오면 <b>내 둥지</b>에서 부활 → <b>그 지역 전용 펫</b>! (로벅스 +25)</li><li>지역에 들어가면 <b>보스</b>가 나타나요 — ⚾ 빠따(<span class="kbd">E</span>)로 때려 잡으면 <b>전용 팩</b>이 내 둥지로! (킬 패스가 있으면 한 방 + 보상 2배)</li><li>광장 북동쪽 <b>🎁 선물 상자 포탈</b> → <b>R8 크리스마스 마을</b>! 크리스마스 별똥별이 내리고, <span class="kbd">R</span> <b>그물</b>로 눈송이를 잡아 30개 → 상점에서 <b>눈 돌연변이</b>!</li><li><b>🏃 러닝 트레일·아우라</b>를 사서 내 베이스 러닝머신 위에서 뛰면 레벨업이 빨라져요! 상점 <b>🧬 돌연변이 교체</b>에서 ✦/🎄/❄️를 바꿔요.</li><li>지역 팩(펫)을 <b>8/16종</b> 다 모으면 <b>그 지역 빠따</b>가 실제로 장착되고, 높은 지역 빠따일수록 더 멀리 날아가요! 휘두르면 <b>트레일 궤적 + 아우라</b>!</li><li>HUD 왼쪽 위 3줄 + 상태 4줄(<b>어드민 이벤트 남은 시간</b> 포함)이 뜨고, 🎟️ 로벅스는 부화 +25 · 일일 +500 · 보스 +500~2,000으로 <b>왕창</b>!</li><li>광장 서쪽 <b>💖 기부함</b>에서 <span class="kbd">E</span> → 기부 화면(1~6번 <b>50·100·500·1,000·5,000·10,000 로벅스</b> · 7번 <b>직접 입력</b>)! 기부하면 <b>감사 토스트 + 머리 위 반짝 하트</b>가 뜨고, <b>TOP 3 동상</b>·<b>💖 기부 최강자 게시판</b>·<b>💰 돈 많이 버는 사람 순위</b>가 실시간으로 바뀌어요. <b>로벅스 에그 80 로벅스 · 60알 3,000 로벅스 · 100알 4,500 로벅스</b>!</li></ul></div>
+      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.5 전체 통합판 준비 완료!」</b> 가 보이고 빨간 오류가 없어요. 기본 Baseplate는 사라지고 <b>안전지대(104×88 · 넓은 직사각형 + 긴 노란색 선 + 「안전지대」 큰 글씨)</b>·<b>내 베이스 7개</b>·<b>테마 지역 8곳</b>·<b>🌅 해돋이 지역</b>이 생겨요.</li><li>첫 스폰이 <b>내 베이스</b>로 가요! 둥지 4개·러닝머신이 보이고, 내려오면 안전지대(별빛 광장)에 상점·도감·🎁 포탈·🌅 해돋이 포탈이 있어요.</li><li>길로 나가면 <b>지역별 테마 간판/바닥</b>(별똥별 지역 · 달 지역 · 화성 지역 …)과 <b>그 지역 테마 별똥별</b>이 직접 떨어져요. 내 베이스로 가져오면 <b>내 둥지</b>에서 부활 → <b>그 지역 전용 펫</b>! (로벅스 +25)</li><li>지역에 들어가면 <b>보스</b>가 나타나요 — ⚾ 빠따(<span class="kbd">E</span>)로 때려 잡으면 <b>전용 팩</b>이 내 둥지로! (코스믹 대장·밀키웨이·블랙홀 보스는 <b>✨ 은하 먼지 5개</b>도 떨어뜨려요)</li><li>광장 북동쪽 <b>🎁 선물 상자 포탈</b> → <b>R8 크리스마스 마을</b>! 광장 남서쪽 <b>🌅 해돋이 포탈</b> → <b>R9 해돋이 지역</b> (새해 이벤트 열렸을 때만 — NEW_YEAR_EVENT_ENABLED 날짜 스위치)!</li><li>광장 남쪽 줄 <b>🎁 묶음 번들</b>(5알 1,000 · 10알 1,800 · 30알 4,500 로벅스) → 비밀 등급(50B급) 확정 펫 1마리 · 별똥별 조각 50 · 로벅스 에그 5/10/30 · 한정 돌연변이 캡슐(눈·별똥별·갤럭시·💎 · 100% 확정 부착 · <b>새해 돌연변이는 제외!</b>)</li><li>코스믹 대장·밀키웨이·블랙홀에서 <b>밤 피버 = 🌌 보라 별빛 조각</b> · <b>지역 보스 = ✨ 은하 먼지</b> → 밀키웨이 옆 <b>🌌 은하 제단</b>(<span class="kbd">E</span>)에서 <b>보라조각 15 + 은하먼지 5 → 갤럭시 돌연변이 캡슐(×3.2 · 붙을 확률 50%)</b>!</li><li>돌연변이는 부활할 때 <b>부착 확률</b>로 붙어요 — 별똥별 돌연변이 <b>10%</b> · 눈 <b>25%</b> · 갤럭시 <b>50%</b> · <b>💎 다이아몬드(로열) ×4.0 = 100% 확정</b> · 번들 캡슐 <b>100% 확정</b>! 💎이 붙으면 <b>금빛 왕관 + 다이아몬드 결정 회전 아우라</b>!</li><li>HUD 왼쪽 위 <b>4줄</b> + 상태 4줄(<b>어드민 이벤트·🎆 새해 카운트다운 남은 시간</b> 포함)이 뜨고, 4번째 줄에 🌌 보라조각 · ✨ 은하먼지 · 🧧 복주머니가 보여요. 도감은 <b>126칸</b>(🌕 보름달 토끼 추가)!</li><li>광장 서쪽 <b>💖 기부함</b>에서 <span class="kbd">E</span> → 기부 화면(1~6번 <b>50·100·500·1,000·5,000·10,000 로벅스</b> · 7번 <b>직접 입력</b>)! <b>TOP 3 동상</b>·<b>💖 기부 최강자 게시판</b>·<b>💰 돈 많이 버는 사람 순위</b> 실시간 반영 · <b>로벅스 에그 80 · 60알 3,000 · 100알 4,500 로벅스</b>!</li><li><b>🎆 특별 새해 카운트다운 어드민 어뷰즈</b> — 2026-12-31 23:59:50 KST 카운트다운 10→1초 → <b>2027-01-01 00:00:00 KST 딱 자정</b>에 어드민 어뷰즈 + 새해 업데이트(해돋이 지역·새해 돌연변이·보름달 토끼)가 동시에 열려요! (평소 매주 토요일 17:00 일정은 그대로)</li></ul></div>
 
       <h3>이 스타트 코드에 들어 있는 것</h3>
       <ul class="bullet">
@@ -7376,7 +8458,7 @@ print("🌠 별똥별 줍기 대작전 v0.4 준비 완료! — 내 베이스 " .
         <li><b>내 베이스 7개</b> — <code>buildBasePlot</code>: 파란 베이스 46×46 · 테두리 · 기둥 · 이름 간판 · 둥지 4개 · 러닝머신 · 꾸미기 자리 4칸 · 🐾 펫 자리 3칸. 첫 스폰은 내 베이스, 바닥에 닿으면 넣기!</li>
         <li><b>🐾 펫 자리 3칸 · 펫 가치 · 초당 수익</b> — <code>onPetSlotPrompt</code>·<code>ownedPetList</code>·<code>petIncomePerSec</code>·<code>regionPetValue</code>·<code>formatBigNum</code>: 내 베이스 펫 자리에 가진 펫을 E로 설치(다시 누르면 다음 펫) → 초당 수익 = 가치 ÷ 1,000 코인! 가치는 <b>K/M/B</b> 표기(10K · 10M · 5B · 130B · 150B).</li>
         <li><b>지역 8곳 + 보스</b> — R1~R7 일자 길 + R8 크리스마스 마을(포탈). <code>spawnBoss</code>·<code>hitBosses</code>·<code>defeatBoss</code>: 보스 9마리(우주 트롤·스켈레톤), HP 바, 다가오기, 별똥별 뺏기, 처치 → 전용 팩+코인+로벅스!</li>
-        <li><b>지역 전용 펫 104종</b> — <code>pickRegionPet</code>: 부활하면 그 지역 펫이 나와요(등급이 높을수록 희귀). 도감 118칸(스크롤).</li>
+        <li><b>지역 전용 펫 104종</b> — <code>pickRegionPet</code>: 부활하면 그 지역 펫이 나와요(등급이 높을수록 희귀). 도감 126칸(스크롤).</li>
         <li><b>🌌 8대 우주 신수 8종 (로벅스 에그 전용)</b> — <code>ROBUX_MYTHIC_PETS</code>·<code>pickRobuxEggPet</code>·<code>bestMythicPetMult</code>: 확률 100.0%(36.8/24/14/12/7/4.2/1.5/0.5%) · 가치 10K~150B · 수익 ×2.0~×120.0 · 아우라 8단계 · 영원한 우주룡은 <code>announceServer</code> 서버 전체 공지!</li>
         <li><b>⚾ 빠따 9종 + 모션·트레일·아우라</b> — <code>attachBat</code>·<code>swingBatVisual</code>: 뒤로 당기기→크게 휘두르기→제자리 모션, <code>빠따트레일</code>, 아우라 입자.</li>
         <li><b>🏃 러닝 트레일·아우라 · 코인 러닝머신 강화</b> — <code>runGainMultiplier</code>·<code>applyRunVisual</code>: 레벨업 속도 최고 ×3.00.</li>
@@ -7384,7 +8466,7 @@ print("🌠 별똥별 줍기 대작전 v0.4 준비 완료! — 내 베이스 " .
         <li><b>🧬 돌연변이 교체 · ❄️ 눈 돌연변이 교환</b> — <code>consumeMutation</code>·<code>mutationswap</code>·<code>snowswap</code>.</li>
         <li><b>🎟️ 로벅스 왕창</b> — 부화 +25 · 일일 +500 · 별빛 조각 +5 · 눈송이 +10 · 보스 +500~2,000 · 지역 완주 +500~1,500 · 도전 과제 9개 +300~1,500.</li>
         <li><b>🎉 어드민 어뷰즈 주간 이벤트</b> — <code>adminAbuseInfo</code>: 매주 토요일 17:00 KST(2027-01-02 시작) 남은 시간 표시 + 자동 발동 · <code>!boss</code> <code>!snow</code> 추가.</li>
-        <li><b>기존 v0.2·v0.3 규칙 전부</b> — 낮 240초/밤 15초 · 별빛 조각 10→×2.5 · 합성 5/4/3/3/3 · 별똥별 부화 30초~10일 · 한정 속도 · 로벅스 상점 가격표 · 음악 구조.</li>
+        <li><b>기존 v0.2·v0.3 규칙 전부</b> — 낮 240초/밤 30초(v0.5: 15→30) · 별빛 조각 10→×2.5 · 합성 5/4/3/3/3 · 별똥별 부화 30초~10일 · 한정 속도 · 로벅스 상점 가격표 · 음악 구조.</li>
       </ul>
 
       <h3>처음 ▶ Play 하면 이렇게 돼요</h3>
@@ -7410,7 +8492,7 @@ print("🌠 별똥별 줍기 대작전 v0.4 준비 완료! — 내 베이스 " .
   <!-- 10. 로드맵 -->
   <section class="step bonus" id="roadmap" aria-labelledby="roadmap-h">
     <div class="step-head">
-      <span class="num bonus">PLAN<b>10</b></span>
+      <span class="num bonus">PLAN<b>11</b></span>
       <div>
         <h2 id="roadmap-h">로드맵 &amp; 로블록스에 올리기 전 체크리스트</h2>
         <p>v0.4 대확장 완료! 이제 스튜디오에서 ▶ Play 해 보고 올려요</p>
@@ -7451,7 +8533,7 @@ print("🌠 별똥별 줍기 대작전 v0.4 준비 완료! — 내 베이스 " .
   </section>
 
   <a class="back big" href="./roblox-guide.html">← 로블록스 가이드로</a>
-  <p class="foot">POLPOL · polpol-dot.github.io/POLPOL · 별똥별 줍기 대작전 게임 설계도 v0.4</p>
+  <p class="foot">POLPOL · polpol-dot.github.io/POLPOL · 별똥별 줍기 대작전 게임 설계도 v0.5 전체 통합판</p>
 
 </main>
 <script>
