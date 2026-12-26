@@ -353,10 +353,19 @@
 
       if (localChanged.length) { dispatchUpdated(localChanged); }
       if (!needPatch) { return null; }
+      /* Firebase REST update 는 '경로' 를 키로 준 멀티패스 PATCH 로 보내야
+         다른 키(형제)를 덮어쓰지 않는다. ({keys:{...}} 로 보내면 keys 통째로 교체됨) */
+      var patch = {};
+      for (var pk in patchKeys) {
+        if (Object.prototype.hasOwnProperty.call(patchKeys, pk)) { patch["keys/" + pk] = patchKeys[pk]; }
+      }
+      for (var tk in patchTomb) {
+        if (Object.prototype.hasOwnProperty.call(patchTomb, tk)) { patch["tomb/" + tk] = patchTomb[tk]; }
+      }
       return fetchJson(BASE + ".json", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ keys: patchKeys, tomb: patchTomb })
+        body: JSON.stringify(patch)
       }).then(function () {
         for (var k in sentPend) {
           if (!Object.prototype.hasOwnProperty.call(sentPend, k)) { continue; }
