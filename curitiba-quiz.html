@@ -239,6 +239,12 @@
     html{-webkit-text-size-adjust:100%;}
   }
 </style>
+<style id="polpol-solved-at-css">
+  .solved-at{margin:0 3px 14px; padding:9px 12px; border-radius:12px; font-size:11.5px; font-weight:800; line-height:1.45; text-align:center; color:#2f5d3a; background:#eaf3e0; border:1px solid #cde3bd;}
+  .solved-at.is-off{display:none !important;}
+  .solved-at-result{display:block; margin:11px 0 0; font-size:12px; font-weight:800; color:#ffe9a8; text-align:center;}
+  .solved-at-result:empty{display:none;}
+</style>
 </head>
 <body>
 
@@ -267,6 +273,8 @@
     <span>환이가 아빠와 함께 둘러본 꾸리찌바 이야기에서 냈어요. 보기를 하나씩 고른 뒤 <b>채점하기</b>를 누르면 점수와 해설이 보여요.</span>
   </p>
 
+  <p class="solved-at is-off" id="solvedAt" aria-live="polite"></p>
+
   <section class="result" id="result" aria-live="polite" hidden>
     <p class="result-kicker">채점 결과</p>
     <p class="result-score"><span id="scoreNum">0</span><span class="of">/ 15</span></p>
@@ -274,6 +282,7 @@
     <div class="result-bar"><div class="result-fill" id="resultFill"></div></div>
     <p class="result-msg" id="resultMsg"></p>
     <p class="result-hint" id="resultHint">틀린 문제는 아래 카드에서 초록색 정답과 해설을 확인해요.</p>
+    <p class="solved-at-result" id="resultSolvedAt"></p>
   </section>
 
   <div id="quiz">
@@ -474,6 +483,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="./assets/polpol-sync.js"></script>
 <script>
 (function(){
   "use strict";
@@ -518,6 +528,66 @@
   var picks = cards.map(function(){ return null; });
   var graded = false;
   var toastTimer = null;
+
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+  /* ================= 푼 날짜·시간 저장 (한국 시간 기준) =================
+     이 단권 퀴즈들은 원래 저장소가 없어서, 채점한 시각만 새 키에 남긴다.
+     korean-books.html 도 같은 키를 읽어 카드에 표시한다. */
+  var SOLVED_KEY = "polpol_korean_quiz_last_v1";
+  var BOOK_ID = "curitiba";
+  function polpolTimeParts(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) { return null; }
+    try {
+      var f = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+      var p = {};
+      f.formatToParts(d).forEach(function (x) { if (x.type !== "literal") { p[x.type] = x.value; } });
+      if (p.year && p.month && p.day && p.hour && p.minute) {
+        return { y: p.year, m: p.month, d: p.day, hh: (p.hour === "24" ? "00" : p.hour), mm: p.minute };
+      }
+    } catch (e) {}
+    return { y: String(d.getFullYear()), m: pad2(d.getMonth() + 1), d: pad2(d.getDate()), hh: pad2(d.getHours()), mm: pad2(d.getMinutes()) };
+  }
+  function polpolFull(iso) {
+    var p = polpolTimeParts(iso);
+    return p ? (p.y + "." + p.m + "." + p.d + " " + p.hh + ":" + p.mm) : "";
+  }
+  function readSolvedMap() {
+    try {
+      var raw = window.localStorage.getItem(SOLVED_KEY);
+      var o = raw ? JSON.parse(raw) : null;
+      return (o && typeof o === "object" && !Array.isArray(o)) ? o : {};
+    } catch (e) { return {}; }
+  }
+  function saveSolved(correct, at) {
+    try {
+      var map = readSolvedMap();
+      map[BOOK_ID] = { at: at, correct: correct, total: TOTAL };
+      window.localStorage.setItem(SOLVED_KEY, JSON.stringify(map));
+      return true;
+    } catch (e) { return false; }
+  }
+  function lastSolvedAt() {
+    var rec = readSolvedMap()[BOOK_ID];
+    return rec && typeof rec.at === "string" ? rec.at : "";
+  }
+  function renderSolvedAt(iso) {
+    if (iso === undefined) { iso = lastSolvedAt(); }
+    var full = polpolFull(iso);
+    var top = document.getElementById("solvedAt");
+    if (top) {
+      if (full) {
+        top.textContent = "🕒 마지막으로 푼 때 · " + full;
+        top.setAttribute("title", "한국 시간 기준 · " + full);
+        top.classList.remove("is-off");
+      } else {
+        top.textContent = "";
+        top.classList.add("is-off");
+      }
+    }
+    var res = document.getElementById("resultSolvedAt");
+    if (res) { res.textContent = full ? ("🕒 푼 날짜 · " + full) : ""; }
+  }
 
   function showToast(text){
     els.toast.textContent = text;
@@ -615,6 +685,9 @@
       : "틀린 문제는 아래 카드에서 초록색 정답과 해설을 확인해요.";
     els.result.hidden = false;
     els.toast.classList.remove("show");
+    var solvedAt = new Date().toISOString();
+    saveSolved(score, solvedAt);
+    renderSolvedAt(solvedAt);
 
     graded = true;
     els.grade.disabled = true;
@@ -646,7 +719,9 @@
     showToast("처음부터 다시 풀 수 있어요");
   }
 
+  window.addEventListener("polpol-sync-updated", function () { renderSolvedAt(); });
   els.grade.addEventListener("click", grade);
+  renderSolvedAt();
   els.reset.addEventListener("click", reset);
   paintProgress();
 })();
