@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-<title>별똥별 줍기 대작전 — 게임 설계도 v0.5.2 · POLPOL</title>
-<meta name="description" content="초4 아드님이 직접 떠올린 로블록스 게임 「별똥별 줍기 대작전」 설계도 v0.5.2 전체 통합판 — 🛠️ Studio 컴파일 오류 해결(local 521개 → G 테이블 1개 · Luau local 200 제한) · 🧹 기본 Baseplate·SpawnLocation 자동 제거 · 🐉 영원한 우주룡 0.3%(🦊 37.0%) · v0.5.1 기능 전부 + 별똥별 크기 랜덤(작음 ×0.8 ~ 거대 ×2.8 · 보상 ×0.8~×5.0 · 거대 2% 이름표+토스트), 러닝머신 속도 개편(1~5단계 +5/+35/+500/+1,000/+3,000 · speedPower · 실제 이동 WalkSpeed 16~80 안전 캡 · R6 밀키웨이 5B · R7 블랙홀 10B), 러닝 트레일·아우라 곱하기 배수(×1.5/×2/×3/×5 · ×2/×5/×30/×40 → 최고 ×200), 즉시 업그레이드 패스(150 로벅스), 안전지대 리디자인, 테마 맵, 한정 묶음 번들 팩, 갤럭시 돌연변이(×3.2) & 은하 제단, 돌연변이 부착 확률표, 💎 다이아몬드(로열) 특성(×4.0), 2027 새해 업데이트(해돋이 지역 · 보름달 토끼 · 새해 돌연변이), 특별 새해 카운트다운 어드민 어뷰즈, 스타트 코드 v0.5.2, 업로드 체크리스트">
+<title>별똥별 줍기 대작전 — 게임 설계도 v0.6 · POLPOL</title>
+<meta name="description" content="초4 아드님이 직접 떠올린 로블록스 게임 「별똥별 줍기 대작전」 설계도 v0.6 (파트 6) 통합 확장판 — 2027 새해 12일 연속 출석 체크(11일차 로벅스 에그 1개 · 12일차 보름달 토끼 💎×4.0 확정 + 👑 2027 출석왕), 보스 킬 카운트 마일스톤 8단계(1/5/10/25/50/100/250/500회), 보스 제단 과부하 소환(30분 자동 · 게이지 100% · 즉시 충전 75 로벅스 · !boss), 떠돌이 특별 상인 NPC & 로벅스 즉시 재입고 40 로벅스, 버닝 퀘스트 13종(로벅스 스킵), 외계인 지역 낚시터(확률표 8종), 인기 로벅스 게임패스 TOP 5, 3 로벅스 러닝머신 20단계 속도 부스트(×2~×1,000), 행운 2배 패스 399 로벅스(영원한 비밀 0.3%→2.0% 공개), 스타트 코드 v0.6, 업로드 체크리스트 — v0.5.2 규칙 100% 보존">
 <style>
   @font-face{font-family:'Galmuri11';font-style:normal;font-weight:400;font-display:swap;
     src:url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2') format('woff2');}
@@ -544,6 +544,34 @@
   .sztab-row.giant{background:#FFF3D6;}
   .sztab-row.giant .sz-pct{color:#B06400;}
   .v51chip{display:inline-block; margin:2px 0 0; padding:2px 7px; font-size:10px; font-weight:700; color:#fff; background:#B5175A; border:1.5px solid var(--border); border-radius:6px; line-height:1.4;}
+  /* ═══ v0.6 (파트 6) ═══ */
+  .v6grid{display:flex; flex-direction:column; gap:7px; margin:10px 0 0;}
+  .v6c{display:flex; gap:8px; align-items:flex-start; padding:9px 10px; background:#FFFDF7; border:2px solid var(--border); border-radius:12px; box-shadow:0 3px 0 var(--border);}
+  .v6c .v6ic{flex:0 0 30px; width:30px; height:30px; display:grid; place-items:center; background:#1F7A6B; color:#fff; border:2px solid var(--border); border-radius:8px; font-size:15px; line-height:1;}
+  .v6c .v6b{flex:1 1 auto; min-width:0; margin:0; font-size:11.4px; line-height:1.6; color:var(--muted);}
+  .v6c .v6b b{color:var(--ink);}
+  .v6c .v6t{margin:0 0 2px; font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.4;}
+  .v6tab{margin:10px 0 0; border:2.5px solid var(--border); border-radius:13px; overflow:hidden; background:#FFFDF7; box-shadow:0 3px 0 var(--border);}
+  .v6tab-row{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr); gap:5px; align-items:center; padding:8px 8px; border-bottom:2px dashed var(--line); font-size:10.6px; line-height:1.45; color:var(--ink); font-weight:700;}
+  .v6tab-row:last-child{border-bottom:0;}
+  .v6tab-head{background:#EAF7F3; font-size:9.4px; font-weight:700; color:var(--muted); border-bottom:2px solid var(--border);}
+  .v6tab-row .v6k{color:#0F6B5E; white-space:nowrap;}
+  .v6tab-row .v6num{text-align:right; white-space:nowrap;}
+  .v6tab-row .v6sub{display:block; font-size:8.9px; font-weight:700; color:var(--muted); line-height:1.35;}
+  .v6tab-row.hit{background:#FFF6DC;}
+  .v6tab-row.grand{background:#FFE9A8;}
+  .v6tab-row.secret{background:#F1E8FF;}
+  .v6chip{display:inline-block; margin-left:3px; padding:1px 6px; font-size:9.2px; font-weight:700; color:#fff; background:#B5175A; border:1.5px solid var(--border); border-radius:6px; line-height:1.4; white-space:nowrap;}
+  .v6chip.gold{background:#B06400;}
+  .v6tab.c2 .v6tab-row{grid-template-columns:52px minmax(0,1fr);}
+  .v6tab.c-mer .v6tab-row{grid-template-columns:minmax(0,1fr) 74px 44px;}
+  .v6tab.c-quest .v6tab-row{grid-template-columns:24px minmax(0,1.25fr) minmax(0,1.35fr) 46px;}
+  .v6tab.c-fish .v6tab-row{grid-template-columns:48px minmax(0,1fr) 64px minmax(0,1.05fr);}
+  .v6tab-head .v6num, .v6tab-head .v6k{white-space:normal;}
+  .v6tab.c-gp .v6tab-row{grid-template-columns:28px minmax(0,1fr) 58px minmax(0,1.3fr);}
+  .v6tab.c-luck .v6tab-row{grid-template-columns:minmax(0,1fr) 60px 66px 58px;}
+  .v6tab.c-boost .v6tab-row{grid-template-columns:56px 74px 74px minmax(0,1fr);}
+  .v6tab.c-boss .v6tab-row{grid-template-columns:62px minmax(0,1fr);}
 </style>
 </head>
 <body data-tone="xmas" data-occasion="xmas" data-season="winter">
@@ -565,7 +593,7 @@
         <span class="brand"><span class="brand-tag" id="brandTag" aria-hidden="true"></span>STARFALL GAME DESIGN</span>
         <h1>별똥별 줍기 대작전</h1>
         <p class="lead">아드님이 직접 떠올린 게임 아이디어를<br>이제 <b>누구나 자기 베이스를 가진 한 판</b>으로 확장했어요!</p>
-        <span class="version-chip">v0.5.2 · 🛠️ Studio 컴파일 오류 해결(Luau local 200 제한 → G 테이블) · 🧹 기본 Baseplate·SpawnLocation 자동 제거 · 🐉 영원한 우주룡 0.3% · v0.5.1 기능 그대로</span>
+        <span class="version-chip">v0.6 (파트 6) · 📅 2027 새해 12일 연속 출석(11일차 💎 로벅스 에그 · 12일차 🐇 보름달 토끼 💎×4.0 확정) · 👹 보스 킬 마일스톤 8단계 · ⛩️ 보스 제단 과부하 소환 · 🐪 떠돌이 특별 상인 &amp; 즉시 재입고 · 🔥 버닝 퀘스트 13종 · 👽 외계인 지역 낚시터 · 🎟️ 게임패스 TOP 5 · 🏃 3 로벅스 20단계 부스트 · 🍀 행운 2배 패스 (v0.5.2 기능 100% 그대로!)</span>
         <div class="badge-row">
           <span class="theme-badge en" id="themeBadge" data-kind="occasion">MERRY XMAS</span>
           <span class="weather-badge" id="weatherBadge" hidden></span>
@@ -576,7 +604,7 @@
     <p class="date-line" id="dateLine">오늘은 2026년 12월 26일 토요일 · 크리스마스 다음 날!</p>
   </header>
 
-  <p class="note"><b>「별똥별 줍기 대작전」 v0.5.2</b> — 12월 26일 아드님의 요청으로 <b>🛠️ Studio 컴파일 오류 해결(맨 위 local 521개 → G 테이블 1개 · Luau local 200개 제한) · 🧹 기본 Baseplate·SpawnLocation 자동 제거 · 🐉 영원한 우주룡 0.3% / 🦊 별빛 여우 37.0%</b>를 고쳤어요! v0.5.1의 <b>📏 별똥별 크기 랜덤(작음 ×0.8 · 보통 ×1.0 · 큼 ×1.45 · 초대형 ×2.0 · 🌠 거대 ×2.8 · 보상 ×0.8~×5.0) · 🏃 러닝머신 속도 개편(1~5단계 +5 / +35 / +500 / +1,000 / +3,000 · speedPower · 실제 이동 WalkSpeed 16~80 안전 캡) · 🗺️ 지역 한정 속도(R1 0 · R2 20 · R3 50 · R4 150 · R5 350 · R6 밀키웨이 5B · R7 블랙홀 10B · R8·R9 1K) · 🏃 러닝 트레일·아우라 곱하기 배수(최고 ×200) · ⚡ 즉시 업그레이드 패스(150 로벅스)</b>를 더했어요! v0.5 전체 통합판 기능(<b>⭐ 안전지대 리디자인 · 🗺️ 테마 맵 · 🎁 한정 묶음 번들 팩 · 🌌 갤럭시 돌연변이(×3.2) &amp; 은하 제단 · 🎲 부착 확률표 · 💎 다이아몬드(로열) 특성(×4.0) · 🌅 2027 해돋이 지역 &amp; 🌕 보름달 토끼 · 🎆 특별 새해 카운트다운 어드민 어뷰즈</b>)은 <b>그대로 전부</b> 들어 있어요. <b>한눈에 보기 → v0.5.1 &amp; v0.5 새 기능 → v0.4 대확장 → 규칙 설계표 → v0.3 기능 → 크리스마스 → 합성 → 어드민 → 로벅스 → 스타트 코드 → 로드맵</b> 순서!</p>
+  <p class="note"><b>「별똥별 줍기 대작전」 v0.6 (파트 6)</b> — 12월 26일 아드님이 요청한 <b>📅 2027 새해 12일 연속 출석 체크 · 👹 보스 킬 카운트 마일스톤 · ⛩️ 보스 제단 과부하 소환 · 🐪 떠돌이 특별 상인 &amp; 로벅스 즉시 재입고 · 🔥 버닝 퀘스트 13종 · 👽 외계인 지역 낚시터 · 🎟️ 인기 로벅스 게임패스 TOP 5 · 🏃 3 로벅스 러닝머신 20단계 부스트 · 🍀 행운 2배 패스</b>를 통째로 담았어요! v0.5.2 규칙(<b>🛠️ local G = {} 테이블 패턴 · 🧹 기본 Baseplate·SpawnLocation 자동 제거 · 🐉 영원한 우주룡 0.3% / 🦊 별빛 여우 37.0% · v0.5.1 별똥별 크기 랜덤 · 러닝머신 1~5단계 · 🌅 해돋이 지역 &amp; 🌕 보름달 토끼 · 🎁 묶음 번들 · 💎 다이아몬드 특성</b>)은 <b>100% 그대로</b>예요. <b>한눈에 보기 → v0.6 (파트 6) → v0.5.2 → v0.4 대확장 → 규칙 설계표 → v0.3 → 크리스마스 → 합성 → 어드민 → 로벅스 → 스타트 코드 v0.6 → 로드맵</b> 순서!</p>
   <p class="note"><b>🎟️ v0.4.2 가격 수정 · 8대 우주 신수</b> — 로벅스 에그 <b>1개 80 로벅스</b> · <b>60알 한정 팩 3,000 로벅스</b>(알당 50, 37.5% 할인) · <b>100알 한정 팩 4,500 로벅스</b>(알당 45, 43.75% 할인) · 로벅스 에그 전용 <b>8대 우주 신수 8종</b>(🦊 별빛 여우 37.0% ~ 🐉 영원한 우주룡 0.3% · 확률 합계 100.0%) · 광장 <b>💖 기부함</b>(50·100·500·1,000·5,000·10,000 + 직접 입력) · <b>TOP 3 동상 · 💖 기부 최강자(4~10위) · 💰 돈 순위(코인 TOP 10)</b> · <b>로벅스는 언제나 플레이어 → 나(제작자) 방향으로만 들어와요!</b></p>
 
   <nav class="toc" aria-label="목차">
@@ -584,6 +612,7 @@
     <ol>
       <li><a href="#loop"><span class="n">FLOW</span><span>한눈에 보기 — 한 판 승리 루틴</span></a></li>
       <li><a href="#v05"><span class="n">NEW</span><span>v0.5.2 — 긴급 실행 오류 수정 · Baseplate 자동 제거 · v0.5.1 &amp; v0.5 전체 통합판</span></a></li>
+      <li><a href="#v06"><span class="n">NEW</span><span>v0.6 (파트 6) — 새해 12일 출석 · 보스 제단·킬 마일스톤 · 떠돌이 상인 · 버닝 퀘스트 · 외계인 낚시터 · 게임패스 TOP 5</span></a></li>
       <li><a href="#v04"><span class="n">V04</span><span>v0.4 대확장 — 내 베이스·보스·트레일·로벅스 왕창</span></a></li>
       <li><a href="#rules"><span class="n">RULE</span><span>규칙 설계표 — 별똥별·지역 8곳·빠따·합성 숫자</span></a></li>
       <li><a href="#v03"><span class="n">V03</span><span>v0.3 기능 — 일자 길·별 모양·상점·도감·음악</span></a></li>
@@ -690,6 +719,61 @@
       <div class="plan" role="table" aria-label="v0.5 특별 새해 카운트다운 어드민 어뷰즈 — 2026-12-31 23:59:50 KST 카운트다운 → 2027-01-01 00:00 딱 자정 발동"><div class="plan-row"><span class="plan-k">평소 주간 일정 (그대로 유지!)</span><span class="plan-v"><b>매주 토요일 17:00 KST · 30분</b> — 첫 시작 <b>2027-01-02 (토) 17:00 KST</b> (ADMIN_ABUSE_START_EPOCH = 1798876800)</span></div><div class="plan-row"><span class="plan-k">🎆 특별 새해 카운트다운 어드민 어뷰즈</span><span class="plan-v"><b>2026-12-31 (목) 23:59:50 KST</b> 카운트다운 시작 → <b>2027-01-01 (금) 00:00:00 KST 딱 자정</b>에 발동! (SPECIAL_NEW_YEAR_ADMIN_EVENT)</span></div><div class="plan-row"><span class="plan-k">카운트다운</span><span class="plan-v">23:59:50부터 <b>10 → 9 → … → 1초</b> 카운트다운 토스트 (countdownStartEpoch = 1798729190 · midnightEpoch = 1798729200 · countdownSeconds = 10)</span></div><div class="plan-row"><span class="plan-k">딱 00:00에</span><span class="plan-v">🎆 <b>어드민 어뷰즈 + 새해 업데이트(해돋이 지역 · 새해 돌연변이 · 보름달 토끼) 동시 시작!</b> 서버 전체 공지 + 금빛 폭죽 12발 + 30분 동안 (!legend + !night + !speed + !shard + !boss + !snow)</span></div><div class="plan-row"><span class="plan-k">자동 발동</span><span class="plan-v">어드민(ADMIN_USER_IDS)이 게임에 있으면 자동으로 <b>!legend · !night · !speed · !shard · !boss</b> 발동! 어드민이 없으면 들어올 때까지 기다려요.</span></div><div class="plan-row"><span class="plan-k">HUD 표시</span><span class="plan-v">자정 전후 30분 동안 HUD 넷째 줄에 「🎆 새해 카운트다운까지 00:00:07」 / 「🎆 새해 어드민 어뷰즈 진행 중! 남은 00:29:59」가 보여요!</span></div></div>
       <h3>⑨ v0.5에서 추가된 것 · 아직 안 된 것</h3>
       <div class="chk"><div class="chk-item"><span class="ck">추가 ✓</span><span>⭐ 안전지대 리디자인 (#11578) — 통째로 노란 바닥 X → 넓은 직사각형 104×88 · 경계 긴 노란색 선 4줄 · 선/바닥에 「안전지대」 큰 글씨</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🗺️ 지역별 테마 간판·바닥 — 별똥별 지역 · 달 지역 · 화성 지역 · 우주 보스 지역 · 코스믹 대장 지역 · 밀키웨이 지역 · 블랙홀 지역 · 크리스마스 마을 · 해돋이 지역 · 구역마다 그 테마 별똥별이 직접 낙하</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎁 한정 묶음 번들 3단계 (5알 1,000 · 10알 1,800 · 30알 4,500 로벅스) — 비밀 등급(50B급) 확정 펫 1마리 · 별똥별 조각 50 · 로벅스 에그 5/10/30 · 돌연변이 캡슐(눈 최대 5 · 별똥별 최대 10 · 갤럭시 최대 5 · 💎) · 새해 돌연변이 제외!</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🌌 갤럭시 돌연변이 ×3.2 & 은하 제단 — 코스믹 대장·밀키웨이·블랙홀 밤 피버(보라 별빛 조각) + 지역 보스(은하 먼지) · 밀키웨이 옆 은하 제단 E 조합 (보라조각 15 + 은하먼지 5)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎲 돌연변이 부착 확률표 — 별똥별 10% · 눈 25% · 갤럭시 50% · 💎 다이아몬드/현질 번들 특권 100% 확정</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>💎 다이아몬드(로열) 특성 ×4.0 — 로벅스 번들/상점 전용 · 100% 확정 부착 · 금빛 왕관 + 다이아몬드 결정 회전 아우라</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🌅 2027 새해 업데이트 — 해돋이 지역(R9) 포탈 · 새해 한정 펫 8종(🌕 보름달 토끼=달토끼 · 🌕 새해 보름달 팩) · 새해 돌연변이(복주머니 30 → ×4.5 · 번들 제외) · NEW_YEAR_EVENT_ENABLED/날짜 스위치(2027-01-01 하루) · 밤마다 금빛 폭죽·카운트다운</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎆 특별 새해 카운트다운 어드민 어뷰즈 — 2026-12-31 23:59:50 KST 카운트다운 10→1초 → 2027-01-01 00:00:00 KST 딱 자정에 어드민 어뷰즈 + 새해 업데이트 동시 시작! (평소 매주 토요일 17:00 일정은 그대로)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 HUD 4번째 줄 추가 — 🌌 보라조각 · ✨ 은하먼지 · 🧧 복주머니 · 도감 126칸(새해 한정 펫 8종 추가)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🌙 밤 피버 시간 15초 → 30초 (NIGHT_DURATION = NIGHT_SECONDS = 30 · 낮 4분=240초는 그대로)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>📏 v0.5.1 별똥별 크기 랜덤 (#11808) — 작음 ×0.8(보상 ×0.8) · 보통 ×1.0 · 큼 ×1.45(×1.8) · 초대형 ×2.0(×3.0) · 🌠 거대 ×2.8(×5.0 · 2% · 이름표+토스트)! 모든 별똥별(+한정 별똥별·!legend) 스폰 시 랜덤 · 영원한 비밀 150B 그대로!</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 v0.5.1 러닝머신 속도 개편 — 1~5단계 +5 / +35 / +500 / +1,000 / +3,000(최종 상한!) · speedPower 16→4,556(4.6K) · 실제 WalkSpeed는 로그 매핑 16~80 안전 캡 · HUD·한정 판정은 speedPower(formatBigNum)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🗺️ v0.5.1 지역 한정 속도(speedPower) — R1 0(제한 없음) · R2 20 · R3 50 · R4 150 · R5 350 · R6 밀키웨이 5B · R7 블랙홀 10B · R8·R9 1K (5B·10B는 다음 확장 6~9단계에서!)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 v0.5.1 러닝 트레일·아우라 배수 상향 — 트레일 ×1.5 / ×2.0 / ×3.0 / ×5.0 · 아우라 ×2.0 / ×5.0 / ×30.0 / ×40.0 (장착하면 곱해져요 → 최고 ×200!)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>⚡ v0.5.1 즉시 업그레이드 패스(150 로벅스) — 코인이 부족해도 로벅스로 러닝머신 5단계 + 트레일·아우라 4종 해금·최고 단계 장착!</span></div><div class="chk-item no"><span class="ck">다음에</span><span>Roblox Studio 실제 실행 — 파싱·수치 대조·페이지 일치만 검증했어요 (▶ Play에서 한 번 확인해 주세요!)</span></div><div class="chk-item no"><span class="ck">다음에</span><span>새해 이벤트 실제 오픈 — NEW_YEAR_EVENT_ENABLED = false 기본값이라 1월 1일에 쓰려면 true로 바꿔야 해요!</span></div><div class="chk-item no"><span class="ck">다음에</span><span>밀키웨이 5B · 블랙홀 10B 도달 — 다음 확장 러닝머신 6단계 5,000 → 7단계 8,000 → 8단계 10,000 → 9단계 15,000+ 단계가 열리면 쾌적하게 뚫려요!</span></div><div class="chk-item no"><span class="ck">다음에</span><span>데이터 저장(DataStore)은 아직 없어요 — 나갔다 들어오면 초기화!</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2-b. v0.6 (파트 6) 통합 확장 -->
+  <section class="step bonus" id="v06" aria-labelledby="v06-h">
+    <div class="step-head">
+      <span class="num bonus">V0.6<b>2</b></span>
+      <div>
+        <h2 id="v06-h">v0.6 (파트 6) — 새해 12일 출석 · 보스 킬 마일스톤 · 보스 제단 과부하 · 떠돌이 상인 · 버닝 퀘스트 · 외계인 낚시터 · 게임패스 TOP 5</h2>
+        <p>v0.5.2 기능·숫자 100% 그대로! 위에 8가지 새 시스템을 얹었어요 — 📅 12일 연속 출석(11일차 💎 로벅스 에그 · 12일차 🐇 보름달 토끼) · 👹 보스 킬 마일스톤 1~500회 · ⛩️ 30분 자동 + 재료 100% 과부하 소환 · 🐪 하루 1회 떠돌이 상인 &amp; 즉시 재입고 40 로벅스 · 🔥 버닝 퀘스트 13종 · 👽 외계인 낚시터 · 🎟️ 게임패스 TOP 5 &amp; 🍀 행운 2배(0.3%→2.0%) · 🏃 3 로벅스 20단계 부스트(×1,000)</p>
+      </div>
+    </div>
+    <div class="step-body">
+      <h3 id="v06-cards">✨ v0.6 한눈에 — 8가지 새 시스템</h3>
+      <div class="v6grid"><div class="v6c"><span class="v6ic" aria-hidden="true">📅</span><div class="v6b"><p class="v6t"><b>2027 새해 12일 연속 출석 체크</b></p>KST 자정 기준 하루 1회! 1~10일차 보상표 + <b>11일차 💎 로벅스 에그 1개 무료</b>(80 로벅스 에그!) + <b>12일차 그랜드 프라이즈</b> — 🐇 새해 한정 <b>'보름달 토끼' 펫(💎 다이아몬드 ×4.0 확정!)</b> + 로벅스 에그 2개 + 즉시 부화권 1장 + 칭호 <b>👑 2027 출석왕</b> + 금빛 새해 오라!</div></div><div class="v6c"><span class="v6ic" aria-hidden="true">👹</span><div class="v6b"><p class="v6t"><b>보스 킬 카운트 마일스톤</b></p><code>bossKills</code> 누적 → 자동 보상! 1 / 5 / 10 / 25 / <b>50(💎 로벅스 에그 + 한정 보스 슬레이어 빠따)</b> / <b>100(비밀 확정 펫 + 붉은 번개 보스 킬러 아우라 + 👑 보스 지배자)</b> / 250 / <b>500(코스믹·디바인 확정 팩 + 로벅스 에그 3개 + 특별 동상 + 금빛 닉네임)</b></div></div><div class="v6c"><span class="v6ic" aria-hidden="true">⛩️</span><div class="v6b"><p class="v6t"><b>보스 제단 과부하(오버차지) 소환</b></p>기본 <b>30분(1800초)마다 자동 등장</b> + 남은 시간 타이머 · 맵의 <b>「보스 제단」</b>에 <b>✨ 별빛 조각 10 + 🌌 은하 먼지 3 + ⚡ 보스 코어 1</b> → 서버 공동 게이지 0→100% → <b>100% 과부하 시 번개·사이렌·흔들림 + 보스 즉시 각성!</b> · 즉시 충전 <b>75 로벅스</b> · 어드민 <code>!boss</code>·<code>!altar</code></div></div><div class="v6c"><span class="v6ic" aria-hidden="true">🐪</span><div class="v6b"><p class="v6t"><b>떠돌이 특별 상인 & 로벅스 즉시 재입고</b></p>하루 1회(19:00 KST · 30분 체류) 반짝이는 마차와 함께 등장! 한정 돌연변이 캡슐(갤럭시·눈·다이아몬드) · 보스 코어 · 고농축 은하 먼지 · 한정 빠따 스킨 · 즉시 부화권 · <b>즉시 재입고(Restock) 40 로벅스</b>(35~50 로벅스)</div></div><div class="v6c"><span class="v6ic" aria-hidden="true">🔥</span><div class="v6b"><p class="v6t"><b>버닝 퀘스트 13종</b></p>보스 제단 재료 모으기 · 과부하 소환 참여 · 보스 처치 · 떠돌이 상인 방문·구매 · 돌연변이 제작 · 연속 출석 · 외계인 낚시 … 완료 시 코인·별빛 조각·은하 먼지·돌연변이 캡슐·칭호 + <b>로벅스 스킵/가속 상품</b>!</div></div><div class="v6c"><span class="v6ic" aria-hidden="true">👽</span><div class="v6b"><p class="v6t"><b>외계인 지역(R10) 낚시터</b></p>광장 서쪽 <b>👽 외계인 포탈</b> → 외계인 지역 · 🎣 <b>낚시터(낚시함)</b> · <b>외계인 낚싯대(5,000코인)</b>로 별빛 물고기·외계 펫·은하 먼지·희귀 별똥별을 낚는 미니게임 루프(확률표 8종 · 합계 100%)!</div></div><div class="v6c"><span class="v6ic" aria-hidden="true">🎟️</span><div class="v6b"><p class="v6t"><b>인기 로벅스 게임패스 TOP 5</b></p>🧲 별똥별 자석 · 💰 코인 2배 영구 · <b>🍀 행운 2배(399 로벅스 — 영원한 비밀 0.3% → 2.0% 등 확률 공개 표기!)</b> · 🎒 가방 무제한 · ⏩ 즉시 부화</div></div><div class="v6c"><span class="v6ic" aria-hidden="true">🏃</span><div class="v6b"><p class="v6t"><b>3 로벅스 러닝머신 20단계 부스트</b></p>1단계 <b>3 로벅스(×2)</b> → 5단계 20(×30) → 10단계 150(×120) → 15단계 520(×400) → <b>20단계 1,500 로벅스(×1,000)</b> — 완만한 배수 곡선!</div></div></div>
+
+      <h3 id="attendance">① 📅 2027 새해 12일 연속 출석 체크 (#12275 · #12280)</h3>
+      <p>KST 자정 기준 <b>하루 1회</b> 출석 체크! 별빛 광장 북쪽 <b>📅 2027 새해 12일 출석 체크</b> 진열대에서 <span class="kbd">E</span>를 누르면 그날 보상이 바로 들어와요. 11일차엔 <b>💎 로벅스 에그 1개 무료(80 로벅스 에그)</b>, 12일차엔 <b>🐇 새해 한정 '보름달 토끼'(💎 다이아몬드 ×4.0 확정!)</b> 그랜드 프라이즈!</p>
+      <div class="v6tab c2" role="table" aria-label="v0.6 2027 새해 12일 연속 출석 체크 보상표 — 1~10일차 · 11일차 로벅스 에그 1개 · 12일차 보름달 토끼"><div class="v6tab-row v6tab-head" role="row"><span>일차</span><span>보상 (KST 자정 기준 하루 1회 · 출석 체크 E)</span></div><div class="v6tab-row" role="row"><span class="v6k">1일차</span><span>코인 5,000 + ✨ 별빛 조각 3개</span></div><div class="v6tab-row" role="row"><span class="v6k">2일차</span><span>코인 15,000 + 무료 일반 에그 1개</span></div><div class="v6tab-row" role="row"><span class="v6k">3일차</span><span>✨ 별빛 조각 5개 + 코인 2배 부스트(15분)</span></div><div class="v6tab-row" role="row"><span class="v6k">4일차</span><span>코인 50,000 + 무료 희귀 에그 1개</span></div><div class="v6tab-row hit" role="row"><span class="v6k">5일차</span><span>🌌 은하 먼지 2개 + 러닝머신 속도 부스트(15분)</span></div><div class="v6tab-row" role="row"><span class="v6k">6일차</span><span>코인 150,000 + ✨ 별빛 조각 10개</span></div><div class="v6tab-row" role="row"><span class="v6k">7일차</span><span>무료 영웅 에그 1개 + 🎁 중간 출석 칭호 「새해 도전자」</span></div><div class="v6tab-row" role="row"><span class="v6k">8일차</span><span>🌌 은하 먼지 3개 + 돌연변이 캡슐(별똥별) 1개</span></div><div class="v6tab-row" role="row"><span class="v6k">9일차</span><span>코인 500,000 + ✨ 별빛 조각 15개</span></div><div class="v6tab-row" role="row"><span class="v6k">10일차</span><span>무료 전설 에그 1개 + 돌연변이 캡슐(눈) 1개</span></div><div class="v6tab-row hit" role="row"><span class="v6k">11일차</span><span>💎 로벅스 에그 1개 무료 지급 (80 로벅스 에그!)<span class="v6chip">💎 80 로벅스 에그</span></span></div><div class="v6tab-row grand" role="row"><span class="v6k">12일차</span><span>🐇 새해 한정 &#x27;보름달 토끼&#x27; 펫 (💎 다이아몬드 ×4.0 확정!) + 로벅스 에그 2개 + 즉시 부화권 1장 + 칭호 「👑 2027 출석왕」 + 금빛 새해 오라<span class="v6chip gold">👑 그랜드 프라이즈</span></span></div></div>
+      <div class="plan" role="table" aria-label="v0.6 2027 새해 12일 연속 출석 체크 — KST 자정 · 11일차 로벅스 에그 1개 · 12일차 보름달 토끼"><div class="plan-row"><span class="plan-k">기간·방식</span><span class="plan-v"><b>KST 자정 기준 하루 1회</b> 출석 체크! 별빛 광장 북쪽 <b>📅 2027 새해 12일 출석 체크</b> 진열대 <span class="kbd">E</span> → 그날 보상 즉시 지급 · 하루 2번은 안 돼요!</span></div><div class="plan-row"><span class="plan-k">데이터 구조</span><span class="plan-v"><code>attendanceDay</code>(며칠째) · <code>lastAttendanceDate</code>("YYYY-MM-DD" KST) · <code>attendanceClaimed</code>(오늘 받았나) — <code>G.attend[player]</code></span></div><div class="plan-row"><span class="plan-k">1~10일차</span><span class="plan-v">보상표 그대로 — 코인 · ✨ 별빛 조각 · 무료 일반/희귀/영웅/전설 에그 · 🌌 은하 먼지 · 돌연변이 캡슐(별똥별·눈) · 코인 2배/러닝머신 부스트(15분) · 7일차 칭호 <b>새해 도전자</b></span></div><div class="plan-row"><span class="plan-k">11일차</span><span class="plan-v"><b>💎 로벅스 에그 1개 무료 지급</b> — <b>80 로벅스</b>짜리 로벅스 에그를 공짜로 열어요! (8대 우주 신수 8종 중 1마리 · 확률 100.0%)</span></div><div class="plan-row"><span class="plan-k">12일차 그랜드 프라이즈</span><span class="plan-v">🐇 <b>보름달 토끼</b> (💎 다이아몬드 ×4.0 확정!) + 로벅스 에그 2개 + 즉시 부화권 1장 + 한정 칭호 <b>👑 2027 출석왕</b> + 금빛 새해 오라</span></div><div class="plan-row"><span class="plan-k">※ 진짜 로벅스 아님</span><span class="plan-v">진짜 Roblox 계정 로벅스는 스크립트로 공짜 지급 불가! 게임 안 재화(🎟️ 로벅스)·로벅스 에그(80 로벅스)·한정 펫·칭호로 현질급 보상을 대신해요</span></div><div class="plan-row"><span class="plan-k">12일 완주 후</span><span class="plan-v">12일차를 다 받으면 <b>👑 2027 출석왕</b> — 날마다 출석 도장은 계속 찍혀요 (보상은 12일차까지)!</span></div></div>
+
+      <h3 id="bosskill">② 👹 보스 처치 횟수(킬 카운트) 마일스톤 (#12326)</h3>
+      <p>보스를 처치할 때마다 <code>bossKills</code>가 +1 누적되고, 아래 목표에 도달하면 <b>자동으로 보상이 지급</b>돼요(토스트 + 서버 공지 + Output). 보스를 잡으면 <b>⚡ 보스 코어</b>도 1개 떨어져요!</p>
+      <div class="v6tab c-boss" role="table" aria-label="v0.6 보스 처치 횟수 마일스톤 보상표 — 1/5/10/25/50/100/250/500회"><div class="v6tab-row v6tab-head" role="row"><span>처치 횟수</span><span>마일스톤 보상 (도달 시 자동 지급 + 토스트·공지!)</span></div><div class="v6tab-row" role="row"><span class="v6k">1회</span><span>코인 10,000 + ✨ 별빛 조각 5개</span></div><div class="v6tab-row" role="row"><span class="v6k">5회</span><span>무료 희귀 에그 1개 + 🌌 은하 먼지 2개</span></div><div class="v6tab-row" role="row"><span class="v6k">10회</span><span>무료 영웅 에그 1개 + 칭호 「보스 사냥꾼」</span></div><div class="v6tab-row" role="row"><span class="v6k">25회</span><span>무료 전설 에그 1개 + 돌연변이 캡슐(별똥별) 1개</span></div><div class="v6tab-row hit" role="row"><span class="v6k">50회</span><span>💎 로벅스 에그 1개 무료 + 한정 「보스 슬레이어 빠따」</span></div><div class="v6tab-row hit" role="row"><span class="v6k">100회</span><span>비밀(Secret) 확정 펫 1마리 + 붉은 번개 「보스 킬러 아우라」 + 칭호 「👑 보스 지배자」</span></div><div class="v6tab-row secret" role="row"><span class="v6k">250회</span><span>코스믹 확정 팩 1개 + 💎 로벅스 에그 1개 + ✨ 별빛 조각 30개</span></div><div class="v6tab-row secret" role="row"><span class="v6k">500회</span><span>디바인 확정 팩 1개 + 💎 로벅스 에그 3개 + 특별 동상 「보스 기념비」 + 금빛 닉네임 「👑 황금 보스 사냥꾼」</span></div></div>
+
+      <h3 id="altar">③ ⛩️ 보스 제단 과부하(오버차지) 소환 (#12334 · #12339)</h3>
+      <p>보스는 기본 <b>30분(1800초)마다 자동 등장</b>하고, 별빛 광장 남동쪽 <b>「보스 제단」</b>에 재료를 바치면 <b>서버 공동 게이지</b>가 차올라요. 100% 과부하가 되면 <b>번개·사이렌·흔들림</b> 연출과 함께 보스가 <b>즉시 각성</b>!</p>
+      <div class="plan" role="table" aria-label="v0.6 보스 제단 과부하 소환 — 30분 자동 · 재료 별빛 조각 10 + 은하 먼지 3 + 보스 코어 1 · 게이지 0→100% · 즉시 충전 75 로벅스"><div class="plan-row"><span class="plan-k">기본 자동 등장</span><span class="plan-v"><b>30분(1800초)마다</b> 보스 제단이 저절로 100% 과부하 → 보스 즉시 각성! HUD·제단 간판에 <b>남은 시간 타이머</b>(⏰ MM:SS)가 보여요.</span></div><div class="plan-row"><span class="plan-k">직접 소환 — 「보스 제단」</span><span class="plan-v">별빛 광장 남동쪽 <b>⛩️ 보스 제단</b> 진열대 <span class="kbd">E</span> — 재료 <b>✨ 별빛 조각 10 + 🌌 은하 먼지 3 + ⚡ 보스 코어 1</b> (1세트) → <b>서버 공동 게이지 +25%</b>! (서버 전체 유저 협동!)</span></div><div class="plan-row"><span class="plan-k">⚡ 보스 코어</span><span class="plan-v">지역 보스를 처치하면 <b>⚡ 보스 코어 1개</b>가 떨어져요! (떠돌이 상인도 팔아요 · HUD 5번째 줄에 표시)</span></div><div class="plan-row"><span class="plan-k">100% 과부하!</span><span class="plan-v">게이지가 <b>100%</b>가 되면(재료 4세트) 하늘에 <b>번개</b>가 치고 <b>사이렌(빨강·파랑 경광등)</b> + 제단 <b>흔들림</b> 연출과 함께 <b>⚡ 과부하 보스</b>가 즉시 각성/등장! (HP·코인·로벅스 ×2 · 게이지 0%로 초기화 · 30분 타이머 다시 시작)</span></div><div class="plan-row"><span class="plan-k">💚 즉시 충전 (로벅스)</span><span class="plan-v">제단 옆 <b>⚡ 제단 즉시 충전</b> 진열대 — <b>75 로벅스</b>(50~100 로벅스 자리)로 게이지를 한 번에 100%까지!</span></div><div class="plan-row"><span class="plan-k">제작자 어드민 명령</span><span class="plan-v">채팅 <code>!boss</code> — 지금 있는 지역에 보스 즉시 소환 · <code>!altar</code> — 보스 제단 100%% 과부하 즉시 발동! (ADMIN_USER_IDS 본인만!)</span></div></div>
+
+      <h3 id="merchant">④ 🐪 떠돌이 특별 상인 NPC &amp; 로벅스 즉시 재입고 (#12347)</h3>
+      <p>하루 1회, <b>반짝이는 마차와 포탈</b>과 함께 나타나는 <b>떠돌이 특별 상인</b>! 평소 상점에선 절대 못 사는 한정 아이템만 팔아요. 다 팔리면 <b>로벅스 즉시 재입고</b>로 새 물건을 채워요.</p>
+      <div class="v6tab c-mer" role="table" aria-label="v0.6 떠돌이 특별 상인 한정 판매 7종 — 갤럭시·눈·다이아몬드 캡슐 · 보스 코어 · 고농축 은하 먼지 · 빠따 스킨 · 즉시 부화권"><div class="v6tab-row v6tab-head" role="row"><span>떠돌이 한정 상품</span><span class="v6num">가격</span><span class="v6num">재고</span></div><div class="v6tab-row" role="row"><span>🌌 <b>갤럭시 돌연변이 캡슐</b> ×1</span><span class="v6num">120 로벅스</span><span class="v6num">3개</span></div><div class="v6tab-row" role="row"><span>❄️ <b>눈 돌연변이 캡슐</b> ×1</span><span class="v6num">80 로벅스</span><span class="v6num">3개</span></div><div class="v6tab-row" role="row"><span>💎 <b>다이아몬드 돌연변이 캡슐</b> ×1</span><span class="v6num">200 로벅스</span><span class="v6num">2개</span></div><div class="v6tab-row" role="row"><span>⚡ <b>보스 코어</b> ×1</span><span class="v6num">60 로벅스</span><span class="v6num">5개</span></div><div class="v6tab-row" role="row"><span>✨ <b>고농축 은하 먼지 (5개)</b> ×5</span><span class="v6num">70 로벅스</span><span class="v6num">4개</span></div><div class="v6tab-row" role="row"><span>⚔️ <b>한정 빠따 스킨 「별똥별 상인 빠따」</b> ×1</span><span class="v6num">150 로벅스</span><span class="v6num">1개</span></div><div class="v6tab-row" role="row"><span>🐣 <b>즉시 부화권</b> ×1</span><span class="v6num">40 로벅스</span><span class="v6num">2개</span></div></div>
+      <div class="plan" role="table" aria-label="v0.6 떠돌이 특별 상인 — 매일 19:00 KST 30분 · 한정 7종 · 로벅스 즉시 재입고 40 로벅스"><div class="plan-row"><span class="plan-k">🐪 떠돌이 특별 상인</span><span class="plan-v">하루 1회 — <b>매일 19:00 KST</b>에 <b>30분</b> 동안만 등장! 별빛 광장 한가운데 <b>반짝이는 마차 + 포탈</b>과 함께 나타나요. (남은 체류 시간 / 다음 등장 시각 타이머가 간판과 HUD에 보여요)</span></div><div class="plan-row"><span class="plan-k">한정 판매 품목</span><span class="plan-v">평소 상점에선 못 사는 7종 — 🌌 갤럭시 / ❄️ 눈 / 💎 다이아몬드 돌연변이 캡슐 · ⚡ 보스 코어 · ✨ 고농축 은하 먼지(5개) · ⚔️ 한정 빠따 스킨 「별똥별 상인 빠따」 · 🐣 즉시 부화권 (게임 안 🎟️ 로벅스로 구매)</span></div><div class="plan-row"><span class="plan-k">🔄 즉시 재입고 (Restock)</span><span class="plan-v">물건이 품절됐거나 새 목록이 필요할 때 <b>40 로벅스</b>(35~50 로벅스 자리) → 바로 모든 상품 재고 가득 재입고 + 서버 전체 알림!</span></div><div class="plan-row"><span class="plan-k">사는 법</span><span class="plan-v">상인 진열대 <span class="kbd">E</span> → 지금 고른 상품 구매(품절이면 다음 상품으로 자동 이동) · 어드민 <code>!merchant</code> → 10분 동안 바로 소환!</span></div><div class="plan-row"><span class="plan-k">버닝 퀘스트 연계</span><span class="plan-v">🐪 떠돌이 상인 <b>방문하기</b> · 🛒 <b>1번 구매하기</b> 퀘스트가 자동으로 진행돼요!</span></div></div>
+
+      <h3 id="burning">⑤ 🔥 보스·상인·출석 연계 버닝 퀘스트 13종</h3>
+      <p>해당 행동을 하면 진행도가 자동으로 쌓이고, 목표를 채우면 <b>보상이 자동 지급</b>돼요(반복 가능). 아직 안 한 퀘스트는 <b>로벅스로 스킵</b>할 수 있어요!</p>
+      <div class="v6tab c-quest" role="table" aria-label="v0.6 버닝 퀘스트 13종 — 보스 제단·상인·출석·돌연변이·낚시 연계 + 로벅스 스킵"><div class="v6tab-row v6tab-head" role="row"><span>#</span><span>버닝 퀘스트 (자동 진행!)</span><span>보상</span><span class="v6num">스킵🎟️</span></div><div class="v6tab-row" role="row"><span class="v6k">1</span><span>✨ 별빛 조각 10개 줍기<span class="v6sub">목표 10회 · shardCollect</span></span><span>코인 20,000 + ✨ 별빛 조각 2개</span><span class="v6num">15 🎟️</span></div><div class="v6tab-row" role="row"><span class="v6k">2</span><span>🌌 은하 먼지 3개 줍기<span class="v6sub">목표 3회 · dustCollect</span></span><span>코인 50,000</span><span class="v6num">20 🎟️</span></div><div class="v6tab-row" role="row"><span class="v6k">3</span><span>⚡ 보스 코어 1개 줍기<span class="v6sub">목표 1회 · coreCollect</span></span><span>코인 30,000 + 🌌 은하 먼지 1개</span><span class="v6num">25 🎟️</span></div><div class="v6tab-row" role="row"><span class="v6k">4</span><span>⛩️ 보스 제단에 재료 1세트 바치기<span class="v6sub">목표 1회 · altarOffering</span></span><span>코인 40,000 + ✨ 별빛 조각 5개</span><span class="v6num">20 🎟️</span></div><div class="v6tab-row" role="row"><span class="v6k">5</span><span>⚡ 보스 제단 과부하 소환 참여하기<span class="v6sub">목표 1회 · overchargeJoin</span></span><span>코인 100,000 + 🌌 은하 먼지 2개 + 칭호 「🔥 버닝 도전자」</span><span class="v6num">40 🎟️</span></div><div class="v6tab-row" role="row"><span class="v6k">6</span><span>👹 보스 1마리 처치하기<span class="v6sub">목표 1회 · bossKill</span></span><span>코인 80,000 + ✨ 별빛 조각 5개</span><span class="v6num">30 🎟️</span></div><div class="v6tab-row" role="row"><span class="v6k">7</span><span>👹 보스 3마리 처치하기<span class="v6sub">목표 3회 · bossKill</span></span><span>코인 200,000 + 돌연변이 캡슐(normal) 1개</span><span class="v6num">50 🎟️</span></div><div class="v6tab-row" role="row"><span class="v6k">8</span><span>🐪 떠돌이 상인 방문하기<span class="v6sub">목표 1회 · merchantVisit</span></span><span>코인 25,000 + ✨ 별빛 조각 3개</span><span class="v6num">15 🎟️</span></div><div class="v6tab-row" role="row"><span class="v6k">9</span><span>🛒 떠돌이 상인에게서 1번 구매하기<span class="v6sub">목표 1회 · merchantBuy</span></span><span>코인 60,000 + 🌌 은하 먼지 1개</span><span class="v6num">30 🎟️</span></div><div class="v6tab-row" role="row"><span class="v6k">10</span><span>🧬 돌연변이 1개 제작하기<span class="v6sub">목표 1회 · mutationCraft</span></span><span>코인 70,000 + ✨ 별빛 조각 5개</span><span class="v6num">25 🎟️</span></div><div class="v6tab-row" role="row"><span class="v6k">11</span><span>📅 연속 출석 3일 달성하기<span class="v6sub">목표 3회 · attendanceStreak</span></span><span>코인 150,000 + 🌌 은하 먼지 3개</span><span class="v6num">50 🎟️</span></div><div class="v6tab-row" role="row"><span class="v6k">12</span><span>🎣 외계인 낚시터에서 물고기 5마리 낚기<span class="v6sub">목표 5회 · fishCatch</span></span><span>코인 90,000 + ✨ 별빛 조각 5개</span><span class="v6num">30 🎟️</span></div><div class="v6tab-row" role="row"><span class="v6k">13</span><span>👽 외계 펫 1마리 낚기<span class="v6sub">목표 1회 · alienPetCatch</span></span><span>코인 300,000 + 돌연변이 캡슐(normal) 1개</span><span class="v6num">60 🎟️</span></div></div>
+      <div class="plan" role="table" aria-label="v0.6 버닝 퀘스트 13종 — 보스 제단 재료 · 과부하 참여 · 보스 처치 · 상인 방문·구매 · 돌연변이 · 연속 출석 · 외계인 낚시 + 로벅스 스킵"><div class="plan-row"><span class="plan-k">무엇?</span><span class="plan-v">보스 제단 · 떠돌이 상인 · 출석 · 돌연변이 · 외계인 낚시와 연계된 <b>버닝 퀘스트 13종</b>! 진행은 자동으로 쌓이고(해당 행동을 하면 +1), 목표를 채우면 <b>자동으로 보상을 받아요</b> (반복 가능!).</span></div><div class="plan-row"><span class="plan-k">보상</span><span class="plan-v">코인 · ✨ 별빛 조각 · 🌌 은하 먼지 · 돌연변이 캡슐 · 무료 에그 · 칭호 「🔥 버닝 도전자」 — 완료할 때마다 토스트 + Output 기록</span></div><div class="plan-row"><span class="plan-k">💎 로벅스 스킵/가속</span><span class="plan-v">광장 북쪽 <b>🔥 버닝 퀘스트</b> 진열대 <span class="kbd">E</span> → 아직 안 한 다음 퀘스트 1개를 <b>로벅스(스킵 가격 15~60 로벅스)</b>로 바로 완료! (로벅스는 제작자 금고로)</span></div><div class="plan-row"><span class="plan-k">📋 게시판</span><span class="plan-v">진열대 위 게시판에 앞 1~5번 퀘스트의 진행도(0/목표)·보상·스킵 가격·완료 횟수가 실시간으로 보여요!</span></div></div>
+
+      <h3 id="fishing">⑥ 👽 외계인 지역(R10) 낚시터 (#11752 · #11763)</h3>
+      <p>별빛 광장 서쪽 <b>👽 외계인 포탈</b>로 들어가는 새 구역 <b>외계인 지역</b>에 <b>낚시터(낚시함)</b>가 있어요. <b>외계인 낚싯대</b>로 별빛 물고기 · 외계 펫 · 은하 먼지 · 희귀 별똥별을 낚아요!</p>
+      <div class="v6tab c-fish" role="table" aria-label="v0.6 외계인 지역 낚시터 확률표 8종 — 합계 100.0%"><div class="v6tab-row v6tab-head" role="row"><span class="v6num">확률</span><span>낚이는 것</span><span>종류</span><span>보상</span></div><div class="v6tab-row hit" role="row"><span class="v6num"><b>40%</b></span><span>🌟 별빛 물고기</span><span class="v6k">물고기</span><span>코인 5,000 + ✨ 별빛 조각 1개</span></div><div class="v6tab-row hit" role="row"><span class="v6num"><b>22%</b></span><span>🐟 외계 물고기</span><span class="v6k">물고기</span><span>코인 15,000</span></div><div class="v6tab-row hit" role="row"><span class="v6num"><b>15%</b></span><span>✨ 은하 먼지</span><span class="v6k">재료</span><span>🌌 은하 먼지 1개</span></div><div class="v6tab-row hit" role="row"><span class="v6num"><b>10%</b></span><span>🌠 희귀 별똥별(전설)</span><span class="v6k">별똥별</span><span>🌠 전설 별똥별을 바로 들고 있기</span></div><div class="v6tab-row" role="row"><span class="v6num"><b>8%</b></span><span>👽 외계 펫 「아기 외계인」</span><span class="v6k">외계 펫</span><span>👽 외계 펫 「아기 외계인」</span></div><div class="v6tab-row" role="row"><span class="v6num"><b>3%</b></span><span>🐙 외계 대왕 문어</span><span class="v6k">물고기</span><span>코인 200,000 + 🌌 은하 먼지 2개</span></div><div class="v6tab-row secret" role="row"><span class="v6num"><b>1.5%</b></span><span>🛸 UFO 물고기</span><span class="v6k">외계 펫</span><span>코인 1,000,000 + 👽 외계 펫 「UFO 크루」</span></div><div class="v6tab-row secret" role="row"><span class="v6num"><b>0.5%</b></span><span>🌌 은하수 고래신</span><span class="v6k">코스믹 확정</span><span>코인 10,000,000 + 🌌 은하 먼지 5개 + 🌌 코스믹 「성운 고래」 확정</span></div></div>
+      <div class="plan" role="table" aria-label="v0.6 외계인 지역 낚시터 — 외계인 낚싯대 · 별빛 물고기 40% · 외계 물고기 22% · 은하 먼지 15% · 희귀 별똥별 10% · 외계 펫 8% · 외계 대왕 문어 3% · UFO 물고기 1.5% · 은하수 고래신 0.5%"><div class="plan-row"><span class="plan-k">👽 외계인 지역 (R10)</span><span class="plan-v">별빛 광장 서쪽 <b>👽 외계인 포탈</b>에 닿으면 이동! 80×80 외계인 바닥 · 외계인 별똥별 낙하 · 외계 크리스탈 6개 · 돌아가는 초록 포탈</span></div><div class="plan-row"><span class="plan-k">🎣 낚시터(낚시함)</span><span class="plan-v">외계인 지역 가운데 <b>연못 낚시터</b> + 진열대 <span class="kbd">E</span> — 먼저 <b>외계인 낚싯대(5,000코인)</b>를 사요! E를 누르면 낚싯대를 던지고 <b>3초 뒤 입질</b> → 확률표로 1개 낚기! (쿨타임 1초)</span></div><div class="plan-row"><span class="plan-k">확률표 (합계 100%)</span><span class="plan-v">🌟 별빛 물고기 40% · 🐟 외계 물고기 22% · ✨ 은하 먼지 15% · 🌠 희귀 별똥별(전설) 10% · 👽 외계 펫 8% · 🐙 외계 대왕 문어 3% · 🛸 UFO 물고기 1.5% · 🌌 은하수 고래신 0.5%</span></div><div class="plan-row"><span class="plan-k">🌠 희귀 별똥별</span><span class="plan-v">확률표의 🌠 <b>희귀 별똥별(전설)</b>을 낚으면 전설 등급 별똥별을 <b>바로 들고</b> 있어요 — 내 베이스로 가져가면 코인·펫 부활!</span></div><div class="plan-row"><span class="plan-k">👽 외계 펫</span><span class="plan-v">외계 펫 8종(외계 아기 문어 · 아기 외계인 · UFO 크루 … 은하 제왕 외계인) 중 👽 아기 외계인 / 🛸 UFO 크루를 낚아요 · 🌌 은하수 고래신은 <b>코스믹 「성운 고래」 확정!</b></span></div><div class="plan-row"><span class="plan-k">지역 완주 보상</span><span class="plan-v">외계인 지역 팩 8종을 다 모으면 <b>외계인 낚싯대 마스터</b> + 로벅스 보너스!</span></div></div>
+
+      <h3 id="gamepass">⑦ 🎟️ 인기 로벅스 게임패스 TOP 5 · 🏃 3 로벅스 러닝머신 20단계 부스트 · 🍀 행운 2배 패스 (#11907 · #11984 · #11918)</h3>
+      <p>로블록스에서 인기 많은 게임패스 5종을 게임 안 🎟️ 로벅스로 살 수 있어요. <b>🍀 행운 2배 패스</b>는 로벅스 에그의 영원한 비밀 확률을 <b>0.3% → 2.0%</b>로 올려요 — 바뀐 확률은 아래 표와 상점 글자에 <b>정확히 공개 표기</b>!</p>
+      <div class="v6tab c-gp" role="table" aria-label="v0.6 인기 로벅스 게임패스 TOP 5 — 자석 199 · 코인 2배 249 · 행운 2배 399 · 가방 무제한 149 · 즉시 부화 299 로벅스"><div class="v6tab-row v6tab-head" role="row"><span class="v6k">TOP</span><span>인기 로벅스 게임패스</span><span class="v6num">가격</span><span>효과</span></div><div class="v6tab-row" role="row"><span class="v6k">1위</span><span>🧲 <b>별똥별 자석 패스</b></span><span class="v6num">199 로벅스</span><span>주변 별똥별·별빛 조각·은하 먼지·보스 코어를 자동으로 끌어당겨요 (반지름 14)</span></div><div class="v6tab-row hit" role="row"><span class="v6k">2위</span><span>💰 <b>코인 2배 영구 패스</b></span><span class="v6num">249 로벅스</span><span>모든 코인 수익 ×2 (내 베이스 넣기·부화·펫 수익)</span></div><div class="v6tab-row hit" role="row"><span class="v6k">3위</span><span>🍀 <b>행운 2배 패스</b></span><span class="v6num">399 로벅스</span><span>로벅스 에그 확률 UP! 영원한 비밀 0.3% → 2.0% · 디바인 1.5% → 4.0% · 코스믹 4.2% → 7.0%</span></div><div class="v6tab-row" role="row"><span class="v6k">4위</span><span>🎒 <b>가방 무제한 패스</b></span><span class="v6num">149 로벅스</span><span>한 번에 대량 수집! 들고 다니는 별똥별 제한(기본 5개) 해제</span></div><div class="v6tab-row" role="row"><span class="v6k">5위</span><span>⏩ <b>즉시 부화 패스</b></span><span class="v6num">299 로벅스</span><span>내 베이스에 넣는 순간 바로 부화 — 부활 대기 시간 스킵!</span></div></div>
+      <div class="v6tab c-luck" role="table" aria-label="v0.6 행운 2배 패스 확률 공개표 — 영원한 비밀 0.3% → 2.0% · 디바인 1.5% → 4.0% · 코스믹 4.2% → 7.0% (합계 100.0%)"><div class="v6tab-row v6tab-head" role="row"><span>8대 우주 신수 (로벅스 에그 80 로벅스)</span><span class="v6num">기본 확률</span><span class="v6num">🍀 행운 2배</span><span class="v6num">변화</span></div><div class="v6tab-row" role="row"><span>🦊 별빛 여우 <span class="v6sub">일반</span></span><span class="v6num">37.0%</span><span class="v6num"><b>31.0%</b></span><span class="v6num">-6.0%</span></div><div class="v6tab-row" role="row"><span>🐺 달빛 늑대 <span class="v6sub">레어</span></span><span class="v6num">24.0%</span><span class="v6num"><b>22.0%</b></span><span class="v6num">-2.0%</span></div><div class="v6tab-row" role="row"><span>🐢 혜성 거북 <span class="v6sub">에픽</span></span><span class="v6num">14.0%</span><span class="v6num"><b>14.0%</b></span><span class="v6num">0.0%</span></div><div class="v6tab-row" role="row"><span>🦁 유성 사자 <span class="v6sub">영웅</span></span><span class="v6num">12.0%</span><span class="v6num"><b>12.0%</b></span><span class="v6num">0.0%</span></div><div class="v6tab-row" role="row"><span>🦄 은하 페가수스 <span class="v6sub">레전더리</span></span><span class="v6num">7.0%</span><span class="v6num"><b>8.0%</b></span><span class="v6num">+1.0%</span></div><div class="v6tab-row" role="row"><span>🐋 성운 고래 <span class="v6sub">코스믹</span></span><span class="v6num">4.2%</span><span class="v6num"><b>7.0%</b></span><span class="v6num">+2.8%</span></div><div class="v6tab-row" role="row"><span>🔥 태양 불사조 <span class="v6sub">디바인</span></span><span class="v6num">1.5%</span><span class="v6num"><b>4.0%</b></span><span class="v6num">+2.5%</span></div><div class="v6tab-row secret" role="row"><span>🐉 영원한 우주룡 <span class="v6sub">영원한 비밀</span></span><span class="v6num">0.3%</span><span class="v6num"><b>2.0%</b></span><span class="v6num">+1.7%</span></div><div class="v6tab-row secret" role="row"><span>합계</span><span class="v6num">100.0%</span><span class="v6num"><b>100.0%</b></span><span class="v6num">—</span></div></div>
+      <div class="plan" role="table" aria-label="v0.6 인기 로벅스 게임패스 TOP 5 — 자석 · 코인 2배 · 행운 2배 399 로벅스(영원한 비밀 0.3%→2.0%) · 가방 무제한 · 즉시 부화"><div class="plan-row"><span class="plan-k">판매 위치</span><span class="plan-v">별빛 광장 북쪽 줄 — <b>🎟️ 인기 게임패스 TOP 5</b> 진열대 5개 (게임 안 🎟️ 로벅스로 구매 · 로벅스는 제작자 금고로 · 진짜 결제 코드 없음!)</span></div><div class="plan-row"><span class="plan-k">🍀 행운 2배 패스 — 399 로벅스</span><span class="plan-v">300~500 로벅스 사이 · 기본 <b>399 로벅스</b>! 로벅스 에그 확률이 <b>영원한 비밀 0.3% → 2.0%</b> · 디바인 1.5% → 4.0% · 코스믹 4.2% → 7.0% 로 UP! <b>로블록스 정책상 바뀐 확률을 상점·표·게임 안에 정확히 공개</b>해요(아래 확률 공개표 · 합계 100.0%)</span></div><div class="plan-row"><span class="plan-k">🧲 자석 · 💰 코인 2배 · 🎒 가방 무제한 · ⏩ 즉시 부화</span><span class="plan-v">🧲 반지름 14 안의 별똥별·픽업 자동 흡수 · 💰 모든 코인 수익 ×2 (베이스 넣기·부화·펫 수익) · 🎒 기본 5개 제한 해제 · ⏩ 넣는 순간 바로 부화!</span></div><div class="plan-row"><span class="plan-k">확률 공개 원칙</span><span class="plan-v">행운 2배 패스를 사지 않아도 <b>기본 확률(0.3%%)</b>이 그대로 보이고, 패스를 사면 바뀐 확률(2.0%%)이 진열대 글자·토스트에 함께 표시돼요!</span></div></div>
+      <h4>🏃 3 로벅스 러닝머신 속도 부스트 — 20단계 완만한 배수 곡선</h4>
+      <div class="v6tab c-boost" role="table" aria-label="v0.6 3 로벅스 러닝머신 속도 부스트 20단계 — 1단계 3(×2) → 5단계 20(×30) → 10단계 150(×120) → 15단계 520(×400) → 20단계 1,500 로벅스(×1,000)"><div class="v6tab-row v6tab-head" role="row"><span>단계</span><span class="v6num">가격 (로벅스)</span><span class="v6num">speedPower 배수</span><span>비고</span></div><div class="v6tab-row hit" role="row"><span class="v6k">1단계</span><span class="v6num">3</span><span class="v6num"><b>×2</b></span><span><b>1단계 3 로벅스 시작!</b></span></div><div class="v6tab-row" role="row"><span class="v6k">2단계</span><span class="v6num">7</span><span class="v6num"><b>×4</b></span><span></span></div><div class="v6tab-row" role="row"><span class="v6k">3단계</span><span class="v6num">9</span><span class="v6num"><b>×8</b></span><span></span></div><div class="v6tab-row" role="row"><span class="v6k">4단계</span><span class="v6num">12</span><span class="v6num"><b>×16</b></span><span></span></div><div class="v6tab-row hit" role="row"><span class="v6k">5단계</span><span class="v6num">20</span><span class="v6num"><b>×30</b></span><span>5단계 ×30</span></div><div class="v6tab-row" role="row"><span class="v6k">6단계</span><span class="v6num">28</span><span class="v6num"><b>×40</b></span><span></span></div><div class="v6tab-row" role="row"><span class="v6k">7단계</span><span class="v6num">38</span><span class="v6num"><b>×52</b></span><span></span></div><div class="v6tab-row" role="row"><span class="v6k">8단계</span><span class="v6num">52</span><span class="v6num"><b>×68</b></span><span></span></div><div class="v6tab-row" role="row"><span class="v6k">9단계</span><span class="v6num">78</span><span class="v6num"><b>×90</b></span><span></span></div><div class="v6tab-row hit" role="row"><span class="v6k">10단계</span><span class="v6num">150</span><span class="v6num"><b>×120</b></span><span>10단계 ×120</span></div><div class="v6tab-row" role="row"><span class="v6k">11단계</span><span class="v6num">180</span><span class="v6num"><b>×150</b></span><span></span></div><div class="v6tab-row" role="row"><span class="v6k">12단계</span><span class="v6num">220</span><span class="v6num"><b>×185</b></span><span></span></div><div class="v6tab-row" role="row"><span class="v6k">13단계</span><span class="v6num">280</span><span class="v6num"><b>×230</b></span><span></span></div><div class="v6tab-row" role="row"><span class="v6k">14단계</span><span class="v6num">380</span><span class="v6num"><b>×300</b></span><span></span></div><div class="v6tab-row hit" role="row"><span class="v6k">15단계</span><span class="v6num">520</span><span class="v6num"><b>×400</b></span><span>15단계 ×400</span></div><div class="v6tab-row" role="row"><span class="v6k">16단계</span><span class="v6num">650</span><span class="v6num"><b>×500</b></span><span></span></div><div class="v6tab-row" role="row"><span class="v6k">17단계</span><span class="v6num">800</span><span class="v6num"><b>×620</b></span><span></span></div><div class="v6tab-row" role="row"><span class="v6k">18단계</span><span class="v6num">1,000</span><span class="v6num"><b>×760</b></span><span></span></div><div class="v6tab-row" role="row"><span class="v6k">19단계</span><span class="v6num">1,250</span><span class="v6num"><b>×880</b></span><span></span></div><div class="v6tab-row hit" role="row"><span class="v6k">20단계</span><span class="v6num">1,500</span><span class="v6num"><b>×1,000</b></span><span><b>20단계 최종 ×1,000!</b></span></div></div>
+      <div class="plan" role="table" aria-label="v0.6 3 로벅스 러닝머신 속도 부스트 20단계 — 1단계 3(×2) → 10단계 150(×120) → 15단계 520(×400) → 20단계 1,500 로벅스(×1,000)"><div class="plan-row"><span class="plan-k">🏃 3 로벅스 러닝머신 속도 부스트 — 20단계</span><span class="plan-v">별빛 광장 북쪽 줄 <b>🏃 3 로벅스 러닝머신 속도 부스트</b> 진열대 <span class="kbd">E</span> — <b>1단계 3 로벅스(×2)</b>부터 시작해 20단계까지! 사면 게임 스탯 <b>speedPower × 배수</b> (실제 WalkSpeed는 16~80 안전 캡 그대로!)</span></div><div class="plan-row"><span class="plan-k">완만한 배수 곡선</span><span class="plan-v">1단계 3(×2) → 2단계 7(×4) → 3단계 9(×8) → 4단계 12(×16) → 5단계 20(×30) → 10단계 150(×120) → 15단계 520(×400) → 20단계 1,500(×1,000) — 초반은 부담 없이, 중반~후반은 완만하게 올라요(오버 인플레 방지)!</span></div><div class="plan-row"><span class="plan-k">기존 러닝머신과 함께</span><span class="plan-v">코인 러닝머신 1~5단계(+5/+35/+500/+1,000/+3,000)는 그대로! 부스트 배수는 그 위에 <b>곱해져요</b> — R6 밀키웨이 5B · R7 블랙홀 10B 한정 속도에도 닿을 수 있어요!</span></div><div class="plan-row"><span class="plan-k">로벅스는 제작자 금고로</span><span class="plan-v">구매한 로벅스는 전부 제작자 금고로 들어가요 (플레이어 → 제작자 방향만!).</span></div></div>
+
+      <h3 id="v06check">⑧ v0.6에서 추가된 것 · 아직 안 된 것</h3>
+      <div class="chk"><div class="chk-item"><span class="ck">추가 ✓</span><span>📅 2027 새해 12일 연속 출석 체크 — KST 자정 기준 하루 1회 · <code>attendanceDay</code> / <code>lastAttendanceDate</code> / <code>attendanceClaimed</code> · 1~10일차 보상표 그대로(7일차 칭호 새해 도전자) · <b>11일차 💎 로벅스 에그 1개 무료(80 로벅스 에그!)</b> · <b>12일차 그랜드 프라이즈 🐇 보름달 토끼(💎 다이아몬드 ×4.0 확정!) + 로벅스 에그 2개 + 즉시 부화권 1장 + 👑 2027 출석왕 + 금빛 새해 오라</b></span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>👹 보스 킬 카운트 마일스톤 — <code>bossKills</code> 누적 + 자동 보상 + 토스트/공지 · 1(코인 10,000+조각 5) / 5 / 10(보스 사냥꾼) / 25 / <b>50(💎 로벅스 에그 + 보스 슬레이어 빠따)</b> / <b>100(비밀 확정 펫 + 붉은 번개 보스 킬러 아우라 + 👑 보스 지배자)</b> / 250(코스믹 확정 팩) / <b>500(디바인 확정 팩 + 로벅스 에그 3개 + 보스 기념비 동상 + 금빛 닉네임)</b></span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>⛩️ 보스 제단 과부하 — <b>30분(1800초)마다 자동 등장</b> + 남은 시간 타이머 · 광장 남동쪽 「보스 제단」에 ✨ 별빛 조각 10 + 🌌 은하 먼지 3 + ⚡ 보스 코어 1 → 서버 공동 게이지 0→100% (1세트 +25%) · 100% 과부하 시 번개·사이렌·흔들림 + ⚡ 과부하 보스 즉시 각성(HP·코인·로벅스 ×2) · 즉시 충전 75 로벅스 · 어드민 <code>!boss</code> · <code>!altar</code> · <code>!merchant</code></span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🐪 떠돌이 특별 상인 — 매일 19:00 KST 하루 1회 · 30분 체류 · 반짝이는 마차+포탈 · 한정 7종(갤럭시/눈/다이아몬드 캡슐 · ⚡ 보스 코어 · 고농축 은하 먼지 · 한정 빠따 스킨 · 즉시 부화권) · <b>로벅스 즉시 재입고 40 로벅스(35~50)</b></span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🔥 버닝 퀘스트 13종 — 보스 제단 재료 · 과부하 소환 참여 · 보스 처치 · 떠돌이 상인 방문·구매 · 돌연변이 제작 · 연속 출석 · 외계인 낚시 · 보상(코인·조각·은하 먼지·캡슐·칭호 🔥 버닝 도전자) · <b>로벅스 스킵/가속 상품 자리</b>(15~60 로벅스)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>👽 외계인 지역(R10) 낚시터 — 광장 서쪽 외계인 포탈 · 연못 낚시터 + 낚시함 · 외계인 낚싯대(5,000코인) · 3초 캐스팅 미니게임 · 확률표 8종 합계 100.0%(별빛 물고기 40% · 외계 물고기 22% · 은하 먼지 15% · 희귀 별똥별 10% · 외계 펫 8% · 외계 대왕 문어 3% · UFO 물고기 1.5% · 은하수 고래신 0.5%)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎟️ 인기 로벅스 게임패스 TOP 5 — 🧲 자석 199 · 💰 코인 2배 249 · <b>🍀 행운 2배 399 로벅스(300~500 · 영원한 비밀 0.3% → 2.0% 공개 표기 · 합계 100.0%)</b> · 🎒 가방 무제한 149 · ⏩ 즉시 부화 299</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 3 로벅스 러닝머신 속도 부스트 20단계 — 1단계 3(×2) → 2단계 7(×4) → 3단계 9(×8) → 4단계 12(×16) → 5단계 20(×30) → 10단계 150(×120) → 15단계 520(×400) → 20단계 1,500(×1,000) · 현질 묶음 번들 3단계(5알 1,000 · 10알 1,800 · 30알 4,500)와 함께 정합성 유지</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🛡️ v0.5.2 규칙 100%% 보존 — 🐉 영원한 우주룡 0.3%%(weight 3) · 🦊 별빛 여우 37.0%%(weight 370) · 확률 합 100%% · <code>local G = {}</code> 테이블 패턴(최상위 local 1개) · 기본 Baseplate·SpawnLocation 자동 제거 · 버전 v0.6 · Output 「🌠 별똥별 줍기 대작전 v0.6 준비 완료!」</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>📊 HUD 5번째 줄 — 📅 출석 N/12 · ⛩️ 제단 게이지 % + ⏰ 자동 각성 타이머 · 🐪 상인 영업/다음 등장 · 👹 보스 N킬 · 칭호 · 게임패스 수 · leaderstats 에 「보스처치 · 보스코어 · 출석」 추가</span></div><div class="chk-item no"><span class="ck">다음에</span><span>Roblox Studio 실제 실행(▶ Play) — 파싱·수치 대조·페이지 일치만 검증했어요 (▶ Play에서 한 번 확인해 주세요!)</span></div><div class="chk-item no"><span class="ck">다음에</span><span>데이터 저장(DataStore)은 아직 없어요 — 나갔다 들어오면 출석·보스 킬·퀘스트 진행이 초기화돼요!</span></div><div class="chk-item no"><span class="ck">다음에</span><span>진짜 Roblox 계정 로벅스 지급은 불가 — 로벅스 에그·한정 펫·칭호 같은 게임 내 현질급 보상으로 구성했어요!</span></div><div class="chk-item no"><span class="ck">다음에</span><span>떠돌이 상인은 실제 시각 매일 19:00 KST 에 등장해요 — 바로 보고 싶으면 어드민 <code>!merchant</code>!</span></div></div>
     </div>
   </section>
 
@@ -951,8 +1035,8 @@
     <div class="step-head">
       <span class="num">CODE<b>10</b></span>
       <div>
-        <h2 id="code-h">스타트 코드 v0.5.2 — 통째로 붙여넣고 ▶ Play!</h2>
-        <p>Script 1개에 통째로! v0.5.2 — 🛠️ Studio 컴파일 오류 해결(local 521개 → G 테이블 1개) · 🧹 기본 Baseplate·SpawnLocation 자동 제거 · 🐉 영원한 우주룡 0.3% + v0.5.1 별똥별 크기 랜덤 · 러닝머신 1~5단계 · speedPower · R6 5B · R7 10B · 즉시 업그레이드 패스 + v0.5 전체 통합판</p>
+        <h2 id="code-h">스타트 코드 v0.6 — 통째로 붙여넣고 ▶ Play!</h2>
+        <p>Script 1개에 통째로! v0.6 (파트 6) — 📅 새해 12일 출석 · 👹 보스 킬 마일스톤 · ⛩️ 보스 제단 과부하 · 🐪 떠돌이 상인 &amp; 즉시 재입고 · 🔥 버닝 퀘스트 13종 · 👽 외계인 낚시터 · 🎟️ 게임패스 TOP 5 · 🏃 3 로벅스 20단계 부스트 · 🍀 행운 2배 패스 + v0.5.2 규칙(local G = {} · Baseplate·SpawnLocation 자동 제거 · 영원한 우주룡 0.3%)</p>
       </div>
     </div>
     <div class="step-body">
@@ -968,10 +1052,10 @@
       <ul class="how">
         <li>새로 생긴 Script를 더블클릭해 열고, 안의 글자를 <b>Ctrl+A → Backspace</b> 로 모두 지워요.</li>
         <li>오른쪽 위 <b>복사</b> 버튼을 누르고, 스튜디오 코드 창에서 <b>Ctrl+V</b> 로 붙여넣어요.</li>
-        <li>맨 왼쪽 위 <b>▶ Play</b> (또는 <b>F5</b>)! Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.5.2 준비 완료!」</b>가 보이고 빨간 오류가 없어야 해요.</li>
+        <li>맨 왼쪽 위 <b>▶ Play</b> (또는 <b>F5</b>)! Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.6 준비 완료!」</b>가 보이고 빨간 오류가 없어야 해요.</li>
       </ul>
-      <div class="codebox"><div class="codebar"><span class="file"><span class="dot" aria-hidden="true"></span>ServerScriptService ▸ Script 「별똥별 v0.5.2」</span><button type="button" class="copy-btn" aria-label="ServerScriptService ▸ Script 「별똥별 v0.5.2」 코드 복사">복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
---  🌠 별똥별 줍기 대작전 · 스타트 코드 v0.5.2 (전체 통합판 · 긴급 수정)
+      <div class="codebox"><div class="codebar"><span class="file"><span class="dot" aria-hidden="true"></span>ServerScriptService ▸ Script 「별똥별 v0.6」</span><button type="button" class="copy-btn" aria-label="ServerScriptService ▸ Script 「별똥별 v0.6」 코드 복사">복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
+--  🌠 별똥별 줍기 대작전 · 스타트 코드 v0.6 (파트 6 통합 확장판 — v0.5.2 규칙 100% 보존)
 --  ServerScriptService 에 Script 1개를 만들고 통째로 붙여넣어요!
 --
 --  v0.4 대확장 (v0.3 규칙은 전부 그대로 위에 붙였어요)
@@ -1017,6 +1101,14 @@
 --     컴파일을 거부해서 코드가 한 줄도 실행되지 않아요. 이제 맨 위 local 은 G 하나뿐이라 안전!)
 --   · 🧹 기본 템플릿의 넓은 땅(Baseplate)과 기본 스폰(SpawnLocation)을 스크립트 맨 앞에서 자동 제거 (#12038)
 --   · 기능·숫자는 v0.5.1과 100% 같아요! (별똥별 크기 랜덤 · 러닝머신 5단계 +3,000 · 밀키웨이 5B / 블랙홀 10B · 즉시 업그레이드 패스 150 로벅스 …)
+-- ═══════════════════════════════════════════════════════════════
+
+-- ═══════════════════════════════════════════════════════════════
+--  🌠 v0.6 (파트 6) 통합 확장 — 새해 12일 연속 출석 체크 · 보스 킬 마일스톤 · 보스 제단 과부하 소환 ·
+--   떠돌이 특별 상인 &amp; 로벅스 즉시 재입고 · 버닝 퀘스트 13종 · 외계인 지역 낚시터 ·
+--   인기 로벅스 게임패스 TOP 5 · 3 로벅스 러닝머신 20단계 부스트 · 행운 2배 패스
+--   (v0.5.2 규칙 그대로: 영원한 우주룡 0.3% weight 3 · 별빛 여우 37.0% weight 370 · 확률 합 100% ·
+--    local G = {} 테이블 패턴 · 기본 Baseplate·SpawnLocation 자동 제거 · Output 「🌠 별똥별 줍기 대작전 v0.6 준비 완료!」)
 -- ═══════════════════════════════════════════════════════════════
 
 local G = {}   -- ⭐ v0.5.2: 맨 위 코드의 모든 상수·상태·함수를 이 테이블 필드(G.이름)로 모았어요! Luau 최상위 local 200개 제한 해결
@@ -1391,8 +1483,19 @@ function G.petIncome(value)
 end
 
 -- 🌌 로벅스 에그 추첨: weight(1000분율)로 8대 우주 신수 8종 중 1마리 (확률 합계 100.0%)
-function G.pickRobuxEggPet()
+function G.pickRobuxEggPet(lucky)
 	local roll = math.random(1, G.ROBUX_MYTHIC_WEIGHT_TOTAL)
+	if lucky and G.LUCK_MYTHIC_WEIGHTS then
+		-- 🍀 v0.6 행운 2배 패스: 공개 확률표(LUCK_MYTHIC_CHANCES) — 영원한 비밀 0.3% → 2.0%!
+		local accLucky = 0
+		for i = 1, #G.LUCK_MYTHIC_WEIGHTS do
+			accLucky = accLucky + G.LUCK_MYTHIC_WEIGHTS[i]
+			if roll &lt;= accLucky then
+				return i, G.ROBUX_MYTHIC_PETS[i]
+			end
+		end
+		return #G.ROBUX_MYTHIC_PETS, G.ROBUX_MYTHIC_PETS[#G.ROBUX_MYTHIC_PETS]
+	end
 	local acc = 0
 	for i, p in ipairs(G.ROBUX_MYTHIC_PETS) do
 		acc = acc + p.weight
@@ -1678,6 +1781,9 @@ end
 function G.regionInfo(regionIndex)
 	if regionIndex == G.NEW_YEAR_REGION_INDEX then
 		return G.NEW_YEAR_REGION
+	end
+	if regionIndex == G.ALIEN_REGION_INDEX and G.ALIEN_REGION then
+		return G.ALIEN_REGION
 	end
 	return G.REGIONS[regionIndex] or G.REGIONS[1]
 end
@@ -2150,6 +2256,7 @@ function G.addMutation(player, key, count, guaranteed)
 			mv.Value = G.mutStock[player].normal
 		end
 	end
+	G.c6QuestAdd(player, "mutationCraft", n)   -- 🔥 v0.6 버닝 퀘스트: 돌연변이 제작
 end
 -- 부착 확률: 번들 특권이면 무조건 100% 확정! 아니면 kind.attach (별똥별 10% · 눈 25% · 갤럭시 50% · 다이아몬드 100%)
 function G.mutationAttachChance(kind, guaranteed)
@@ -2238,7 +2345,7 @@ end
 -- ── 속도 계산: 러닝머신 레벨 + 지역 한정 속도 + 운반 + 슬로우 + 러닝머신 보너스 + !speed ──
 function G.speedTargetFor(player)
 	local level = G.treadmillLevel[player] or 0
-	local power = G.treadmillSpeedPower(level)
+	local power = G.treadmillSpeedPower(level) * G.c6SpeedBoostMult(player)
 	local idx = G.currentRegion[player] or 0
 	local speed
 	if idx &lt;= 0 then
@@ -2588,6 +2695,9 @@ function G.regionAtPosition(pos)
 	end
 	if G.baseSlotAt(pos) then
 		return 0
+	end
+	if G.inAlienArea and G.inAlienArea(pos) then
+		return G.ALIEN_REGION_INDEX   -- 👽 R10 외계인 지역 (v0.6)
 	end
 	if G.inNewYearArea(pos) then
 		return G.NEW_YEAR_REGION_INDEX   -- 🌅 R9 해돋이 지역!
@@ -3647,6 +3757,7 @@ function G.collectShard(player)
 		return
 	end
 	shards.Value = shards.Value + 1
+	G.c6QuestAdd(player, "shardCollect", 1)
 	local robux = G.getStat(player, "로벅스")
 	if robux and G.ROBUX_SHARD_BONUS &gt; 0 then
 		robux.Value = robux.Value + G.ROBUX_SHARD_BONUS   -- v0.4 로벅스 왕창!
@@ -4083,6 +4194,21 @@ function G.unlockBat(player, batNo)
 		return
 	end
 	G.batUnlocked[player][batNo] = true
+	if batNo == G.ALIEN_REGION_INDEX then
+		-- 👽 v0.6 R10 외계인 지역 완주 — 외계인 낚싯대 마스터 보너스!
+		local robuxAlien = G.getStat(player, "로벅스")
+		local alienBonus = G.REGION_CLEAR_ROBUX[#G.REGION_CLEAR_ROBUX] or 1500
+		if robuxAlien then
+			robuxAlien.Value = robuxAlien.Value + alienBonus
+		end
+		G.showToast(player, "👽 외계인 지역 완주! 🎣 " .. G.ALIEN_ROD_NAME .. " 마스터! · 🎟️ 로벅스 +" .. alienBonus, 6)
+		print("[지역 완주] " .. player.Name .. " → R10 외계인 지역 완주 (" .. G.ALIEN_ROD_NAME .. " · 로벅스 +" .. alienBonus .. ")")
+		G.chStats[player] = G.chStats[player] or {}
+		G.chStats[player].bat = (G.chStats[player].bat or 0) + 1
+		G.checkChallenges(player)
+		G.playSfx("unlock")
+		return
+	end
 	if batNo &gt;= #G.REWARD_BATS then
 		-- 🌅 v0.5 R9 해돋이 지역 완주 — 해돋이 방망이! (REWARD_BATS 9종 밖 · 보너스 로벅스 지급)
 		local robuxNewYear = G.getStat(player, "로벅스")
@@ -4246,6 +4372,9 @@ function G.completeNest(slot)
 	if beastMult &gt; 1 then
 		price = math.floor(price * beastMult)
 	end
+	if G.c6CoinMult(owner) &gt; 1 then
+		price = math.floor(price * G.c6CoinMult(owner))
+	end
 	if packs then
 		packs.Value = packs.Value + 1
 	end
@@ -4341,11 +4470,19 @@ function G.deposit(player)
 
 	G.hatchQueue[player] = G.hatchQueue[player] or {}
 	local lastRegionIndex = G.lastRegion[player] or 1
+	local instantPass = G.gamepassOwned[player] ~= nil and G.gamepassOwned[player].instanthatch == true
 	for _, starType in ipairs(fusedList) do
 		local regionIndex = starType.regionIndex or lastRegionIndex
 		local region = G.regionInfo(regionIndex)
-		earned = earned + starType.value
-		table.insert(G.hatchQueue[player], { starType = starType, hatch = starType.hatch, packPrice = region.packPrice, regionIndex = regionIndex, isRegionPack = false })
+		earned = earned + starType.value * G.c6CoinMult(player)
+		local hatchSec = starType.hatch
+		if instantPass then
+			hatchSec = 1   -- ⏩ 즉시 부화 패스
+		elseif (G.instaHatchTickets[player] or 0) &gt; 0 then
+			G.instaHatchTickets[player] = G.instaHatchTickets[player] - 1
+			hatchSec = 1   -- 🐣 즉시 부화권 사용
+		end
+		table.insert(G.hatchQueue[player], { starType = starType, hatch = hatchSec, packPrice = region.packPrice, regionIndex = regionIndex, isRegionPack = false })
 	end
 
 	local coins = G.getStat(player, "코인")
@@ -4769,7 +4906,7 @@ function G.onShopPrompt(player, entry)
 		end
 		robux.Value = robux.Value - G.ROBUX_EGG_PRICE
 		G.addCreatorEarned(player, G.ROBUX_EGG_PRICE, "로벅스 에그")
-		local pick, petInfo = G.pickRobuxEggPet()
+		local pick, petInfo = G.pickRobuxEggPet(G.c6HasLuck(player))
 		local dexKey = G.dexRobuxKey(pick)
 		G.dex[player] = G.dex[player] or {}
 		G.dex[player][dexKey] = (G.dex[player][dexKey] or 0) + 1
@@ -4817,7 +4954,7 @@ function G.onShopPrompt(player, entry)
 		G.dex[player] = G.dex[player] or {}
 		local counts = {}
 		for _ = 1, bundle.eggs do
-			local pick = G.pickRobuxEggPet()
+			local pick = G.pickRobuxEggPet(G.c6HasLuck(player))
 			counts[pick] = (counts[pick] or 0) + 1
 			local dexKey = G.dexRobuxKey(pick)
 			G.dex[player][dexKey] = (G.dex[player][dexKey] or 0) + 1
@@ -5027,7 +5164,7 @@ function G.onShopPrompt(player, entry)
 		G.dex[player] = G.dex[player] or {}
 		local counts = {}
 		for _ = 1, bundle.eggs do
-			local pick = G.pickRobuxEggPet()
+			local pick = G.pickRobuxEggPet(G.c6HasLuck(player))
 			counts[pick] = (counts[pick] or 0) + 1
 			local dexKey = G.dexRobuxKey(pick)
 			G.dex[player][dexKey] = (G.dex[player][dexKey] or 0) + 1
@@ -6054,6 +6191,10 @@ function G.connectStar(star, starType)
 			return
 		end
 
+		if G.c6CarryFull(player) then
+			G.showToast(player, "🎒 가방이 가득 찼어요! 별똥별 " .. #(G.carrying[player] or {}) .. "/" .. G.c6CarryLimit(player) .. " — 🎒 가방 무제한 패스로 한 번에 대량 수집!", 2)
+			return
+		end
 		taken = true
 		star:Destroy()
 		G.addCarried(player, starType)
@@ -6167,6 +6308,8 @@ function G.regionSpawnPoint(regionIndex)
 		baseX = G.XMAS_CENTER.X
 	elseif r.newyear then
 		baseX = G.NEW_YEAR_CENTER.X
+	elseif r.alien then
+		baseX = G.ALIEN_CENTER.X
 	end
 	local x = baseX + math.random(-math.floor(half), math.floor(half))
 	local zMin = math.ceil(bounds.bottom + 5)
@@ -6550,6 +6693,8 @@ function G.regionGroundPoint(regionIndex)
 		baseX = G.XMAS_CENTER.X
 	elseif r.newyear then
 		baseX = G.NEW_YEAR_CENTER.X
+	elseif r.alien then
+		baseX = G.ALIEN_CENTER.X
 	end
 	local x = baseX + math.random(-math.floor(half), math.floor(half))
 	local zMin = math.floor(bounds.bottom + 8)
@@ -6586,6 +6731,8 @@ function G.pickupColorAndName(kind)
 		return G.GALAXY_SHARD_COLOR, "🌌 보라 별빛 조각"
 	elseif kind == "dust" then
 		return G.GALAXY_DUST_COLOR, "✨ 은하 먼지"
+	elseif kind == "core" then
+		return Color3.fromRGB(255, 220, 90), "⚡ 보스 코어"
 	end
 	return G.NEW_YEAR_GOLD_COLOR, "🧧 새해 복주머니"
 end
@@ -6605,8 +6752,17 @@ function G.collectGalaxyPickup(player, kind)
 			return
 		end
 		dv.Value = dv.Value + 1
-		G.showToast(player, "✨ 은하 먼지 " .. dv.Value .. " / " .. G.GALAXY_DUST_NEED .. " — 은하 제단에서 갤럭시 돌연변이로!", 2.5)
+		G.c6QuestAdd(player, "dustCollect", 1)
+		G.showToast(player, "✨ 은하 먼지 " .. dv.Value .. " / " .. G.GALAXY_DUST_NEED .. " — 은하 제단·보스 제단(은하 먼지 " .. G.BOSS_ALTAR_DUST_NEED .. "개) 재료!", 2.5)
 		print("[갤럭시] " .. player.Name .. " 은하 먼지 " .. dv.Value .. "/" .. G.GALAXY_DUST_NEED)
+	elseif kind == "core" then
+		local cv = G.getStat(player, G.BOSS_CORE_STAT)
+		if cv then
+			cv.Value = cv.Value + 1
+			G.showToast(player, "⚡ " .. G.BOSS_CORE_NAME .. " " .. cv.Value .. " — 「" .. G.BOSS_ALTAR_NAME .. "」 재료! (✨ 별빛 조각 " .. G.BOSS_ALTAR_SHARDS_NEED .. " + 🌌 은하 먼지 " .. G.BOSS_ALTAR_DUST_NEED .. " + ⚡ 보스 코어 " .. G.BOSS_ALTAR_CORE_NEED .. " → 게이지 +" .. G.BOSS_ALTAR_GAUGE_PER_SET .. "%)", 3)
+		end
+		G.c6QuestAdd(player, "coreCollect", 1)
+		print("[갤럭시] " .. player.Name .. " 보스 코어 " .. (cv and cv.Value or 0))
 	elseif kind == "pocket" then
 		local pv = G.getStat(player, "복주머니")
 		if not pv then
@@ -6983,6 +7139,7 @@ function G.defeatBoss(boss, killer)
 	G.chStats[killer] = G.chStats[killer] or {}
 	G.chStats[killer].boss = (G.chStats[killer].boss or 0) + 1
 	G.checkChallenges(killer)
+	G.c6OnBossKilled(killer, boss)   -- 👹 v0.6: bossKills +1 · 킬 마일스톤 보상 · ⚡ 보스 코어 드랍
 
 	G.showToast(killer, "👹 " .. def.name .. " 처치!! 🎁 " .. r.packName .. " (부활 " .. G.fmtTime(r.packHatch) .. ") → 내 베이스 둥지로! 코인 +" .. coinGain .. " · 🎟️ 로벅스 +" .. robuxGain .. (hasPass and " (킬 패스 ×2!)" or ""), 6)
 	for _, p in ipairs(G.Players:GetPlayers()) do
@@ -7032,7 +7189,7 @@ function G.hitBosses(attacker, stats, attackerRoot)
 		if boss and boss.root and boss.root.Parent then
 			local dist = (boss.root.Position - attackerRoot.Position).Magnitude
 			if dist &lt;= stats.range + G.BOSS_HIT_RADIUS then
-				local damage = G.BOSS_HIT_DAMAGE + G.BOSS_HIT_PER_BAT * stats.no + G.BOSS_HIT_PER_UPGRADE * (G.batUpgrade[attacker] or 0)
+				local damage = G.BOSS_HIT_DAMAGE + G.BOSS_HIT_PER_BAT * stats.no + G.BOSS_HIT_PER_UPGRADE * (G.batUpgrade[attacker] or 0) + G.c6SlayerBatBonus(attacker)
 				local oneShot = G.bossKillPass[attacker] == true
 				if oneShot then
 					damage = boss.hp
@@ -7532,10 +7689,17 @@ function G.onAdminChatted(player, message)
 		G.adminBoss()
 	elseif command == "!snow" then
 		G.adminSnow()
+	elseif command == "!merchant" then
+		G.merchantForcedUntil = tick() + 600
+		G.c6Tick()
+		print("[어드민] !merchant — 떠돌이 특별 상인을 10분 동안 바로 소환했어요!")
+	elseif command == "!altar" then
+		G.bossAltarGauge = G.BOSS_ALTAR_GAUGE_MAX
+		G.c6TriggerOvercharge("⚡ 어드민 !altar 즉시 소환!")
 	elseif command == "!creator" or command == "!fund" then
 		G.adminCreatorFund()
 	elseif command == "!help" then
-		print("[어드민] 명령어: !legend(!star) · !night · !shard · !speed · !boss · !snow · !creator(제작자 금고 확인)")
+		print("[어드민] 명령어: !legend(!star) · !night · !shard · !speed · !boss · !snow · !merchant(떠돌이 상인 10분) · !altar(보스 제단 100% 과부하 소환) · !creator(제작자 금고 확인)")
 	end
 end
 
@@ -7786,7 +7950,7 @@ function G.updateStatusHud(player)
 		batName = G.REWARD_BATS[batNo + 1].name
 	end
 	local idx = G.currentRegion[player] or 0
-	local power = G.treadmillSpeedPower(level)     -- v0.5.1: 게임 스탯 speedPower (K/M/B/T 표시 · 한정 판정도 이 값!)
+	local power = G.treadmillSpeedPower(level) * G.c6SpeedBoostMult(player)     -- v0.5.1: speedPower · v0.6: ×3 로벅스 러닝머신 20단계 부스트 배수
 	local gain = G.runGainMultiplier(player)
 	local line2
 	if idx &lt;= 0 then
@@ -7836,6 +8000,12 @@ function G.updateStatusHud(player)
 		end
 	end
 	local text = "🏃 러닝 " .. level .. "/" .. G.TREADMILL_MAX_LEVEL .. " · ⚡" .. G.formatBigNum(power) .. " · 레벨업 ×" .. string.format("%.2f", gain) .. " · ⚾ " .. batName .. "\n" .. line2 .. extra .. "\n" .. line3 .. "\n" .. line4
+	if G.c6StatusText then
+		local v6line = G.c6StatusText(player)
+		if v6line and v6line ~= "" then
+			text = text .. "\n" .. v6line
+		end
+	end
 	if label.Text ~= text then
 		label.Text = text
 	end
@@ -7932,7 +8102,9 @@ task.spawn(function()
 						if prev ~= idx then
 							local r = G.regionInfo(idx)
 							local power = G.treadmillSpeedPower(G.treadmillLevel[player] or 0)
-							if idx == G.NEW_YEAR_REGION_INDEX then
+							if idx == G.ALIEN_REGION_INDEX then
+								G.showToast(player, "👽 R10 외계인 지역 입장! 🎣 낚시터에서 E로 낚아요 — " .. G.ALIEN_ROD_NAME .. " " .. G.ALIEN_ROD_PRICE .. "코인 · 별빛 물고기·외계 펫·은하 먼지·희귀 별똥별!", 4)
+							elseif idx == G.NEW_YEAR_REGION_INDEX then
 								G.showToast(player, "🌅 R9 해돋이 지역 입장! 2027 새해 한정 지역 — 해돋이 별똥별이 내려요 · 🧧 복주머니 " .. G.NEW_YEAR_POCKETS_FOR_MUTATION .. "개 → 새해 돌연변이! 보름달 토끼!" .. (G.newYearEventOpen(os.time()) and "" or " (지금은 이벤트 밖 — 구경만!)"), 4)
 							elseif idx == #G.REGIONS then
 								G.showToast(player, "🎄 R8 크리스마스 마을 입장! 크리스마스 한정 별똥별이 내려요 · 🥅 그물(R)로 눈송이를 잡아요!", 4)
@@ -7963,7 +8135,7 @@ task.spawn(function()
 				G.runningOnTreadmill[player] = moving
 				G.refreshRunVisualActive(player)
 				if moving then
-					local gain = G.runGainMultiplier(player)
+					local gain = G.runGainMultiplier(player) * G.c6RunBoostMult(player)
 					G.runProgress[player] = (G.runProgress[player] or 0) + 0.2 * gain
 					if G.runProgress[player] &gt;= G.TREADMILL_RUN_SECONDS then
 						G.runProgress[player] = G.runProgress[player] - G.TREADMILL_RUN_SECONDS
@@ -8034,6 +8206,7 @@ task.spawn(function()
 		if G.bossCheckAcc &gt;= 1 then
 			G.bossCheckAcc = 0
 			G.trySpawnBosses()
+			G.c6Tick()   -- v0.6: 떠돌이 상인 · 보스 제단 30분 자동 각성 · 자석 패스 · 진열대 글자
 		end
 
 		-- ❄️ 크리스마스 마을에 플레이어가 있으면 눈송이가 내려요!
@@ -8102,7 +8275,7 @@ G.RunService.Heartbeat:Connect(function(dt)
 			end
 		end
 		-- 🐾 v0.4.2 펫 자리 초당 수익: 설치한 펫 가치 × 0.1% 를 매 프레임 모아 1코인 이상이면 지급!
-		local incPerSec = G.petIncomePerSec(player)
+		local incPerSec = G.petIncomePerSec(player) * G.c6CoinMult(player)
 		if incPerSec &gt; 0 then
 			local acc = (G.petIncomeAcc[player] or 0) + incPerSec * dt
 			if acc &gt;= 1 then
@@ -8351,6 +8524,1591 @@ function G.updateBaseSigns()
 	end
 end
 
+-- ═══════════════════════════════════════════════════════════════
+--  🌠 v0.6 (파트 6) — 2027 새해 12일 연속 출석 체크 · 보스 킬 마일스톤 · 보스 제단 과부하 소환 ·
+--    떠돌이 특별 상인 &amp; 로벅스 즉시 재입고 · 버닝 퀘스트 13종 · 외계인 지역 낚시터 ·
+--    인기 로벅스 게임패스 TOP 5 · 3 로벅스 러닝머신 20단계 부스트 · 행운 2배 패스
+--  (v0.5.2 규칙 100% 보존 — 영원한 우주룡 0.3% weight 3 · 별빛 여우 37.0% weight 370 ·
+--   local G = {} 테이블 패턴 · Baseplate·SpawnLocation 자동 제거 · 확률 합계 100%)
+-- ═══════════════════════════════════════════════════════════════
+G.VERSION = "v0.6"
+G.VERSION_READY_LOG = "🌠 별똥별 줍기 대작전 v0.6 준비 완료!"
+
+-- ⑲-a ① 2027 새해 12일 연속 출석 체크 (#12275 · #12280) — KST 자정 기준 하루 1회
+--        ★ 진짜 Roblox 계정 로벅스는 스크립트로 공짜 지급 불가 → 게임 안 재화(🎟️ 로벅스)와
+--          게임 내 현질급 아이템(로벅스 에그 · 한정 펫 · 칭호)으로 대신해요!
+G.ATTENDANCE_DAYS = 12
+G.ATTENDANCE_KST_OFFSET = 32400
+G.ATTENDANCE_TITLE_DAY7 = "새해 도전자"
+G.ATTENDANCE_TITLE_DAY12 = "👑 2027 출석왕"
+G.ATTENDANCE_GRAND_PET_NAME = "보름달 토끼"
+G.ATTENDANCE_GRAND_PET_MULT = 4.0
+G.ATTENDANCE_GRAND_PET_MUTATION = "diamond"
+G.ATTENDANCE_EGG_PRICE_REF = 80
+G.ATTENDANCE_NOTE = "진짜 Roblox 계정 로벅스는 스크립트로 공짜 지급 불가! 게임 안 재화(🎟️ 로벅스)·로벅스 에그(80 로벅스)·한정 펫·칭호로 현질급 보상을 대신해요"
+G.EGG_GRADES = { normal = 1, rare = 2, hero = 3, legend = 4 }
+G.EGG_NAMES = { normal = "일반 에그", rare = "희귀 에그", hero = "영웅 에그", legend = "전설 에그" }
+G.ATTENDANCE_REWARDS = {
+	{ day = 1, coins = 5000, shards = 3, label = "코인 5,000 + ✨ 별빛 조각 3개" },
+	{ day = 2, coins = 15000, eggs = { normal = 1 }, label = "코인 15,000 + 무료 일반 에그 1개" },
+	{ day = 3, shards = 5, boost = { kind = "coin2x", mult = 2, seconds = 900 }, label = "✨ 별빛 조각 5개 + 코인 2배 부스트(15분)" },
+	{ day = 4, coins = 50000, eggs = { rare = 1 }, label = "코인 50,000 + 무료 희귀 에그 1개" },
+	{ day = 5, dust = 2, boost = { kind = "run", mult = 2, seconds = 900 }, label = "🌌 은하 먼지 2개 + 러닝머신 속도 부스트(15분)" },
+	{ day = 6, coins = 150000, shards = 10, label = "코인 150,000 + ✨ 별빛 조각 10개" },
+	{ day = 7, eggs = { hero = 1 }, title = "새해 도전자", label = "무료 영웅 에그 1개 + 🎁 중간 출석 칭호 「새해 도전자」" },
+	{ day = 8, dust = 3, capsules = { normal = 1 }, label = "🌌 은하 먼지 3개 + 돌연변이 캡슐(별똥별) 1개" },
+	{ day = 9, coins = 500000, shards = 15, label = "코인 500,000 + ✨ 별빛 조각 15개" },
+	{ day = 10, eggs = { legend = 1 }, capsules = { snow = 1 }, label = "무료 전설 에그 1개 + 돌연변이 캡슐(눈) 1개" },
+	{ day = 11, robuxEggs = 1, label = "💎 로벅스 에그 1개 무료 지급 (80 로벅스 에그!)" },
+	{ day = 12, grandPet = true, robuxEggs = 2, instantHatch = 1, title = "👑 2027 출석왕", aura = "gold_newyear", label = "🐇 새해 한정 '보름달 토끼' 펫 (💎 다이아몬드 ×4.0 확정!) + 로벅스 에그 2개 + 즉시 부화권 1장 + 칭호 「👑 2027 출석왕」 + 금빛 새해 오라" },
+}
+
+-- ⑲-b ② 보스 처치 횟수(킬 카운트) 마일스톤 보상 (#12326)
+G.BOSS_KILL_COUNTER_NAME = "보스처치"
+G.BOSS_SECRET_PET_GRADE = "비밀"
+G.BOSS_SLAYER_BAT_NAME = "보스 슬레이어 빠따"
+G.BOSS_KILLER_AURA_NAME = "보스 킬러 아우라"
+G.BOSS_STATUE_NAME = "보스 기념비"
+G.BOSS_KILL_MILESTONES = {
+	{ kills = 1, coins = 10000, shards = 5, label = "코인 10,000 + ✨ 별빛 조각 5개" },
+	{ kills = 5, eggs = { rare = 1 }, dust = 2, label = "무료 희귀 에그 1개 + 🌌 은하 먼지 2개" },
+	{ kills = 10, eggs = { hero = 1 }, title = "보스 사냥꾼", label = "무료 영웅 에그 1개 + 칭호 「보스 사냥꾼」" },
+	{ kills = 25, eggs = { legend = 1 }, capsules = { normal = 1 }, label = "무료 전설 에그 1개 + 돌연변이 캡슐(별똥별) 1개" },
+	{ kills = 50, robuxEggs = 1, bat = "보스 슬레이어 빠따", label = "💎 로벅스 에그 1개 무료 + 한정 「보스 슬레이어 빠따」" },
+	{ kills = 100, secretPet = 1, aura = "boss_killer", title = "👑 보스 지배자", label = "비밀(Secret) 확정 펫 1마리 + 붉은 번개 「보스 킬러 아우라」 + 칭호 「👑 보스 지배자」" },
+	{ kills = 250, cosmicPack = 1, robuxEggs = 1, shards = 30, label = "코스믹 확정 팩 1개 + 💎 로벅스 에그 1개 + ✨ 별빛 조각 30개" },
+	{ kills = 500, divinePack = 1, robuxEggs = 3, statue = true, goldenNick = "👑 황금 보스 사냥꾼", label = "디바인 확정 팩 1개 + 💎 로벅스 에그 3개 + 특별 동상 「보스 기념비」 + 금빛 닉네임 「👑 황금 보스 사냥꾼」" },
+}
+
+-- ⑲-c ③ 보스 제단 과부하(오버차지) 소환 (#12334 · #12339)
+G.BOSS_AUTO_INTERVAL = 1800
+G.BOSS_ALTAR_NAME = "보스 제단"
+G.BOSS_ALTAR_GAUGE_MAX = 100
+G.BOSS_ALTAR_GAUGE_PER_SET = 25
+G.BOSS_ALTAR_SHARDS_NEED = 10
+G.BOSS_ALTAR_DUST_NEED = 3
+G.BOSS_ALTAR_CORE_NEED = 1
+G.BOSS_ALTAR_INSTANT_CHARGE_ROBUX = 75
+G.BOSS_ALTAR_OVERCHARGE_MULT = 2
+G.BOSS_CORE_NAME = "보스 코어"
+G.BOSS_CORE_STAT = "보스코어"
+G.BOSS_CORE_DROP = 1
+
+-- ⑲-d ④ 떠돌이 특별 상인 NPC &amp; 로벅스 즉시 재입고(Restock) (#12347)
+G.MERCHANT_NAME = "떠돌이 특별 상인"
+G.MERCHANT_VISIT_HOUR_KST = 19
+G.MERCHANT_STAY_SECONDS = 1800
+G.MERCHANT_VISIT_INTERVAL = 86400
+G.MERCHANT_RESTOCK_ROBUX = 40
+G.MERCHANT_RESTOCK_ROBUX_MIN = 35
+G.MERCHANT_RESTOCK_ROBUX_MAX = 50
+G.MERCHANT_ITEMS = {
+	{ key = "capsule_galaxy", emoji = "🌌", name = "갤럭시 돌연변이 캡슐", price = 120, stock = 3, gives = "capsule", mutation = "galaxy", count = 1 },
+	{ key = "capsule_snow", emoji = "❄️", name = "눈 돌연변이 캡슐", price = 80, stock = 3, gives = "capsule", mutation = "snow", count = 1 },
+	{ key = "capsule_diamond", emoji = "💎", name = "다이아몬드 돌연변이 캡슐", price = 200, stock = 2, gives = "capsule", mutation = "diamond", count = 1 },
+	{ key = "boss_core", emoji = "⚡", name = "보스 코어", price = 60, stock = 5, gives = "core", count = 1 },
+	{ key = "concentrated_dust", emoji = "✨", name = "고농축 은하 먼지 (5개)", price = 70, stock = 4, gives = "dust", count = 5 },
+	{ key = "bat_skin", emoji = "⚔️", name = "한정 빠따 스킨 「별똥별 상인 빠따」", price = 150, stock = 1, gives = "batskin", count = 1 },
+	{ key = "instant_hatch", emoji = "🐣", name = "즉시 부화권", price = 40, stock = 2, gives = "instanthatch", count = 1 },
+}
+
+-- ⑲-e ⑤ 보스·상인·출석 연계 버닝 퀘스트 13종 (로벅스 스킵/가속 상품 자리 포함)
+G.BURNING_QUESTS = {
+	{ no = 1, name = "✨ 별빛 조각 10개 줍기", key = "shardCollect", goal = 10, coins = 20000, shards = 2, skip = 15 },
+	{ no = 2, name = "🌌 은하 먼지 3개 줍기", key = "dustCollect", goal = 3, coins = 50000, skip = 20 },
+	{ no = 3, name = "⚡ 보스 코어 1개 줍기", key = "coreCollect", goal = 1, coins = 30000, dust = 1, skip = 25 },
+	{ no = 4, name = "⛩️ 보스 제단에 재료 1세트 바치기", key = "altarOffering", goal = 1, coins = 40000, shards = 5, skip = 20 },
+	{ no = 5, name = "⚡ 보스 제단 과부하 소환 참여하기", key = "overchargeJoin", goal = 1, coins = 100000, dust = 2, title = "🔥 버닝 도전자", skip = 40 },
+	{ no = 6, name = "👹 보스 1마리 처치하기", key = "bossKill", goal = 1, coins = 80000, shards = 5, skip = 30 },
+	{ no = 7, name = "👹 보스 3마리 처치하기", key = "bossKill", goal = 3, coins = 200000, capsules = { normal = 1 }, skip = 50 },
+	{ no = 8, name = "🐪 떠돌이 상인 방문하기", key = "merchantVisit", goal = 1, coins = 25000, shards = 3, skip = 15 },
+	{ no = 9, name = "🛒 떠돌이 상인에게서 1번 구매하기", key = "merchantBuy", goal = 1, coins = 60000, dust = 1, skip = 30 },
+	{ no = 10, name = "🧬 돌연변이 1개 제작하기", key = "mutationCraft", goal = 1, coins = 70000, shards = 5, skip = 25 },
+	{ no = 11, name = "📅 연속 출석 3일 달성하기", key = "attendanceStreak", goal = 3, coins = 150000, dust = 3, skip = 50 },
+	{ no = 12, name = "🎣 외계인 낚시터에서 물고기 5마리 낚기", key = "fishCatch", goal = 5, coins = 90000, shards = 5, skip = 30 },
+	{ no = 13, name = "👽 외계 펫 1마리 낚기", key = "alienPetCatch", goal = 1, coins = 300000, capsules = { normal = 1 }, skip = 60 },
+}
+
+-- ⑲-f ⑥ 외계인 지역 낚시터 (#11752 · #11763) — 광장 서쪽 외계인 포탈로 입장!
+G.ALIEN_REGION_INDEX = 10
+G.ALIEN_AREA_SIZE = 80
+G.ALIEN_HALF = 40
+G.ALIEN_VILLAGE_OFFSET = { x = -520, z = 140 }
+G.ALIEN_PORTAL_OFFSET = { x = -46, z = 28 }
+G.ALIEN_FISHING_POND_SIZE = { 30, 0.6, 22 }
+G.ALIEN_FISHING_POND_OFFSET = { x = 0, z = 8 }
+G.ALIEN_ROD_NAME = "외계인 낚싯대"
+G.ALIEN_ROD_PRICE = 5000
+G.FISHING_CAST_SECONDS = 3
+G.FISHING_COOLDOWN = 1
+G.FISH_TOTAL_CHANCE = 100.0
+G.COSMIC_FISH_PET_INDEX = 6
+G.FISH_TABLE = {
+	{ key = "starfish", emoji = "🌟", name = "별빛 물고기", chance = 40.0, kind = "fish", coins = 5000, shards = 1 },
+	{ key = "alienfish", emoji = "🐟", name = "외계 물고기", chance = 22.0, kind = "fish", coins = 15000 },
+	{ key = "dust", emoji = "✨", name = "은하 먼지", chance = 15.0, kind = "dust", dust = 1 },
+	{ key = "star", emoji = "🌠", name = "희귀 별똥별(전설)", chance = 10.0, kind = "star", star_grade = 4 },
+	{ key = "pet", emoji = "👽", name = "외계 펫 「아기 외계인」", chance = 8.0, kind = "pet", pet_index = 1 },
+	{ key = "octopus", emoji = "🐙", name = "외계 대왕 문어", chance = 3.0, kind = "fish", coins = 200000, dust = 2 },
+	{ key = "ufo", emoji = "🛸", name = "UFO 물고기", chance = 1.5, kind = "pet", pet_index = 3, coins = 1000000 },
+	{ key = "whale", emoji = "🌌", name = "은하수 고래신", chance = 0.5, kind = "cosmic", coins = 10000000, dust = 5 },
+}
+G.ALIEN_REGION = {
+	no = 10, name = "외계인 지역", theme = "외계인 지역", starTheme = "외계인 별똥별", starEmoji = "👽",
+	alien = true, portal = true,
+	limitSpeed = 1000, slowSpeed = 6, packPrice = 15000, packGoal = 8, rewardBat = "외계인 낚싯대",
+	day = { 10, 26, 30, 22, 9, 3 }, night = { 2, 14, 30, 32, 15, 7 },
+	roadLen = 80, roadWidth = 80, obstacles = 6, obstacleKind = "외계 크리스탈",
+	floor = Color3.fromRGB(70, 200, 160), ambient = Color3.fromRGB(120, 200, 190), sky = Color3.fromRGB(80, 220, 200), fogEnd = 560, obstacleColor = Color3.fromRGB(150, 90, 255),
+	packName = "🛸 외계인 UFO 팩", packHatch = 3600,
+	pets = {
+		{ name = "외계 아기 문어", color = Color3.fromRGB(150, 220, 255) },
+		{ name = "아기 외계인", color = Color3.fromRGB(120, 230, 140) },
+		{ name = "초록 촉수 고양이", color = Color3.fromRGB(140, 240, 150) },
+		{ name = "UFO 크루", color = Color3.fromRGB(180, 200, 255) },
+		{ name = "별사탕 외계 벌레", color = Color3.fromRGB(255, 200, 140) },
+		{ name = "우주복 토끼", color = Color3.fromRGB(240, 230, 255) },
+		{ name = "크리스탈 외계인", color = Color3.fromRGB(120, 220, 240) },
+		{ name = "은하 제왕 외계인", color = Color3.fromRGB(255, 215, 90) },
+	},
+}
+do
+	local dsum, nsum = 0, 0
+	for i = 1, #G.STAR_TYPES do
+		dsum = dsum + G.ALIEN_REGION.day[i]
+		nsum = nsum + G.ALIEN_REGION.night[i]
+	end
+	assert(math.abs(dsum - 100) &lt; 0.01 and math.abs(nsum - 100) &lt; 0.01, "외계인 지역 확률 합이 100이 아니에요")
+	local fsum = 0
+	for _, f in ipairs(G.FISH_TABLE) do
+		fsum = fsum + f.chance
+	end
+	assert(math.abs(fsum - G.FISH_TOTAL_CHANCE) &lt; 0.01, "낚시터 확률 합이 100이 아니에요")
+	local lsum = 0
+	for i = 1, #G.LUCK_MYTHIC_WEIGHTS do
+		lsum = lsum + G.LUCK_MYTHIC_WEIGHTS[i]
+	end
+	assert(lsum == G.ROBUX_MYTHIC_WEIGHT_TOTAL, "행운 2배 패스 weight 합이 1000이 아니에요")
+end
+
+-- ⑲-g ⑦ 인기 로벅스 게임패스 TOP 5 + 3 로벅스 러닝머신 20단계 부스트 + 행운 2배 패스 (#11907 · #11984 · #11918)
+G.CARRY_LIMIT_FREE = 5
+G.MAGNET_RADIUS = 14
+G.LUCK_PASS_PRICE = 399
+G.LUCK_PASS_PRICE_MIN = 300
+G.LUCK_PASS_PRICE_MAX = 500
+G.LUCK_SECRET_CHANCE = 2.0
+G.LUCK_MYTHIC_WEIGHTS = { 310, 220, 140, 120, 80, 70, 40, 20 }
+G.LUCK_MYTHIC_CHANCES = { 31.0, 22.0, 14.0, 12.0, 8.0, 7.0, 4.0, 2.0 }
+G.GAMEPASSES = {
+	{ no = 1, key = "magnet", emoji = "🧲", name = "별똥별 자석 패스", price = 199, effect = "주변 별똥별·별빛 조각·은하 먼지·보스 코어를 자동으로 끌어당겨요 (반지름 14)" },
+	{ no = 2, key = "coin2x", emoji = "💰", name = "코인 2배 영구 패스", price = 249, effect = "모든 코인 수익 ×2 (내 베이스 넣기·부화·펫 수익)" },
+	{ no = 3, key = "luck2x", emoji = "🍀", name = "행운 2배 패스", price = 399, effect = "로벅스 에그 확률 UP! 영원한 비밀 0.3% → 2.0% · 디바인 1.5% → 4.0% · 코스믹 4.2% → 7.0%" },
+	{ no = 4, key = "bag", emoji = "🎒", name = "가방 무제한 패스", price = 149, effect = "한 번에 대량 수집! 들고 다니는 별똥별 제한(기본 5개) 해제" },
+	{ no = 5, key = "instanthatch", emoji = "⏩", name = "즉시 부화 패스", price = 299, effect = "내 베이스에 넣는 순간 바로 부화 — 부활 대기 시간 스킵!" },
+}
+G.ROBUX_SPEED_BOOST_MAX_LEVEL = 20
+G.ROBUX_SPEED_BOOST_FIRST_PRICE = 3
+G.ROBUX_SPEED_BOOST_COSTS = { 3, 7, 9, 12, 20, 28, 38, 52, 78, 150, 180, 220, 280, 380, 520, 650, 800, 1000, 1250, 1500 }
+G.ROBUX_SPEED_BOOST_MULTS = { 2, 4, 8, 16, 30, 40, 52, 68, 90, 120, 150, 185, 230, 300, 400, 500, 620, 760, 880, 1000 }
+
+-- ── v0.6 상태 표 ──
+G.attend = {}               -- [player] = { attendanceDay, lastAttendanceDate, attendanceClaimed }
+G.bossKills = {}            -- [player] = 누적 보스 처치 수 (bossKills)
+G.bossMilestoneDone = {}    -- [player][kills] = true
+G.bossAltarGauge = 0        -- 서버 공동 보스 제단 게이지 0~100%
+G.bossAltarNextAt = 0       -- 다음 30분 자동 각성 시각 (tick)
+G.bossAltarOffered = {}     -- [player] = 이번 게이지에 바친 세트 수
+G.merchantShop = nil        -- 떠돌이 상인 진열대 (등장 중일 때만)
+G.merchantShopLabel = nil
+G.merchantStock = {}        -- [key] = 남은 재고
+G.merchantForcedUntil = 0   -- 어드민 !merchant 강제 영업 끝 (tick)
+G.merchantPick = {}         -- [player] = 지금 고른 상품 번호
+G.merchantRestockCount = 0
+G.b6Quest = {}              -- [player][no] = 진행 수
+G.b6QuestDone = {}          -- [player][no] = 완료 횟수
+G.b6QuestBoardLabel = nil
+G.c6Titles = {}             -- [player] = 마지막 칭호
+G.b6Auras = {}              -- [player] = 아우라 key (boss_killer / gold_newyear)
+G.c6GoldenNick = {}         -- [player] = 금빛 닉네임
+G.gamepassOwned = {}        -- [player][key] = true
+G.speedBoostLevel = {}      -- [player] = 3 로벅스 러닝머신 부스트 0~20
+G.c6BoostUntil = {}         -- [player][kind] = tick 끝
+G.c6Fishing = {}            -- [player] = 낚시 입질 시각 (tick)
+G.c6RodOwned = {}           -- [player] = 외계인 낚싯대 보유
+G.instaHatchTickets = {}    -- [player] = 즉시 부화권 장수
+G.c6BatSkinOwned = {}       -- [player] = 별똥별 상인 빠따 스킨 보유
+G.c6SlayerBatOwned = {}     -- [player] = 보스 슬레이어 빠따 보유
+G.c6AttendStand = nil
+G.c6AltarStand = nil
+G.c6AltarChargeStand = nil
+G.c6AltarLight = nil
+G.c6QuestStand = nil
+G.c6FishingStand = nil
+G.c6ShopStands = {}         -- v0.6 진열대: { kind = "gamepass", index, stand } / { kind = "speedboost", stand }
+G.c6AlienPortal = nil
+G.c6AlienPortalOut = nil
+G.c6AlienPortalCooldown = {}
+G.c6BossStatue = nil
+G.c6BossStatueLabel = nil
+G.c6AuraRebuild = nil
+
+-- ── v0.6 좌표 ──
+G.ALTAR_POS = Vector3.new(G.safeCenter.X + 16, G.GROUND_Y, G.safeCenter.Z + 22)
+G.MERCHANT_POS = Vector3.new(G.safeCenter.X + 18, G.GROUND_Y, G.safeCenter.Z - 4)
+G.ALIEN_CENTER = Vector3.new(G.safeCenter.X + G.ALIEN_VILLAGE_OFFSET.x, G.GROUND_Y, G.safeCenter.Z + G.ALIEN_VILLAGE_OFFSET.z)
+G.ALIEN_SPAWN = Vector3.new(G.ALIEN_CENTER.X, G.GROUND_Y + 4, G.ALIEN_CENTER.Z + 22)
+G.ALIEN_PORTAL_POS = Vector3.new(G.safeCenter.X + G.ALIEN_PORTAL_OFFSET.x, G.GROUND_Y + 0.5, G.safeCenter.Z + G.ALIEN_PORTAL_OFFSET.z)
+G.ALIEN_POND_POS = Vector3.new(G.ALIEN_CENTER.X + G.ALIEN_FISHING_POND_OFFSET.x, G.GROUND_Y, G.ALIEN_CENTER.Z + G.ALIEN_FISHING_POND_OFFSET.z)
+G.REGION_Z[G.ALIEN_REGION_INDEX] = { top = G.ALIEN_CENTER.Z + G.ALIEN_HALF, bottom = G.ALIEN_CENTER.Z - G.ALIEN_HALF }
+
+function G.inAlienArea(pos)
+	return math.abs(pos.X - G.ALIEN_CENTER.X) &lt;= G.ALIEN_HALF and math.abs(pos.Z - G.ALIEN_CENTER.Z) &lt;= G.ALIEN_HALF
+end
+
+-- ── 공용 보상 지급 (출석 · 보스 마일스톤 · 버닝 퀘스트가 같이 써요!) ──
+function G.c6RewardText(r)
+	local parts = {}
+	if r.coins then
+		table.insert(parts, "코인 " .. G.formatBigNum(r.coins))
+	end
+	if r.shards then
+		table.insert(parts, "✨ 별빛 조각 " .. r.shards .. "개")
+	end
+	if r.dust then
+		table.insert(parts, "🌌 은하 먼지 " .. r.dust .. "개")
+	end
+	if r.eggs then
+		for key, n in pairs(r.eggs) do
+			table.insert(parts, (G.EGG_NAMES[key] or key) .. " " .. n .. "개")
+		end
+	end
+	if r.capsules then
+		for key, n in pairs(r.capsules) do
+			table.insert(parts, "돌연변이 캡슐(" .. key .. ") " .. n .. "개")
+		end
+	end
+	if r.title then
+		table.insert(parts, "칭호 「" .. r.title .. "」")
+	end
+	if r.robuxEggs then
+		table.insert(parts, "💎 로벅스 에그 " .. r.robuxEggs .. "개")
+	end
+	if not r.label and #parts == 0 then
+		return "보상!"
+	end
+	if r.label then
+		return r.label
+	end
+	return table.concat(parts, " + ")
+end
+
+function G.c6GrantEgg(player, gradeKey)
+	local grade = G.EGG_GRADES[gradeKey] or 1
+	local regionIndex = G.lastRegion[player] or 1
+	local starType = G.makeStarTypeCopy(regionIndex, grade)
+	starType.name = (G.EGG_NAMES[gradeKey] or "에그") .. " → " .. starType.name
+	starType.hatch = 5
+	G.hatchQueue[player] = G.hatchQueue[player] or {}
+	table.insert(G.hatchQueue[player], { starType = starType, hatch = 5, packPrice = (G.regionInfo(regionIndex).packPrice or 100), regionIndex = regionIndex, isRegionPack = false })
+	G.fillNests()
+end
+
+function G.c6GrantMythicByIndex(player, idx)
+	local petInfo = G.ROBUX_MYTHIC_PETS[idx] or G.ROBUX_MYTHIC_PETS[1]
+	G.dex[player] = G.dex[player] or {}
+	local dexKey = G.dexRobuxKey(idx)
+	G.dex[player][dexKey] = (G.dex[player][dexKey] or 0) + 1
+	G.addPet(player, { name = petInfo.name, color = petInfo.color, aura = petInfo.aura })
+	if G.refreshDexPanel then
+		G.refreshDexPanel(player)
+	end
+	if petInfo.secret then
+		G.announceServer("🌌✨ 영원한 비밀!! " .. player.Name .. " 님이 " .. petInfo.emoji .. " " .. petInfo.name .. " (" .. petInfo.gradeEn .. " · 확률 " .. string.format("%.1f%%", petInfo.chance) .. ")을 얻었어요!", 8)
+	end
+	return petInfo
+end
+
+function G.c6OpenRobuxEgg(player, count, free)
+	local robux = G.getStat(player, "로벅스")
+	local price = G.ROBUX_EGG_PRICE
+	if not free then
+		local need = price * count
+		if not robux or robux.Value &lt; need then
+			G.showToast(player, "🎟️ 로벅스가 부족해요! 필요: " .. need .. " 로벅스 (가지고 있는 로벅스: " .. (robux and robux.Value or 0) .. ")", 4)
+			return false
+		end
+		robux.Value = robux.Value - need
+		G.addCreatorEarned(player, need, "로벅스 에그 " .. count .. "개")
+	end
+	local lucky = G.c6HasLuck(player)
+	local lastPet = nil
+	for _ = 1, count do
+		local pick = G.pickRobuxEggPet(lucky)
+		lastPet = G.c6GrantMythicByIndex(player, pick)
+	end
+	G.playSfx("hatch")
+	if lastPet then
+		G.showToast(player, "💎 로벅스 에그 " .. count .. "개" .. (free and " (무료 지급!)" or "") .. " → " .. lastPet.emoji .. " " .. lastPet.grade .. " · " .. lastPet.name .. " ×" .. string.format("%.1f", lastPet.mult) .. (lucky and " · 🍀 행운 2배 패스 적용!" or ""), 5)
+		print("[로벅스 에그] " .. player.Name .. " " .. count .. "개" .. (free and " (무료)" or "") .. " → " .. lastPet.grade .. " " .. lastPet.name .. (lucky and " (행운 2배)" or ""))
+	end
+	return true
+end
+
+function G.c6BoostGrant(player, kind, mult, seconds)
+	G.c6BoostUntil[player] = G.c6BoostUntil[player] or {}
+	local untilT = tick() + (seconds or 900)
+	if (G.c6BoostUntil[player][kind] or 0) &lt; untilT then
+		G.c6BoostUntil[player][kind] = untilT
+	end
+end
+
+function G.c6BoostActive(player, kind)
+	local b = G.c6BoostUntil[player]
+	return b ~= nil and (b[kind] or 0) &gt; tick()
+end
+
+function G.c6CoinMult(player)
+	local m = 1
+	if G.gamepassOwned[player] and G.gamepassOwned[player].coin2x then
+		m = m * 2
+	end
+	if G.c6BoostActive(player, "coin2x") then
+		m = m * 2
+	end
+	return m
+end
+
+function G.c6RunBoostMult(player)
+	if G.c6BoostActive(player, "run") then
+		return 2
+	end
+	return 1
+end
+
+function G.c6HasLuck(player)
+	return G.gamepassOwned[player] ~= nil and G.gamepassOwned[player].luck2x == true
+end
+
+function G.c6SpeedBoostMult(player)
+	local lv = G.speedBoostLevel[player] or 0
+	return G.ROBUX_SPEED_BOOST_MULTS[lv] or 1
+end
+
+function G.c6CarryLimit(player)
+	if G.gamepassOwned[player] and G.gamepassOwned[player].bag then
+		return 9999
+	end
+	return G.CARRY_LIMIT_FREE
+end
+
+function G.c6CarryFull(player)
+	return #(G.carrying[player] or {}) &gt;= G.c6CarryLimit(player)
+end
+
+function G.c6SlayerBatBonus(player)
+	if G.c6SlayerBatOwned[player] then
+		return 100
+	end
+	return 0
+end
+
+function G.c6GiveTitle(player, title)
+	G.c6Titles[player] = title
+	G.showToast(player, "🏷️ 칭호 획득! 「" .. title .. "」", 4)
+	print("[칭호] " .. player.Name .. " → " .. title)
+end
+
+function G.c6ApplyAura(player)
+	local key = G.b6Auras[player]
+	local ch = player.Character
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return
+	end
+	local old = root:FindFirstChild("v06아우라")
+	if old then
+		old:Destroy()
+	end
+	local oldLight = root:FindFirstChild("v06아우라빛")
+	if oldLight then
+		oldLight:Destroy()
+	end
+	if not key then
+		return
+	end
+	local color = Color3.fromRGB(255, 210, 70)
+	if key == "boss_killer" then
+		color = Color3.fromRGB(255, 60, 60)
+	end
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Name = "v06아우라"
+	emitter.Color = ColorSequence.new(color)
+	emitter.LightEmission = 1
+	emitter.Rate = 24
+	emitter.Lifetime = NumberRange.new(0.4, 0.9)
+	emitter.Speed = NumberRange.new(1.5, 4)
+	emitter.SpreadAngle = Vector2.new(180, 180)
+	emitter.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.6), NumberSequenceKeypoint.new(1, 0) })
+	emitter.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 1) })
+	emitter.Parent = root
+	local light = Instance.new("PointLight")
+	light.Name = "v06아우라빛"
+	light.Color = color
+	light.Range = 14
+	light.Brightness = 2.4
+	light.Parent = root
+end
+
+function G.c6GiveAura(player, key)
+	G.b6Auras[player] = key
+	G.c6ApplyAura(player)
+	if key == "boss_killer" then
+		G.showToast(player, "🔴⚡ 붉은 번개 「" .. G.BOSS_KILLER_AURA_NAME .. "」 장착!", 4)
+	else
+		G.showToast(player, "🌅✨ 금빛 새해 오라 장착!", 4)
+	end
+end
+
+function G.c6GrantCommonReward(player, r, useLabel)
+	if r.coins then
+		local c = G.getStat(player, "코인")
+		if c then
+			c.Value = c.Value + r.coins
+		end
+	end
+	if r.shards then
+		local s = G.getStat(player, "별빛조각")
+		if s then
+			s.Value = s.Value + r.shards
+		end
+	end
+	if r.dust then
+		local d = G.getStat(player, G.GALAXY_DUST_STAT)
+		if d then
+			d.Value = d.Value + r.dust
+		end
+	end
+	if r.eggs then
+		for key, n in pairs(r.eggs) do
+			for _ = 1, n do
+				G.c6GrantEgg(player, key)
+			end
+		end
+	end
+	if r.capsules then
+		for key, n in pairs(r.capsules) do
+			G.addMutation(player, key, n, false)
+		end
+	end
+	if r.robuxEggs and r.robuxEggs &gt; 0 then
+		G.c6OpenRobuxEgg(player, r.robuxEggs, true)
+	end
+	if r.instantHatch then
+		G.instaHatchTickets[player] = (G.instaHatchTickets[player] or 0) + r.instantHatch
+	end
+	if r.title then
+		G.c6GiveTitle(player, r.title)
+	end
+end
+
+-- ── ① 2027 새해 12일 연속 출석 체크 ──
+function G.c6KstDate(epoch)
+	local t = os.date("!*t", (epoch or os.time()) + G.ATTENDANCE_KST_OFFSET)
+	return string.format("%04d-%02d-%02d", t.year, t.month, t.day)
+end
+
+function G.c6AttendanceInfo(player, now)
+	now = now or os.time()
+	local st = G.attend[player]
+	if not st then
+		return 0, false, false
+	end
+	local day = st.attendanceDay or 0
+	local today = G.c6KstDate(now)
+	local claimed = st.lastAttendanceDate == today
+	return day, claimed, day &gt;= G.ATTENDANCE_DAYS
+end
+
+function G.c6GrantGrandRabbit(player)
+	G.addPet(player, { name = "🐇 새해 한정 '보름달 토끼'", color = Color3.fromRGB(255, 245, 225), aura = 8 })
+	G.addMutation(player, "diamond", 1, true)   -- 💎 다이아몬드(로열) ×4.0 확정 부착!
+	G.c6GiveAura(player, "gold_newyear")
+	G.showToast(player, "🐇✨ 그랜드 프라이즈! 새해 한정 '보름달 토끼' 펫 (💎 다이아몬드 ×4.0 확정!) + 로벅스 에그 2개 + 즉시 부화권 1장 + 「👑 2027 출석왕」 + 금빛 새해 오라!", 8)
+	G.announceServer("👑🐇 " .. player.Name .. " 님이 2027 새해 12일 연속 출석 완주!! 그랜드 프라이즈 '보름달 토끼' (💎 ×4.0 확정) 획득!", 8)
+	print("[출석 그랜드 프라이즈] " .. player.Name .. " → 보름달 토끼 (💎 다이아몬드 ×4.0 확정) · 로벅스 에그 2 · 즉시 부화권 1 · 👑 2027 출석왕")
+end
+
+function G.c6GrantAttendanceReward(player, day)
+	local r = G.ATTENDANCE_REWARDS[day]
+	if not r then
+		return
+	end
+	G.c6GrantCommonReward(player, r)
+	if r.boost then
+		G.c6BoostGrant(player, r.boost.kind, r.boost.mult, r.boost.seconds)
+		G.showToast(player, "⚡ " .. (r.boost.kind == "coin2x" and "코인 2배" or "러닝머신 속도") .. " 부스트 " .. math.floor(r.boost.seconds / 60) .. "분 시작! (×" .. r.boost.mult .. ")", 4)
+	end
+	if r.grandPet then
+		G.c6GrantGrandRabbit(player)
+	end
+	if r.aura and not r.grandPet then
+		G.c6GiveAura(player, r.aura)
+	end
+	print("[출석] " .. player.Name .. " " .. day .. "일차 보상 → " .. r.label)
+end
+
+function G.c6ClaimAttendance(player)
+	G.attend[player] = G.attend[player] or { attendanceDay = 0, lastAttendanceDate = "", attendanceClaimed = false }
+	local st = G.attend[player]
+	local today = G.c6KstDate(os.time())
+	if st.lastAttendanceDate == today then
+		G.showToast(player, "📅 오늘은 이미 출석 체크를 했어요! (" .. (st.attendanceDay or 0) .. "/" .. G.ATTENDANCE_DAYS .. "일차 · KST 자정에 다시!)", 3)
+		return
+	end
+	st.lastAttendanceDate = today
+	st.attendanceClaimed = true
+	local prevDay = st.attendanceDay or 0
+	if prevDay &gt;= G.ATTENDANCE_DAYS then
+		G.showToast(player, "👑 2027 출석왕! 12일 완주를 이미 달성했어요 (오늘 출석 도장 ✓ · KST 자정에 다시!)", 4)
+		return
+	end
+	local day = prevDay + 1
+	st.attendanceDay = day
+	local stat = G.getStat(player, "출석")
+	if stat then
+		stat.Value = day
+	end
+	G.c6GrantAttendanceReward(player, day)
+	G.c6QuestAdd(player, "attendanceStreak", 1)
+	G.playSfx("unlock")
+	G.announceServer("📅✨ " .. player.Name .. " 님이 2027 새해 " .. day .. "일차 출석 체크! → " .. G.ATTENDANCE_REWARDS[day].label, 5)
+end
+
+-- ── ② 보스 킬 카운트 마일스톤 ──
+function G.c6SlayerBat(player)
+	G.c6SlayerBatOwned[player] = true
+	G.showToast(player, "⚔️ 한정 「" .. G.BOSS_SLAYER_BAT_NAME .. "」 획득! 보스에게 주는 데미지 +100!", 5)
+end
+
+function G.c6BuildBossStatue(player)
+	if G.c6BossStatue then
+		return
+	end
+	local bx = G.safeCenter.X - 4
+	local bz = G.safeCenter.Z - 30
+	G.makeMapPart("보스기념비받침", Vector3.new(5, 2.4, 5), Vector3.new(bx, G.GROUND_Y + 1.2, bz), Color3.fromRGB(255, 200, 70), Enum.Material.Neon, G.stationFolder)
+	local anchor = G.makeMapPart("보스기념비표지", Vector3.new(1, 1, 1), Vector3.new(bx, G.GROUND_Y + 7.5, bz), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, G.mapFolder, 1)
+	anchor.CanCollide = false
+	anchor.CanTouch = false
+	anchor.CanQuery = false
+	local _, label = G.addBillboard(anchor, 0, 280, 80, "🏆 " .. G.BOSS_STATUE_NAME .. "\n보스 500회 처치 — " .. player.Name, Color3.fromRGB(255, 235, 150), 15)
+	G.c6BossStatue = anchor
+	G.c6BossStatueLabel = label
+end
+
+function G.c6GrantBossMilestone(player, m)
+	G.c6GrantCommonReward(player, m)
+	if m.bat then
+		G.c6SlayerBat(player)
+	end
+	if m.secretPet then
+		for _ = 1, m.secretPet do
+			G.c6GrantMythicByIndex(player, #G.ROBUX_MYTHIC_PETS)   -- 비밀(Secret) 확정 펫 → 영원한 우주룡!
+		end
+	end
+	if m.cosmicPack then
+		for _ = 1, m.cosmicPack do
+			G.c6GrantMythicByIndex(player, 6)   -- 성운 고래 (코스믹) 확정!
+		end
+	end
+	if m.divinePack then
+		for _ = 1, m.divinePack do
+			G.c6GrantMythicByIndex(player, 7)   -- 태양 불사조 (디바인) 확정!
+		end
+	end
+	if m.aura then
+		G.c6GiveAura(player, m.aura)
+	end
+	if m.goldenNick then
+		G.c6GoldenNick[player] = true
+		G.c6GiveTitle(player, m.goldenNick)
+	end
+	if m.statue then
+		G.c6BuildBossStatue(player)
+	end
+	G.playSfx("unlock")
+	G.showToast(player, "👹🏆 보스 " .. m.kills .. "회 처치 마일스톤 달성! → " .. m.label, 8)
+	G.announceServer("👹🎉 " .. player.Name .. " 님이 보스 " .. m.kills .. "회 처치 마일스톤 달성!! → " .. m.label, 8)
+	print("[보스 킬 마일스톤] " .. player.Name .. " " .. m.kills .. "회 → " .. m.label)
+end
+
+function G.c6OnBossKilled(killer, boss)
+	G.bossKills[killer] = (G.bossKills[killer] or 0) + 1
+	local kills = G.bossKills[killer]
+	local stat = G.getStat(killer, G.BOSS_KILL_COUNTER_NAME)
+	if stat then
+		stat.Value = kills
+	end
+	G.c6QuestAdd(killer, "bossKill", 1)
+	local pos = Vector3.new(G.safeCenter.X, G.GROUND_Y + 1, G.safeCenter.Z)
+	if boss and boss.root then
+		pos = boss.root.Position
+	end
+	for _ = 1, G.BOSS_CORE_DROP do
+		G.spawnGalaxyPickup("core", Vector3.new(pos.X + math.random(-4, 4), G.GROUND_Y + 0.6, pos.Z + math.random(-4, 4)))
+	end
+	G.bossMilestoneDone[killer] = G.bossMilestoneDone[killer] or {}
+	for _, m in ipairs(G.BOSS_KILL_MILESTONES) do
+		if kills &gt;= m.kills and not G.bossMilestoneDone[killer][m.kills] then
+			G.bossMilestoneDone[killer][m.kills] = true
+			G.c6GrantBossMilestone(killer, m)
+		end
+	end
+	G.showToast(killer, "👹 보스 처치 누적 " .. kills .. "킬! (⚡ 보스 코어 " .. G.BOSS_CORE_DROP .. "개 드랍 → 「" .. G.BOSS_ALTAR_NAME .. "」 재료!)", 4)
+	print("[보스 킬 카운트] " .. killer.Name .. " → " .. kills .. "킬")
+end
+
+-- ── ③ 보스 제단 과부하(오버차지) 소환 ──
+function G.c6AltarTargetRegion()
+	local bestRegion, bestCount = nil, 0
+	for i = 1, #G.REGIONS do
+		local n = G.playersInRegion(i)
+		if n &gt; bestCount then
+			bestCount = n
+			bestRegion = i
+		end
+	end
+	if bestRegion then
+		return bestRegion
+	end
+	return G.adminRegionOfAdmin() or 1
+end
+
+function G.c6OverchargeFx(regionIndex)
+	local c = G.ALTAR_POS
+	for k = 1, 6 do
+		local bolt = Instance.new("Part")
+		bolt.Name = "과부하번개"
+		bolt.Anchored = true
+		bolt.CanCollide = false
+		bolt.CanTouch = false
+		bolt.CanQuery = false
+		bolt.Material = Enum.Material.Neon
+		bolt.Color = Color3.fromRGB(120, 220, 255)
+		bolt.Size = Vector3.new(1.2, 90, 1.2)
+		local bx = G.safeCenter.X + math.random(-20, 20)
+		local bz = G.safeCenter.Z + math.random(-20, 20)
+		if k % 2 == 0 then
+			bx, bz = c.X + math.random(-3, 3), c.Z + math.random(-3, 3)
+		end
+		bolt.CFrame = CFrame.new(bx, G.GROUND_Y + 45, bz) * CFrame.Angles(math.rad(math.random(-12, 12)), 0, math.rad(math.random(-12, 12)))
+		bolt.Parent = G.galaxyFolder
+		local light = Instance.new("PointLight")
+		light.Color = Color3.fromRGB(120, 220, 255)
+		light.Range = 40
+		light.Brightness = 5
+		light.Parent = bolt
+		task.delay(1.2, function()
+			if bolt.Parent then
+				bolt:Destroy()
+			end
+		end)
+	end
+	for k = 1, 10 do
+		task.delay(k * 0.18, function()
+			if G.c6AltarLight and G.c6AltarLight.Parent then
+				if k % 2 == 0 then
+					G.c6AltarLight.Color = Color3.fromRGB(255, 60, 60)
+				else
+					G.c6AltarLight.Color = Color3.fromRGB(60, 140, 255)
+				end
+				G.c6AltarLight.Brightness = 8
+			end
+		end)
+	end
+	task.delay(2.2, function()
+		if G.c6AltarLight and G.c6AltarLight.Parent then
+			G.c6AltarLight.Color = Color3.fromRGB(150, 90, 255)
+			G.c6AltarLight.Brightness = 3
+		end
+	end)
+	local stand = G.c6AltarStand
+	if stand and stand.part and stand.part.Parent then
+		task.spawn(function()
+			for k = 1, 12 do
+				if stand.part.Parent then
+					local off = 0.6
+					if k % 2 == 0 then
+						off = -0.6
+					end
+					stand.part.CFrame = CFrame.new(c.X + off, G.GROUND_Y + 0.7, c.Z)
+				end
+				task.wait(0.06)
+			end
+			if stand.part.Parent then
+				stand.part.CFrame = CFrame.new(c.X, G.GROUND_Y + 0.7, c.Z)
+			end
+		end)
+	end
+	G.playSfx("unlock")
+	G.playSfx("hatch")
+end
+
+function G.c6TriggerOvercharge(reason)
+	local regionIndex = G.c6AltarTargetRegion()
+	local defs = G.REGION_BOSSES[regionIndex] or G.REGION_BOSSES[1]
+	G.bossCycle[regionIndex] = (G.bossCycle[regionIndex] or 0) + 1
+	local base = defs[((G.bossCycle[regionIndex] - 1) % #defs) + 1]
+	local mult = G.BOSS_ALTAR_OVERCHARGE_MULT
+	local def = { name = "⚡ 과부하 " .. base.name, hp = math.floor(base.hp * mult), speed = base.speed, coins = math.floor(base.coins * mult), robux = math.floor(base.robux * mult), color = base.color }
+	local old = G.bosses[regionIndex]
+	if old then
+		G.despawnBoss(old, false)
+	end
+	G.bossNextAt[regionIndex] = 0
+	G.bossAltarGauge = 0
+	G.bossAltarNextAt = tick() + G.BOSS_AUTO_INTERVAL
+	G.announceServer("⚡⛩️ 보스 제단 100% 과부하!! " .. reason .. " → R" .. regionIndex .. " " .. def.name .. " 즉시 각성! (HP " .. def.hp .. " · 보상 ×" .. mult .. ")", 8)
+	G.c6OverchargeFx(regionIndex)
+	local boss = G.spawnBoss(regionIndex, def)
+	print("[보스 제단 과부하] " .. reason .. " → R" .. regionIndex .. " " .. def.name .. " (HP " .. def.hp .. ")")
+	return boss
+end
+
+function G.c6AltarOffer(player)
+	if G.bossAltarGauge &gt;= G.BOSS_ALTAR_GAUGE_MAX then
+		G.showToast(player, "⛩️ 보스 제단이 이미 100% 과부하 — 곧 보스가 각성해요!", 3)
+		return
+	end
+	local shards = G.getStat(player, "별빛조각")
+	local dust = G.getStat(player, G.GALAXY_DUST_STAT)
+	local cores = G.getStat(player, G.BOSS_CORE_STAT)
+	local ns = shards and shards.Value or 0
+	local nd = dust and dust.Value or 0
+	local nc = cores and cores.Value or 0
+	if ns &lt; G.BOSS_ALTAR_SHARDS_NEED or nd &lt; G.BOSS_ALTAR_DUST_NEED or nc &lt; G.BOSS_ALTAR_CORE_NEED then
+		G.showToast(player, "⛩️ 보스 제단 재료가 부족해요! 필요: ✨ 별빛 조각 " .. G.BOSS_ALTAR_SHARDS_NEED .. " · 🌌 은하 먼지 " .. G.BOSS_ALTAR_DUST_NEED .. " · ⚡ 보스 코어 " .. G.BOSS_ALTAR_CORE_NEED .. " (지금 " .. ns .. " / " .. nd .. " / " .. nc .. ") — ⚡ 보스 코어는 지역 보스를 처치하면 떨어져요!", 5)
+		return
+	end
+	shards.Value = shards.Value - G.BOSS_ALTAR_SHARDS_NEED
+	dust.Value = dust.Value - G.BOSS_ALTAR_DUST_NEED
+	cores.Value = cores.Value - G.BOSS_ALTAR_CORE_NEED
+	G.bossAltarGauge = math.min(G.BOSS_ALTAR_GAUGE_MAX, G.bossAltarGauge + G.BOSS_ALTAR_GAUGE_PER_SET)
+	G.bossAltarOffered[player] = (G.bossAltarOffered[player] or 0) + 1
+	G.c6QuestAdd(player, "altarOffering", 1)
+	G.c6QuestAdd(player, "overchargeJoin", 1)
+	G.playSfx("unlock")
+	G.showToast(player, "⛩️ 보스 제단에 재료를 바쳤어요! 서버 공동 게이지 " .. G.bossAltarGauge .. "% / " .. G.BOSS_ALTAR_GAUGE_MAX .. "% (남은 세트 " .. math.ceil((G.BOSS_ALTAR_GAUGE_MAX - G.bossAltarGauge) / G.BOSS_ALTAR_GAUGE_PER_SET) .. ")", 4)
+	G.announceServer("⛩️ " .. player.Name .. " 님이 보스 제단에 재료를 바쳤어요! 게이지 " .. G.bossAltarGauge .. "% / " .. G.BOSS_ALTAR_GAUGE_MAX .. "%", 4)
+	print("[보스 제단] " .. player.Name .. " 바침 → 게이지 " .. G.bossAltarGauge .. "%")
+	if G.bossAltarGauge &gt;= G.BOSS_ALTAR_GAUGE_MAX then
+		G.c6TriggerOvercharge("제단 게이지 100% 과부하!")
+	end
+end
+
+function G.c6InstantCharge(player)
+	if G.bossAltarGauge &gt;= G.BOSS_ALTAR_GAUGE_MAX then
+		G.showToast(player, "⛩️ 보스 제단이 이미 100% 과부하!", 3)
+		return
+	end
+	local cost = G.BOSS_ALTAR_INSTANT_CHARGE_ROBUX
+	local robux = G.getStat(player, "로벅스")
+	if not robux or robux.Value &lt; cost then
+		G.showToast(player, "🎟️ 로벅스가 부족해요! 보스 제단 즉시 충전: " .. cost .. " 로벅스 (가지고 있는 로벅스: " .. (robux and robux.Value or 0) .. ")", 4)
+		return
+	end
+	robux.Value = robux.Value - cost
+	G.addCreatorEarned(player, cost, "보스 제단 즉시 과부하 충전")
+	G.bossAltarGauge = G.BOSS_ALTAR_GAUGE_MAX
+	G.c6QuestAdd(player, "overchargeJoin", 1)
+	G.showToast(player, "⚡ 보스 제단 즉시 충전 완료! (" .. cost .. " 로벅스) → 100% 과부하 각성!", 4)
+	G.c6TriggerOvercharge("💚 " .. player.Name .. " 님의 로벅스 즉시 충전")
+end
+
+-- ── ④ 떠돌이 특별 상인 NPC &amp; 로벅스 즉시 재입고 ──
+function G.c6MerchantWindow(now)
+	now = now or os.time()
+	local shifted = now + G.KST_OFFSET
+	local dayStart = shifted - (shifted % 86400) - G.KST_OFFSET
+	local openAt = dayStart + G.MERCHANT_VISIT_HOUR_KST * 3600
+	local closeAt = openAt + G.MERCHANT_STAY_SECONDS
+	local nextOpen = openAt
+	if now &gt;= closeAt then
+		nextOpen = openAt + G.MERCHANT_VISIT_INTERVAL
+	end
+	local open = now &gt;= openAt and now &lt; closeAt
+	return open, openAt, closeAt, nextOpen
+end
+
+function G.c6MerchantIsOpen(now)
+	if tick() &lt; (G.merchantForcedUntil or 0) then
+		return true
+	end
+	local open = G.c6MerchantWindow(now)
+	return open
+end
+
+function G.c6Hms(epoch)
+	local t = os.date("!*t", epoch + G.KST_OFFSET)
+	return string.format("%02d:%02d", t.hour, t.min)
+end
+
+function G.c6StockReset()
+	G.merchantStock = {}
+	for _, item in ipairs(G.MERCHANT_ITEMS) do
+		G.merchantStock[item.key] = item.stock
+	end
+end
+
+function G.c6RefreshMerchantLabel()
+	if not G.merchantShop then
+		return
+	end
+	local lines = { "🐪✨ " .. G.MERCHANT_NAME .. " (오늘 하루 한 번!)" }
+	for i, item in ipairs(G.MERCHANT_ITEMS) do
+		local left = G.merchantStock[item.key] or 0
+		table.insert(lines, item.emoji .. " " .. item.name .. " — " .. item.price .. " 로벅스 · 재고 " .. left .. (left &lt;= 0 and " (품절)" or ""))
+	end
+	local open, _, closeAt, nextOpen = G.c6MerchantWindow(os.time())
+	local timerText = "다음 등장 " .. G.c6Hms(nextOpen) .. " KST (" .. G.fmtCountdown(math.max(0, nextOpen - os.time())) .. " 뒤)"
+	if G.merchantShop then
+		if tick() &lt; (G.merchantForcedUntil or 0) then
+			timerText = "지금 영업 중! (이벤트 · 남은 " .. G.fmtCountdown(math.max(0, G.merchantForcedUntil - tick())) .. ")"
+		else
+			timerText = "지금 영업 중! 남은 " .. G.fmtCountdown(math.max(0, closeAt - os.time()))
+		end
+	end
+	table.insert(lines, "⏳ " .. timerText .. " · 🔄 즉시 재입고 " .. G.MERCHANT_RESTOCK_ROBUX .. " 로벅스")
+	G.merchantShop.label.Text = table.concat(lines, "\n")
+	G.merchantShop.label.TextScaled = false
+	G.merchantShop.label.TextSize = 12
+	G.merchantShop.prompt.ActionText = "현재 상품 구매"
+end
+
+function G.c6SpawnMerchant()
+	if G.merchantShop then
+		return
+	end
+	local pos = G.MERCHANT_POS
+	local cart = Instance.new("Folder")
+	cart.Name = "떠돌이상인마차"
+	cart.Parent = G.stationFolder
+	G.merchantCart = cart
+	local body = G.makeMapPart("상인마차몸통", Vector3.new(6, 3.6, 8), Vector3.new(pos.X + 5, G.GROUND_Y + 2.6, pos.Z), Color3.fromRGB(150, 90, 220), Enum.Material.SmoothPlastic, cart)
+	local roof = G.makeMapPart("상인마차지붕", Vector3.new(7, 1, 9), Vector3.new(pos.X + 5, G.GROUND_Y + 5.2, pos.Z), Color3.fromRGB(255, 200, 90), Enum.Material.Neon, cart)
+	local wheel1 = G.makeMapPart("상인마차바퀴", Vector3.new(1, 3, 3), Vector3.new(pos.X + 1.6, G.GROUND_Y + 1.2, pos.Z - 2.4), Color3.fromRGB(60, 40, 110), Enum.Material.SmoothPlastic, cart)
+	wheel1.Shape = Enum.PartType.Cylinder
+	wheel1.CFrame = CFrame.new(pos.X + 1.6, G.GROUND_Y + 1.2, pos.Z - 2.4) * CFrame.Angles(0, 0, math.rad(90))
+	local wheel2 = G.makeMapPart("상인마차바퀴", Vector3.new(1, 3, 3), Vector3.new(pos.X + 1.6, G.GROUND_Y + 1.2, pos.Z + 2.4), Color3.fromRGB(60, 40, 110), Enum.Material.SmoothPlastic, cart)
+	wheel2.Shape = Enum.PartType.Cylinder
+	wheel2.CFrame = CFrame.new(pos.X + 1.6, G.GROUND_Y + 1.2, pos.Z + 2.4) * CFrame.Angles(0, 0, math.rad(90))
+	local glow = Instance.new("PointLight")
+	glow.Color = Color3.fromRGB(255, 210, 90)
+	glow.Range = 22
+	glow.Brightness = 3
+	glow.Parent = roof
+	local sparkle = Instance.new("ParticleEmitter")
+	sparkle.Name = "상인반짝"
+	sparkle.Color = ColorSequence.new(Color3.fromRGB(255, 225, 120))
+	sparkle.LightEmission = 1
+	sparkle.Rate = 16
+	sparkle.Lifetime = NumberRange.new(0.6, 1.4)
+	sparkle.Speed = NumberRange.new(1, 3)
+	sparkle.SpreadAngle = Vector2.new(180, 180)
+	sparkle.Size = NumberSequence.new(0.6)
+	sparkle.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 1) })
+	sparkle.Parent = roof
+	local portal = G.makeMapPart("상인포탈", Vector3.new(4, 0.4, 4), Vector3.new(pos.X - 5, G.GROUND_Y + 0.2, pos.Z), Color3.fromRGB(190, 130, 255), Enum.Material.Neon, cart)
+	G.c6StockReset()
+	G.merchantShop = G.makeStand(G.MERCHANT_NAME, pos.X, pos.Z, Color3.fromRGB(190, 120, 255), "🐪✨ " .. G.MERCHANT_NAME, "상인 상점 열기")
+	G.merchantShop.part.Parent = cart
+	G.merchantShop.gui.Parent = G.merchantShop.part
+	G.merchantShop.label.Size = UDim2.new(0, 330, 0, 190)
+	G.merchantShop.label.TextWrapped = true
+	G.merchantShop.gui.StudsOffset = Vector3.new(0, 8.5, 0)
+	G.merchantShop.gui.MaxDistance = 500
+	G.merchantShop.prompt.MaxActivationDistance = 10
+	G.merchantShop.prompt.Triggered:Connect(function(player)
+		G.c6MerchantPrompt(player)
+	end)
+	G.c6RefreshMerchantLabel()
+	print("[떠돌이 상인] 등장! " .. G.MERCHANT_POS.X .. ", " .. G.MERCHANT_POS.Z)
+end
+
+function G.c6MerchantDespawn()
+	if not G.merchantShop then
+		return
+	end
+	if G.merchantCart and G.merchantCart.Parent then
+		G.merchantCart:Destroy()
+	end
+	G.merchantCart = nil
+	if G.merchantShop.part and G.merchantShop.part.Parent then
+		G.merchantShop.part:Destroy()
+	end
+	if G.merchantShop.gui and G.merchantShop.gui.Parent then
+		G.merchantShop.gui:Destroy()
+	end
+	G.merchantShop = nil
+end
+
+function G.c6GrantMerchantItem(player, item)
+	if item.gives == "capsule" then
+		G.addMutation(player, item.mutation, item.count, false)
+	elseif item.gives == "core" then
+		local c = G.getStat(player, G.BOSS_CORE_STAT)
+		if c then
+			c.Value = c.Value + item.count
+		end
+	elseif item.gives == "dust" then
+		local d = G.getStat(player, G.GALAXY_DUST_STAT)
+		if d then
+			d.Value = d.Value + item.count
+		end
+	elseif item.gives == "batskin" then
+		G.c6BatSkinOwned[player] = true
+	elseif item.gives == "instanthatch" then
+		G.instaHatchTickets[player] = (G.instaHatchTickets[player] or 0) + item.count
+	end
+end
+
+function G.c6MerchantPrompt(player)
+	G.c6QuestAdd(player, "merchantVisit", 1)
+	local idx = G.merchantPick[player] or 1
+	local item = nil
+	for k = 0, #G.MERCHANT_ITEMS - 1 do
+		local i = ((idx - 1 + k) % #G.MERCHANT_ITEMS) + 1
+		local it = G.MERCHANT_ITEMS[i]
+		if (G.merchantStock[it.key] or 0) &gt; 0 then
+			idx = i
+			item = it
+			break
+		end
+	end
+	if not item then
+		G.showToast(player, "🐪 상인이 오늘 물건을 다 팔았어요! 「🔄 즉시 재입고」(" .. G.MERCHANT_RESTOCK_ROBUX .. " 로벅스)로 새 물건을 채워요!", 4)
+		return
+	end
+	G.merchantPick[player] = idx
+	local robux = G.getStat(player, "로벅스")
+	if not robux or robux.Value &lt; item.price then
+		G.showToast(player, "🎟️ 로벅스가 부족해요! " .. item.emoji .. " " .. item.name .. " → " .. item.price .. " 로벅스 (가지고 있는 로벅스: " .. (robux and robux.Value or 0) .. ")", 4)
+		return
+	end
+	robux.Value = robux.Value - item.price
+	G.addCreatorEarned(player, item.price, "떠돌이 상인 · " .. item.name)
+	G.merchantStock[item.key] = (G.merchantStock[item.key] or 0) - 1
+	G.c6GrantMerchantItem(player, item)
+	G.c6QuestAdd(player, "merchantBuy", 1)
+	G.playSfx("buy")
+	G.showToast(player, "🐪 떠돌이 상인 구매! " .. item.emoji .. " " .. item.name .. " ×" .. item.count .. " (" .. item.price .. " 로벅스 · 남은 재고 " .. G.merchantStock[item.key] .. ")", 4)
+	print("[떠돌이 상인] " .. player.Name .. " ← " .. item.name .. " ×" .. item.count .. " (" .. item.price .. " 로벅스)")
+	if G.merchantStock[item.key] &lt;= 0 then
+		G.merchantPick[player] = (idx % #G.MERCHANT_ITEMS) + 1
+	end
+	G.c6RefreshMerchantLabel()
+end
+
+function G.c6MerchantRestock(player)
+	local cost = G.MERCHANT_RESTOCK_ROBUX
+	local robux = G.getStat(player, "로벅스")
+	if not robux or robux.Value &lt; cost then
+		G.showToast(player, "🎟️ 로벅스가 부족해요! 즉시 재입고: " .. cost .. " 로벅스 (가지고 있는 로벅스: " .. (robux and robux.Value or 0) .. ")", 3)
+		return
+	end
+	robux.Value = robux.Value - cost
+	G.addCreatorEarned(player, cost, "떠돌이 상인 즉시 재입고")
+	G.c6StockReset()
+	G.merchantRestockCount = (G.merchantRestockCount or 0) + 1
+	G.playSfx("buy")
+	G.showToast(player, "🔄🐪 " .. cost .. " 로벅스로 떠돌이 상인을 즉시 재입고! 모든 한정 상품 재고가 가득 찼어요!", 4)
+	G.announceServer("🔄🐪 " .. player.Name .. " 님이 " .. cost .. " 로벅스로 떠돌이 상인을 즉시 재입고했어요! 새 물건!", 4)
+	print("[떠돌이 상인] " .. player.Name .. " 즉시 재입고 (" .. cost .. " 로벅스)")
+	G.c6RefreshMerchantLabel()
+end
+
+-- ── ⑤ 버닝 퀘스트 ──
+function G.c6QuestAdd(player, key, n)
+	if not player or not key then
+		return
+	end
+	n = n or 1
+	G.b6Quest[player] = G.b6Quest[player] or {}
+	for _, q in ipairs(G.BURNING_QUESTS) do
+		if q.key == key then
+			local cur = (G.b6Quest[player][q.no] or 0) + n
+			G.b6Quest[player][q.no] = cur
+			if cur &gt;= q.goal then
+				G.c6QuestComplete(player, q)
+			end
+		end
+	end
+end
+
+function G.c6QuestComplete(player, q)
+	G.b6Quest[player] = G.b6Quest[player] or {}
+	G.b6Quest[player][q.no] = 0
+	G.b6QuestDone[player] = G.b6QuestDone[player] or {}
+	G.b6QuestDone[player][q.no] = (G.b6QuestDone[player][q.no] or 0) + 1
+	G.c6GrantCommonReward(player, q)
+	G.playSfx("unlock")
+	G.showToast(player, "🔥 버닝 퀘스트 완료! " .. q.name .. " → " .. G.c6RewardText(q), 5)
+	print("[버닝 퀘스트] " .. player.Name .. " 완료 — " .. q.name .. " (" .. G.c6RewardText(q) .. ")")
+end
+
+function G.c6QuestSkip(player)
+	local q = G.BURNING_QUESTS[1]
+	for _, cand in ipairs(G.BURNING_QUESTS) do
+		local doneT = (G.b6QuestDone[player] and G.b6QuestDone[player][cand.no]) or 0
+		if doneT == 0 then
+			q = cand
+			break
+		end
+	end
+	local robux = G.getStat(player, "로벅스")
+	if not robux or robux.Value &lt; q.skip then
+		G.showToast(player, "🔥 퀘스트 스킵(로벅스 가속): " .. q.name .. " → " .. q.skip .. " 로벅스 필요 (가지고 있는 로벅스: " .. (robux and robux.Value or 0) .. ")", 4)
+		return
+	end
+	robux.Value = robux.Value - q.skip
+	G.addCreatorEarned(player, q.skip, "버닝 퀘스트 스킵 · " .. q.name)
+	G.c6QuestComplete(player, q)
+end
+
+function G.c6RefreshQuestBoard()
+	if not G.b6QuestBoardLabel then
+		return
+	end
+	local first = G.Players:GetPlayers()[1]
+	local lines = { "🔥 버닝 퀘스트 (자동 진행 · 완료 시 자동 보상)" }
+	local prog = first and G.b6Quest[first] or {}
+	local doneMap = first and G.b6QuestDone[first] or {}
+	for i = 1, 5 do
+		local q = G.BURNING_QUESTS[i]
+		if q then
+			local cur = math.min(prog[q.no] or 0, q.goal)
+			local doneT = doneMap[q.no] or 0
+			table.insert(lines, q.no .. ". " .. q.name .. " (" .. cur .. "/" .. q.goal .. ") · 보상 " .. G.c6RewardText(q) .. " · 스킵 " .. q.skip .. " 로벅스" .. (doneT &gt; 0 and (" · 완료 ×" .. doneT) or ""))
+		end
+	end
+	table.insert(lines, "…전체 " .. #G.BURNING_QUESTS .. "종 · 진열대 E → 로벅스로 다음 퀘스트 스킵!")
+	G.b6QuestBoardLabel.Text = table.concat(lines, "\n")
+end
+
+-- ── ⑥ 외계인 지역 낚시터 ──
+function G.c6RollFish()
+	local roll = math.random() * 100
+	local sum = 0
+	for i, f in ipairs(G.FISH_TABLE) do
+		sum = sum + f.chance
+		if roll &lt; sum then
+			return i, f
+		end
+	end
+	return #G.FISH_TABLE, G.FISH_TABLE[#G.FISH_TABLE]
+end
+
+function G.c6FishText(f)
+	local parts = {}
+	if f.coins then
+		table.insert(parts, "코인 +" .. G.formatBigNum(f.coins))
+	end
+	if f.shards then
+		table.insert(parts, "✨ 별빛 조각 +" .. f.shards)
+	end
+	if f.dust then
+		table.insert(parts, "🌌 은하 먼지 +" .. f.dust)
+	end
+	if f.kind == "star" then
+		table.insert(parts, "🌠 전설 별똥별을 바로 들고 있어요!")
+	end
+	if f.kind == "pet" then
+		table.insert(parts, "👽 외계 펫 획득!")
+	end
+	if f.kind == "cosmic" then
+		table.insert(parts, "🌌 코스믹 「성운 고래」 확정!")
+	end
+	return table.concat(parts, " · ")
+end
+
+function G.c6FishResult(player)
+	if not player or not player.Parent then
+		return
+	end
+	local _, f = G.c6RollFish()
+	if f.coins then
+		local c = G.getStat(player, "코인")
+		if c then
+			c.Value = c.Value + math.floor(f.coins * G.c6CoinMult(player))
+		end
+	end
+	if f.shards then
+		local s = G.getStat(player, "별빛조각")
+		if s then
+			s.Value = s.Value + f.shards
+		end
+	end
+	if f.dust then
+		local d = G.getStat(player, G.GALAXY_DUST_STAT)
+		if d then
+			d.Value = d.Value + f.dust
+		end
+		G.c6QuestAdd(player, "dustCollect", f.dust)
+	end
+	if f.kind == "star" then
+		local st = G.makeStarTypeCopy(G.ALIEN_REGION_INDEX, f.star_grade or 4)
+		st.name = "🎣 " .. st.name
+		G.addCarried(player, st)
+	end
+	if f.kind == "pet" and f.pet_index then
+		local p = G.ALIEN_REGION.pets[f.pet_index]
+		if p then
+			G.addPet(player, { name = "👽 " .. p.name, color = p.color, aura = 3 })
+		end
+		G.c6QuestAdd(player, "alienPetCatch", 1)
+	end
+	if f.kind == "cosmic" then
+		G.c6GrantMythicByIndex(player, G.COSMIC_FISH_PET_INDEX)
+		G.c6QuestAdd(player, "alienPetCatch", 1)
+	end
+	G.c6QuestAdd(player, "fishCatch", 1)
+	G.playSfx("shard")
+	G.showToast(player, "🎣 입질! " .. f.emoji .. " " .. f.name .. " (확률 " .. string.format("%.1f%%", f.chance) .. ") — " .. G.c6FishText(f), 5)
+	print("[외계인 낚시] " .. player.Name .. " → " .. f.name .. " (" .. f.chance .. "%)")
+end
+
+function G.c6FishPrompt(player)
+	if not G.c6RodOwned[player] then
+		local coins = G.getStat(player, "코인")
+		if not coins or coins.Value &lt; G.ALIEN_ROD_PRICE then
+			G.showToast(player, "🎣 " .. G.ALIEN_ROD_NAME .. "가 필요해요! " .. G.ALIEN_ROD_PRICE .. "코인 (가지고 있는 코인: " .. (coins and coins.Value or 0) .. ")", 4)
+			return
+		end
+		coins.Value = coins.Value - G.ALIEN_ROD_PRICE
+		G.c6RodOwned[player] = true
+		G.playSfx("buy")
+		G.showToast(player, "🎣 " .. G.ALIEN_ROD_NAME .. " 구매! (" .. G.ALIEN_ROD_PRICE .. "코인) 이제 E로 낚시 — 별빛 물고기 · 외계 펫 · 은하 먼지 · 희귀 별똥별!", 4)
+		return
+	end
+	local now = tick()
+	if (G.c6Fishing[player] or 0) &gt; now then
+		G.showToast(player, "🎣 이미 낚싯대를 던졌어요! 입질까지 " .. string.format("%.1f", (G.c6Fishing[player] or now) - now) .. "초", 2)
+		return
+	end
+	G.c6Fishing[player] = now + G.FISHING_CAST_SECONDS + G.FISHING_COOLDOWN
+	G.showToast(player, "🎣 낚싯대를 던졌어요! " .. G.FISHING_CAST_SECONDS .. "초 뒤 입질이 와요~", 2)
+	task.delay(G.FISHING_CAST_SECONDS, function()
+		G.c6FishResult(player)
+	end)
+end
+
+function G.c6UseAlienPortal(player, toAlien)
+	local now = tick()
+	if now &lt; (G.c6AlienPortalCooldown[player] or 0) then
+		return
+	end
+	G.c6AlienPortalCooldown[player] = now + G.PORTAL_COOLDOWN
+	local ch = player.Character
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return
+	end
+	G.c6RodOwned[player] = G.c6RodOwned[player] or false
+	if toAlien then
+		root.CFrame = CFrame.new(G.ALIEN_SPAWN)
+		G.showToast(player, "👽 R10 외계인 지역 입장! 🎣 낚시터(연못)에서 E로 낚아요 — 외계인 낚싯대 " .. G.ALIEN_ROD_PRICE .. "코인 · 별빛 물고기 · 외계 펫 · 은하 먼지 · 희귀 별똥별!", 5)
+		print("[지역] " .. player.Name .. " → R10 외계인 지역")
+	else
+		root.CFrame = CFrame.new(G.safeCenter.X, G.GROUND_Y + 4, G.safeCenter.Z + 12)
+		G.showToast(player, "🏠 별빛 광장으로 돌아왔어요!", 2)
+	end
+end
+
+-- ── ⑦ 인기 로벅스 게임패스 TOP 5 · 3 로벅스 러닝머신 20단계 부스트 · 행운 2배 패스 ──
+function G.c6BuyGamepass(player, idx)
+	local gp = G.GAMEPASSES[idx]
+	if not gp then
+		return
+	end
+	G.gamepassOwned[player] = G.gamepassOwned[player] or {}
+	if G.gamepassOwned[player][gp.key] then
+		G.showToast(player, "✅ 이미 가지고 있는 패스예요: " .. gp.emoji .. " " .. gp.name, 3)
+		return
+	end
+	local robux = G.getStat(player, "로벅스")
+	if not robux or robux.Value &lt; gp.price then
+		G.showToast(player, "🎟️ 로벅스가 부족해요! " .. gp.emoji .. " " .. gp.name .. " → " .. gp.price .. " 로벅스 (가지고 있는 로벅스: " .. (robux and robux.Value or 0) .. ")", 4)
+		return
+	end
+	robux.Value = robux.Value - gp.price
+	G.addCreatorEarned(player, gp.price, "게임패스 · " .. gp.name)
+	G.gamepassOwned[player][gp.key] = true
+	G.playSfx("unlock")
+	if gp.key == "instanthatch" then
+		G.showToast(player, "🎟️ 게임패스 구매! ⏩ 즉시 부화 패스 — 내 베이스에 넣는 순간 바로 부화! (" .. gp.price .. " 로벅스)", 5)
+	else
+		G.showToast(player, "🎟️ 게임패스 구매! " .. gp.emoji .. " " .. gp.name .. " (" .. gp.price .. " 로벅스) — " .. gp.effect, 5)
+	end
+	print("[게임패스] " .. player.Name .. " → " .. gp.name .. " (" .. gp.price .. " 로벅스)")
+end
+
+function G.c6BuySpeedBoost(player)
+	local lv = G.speedBoostLevel[player] or 0
+	if lv &gt;= G.ROBUX_SPEED_BOOST_MAX_LEVEL then
+		G.showToast(player, "🏃 로벅스 러닝머신 부스트 최고 단계! (" .. lv .. "/" .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. " · speedPower ×" .. G.ROBUX_SPEED_BOOST_MULTS[lv] .. ")", 4)
+		return
+	end
+	local cost = G.ROBUX_SPEED_BOOST_COSTS[lv + 1]
+	local robux = G.getStat(player, "로벅스")
+	if not robux or robux.Value &lt; cost then
+		G.showToast(player, "🎟️ 로벅스가 부족해요! 🏃 러닝머신 속도 부스트 " .. (lv + 1) .. "단계 → " .. cost .. " 로벅스", 4)
+		return
+	end
+	robux.Value = robux.Value - cost
+	G.addCreatorEarned(player, cost, "러닝머신 속도 부스트 " .. (lv + 1) .. "단계")
+	G.speedBoostLevel[player] = lv + 1
+	G.applySpeed(player)
+	G.playSfx("buy")
+	G.showToast(player, "🏃 러닝머신 속도 부스트 " .. (lv + 1) .. "/" .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. "단계! (" .. cost .. " 로벅스) → speedPower ×" .. G.ROBUX_SPEED_BOOST_MULTS[lv + 1], 4)
+	print("[러닝머신 부스트] " .. player.Name .. " → " .. (lv + 1) .. "단계 (×" .. G.ROBUX_SPEED_BOOST_MULTS[lv + 1] .. " · " .. cost .. " 로벅스)")
+end
+
+function G.c6MagnetPull(player)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return
+	end
+	local r = root.Position
+	for _, e in ipairs(G.galaxyPickups) do
+		if e.part and e.part.Parent and (e.part.Position - r).Magnitude &lt;= G.MAGNET_RADIUS then
+			local kind = e.kind
+			e.part:Destroy()
+			if e.visual and e.visual.Parent then
+				e.visual:Destroy()
+			end
+			G.collectGalaxyPickup(player, kind)
+		end
+	end
+	for _, star in ipairs(G.starFolder:GetChildren()) do
+		if star:IsA("BasePart") and (star.Position - r).Magnitude &lt;= G.MAGNET_RADIUS then
+			star.CFrame = CFrame.new(r.X, r.Y - 2.2, r.Z)
+		end
+	end
+end
+
+-- ── v0.6 새로 고침: 진열대·게시판 글자 ──
+function G.c6RefreshLabels()
+	local now = tick()
+	local list = G.Players:GetPlayers()
+	local first = list[1]
+	if G.c6AttendStand and first then
+		local day = G.attend[first] and G.attend[first].attendanceDay or 0
+		local claimed = G.attend[first] ~= nil and G.attend[first].lastAttendanceDate == G.c6KstDate(os.time())
+		local nextDay = math.min(day + 1, G.ATTENDANCE_DAYS)
+		local reward = G.ATTENDANCE_REWARDS[nextDay]
+		G.c6AttendStand.label.Text = "📅 2027 새해 12일 출석 체크\n" .. day .. "/" .. G.ATTENDANCE_DAYS .. "일차" .. (claimed and " · 오늘 출석 완료 ✓ (KST 자정에 다시!)" or " · 오늘 출석 가능!") .. "\n다음 " .. nextDay .. "일차: " .. (reward and reward.label or "12일 완주!")
+		G.c6AttendStand.prompt.ActionText = claimed and "오늘 출석 완료 ✓" or ("출석 체크 (" .. nextDay .. "일차)")
+	end
+	if G.c6AltarStand then
+		local remain = math.max(0, (G.bossAltarNextAt or 0) - now)
+		G.c6AltarStand.label.Text = "⛩️ " .. G.BOSS_ALTAR_NAME .. "\n서버 공동 게이지 " .. G.bossAltarGauge .. "% / " .. G.BOSS_ALTAR_GAUGE_MAX .. "% (재료 1세트 = +" .. G.BOSS_ALTAR_GAUGE_PER_SET .. "%)\n재료: ✨ 별빛 조각 " .. G.BOSS_ALTAR_SHARDS_NEED .. " + 🌌 은하 먼지 " .. G.BOSS_ALTAR_DUST_NEED .. " + ⚡ 보스 코어 " .. G.BOSS_ALTAR_CORE_NEED .. "\n⏰ 30분 자동 각성까지 " .. G.fmtCountdown(remain) .. " · 과부하 시 보상 ×" .. G.BOSS_ALTAR_OVERCHARGE_MULT
+		G.c6AltarStand.prompt.ActionText = "재료 바치기 (+" .. G.BOSS_ALTAR_GAUGE_PER_SET .. "%)"
+	end
+	if G.c6AltarChargeStand then
+		local robux = first and G.getStat(first, "로벅스") or nil
+		G.c6AltarChargeStand.label.Text = "⚡ 제단 즉시 충전\n" .. G.BOSS_ALTAR_INSTANT_CHARGE_ROBUX .. " 로벅스 → 게이지 100% 과부하 각성! (내 로벅스: " .. (robux and robux.Value or 0) .. ")"
+		G.c6AltarChargeStand.prompt.ActionText = "즉시 충전 (" .. G.BOSS_ALTAR_INSTANT_CHARGE_ROBUX .. " 로벅스)"
+	end
+	for _, entry in ipairs(G.c6ShopStands) do
+		if entry.kind == "gamepass" then
+			local gp = G.GAMEPASSES[entry.index]
+			local owned = first ~= nil and G.gamepassOwned[first] ~= nil and G.gamepassOwned[first][gp.key] == true
+			entry.stand.label.Text = "🎟️ 인기 게임패스 TOP " .. entry.index .. "\n" .. gp.emoji .. " " .. gp.name .. " · " .. (owned and "보유 중 ✓" or (gp.price .. " 로벅스")) .. "\n" .. gp.effect
+			entry.stand.prompt.ActionText = owned and "보유 중 ✓" or ("패스 사기 (" .. gp.price .. " 로벅스)")
+		elseif entry.kind == "speedboost" then
+			local lv = first and G.speedBoostLevel[first] or 0
+			if lv &gt;= G.ROBUX_SPEED_BOOST_MAX_LEVEL then
+				entry.stand.label.Text = "🏃 3 로벅스 러닝머신 속도 부스트\n최고 단계! " .. lv .. "/" .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. " · speedPower ×" .. G.ROBUX_SPEED_BOOST_MULTS[lv]
+				entry.stand.prompt.ActionText = "최고 단계 ✓"
+			else
+				local cost = G.ROBUX_SPEED_BOOST_COSTS[lv + 1]
+				entry.stand.label.Text = "🏃 3 로벅스 러닝머신 속도 부스트 " .. (lv + 1) .. "/" .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. "\n" .. cost .. " 로벅스 → speedPower ×" .. G.ROBUX_SPEED_BOOST_MULTS[lv + 1] .. (lv == 0 and " (1단계 3 로벅스!)" or "")
+				entry.stand.prompt.ActionText = "부스트 사기 (" .. cost .. " 로벅스)"
+			end
+		end
+	end
+	if G.c6FishingStand and first then
+		if G.c6RodOwned[first] then
+			G.c6FishingStand.label.Text = "🎣 외계인 낚시터 (낚시함)\n" .. G.ALIEN_ROD_NAME .. " 보유 ✓ · E → 낚시! (" .. G.FISHING_CAST_SECONDS .. "초 뒤 입질)"
+			G.c6FishingStand.prompt.ActionText = "낚시하기 (E)"
+		else
+			G.c6FishingStand.label.Text = "🎣 외계인 낚시터 (낚시함)\n" .. G.ALIEN_ROD_NAME .. " " .. G.ALIEN_ROD_PRICE .. "코인 → 사고 낚시!\n🌟 별빛 물고기 40% · 🐟 외계 물고기 22% · ✨ 은하 먼지 15% · 🌠 희귀 별똥별 10% · 👽 외계 펫 8% · 🐙 3% · 🛸 1.5% · 🌌 0.5%"
+			G.c6FishingStand.prompt.ActionText = "낚싯대 사기 (" .. G.ALIEN_ROD_PRICE .. " 코인)"
+		end
+	end
+end
+
+-- ── v0.6 1초마다 (메인 루프에서 호출): 상인 등장/퇴장 · 제단 자동 각성 타이머 · 자석 패스 ──
+function G.c6Tick()
+	local now = tick()
+	local wall = os.time()
+	local open = G.c6MerchantIsOpen(wall)
+	if open and not G.merchantShop then
+		G.c6SpawnMerchant()
+		G.announceServer("🐪✨ 떠돌이 특별 상인이 반짝이는 마차를 몰고 별빛 광장에 나타났어요! (" .. math.floor(G.MERCHANT_STAY_SECONDS / 60) .. "분 한정 · 한정 돌연변이 캡슐 · 보스 코어 · 고농축 은하 먼지 · 한정 빠따 스킨 · 즉시 부화권 · 🔄 즉시 재입고 " .. G.MERCHANT_RESTOCK_ROBUX .. " 로벅스)", 8)
+		print("[떠돌이 상인] 등장! (매일 " .. G.MERCHANT_VISIT_HOUR_KST .. ":00 KST · " .. G.MERCHANT_STAY_SECONDS .. "초 체류)")
+	elseif (not open) and G.merchantShop then
+		G.c6MerchantDespawn()
+		G.announceServer("🐪 떠돌이 특별 상인이 마차를 몰고 떠났어요… 내일 다시 와요!", 5)
+		print("[떠돌이 상인] 퇴장")
+	end
+	if G.merchantShop then
+		G.c6RefreshMerchantLabel()
+	end
+	if (G.bossAltarNextAt or 0) &gt; 0 and now &gt;= G.bossAltarNextAt and G.bossAltarGauge &lt; G.BOSS_ALTAR_GAUGE_MAX then
+		G.bossAltarGauge = G.BOSS_ALTAR_GAUGE_MAX
+		G.c6TriggerOvercharge("⏰ " .. math.floor(G.BOSS_AUTO_INTERVAL / 60) .. "분 자동 각성!")
+	end
+	G.c6RefreshLabels()
+	G.c6RefreshQuestBoard()
+	for _, player in ipairs(G.Players:GetPlayers()) do
+		if G.gamepassOwned[player] and G.gamepassOwned[player].magnet then
+			G.c6MagnetPull(player)
+		end
+	end
+end
+
+function G.c6StatusText(player)
+	local st = G.attend[player]
+	local day = st and st.attendanceDay or 0
+	local claimed = st ~= nil and st.lastAttendanceDate == G.c6KstDate(os.time())
+	local remain = math.max(0, (G.bossAltarNextAt or 0) - tick())
+	local wall = os.time()
+	local open, _, closeAt, nextOpen = G.c6MerchantWindow(wall)
+	local merchantText = "상인 " .. G.c6Hms(nextOpen) .. " KST"
+	if G.merchantShop then
+		if tick() &lt; (G.merchantForcedUntil or 0) then
+			merchantText = "상인 영업 중(남은 " .. G.fmtCountdown(math.max(0, G.merchantForcedUntil - tick())) .. ")"
+		else
+			merchantText = "상인 영업 중(남은 " .. G.fmtCountdown(math.max(0, closeAt - wall)) .. ")"
+		end
+	end
+	local txt = "📅 출석 " .. day .. "/" .. G.ATTENDANCE_DAYS .. (claimed and " ✓" or " · 오늘 출석!") .. " · ⛩️ 제단 " .. G.bossAltarGauge .. "% (⏰ " .. G.fmtCountdown(remain) .. ") · 🐪 " .. merchantText
+	local kills = G.bossKills[player] or 0
+	local title = G.c6Titles[player]
+	local kicker = {}
+	if kills &gt; 0 then
+		table.insert(kicker, "👹 보스 " .. kills .. "킬")
+	end
+	if title then
+		table.insert(kicker, "칭호 " .. title)
+	end
+	local gps = 0
+	if G.gamepassOwned[player] then
+		for _ in pairs(G.gamepassOwned[player]) do
+			gps = gps + 1
+		end
+	end
+	if gps &gt; 0 then
+		table.insert(kicker, "🎟️ 패스 " .. gps .. "/" .. #G.GAMEPASSES)
+	end
+	if #kicker &gt; 0 then
+		txt = txt .. " · " .. table.concat(kicker, " · ")
+	end
+	return txt
+end
+
+function G.c6InitPlayer(player)
+	G.attend[player] = { attendanceDay = 0, lastAttendanceDate = "", attendanceClaimed = false }
+	G.bossKills[player] = 0
+	G.bossMilestoneDone[player] = {}
+	G.b6Quest[player] = {}
+	G.b6QuestDone[player] = {}
+	G.gamepassOwned[player] = {}
+	G.speedBoostLevel[player] = 0
+	G.c6BoostUntil[player] = {}
+	G.c6Fishing[player] = 0
+	G.c6RodOwned[player] = false
+	G.instaHatchTickets[player] = 0
+	G.c6BatSkinOwned[player] = false
+	G.c6SlayerBatOwned[player] = false
+	G.merchantPick[player] = 1
+	G.c6Titles[player] = nil
+	G.b6Auras[player] = nil
+	G.c6GoldenNick[player] = nil
+	G.c6AlienPortalCooldown[player] = 0
+	for _, name in ipairs({ G.BOSS_KILL_COUNTER_NAME, G.BOSS_CORE_STAT, "출석" }) do
+		local v = G.getStat(player, name)
+		if v then
+			v.Value = 0
+		end
+	end
+	G.c6RefreshLabels()
+end
+
+function G.c6OnCharacter(player)
+	G.c6ApplyAura(player)
+end
+
+function G.c6CleanupPlayer(player)
+	G.attend[player] = nil
+	G.bossKills[player] = nil
+	G.bossMilestoneDone[player] = nil
+	G.bossAltarOffered[player] = nil
+	G.merchantPick[player] = nil
+	G.b6Quest[player] = nil
+	G.b6QuestDone[player] = nil
+	G.c6Titles[player] = nil
+	G.b6Auras[player] = nil
+	G.c6GoldenNick[player] = nil
+	G.gamepassOwned[player] = nil
+	G.speedBoostLevel[player] = nil
+	G.c6BoostUntil[player] = nil
+	G.c6Fishing[player] = nil
+	G.c6RodOwned[player] = nil
+	G.instaHatchTickets[player] = nil
+	G.c6BatSkinOwned[player] = nil
+	G.c6SlayerBatOwned[player] = nil
+	G.c6AlienPortalCooldown[player] = nil
+end
+
+-- ── v0.6 월드 추가: 보스 제단 · 출석 체크 · 버닝 퀘스트 · 게임패스 TOP 5 · 3 로벅스 부스트 · 외계인 지역 낚시터 ──
+function G.c6BuildAlienArea()
+	local cx, cz = G.ALIEN_CENTER.X, G.ALIEN_CENTER.Z
+	local r = G.ALIEN_REGION
+	G.makeMapPart("외계인지역바닥", Vector3.new(G.ALIEN_AREA_SIZE, 0.6, G.ALIEN_AREA_SIZE), Vector3.new(cx, G.GROUND_Y - 0.3, cz), r.floor, Enum.Material.SmoothPlastic, G.mapFolder)
+	G.makeMapPart("외계인테두리", Vector3.new(G.ALIEN_AREA_SIZE, 0.25, 1.4), Vector3.new(cx, G.GROUND_Y + 0.12, cz - G.ALIEN_HALF + 0.7), r.obstacleColor, Enum.Material.Neon)
+	G.makeMapPart("외계인테두리", Vector3.new(G.ALIEN_AREA_SIZE, 0.25, 1.4), Vector3.new(cx, G.GROUND_Y + 0.12, cz + G.ALIEN_HALF - 0.7), r.obstacleColor, Enum.Material.Neon)
+	G.makeMapPart("외계인테두리", Vector3.new(1.4, 0.25, G.ALIEN_AREA_SIZE), Vector3.new(cx - G.ALIEN_HALF + 0.7, G.GROUND_Y + 0.12, cz), r.obstacleColor, Enum.Material.Neon)
+	G.makeMapPart("외계인테두리", Vector3.new(1.4, 0.25, G.ALIEN_AREA_SIZE), Vector3.new(cx + G.ALIEN_HALF - 0.7, G.GROUND_Y + 0.12, cz), r.obstacleColor, Enum.Material.Neon)
+	-- 외계 크리스탈 장애물
+	for k = 1, r.obstacles do
+		local side = 1
+		if k % 2 == 1 then
+			side = -1
+		end
+		local ox = cx + side * (G.ALIEN_AREA_SIZE / 2 - 8)
+		local oz = cz - 20 + (k - 1) * 7
+		local cry = G.makeMapPart("외계크리스탈_" .. k, Vector3.new(4, 7, 4), Vector3.new(ox, G.GROUND_Y + 3.5, oz), r.obstacleColor, Enum.Material.Neon, G.mapFolder)
+		cry:SetAttribute("장애물", true)
+	end
+	-- 🎣 외계인 낚시터(연못)
+	local pond = G.makeMapPart("외계인낚시터연못", Vector3.new(G.ALIEN_FISHING_POND_SIZE[1], G.ALIEN_FISHING_POND_SIZE[2], G.ALIEN_FISHING_POND_SIZE[3]), Vector3.new(G.ALIEN_POND_POS.X, G.GROUND_Y + 0.05, G.ALIEN_POND_POS.Z), Color3.fromRGB(80, 150, 255), Enum.Material.Neon, G.mapFolder, 0.25)
+	pond.CanCollide = false
+	for k = 1, 6 do
+		local ang = (k / 6) * math.pi * 2
+		local reed = G.makeMapPart("낚시터갈대", Vector3.new(1, 5, 1), Vector3.new(G.ALIEN_POND_POS.X + math.cos(ang) * 16, G.GROUND_Y + 2.5, G.ALIEN_POND_POS.Z + math.sin(ang) * 12), Color3.fromRGB(120, 255, 190), Enum.Material.Neon)
+		reed.CanCollide = false
+	end
+	-- 돌아가는 포탈
+	G.c6AlienPortalOut = G.makeMapPart("외계인돌아가기포탈", Vector3.new(8, 0.4, 8), Vector3.new(cx, G.GROUND_Y + 0.25, cz + 34), Color3.fromRGB(70, 210, 120), Enum.Material.Neon, G.stationFolder)
+	G.addBillboard(G.c6AlienPortalOut, 3.0, 240, 44, "🏠 별빛 광장으로 돌아가기", Color3.fromRGB(200, 255, 220), 15)
+	-- 🎣 낚시터 진열대 (연못 남쪽 기슭)
+	G.c6FishingStand = G.makeStand("외계인 낚시터", G.ALIEN_POND_POS.X, G.ALIEN_POND_POS.Z + 14, Color3.fromRGB(90, 200, 255), "🎣 외계인 낚시터", "낚시하기")
+	G.c6FishingStand.label.Size = UDim2.new(0, 320, 0, 56)
+	G.c6FishingStand.prompt.Triggered:Connect(function(player)
+		G.c6FishPrompt(player)
+	end)
+	-- 외계인 지역 큰 간판
+	local sign = G.makeMapPart("외계인간판", Vector3.new(1, 1, 1), Vector3.new(cx, G.GROUND_Y + 20, cz + G.ALIEN_HALF - 2), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, G.mapFolder, 1)
+	sign.CanCollide = false
+	sign.CanTouch = false
+	sign.CanQuery = false
+	G.addBillboard(sign, 0, 380, 84, "👽 R10 외계인 지역 — 🎣 외계인 낚시터!\n👽 외계인 별똥별 낙하 · 🎣 외계인 낚싯대(" .. G.ALIEN_ROD_PRICE .. "코인)로 별빛 물고기·외계 펫·은하 먼지·희귀 별똥별!\n🛸 " .. r.packName .. " · " .. r.rewardBat, Color3.fromRGB(210, 255, 245), 14)
+end
+
+function G.c6BuildWorld()
+	-- ⛩️ 보스 제단 (광장 남동쪽) + ⚡ 즉시 충전 진열대
+	local ap = G.ALTAR_POS
+	G.makeMapPart("보스제단발판", Vector3.new(10, 0.5, 10), Vector3.new(ap.X, G.GROUND_Y - 0.25, ap.Z), Color3.fromRGB(60, 40, 130), Enum.Material.SmoothPlastic, G.stationFolder)
+	G.makeMapPart("보스제단기둥", Vector3.new(2, 9, 2), Vector3.new(ap.X - 4, G.GROUND_Y + 4.5, ap.Z - 4), Color3.fromRGB(150, 90, 255), Enum.Material.Neon, G.stationFolder)
+	G.makeMapPart("보스제단기둥", Vector3.new(2, 9, 2), Vector3.new(ap.X + 4, G.GROUND_Y + 4.5, ap.Z + 4), Color3.fromRGB(150, 90, 255), Enum.Material.Neon, G.stationFolder)
+	G.c6AltarStand = G.makeStand(G.BOSS_ALTAR_NAME, ap.X, ap.Z, Color3.fromRGB(150, 90, 255), "⛩️ " .. G.BOSS_ALTAR_NAME, "재료 바치기")
+	G.c6AltarStand.label.Size = UDim2.new(0, 340, 0, 96)
+	G.c6AltarStand.gui.StudsOffset = Vector3.new(0, 6.2, 0)
+	G.c6AltarStand.prompt.Triggered:Connect(function(player)
+		G.c6AltarOffer(player)
+	end)
+	local lightning = Instance.new("PointLight")
+	lightning.Name = "제단경광등"
+	lightning.Color = Color3.fromRGB(150, 90, 255)
+	lightning.Range = 30
+	lightning.Brightness = 3
+	lightning.Parent = G.c6AltarStand.part
+	G.c6AltarLight = lightning
+	G.c6AltarChargeStand = G.makeStand("제단 즉시 충전", ap.X + 7, ap.Z, Color3.fromRGB(255, 230, 110), "⚡ 제단 즉시 충전", "즉시 충전")
+	G.c6AltarChargeStand.prompt.Triggered:Connect(function(player)
+		G.c6InstantCharge(player)
+	end)
+	-- 📅 2027 새해 출석 체크 진열대 (광장 북쪽 줄)
+	local northZ = G.safeCenter.Z + 40
+	G.c6AttendStand = G.makeStand("출석 체크", G.safeCenter.X + 16, northZ, Color3.fromRGB(255, 150, 200), "📅 2027 새해 12일 출석 체크", "출석 체크")
+	G.c6AttendStand.label.Size = UDim2.new(0, 330, 0, 84)
+	G.c6AttendStand.gui.StudsOffset = Vector3.new(0, 5.6, 0)
+	G.c6AttendStand.prompt.Triggered:Connect(function(player)
+		G.c6ClaimAttendance(player)
+	end)
+	-- 🔥 버닝 퀘스트 게시판 (광장 북쪽)
+	local qAnchor = G.makeMapPart("버닝퀘스트표지", Vector3.new(1, 1, 1), Vector3.new(G.safeCenter.X + 24, G.GROUND_Y + 9, northZ), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, G.mapFolder, 1)
+	qAnchor.CanCollide = false
+	qAnchor.CanTouch = false
+	qAnchor.CanQuery = false
+	local _, qLabel = G.addBillboard(qAnchor, 0, 360, 200, "🔥 버닝 퀘스트", Color3.fromRGB(255, 220, 150), 12)
+	qLabel.TextXAlignment = Enum.TextXAlignment.Left
+	G.b6QuestBoardLabel = qLabel
+	G.c6QuestStand = G.makeStand("버닝 퀘스트 스킵", G.safeCenter.X + 24, northZ - 6, Color3.fromRGB(255, 120, 60), "🔥 버닝 퀘스트", "로벅스로 스킵")
+	G.c6QuestStand.prompt.Triggered:Connect(function(player)
+		G.c6QuestSkip(player)
+	end)
+	-- 🎟️ 인기 로벅스 게임패스 TOP 5 + 🏃 3 로벅스 러닝머신 20단계 부스트 (광장 북쪽 줄)
+	for i, gp in ipairs(G.GAMEPASSES) do
+		local gx = G.safeCenter.X - 32 + (i - 1) * 8
+		local st = G.makeStand("게임패스_" .. gp.key, gx, northZ, Color3.fromRGB(255, 200, 90), "🎟️ " .. gp.emoji .. " " .. gp.name, "패스 사기")
+		st.label.Size = UDim2.new(0, 300, 0, 86)
+		st.gui.StudsOffset = Vector3.new(0, 5.8, 0)
+		local idx = i
+		st.prompt.Triggered:Connect(function(player)
+			G.c6BuyGamepass(player, idx)
+		end)
+		table.insert(G.c6ShopStands, { kind = "gamepass", index = i, stand = st })
+	end
+	local sb = G.makeStand("러닝머신 속도 부스트", G.safeCenter.X + 8, northZ, Color3.fromRGB(160, 255, 200), "🏃 3 로벅스 러닝머신 속도 부스트", "부스트 사기")
+	sb.label.Size = UDim2.new(0, 310, 0, 76)
+	sb.gui.StudsOffset = Vector3.new(0, 5.4, 0)
+	sb.prompt.Triggered:Connect(function(player)
+		G.c6BuySpeedBoost(player)
+	end)
+	table.insert(G.c6ShopStands, { kind = "speedboost", stand = sb })
+	-- 👽 외계인 지역 + 광장 서쪽 외계인 포탈
+	G.c6BuildAlienArea()
+	G.c6AlienPortal = G.makeMapPart("외계인포탈", Vector3.new(8, 6, 8), Vector3.new(G.ALIEN_PORTAL_POS.X, G.GROUND_Y + 3, G.ALIEN_PORTAL_POS.Z), Color3.fromRGB(80, 220, 190), Enum.Material.SmoothPlastic, G.stationFolder)
+	G.makeMapPart("외계인포탈빛", Vector3.new(8.6, 0.8, 8.6), Vector3.new(G.ALIEN_PORTAL_POS.X, G.GROUND_Y + 6.2, G.ALIEN_PORTAL_POS.Z), Color3.fromRGB(150, 255, 230), Enum.Material.Neon, G.stationFolder)
+	G.addBillboard(G.c6AlienPortal, 5.4, 320, 60, "👽 외계인 지역 포탈 (R10)\n닿으면 외계인 지역 · 🎣 낚시터로!", Color3.fromRGB(210, 255, 245), 14)
+	G.c6AlienPortal.Touched:Connect(function(hit)
+		local player = G.getPlayerFromPart(hit)
+		if player then
+			G.c6UseAlienPortal(player, true)
+		end
+	end)
+	if G.c6AlienPortalOut then
+		G.c6AlienPortalOut.Touched:Connect(function(hit)
+			local player = G.getPlayerFromPart(hit)
+			if player then
+				G.c6UseAlienPortal(player, false)
+			end
+		end)
+	end
+	G.bossAltarNextAt = tick() + G.BOSS_AUTO_INTERVAL
+	G.merchantForcedUntil = 0
+	G.c6StockReset()
+	G.c6RefreshLabels()
+	G.c6RefreshQuestBoard()
+end
+
+G.c6BuildWorld()
+
 -- ── 플레이어가 들어올 때 ───────────────────────────
 function G.onCharacterAdded(player, character)
 	character:WaitForChild("Humanoid")
@@ -8434,6 +10192,8 @@ function G.onCharacterAdded(player, character)
 	end
 	-- 🥅 크리스마스 마을이면 왼손에 그물!
 	G.refreshNetVisual(player)
+	-- 🌠 v0.6 칭호 아우라 (보스 킬러 아우라 · 금빛 새해 오라)
+	G.c6OnCharacter(player)
 end
 
 function G.onPlayerAdded(player)
@@ -8476,6 +10236,9 @@ function G.onPlayerAdded(player)
 	local galaxyShardStat = addStat(G.GALAXY_SHARD_STAT, 0)
 	local galaxyDustStat = addStat(G.GALAXY_DUST_STAT, 0)
 	local newYearPocketStat = addStat("복주머니", 0)
+	local bossKillStat = addStat(G.BOSS_KILL_COUNTER_NAME, 0)
+	local bossCoreStat = addStat(G.BOSS_CORE_STAT, 0)
+	local attendStat = addStat("출석", 0)
 
 	-- 화면 HUD (leaderstats 숫자를 화면 왼쪽 위에 크게 보여 줘요!) — leaderstats 구조는 그대로!
 	G.createHud(player, coins, stars, packs, shards, mutations, robux, treadmill, snowflakesStat, xmasScoreStat, galaxyShardStat, galaxyDustStat, newYearPocketStat)
@@ -8525,6 +10288,8 @@ function G.onPlayerAdded(player)
 	G.runTrailEquipped[player] = 0
 	G.runAuraOwned[player] = {}
 	G.runAuraEquipped[player] = 0
+	-- 🌠 v0.6 상태 초기화 (출석 · 보스 킬 카운트 · 게임패스 · 버닝 퀘스트 · 낚시)
+	G.c6InitPlayer(player)
 
 	G.updateBaseSigns()
 
@@ -8634,6 +10399,7 @@ G.Players.PlayerRemoving:Connect(function(player)
 	G.runTrailEquipped[player] = nil
 	G.runAuraOwned[player] = nil
 	G.runAuraEquipped[player] = nil
+	G.c6CleanupPlayer(player)
 	local list = G.pets[player]
 	if list then
 		for _, pet in ipairs(list) do
@@ -8702,15 +10468,16 @@ G.makeSnow()
 G.dropStarShard()   -- 첫 낮에도 별빛 조각 1개!
 G.applyWorldMood(1, false)
 
-print("🌠 별똥별 줍기 대작전 v0.5.2 준비 완료! — 안전지대 " .. G.SAFE_ZONE_SIZE.X .. "×" .. G.SAFE_ZONE_SIZE.Z .. " + 노란 선 + 「" .. G.SAFE_ZONE_LABEL_TEXT .. "」 · 내 베이스 " .. G.BASE_COUNT .. "개 · 지역 " .. #G.REGIONS .. "곳 + 🌅 해돋이 지역(R9) · 테마 지역 " .. #G.REGION_THEMES .. "곳 · 돌연변이 " .. #G.MUTATION_KINDS .. "종(부착 확률: 별똥별 10% · 눈 25% · 갤럭시 50% · 💎/번들 100%) · 묶음 번들 " .. #G.LIMITED_BUNDLE_PACKS .. "단계 · 은하 제단(보라조각 " .. G.GALAXY_SHARDS_NEED .. " + 은하먼지 " .. G.GALAXY_DUST_NEED .. ") · 도감 " .. G.dexTotal() .. "칸 · 최대 " .. G.MAX_PLAYERS .. "명 · 🎆 새해 카운트다운 어드민 어뷰즈 " .. G.SPECIAL_NEW_YEAR_ADMIN_EVENT.countdownStartEpoch .. " → " .. G.SPECIAL_NEW_YEAR_ADMIN_EVENT.midnightEpoch .. " · ⭐ v0.5.1: 별똥별 크기 랜덤 " .. #G.STAR_SIZE_TIERS .. "단계(작음~🌠 거대 ×2.8 · 보상 ×5.0) · 러닝머신 1~" .. G.TREADMILL_MAX_LEVEL .. "단계(+5/+35/+500/+1,000/+3,000) · speedPower " .. G.treadmillSpeedPower(0) .. "→" .. G.treadmillSpeedPower(G.TREADMILL_MAX_LEVEL) .. " · WalkSpeed " .. G.WALK_SPEED_MIN .. "~" .. G.WALK_SPEED_MAX .. " · 한정 R6 5B·R7 10B · ⚡ 즉시 업그레이드 패스 " .. G.ROBUX_INSTANT_UPGRADE_PASS.price .. " 로벅스 · 🛠️ v0.5.2: Luau local 200 제한 해결(G 테이블) · 기본 Baseplate·SpawnLocation 자동 제거")
+print("🌠 별똥별 줍기 대작전 v0.6 준비 완료! — 안전지대 " .. G.SAFE_ZONE_SIZE.X .. "×" .. G.SAFE_ZONE_SIZE.Z .. " · 내 베이스 " .. G.BASE_COUNT .. "개 · 지역 " .. #G.REGIONS .. "곳 + 🌅 해돋이(R9) + 👽 외계인 지역(R10 · 낚시터 " .. #G.FISH_TABLE .. "종) · 도감 " .. G.dexTotal() .. "칸 · 최대 " .. G.MAX_PLAYERS .. "명 · 🌠 v0.6: 📅 2027 새해 " .. G.ATTENDANCE_DAYS .. "일 연속 출석(11일차 💎 로벅스 에그 1 · 12일차 🐇 보름달 토끼 💎×4.0 확정 + 👑 2027 출석왕) · 👹 보스 킬 마일스톤 " .. #G.BOSS_KILL_MILESTONES .. "단계(1/5/10/25/50/100/250/500) · ⛩️ " .. G.BOSS_ALTAR_NAME .. " 과부하(게이지 " .. G.BOSS_ALTAR_GAUGE_MAX .. "% · 재료 세트별 +" .. G.BOSS_ALTAR_GAUGE_PER_SET .. "% = ✨" .. G.BOSS_ALTAR_SHARDS_NEED .. " + 🌌" .. G.BOSS_ALTAR_DUST_NEED .. " + ⚡" .. G.BOSS_ALTAR_CORE_NEED .. " · " .. math.floor(G.BOSS_AUTO_INTERVAL / 60) .. "분 자동 · 즉시 충전 " .. G.BOSS_ALTAR_INSTANT_CHARGE_ROBUX .. " 로벅스 · !boss/!altar) · 🐪 " .. G.MERCHANT_NAME .. "(매일 " .. G.MERCHANT_VISIT_HOUR_KST .. ":00 KST " .. math.floor(G.MERCHANT_STAY_SECONDS / 60) .. "분 · " .. #G.MERCHANT_ITEMS .. "종 · 🔄 즉시 재입고 " .. G.MERCHANT_RESTOCK_ROBUX .. " 로벅스) · 🔥 버닝 퀘스트 " .. #G.BURNING_QUESTS .. "종 · 🎟️ 게임패스 TOP " .. #G.GAMEPASSES .. "(🍀 행운 2배 " .. G.LUCK_PASS_PRICE .. " 로벅스 → 영원한 비밀 0.3% → " .. G.LUCK_SECRET_CHANCE .. "%) · 🏃 3 로벅스 러닝머신 부스트 " .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. "단계(1단계 " .. G.ROBUX_SPEED_BOOST_COSTS[1] .. " 로벅스 ×" .. G.ROBUX_SPEED_BOOST_MULTS[1] .. " → " .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. "단계 " .. G.ROBUX_SPEED_BOOST_COSTS[G.ROBUX_SPEED_BOOST_MAX_LEVEL] .. " 로벅스 ×" .. G.ROBUX_SPEED_BOOST_MULTS[G.ROBUX_SPEED_BOOST_MAX_LEVEL] .. ") · v0.5.2 규칙 그대로: local G = {} · Baseplate·SpawnLocation 자동 제거 · 🐉 영원한 우주룡 0.3%(weight 3) · 🦊 별빛 여우 37.0%(weight 370)")
 print("🌅 새해 이벤트: NEW_YEAR_EVENT_ENABLED = " .. tostring(G.NEW_YEAR_EVENT_ENABLED) .. " (true 로 바꾸면 2027-01-01 00:00 ~ 2027-01-02 00:00 KST 에만 해돋이 지역·새해 돌연변이·보름달 토끼 오픈 · 새해 돌연변이는 번들 제외!)")</code></pre></div>
       <div class="note small"><b>코드가 길면</b> 코드 칸을 손가락으로 좌우로 밀어서 볼 수 있어요. 숫자를 바꾸고 싶으면 맨 위 <b>상수</b>만 고치면 돼요 (예: <code>NORMAL_SPEED</code> · <code>MAX_PLAYERS</code> · <code>BOSS_HIT_DAMAGE</code> · <code>ADMIN_ABUSE_START_EPOCH</code> · <code>MUSIC_SOUND_ID</code>).</div>
       <div class="warn"><b>실제 Roblox Studio 실행은 아직 확인하지 못했어요</b> — 구문 파싱(luaparser), 모든 상수·표 대조, 페이지 코드 상자 바이트 일치까지만 검증했어요. ▶ Play 했을 때 Output 창에 빨간 오류가 뜨면 알려 주세요!</div>
 
-      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>🛠️ v0.5.2: Studio 컴파일 오류 해결 — 맨 위 <b>local 521개 → local G = {} 테이블 1개</b>(Luau local 200개 제한) · 🧹 스크립트 맨 앞에서 기본 <b>Baseplate·SpawnLocation 자동 제거</b> · 🐉 영원한 우주룡 <b>0.3%</b>(🦊 별빛 여우 <b>37.0%</b>) · 기본 스폰은 스크립트가 (0, 0.5, 0)에 새로 만들어요!</li><li>Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.5.2 준비 완료!」</b> 가 보이고 빨간 오류가 없어요. 기본 Baseplate는 사라지고 <b>안전지대(104×88 · 넓은 직사각형 + 긴 노란색 선 + 「안전지대」 큰 글씨)</b>·<b>내 베이스 7개</b>·<b>테마 지역 8곳</b>·<b>🌅 해돋이 지역</b>이 생겨요.</li><li>📏 v0.5.1: 별똥별이 떨어질 때마다 <b>크기 등급이 랜덤</b>(작음 ×0.8 · 보통 ×1.0 · 큼 ×1.45 · 초대형 ×2.0 · 🌠 <b>거대 ×2.8 · 보상 ×5.0</b>) — 머리 위 <b>「🌠 거대 별똥별! 보상 ×5.0」 이름표</b> + 토스트 강조! <b>영원한 비밀(영원한 우주룡) 150B</b>·펫 가치는 그대로!</li><li>🏃 v0.5.1: 러닝머신 1~5단계 <b>+5 → +35 → +500 → +1,000 → +3,000</b> (5단계 최종 상한 · ⚡4.6K) — HUD·한정 판정은 <b>speedPower</b>(K/M/B 표시), 실제 이동 <b>WalkSpeed는 16~80 안전 캡</b>! R1 0(제한 없음) · R2 20 · R3 50 · R4 150 · R5 350 · R6 밀키웨이 <b>5B</b> · R7 블랙홀 <b>10B</b> · R8·R9 1K!</li><li>🏃 v0.5.1: 러닝 트레일·아우라가 <b>곱하기 배수</b>로 — 트레일 ×1.5/×2/×3/×5 · 아우라 ×2/×5/×30/×40 → 최고 <b>×200</b>! 로벅스 상점에 <b>⚡ 즉시 업그레이드 패스(150 로벅스)</b> — 코인이 부족해도 러닝머신 5단계 + 트레일·아우라 4종 최고 단계까지 한 번에!</li><li>첫 스폰이 <b>내 베이스</b>로 가요! 둥지 4개·러닝머신이 보이고, 내려오면 안전지대(별빛 광장)에 상점·도감·🎁 포탈·🌅 해돋이 포탈이 있어요.</li><li>길로 나가면 <b>지역별 테마 간판/바닥</b>(별똥별 지역 · 달 지역 · 화성 지역 …)과 <b>그 지역 테마 별똥별</b>이 직접 떨어져요. 내 베이스로 가져오면 <b>내 둥지</b>에서 부활 → <b>그 지역 전용 펫</b>! (로벅스 +25)</li><li>지역에 들어가면 <b>보스</b>가 나타나요 — ⚾ 빠따(<span class="kbd">E</span>)로 때려 잡으면 <b>전용 팩</b>이 내 둥지로! (코스믹 대장·밀키웨이·블랙홀 보스는 <b>✨ 은하 먼지 5개</b>도 떨어뜨려요)</li><li>광장 북동쪽 <b>🎁 선물 상자 포탈</b> → <b>R8 크리스마스 마을</b>! 광장 남서쪽 <b>🌅 해돋이 포탈</b> → <b>R9 해돋이 지역</b> (새해 이벤트 열렸을 때만 — NEW_YEAR_EVENT_ENABLED 날짜 스위치)!</li><li>광장 남쪽 줄 <b>🎁 묶음 번들</b>(5알 1,000 · 10알 1,800 · 30알 4,500 로벅스) → 비밀 등급(50B급) 확정 펫 1마리 · 별똥별 조각 50 · 로벅스 에그 5/10/30 · 한정 돌연변이 캡슐(눈·별똥별·갤럭시·💎 · 100% 확정 부착 · <b>새해 돌연변이는 제외!</b>)</li><li>코스믹 대장·밀키웨이·블랙홀에서 <b>밤 피버 = 🌌 보라 별빛 조각</b> · <b>지역 보스 = ✨ 은하 먼지</b> → 밀키웨이 옆 <b>🌌 은하 제단</b>(<span class="kbd">E</span>)에서 <b>보라조각 15 + 은하먼지 5 → 갤럭시 돌연변이 캡슐(×3.2 · 붙을 확률 50%)</b>!</li><li>돌연변이는 부활할 때 <b>부착 확률</b>로 붙어요 — 별똥별 돌연변이 <b>10%</b> · 눈 <b>25%</b> · 갤럭시 <b>50%</b> · <b>💎 다이아몬드(로열) ×4.0 = 100% 확정</b> · 번들 캡슐 <b>100% 확정</b>! 💎이 붙으면 <b>금빛 왕관 + 다이아몬드 결정 회전 아우라</b>!</li><li>HUD 왼쪽 위 <b>4줄</b> + 상태 4줄(<b>어드민 이벤트·🎆 새해 카운트다운 남은 시간</b> 포함)이 뜨고, 4번째 줄에 🌌 보라조각 · ✨ 은하먼지 · 🧧 복주머니가 보여요. 도감은 <b>126칸</b>(🌕 보름달 토끼 추가)!</li><li>광장 서쪽 <b>💖 기부함</b>에서 <span class="kbd">E</span> → 기부 화면(1~6번 <b>50·100·500·1,000·5,000·10,000 로벅스</b> · 7번 <b>직접 입력</b>)! <b>TOP 3 동상</b>·<b>💖 기부 최강자 게시판</b>·<b>💰 돈 많이 버는 사람 순위</b> 실시간 반영 · <b>로벅스 에그 80 · 60알 3,000 · 100알 4,500 로벅스</b>!</li><li><b>🎆 특별 새해 카운트다운 어드민 어뷰즈</b> — 2026-12-31 23:59:50 KST 카운트다운 10→1초 → <b>2027-01-01 00:00:00 KST 딱 자정</b>에 어드민 어뷰즈 + 새해 업데이트(해돋이 지역·새해 돌연변이·보름달 토끼)가 동시에 열려요! (평소 매주 토요일 17:00 일정은 그대로)</li></ul></div>
+      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>🌠 v0.6 (파트 6): 📅 2027 새해 12일 연속 출석(KST 자정 하루 1회 · 11일차 💎 로벅스 에그 1개 무료 · 12일차 🐇 보름달 토끼 💎×4.0 확정 + 로벅스 에그 2 + 즉시 부화권 + 👑 2027 출석왕 + 금빛 새해 오라) · 👹 보스 킬 마일스톤 8단계(1/5/10/25/50/100/250/500회 · 50회 보스 슬레이어 빠따 · 100회 비밀 확정 펫 + 보스 킬러 아우라 + 👑 보스 지배자 · 500회 디바인 확정 팩 + 로벅스 에그 3 + 보스 기념비 동상)</li><li>⛩️ v0.6: 「보스 제단」 — ✨ 별빛 조각 10 + 🌌 은하 먼지 3 + ⚡ 보스 코어 1 → 서버 공동 게이지 +25% (100% 과부하 → 번개·사이렌·흔들림 + ⚡ 과부하 보스 즉시 각성 · 30분 자동 타이머 · 즉시 충전 75 로벅스 · 어드민 !boss · !altar) · 🐪 떠돌이 특별 상인(매일 19:00 KST 30분 · 한정 7종 · 🔄 즉시 재입고 40 로벅스 · !merchant) · 🔥 버닝 퀘스트 13종(로벅스 스킵)</li><li>👽 v0.6: 외계인 지역(R10) — 광장 서쪽 👽 외계인 포탈 → 외계인 지역 & 🎣 낚시터 · 외계인 낚싯대 5,000코인 → 3초 뒤 입질 · 확률표 8종 합계 100.0%(별빛 물고기 40% · 외계 물고기 22% · 은하 먼지 15% · 희귀 별똥별 10% · 외계 펫 8% · 외계 대왕 문어 3% · UFO 물고기 1.5% · 은하수 고래신 0.5%)</li><li>🎟️ v0.6: 인기 로벅스 게임패스 TOP 5(🧲 자석 199 · 💰 코인 2배 249 · 🍀 행운 2배 399 로벅스 → 영원한 비밀 0.3%→2.0% 공개 확률표 · 🎒 가방 무제한 149 · ⏩ 즉시 부화 299) · 🏃 3 로벅스 러닝머신 속도 부스트 20단계(1단계 3 로벅스 ×2 → 10단계 150 ×120 → 15단계 520 ×400 → 20단계 1,500 로벅스 ×1,000) · HUD 5번째 줄(출석·제단·상인·보스 킬·칭호) · leaderstats 보스처치·보스코어·출석 추가</li><li>🛡️ v0.5.2 규칙 100% 그대로 — local G = {} 테이블 패턴(최상위 local 1개 · 함수별 local 150개 미만) · 🧹 기본 Baseplate·SpawnLocation 자동 제거 · 🐉 영원한 우주룡 0.3%(weight 3) · 🦊 별빛 여우 37.0%(weight 370) · 확률 합 100% · 버전 v0.6 Output 「🌠 별똥별 줍기 대작전 v0.6 준비 완료!」</li><li>🛠️ v0.5.2: Studio 컴파일 오류 해결 — 맨 위 <b>local 521개 → local G = {} 테이블 1개</b>(Luau local 200개 제한) · 🧹 스크립트 맨 앞에서 기본 <b>Baseplate·SpawnLocation 자동 제거</b> · 🐉 영원한 우주룡 <b>0.3%</b>(🦊 별빛 여우 <b>37.0%</b>) · 기본 스폰은 스크립트가 (0, 0.5, 0)에 새로 만들어요!</li><li>Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.5.2 준비 완료!」</b> 가 보이고 빨간 오류가 없어요. 기본 Baseplate는 사라지고 <b>안전지대(104×88 · 넓은 직사각형 + 긴 노란색 선 + 「안전지대」 큰 글씨)</b>·<b>내 베이스 7개</b>·<b>테마 지역 8곳</b>·<b>🌅 해돋이 지역</b>이 생겨요.</li><li>📏 v0.5.1: 별똥별이 떨어질 때마다 <b>크기 등급이 랜덤</b>(작음 ×0.8 · 보통 ×1.0 · 큼 ×1.45 · 초대형 ×2.0 · 🌠 <b>거대 ×2.8 · 보상 ×5.0</b>) — 머리 위 <b>「🌠 거대 별똥별! 보상 ×5.0」 이름표</b> + 토스트 강조! <b>영원한 비밀(영원한 우주룡) 150B</b>·펫 가치는 그대로!</li><li>🏃 v0.5.1: 러닝머신 1~5단계 <b>+5 → +35 → +500 → +1,000 → +3,000</b> (5단계 최종 상한 · ⚡4.6K) — HUD·한정 판정은 <b>speedPower</b>(K/M/B 표시), 실제 이동 <b>WalkSpeed는 16~80 안전 캡</b>! R1 0(제한 없음) · R2 20 · R3 50 · R4 150 · R5 350 · R6 밀키웨이 <b>5B</b> · R7 블랙홀 <b>10B</b> · R8·R9 1K!</li><li>🏃 v0.5.1: 러닝 트레일·아우라가 <b>곱하기 배수</b>로 — 트레일 ×1.5/×2/×3/×5 · 아우라 ×2/×5/×30/×40 → 최고 <b>×200</b>! 로벅스 상점에 <b>⚡ 즉시 업그레이드 패스(150 로벅스)</b> — 코인이 부족해도 러닝머신 5단계 + 트레일·아우라 4종 최고 단계까지 한 번에!</li><li>첫 스폰이 <b>내 베이스</b>로 가요! 둥지 4개·러닝머신이 보이고, 내려오면 안전지대(별빛 광장)에 상점·도감·🎁 포탈·🌅 해돋이 포탈이 있어요.</li><li>길로 나가면 <b>지역별 테마 간판/바닥</b>(별똥별 지역 · 달 지역 · 화성 지역 …)과 <b>그 지역 테마 별똥별</b>이 직접 떨어져요. 내 베이스로 가져오면 <b>내 둥지</b>에서 부활 → <b>그 지역 전용 펫</b>! (로벅스 +25)</li><li>지역에 들어가면 <b>보스</b>가 나타나요 — ⚾ 빠따(<span class="kbd">E</span>)로 때려 잡으면 <b>전용 팩</b>이 내 둥지로! (코스믹 대장·밀키웨이·블랙홀 보스는 <b>✨ 은하 먼지 5개</b>도 떨어뜨려요)</li><li>광장 북동쪽 <b>🎁 선물 상자 포탈</b> → <b>R8 크리스마스 마을</b>! 광장 남서쪽 <b>🌅 해돋이 포탈</b> → <b>R9 해돋이 지역</b> (새해 이벤트 열렸을 때만 — NEW_YEAR_EVENT_ENABLED 날짜 스위치)!</li><li>광장 남쪽 줄 <b>🎁 묶음 번들</b>(5알 1,000 · 10알 1,800 · 30알 4,500 로벅스) → 비밀 등급(50B급) 확정 펫 1마리 · 별똥별 조각 50 · 로벅스 에그 5/10/30 · 한정 돌연변이 캡슐(눈·별똥별·갤럭시·💎 · 100% 확정 부착 · <b>새해 돌연변이는 제외!</b>)</li><li>코스믹 대장·밀키웨이·블랙홀에서 <b>밤 피버 = 🌌 보라 별빛 조각</b> · <b>지역 보스 = ✨ 은하 먼지</b> → 밀키웨이 옆 <b>🌌 은하 제단</b>(<span class="kbd">E</span>)에서 <b>보라조각 15 + 은하먼지 5 → 갤럭시 돌연변이 캡슐(×3.2 · 붙을 확률 50%)</b>!</li><li>돌연변이는 부활할 때 <b>부착 확률</b>로 붙어요 — 별똥별 돌연변이 <b>10%</b> · 눈 <b>25%</b> · 갤럭시 <b>50%</b> · <b>💎 다이아몬드(로열) ×4.0 = 100% 확정</b> · 번들 캡슐 <b>100% 확정</b>! 💎이 붙으면 <b>금빛 왕관 + 다이아몬드 결정 회전 아우라</b>!</li><li>HUD 왼쪽 위 <b>4줄</b> + 상태 4줄(<b>어드민 이벤트·🎆 새해 카운트다운 남은 시간</b> 포함)이 뜨고, 4번째 줄에 🌌 보라조각 · ✨ 은하먼지 · 🧧 복주머니가 보여요. 도감은 <b>126칸</b>(🌕 보름달 토끼 추가)!</li><li>광장 서쪽 <b>💖 기부함</b>에서 <span class="kbd">E</span> → 기부 화면(1~6번 <b>50·100·500·1,000·5,000·10,000 로벅스</b> · 7번 <b>직접 입력</b>)! <b>TOP 3 동상</b>·<b>💖 기부 최강자 게시판</b>·<b>💰 돈 많이 버는 사람 순위</b> 실시간 반영 · <b>로벅스 에그 80 · 60알 3,000 · 100알 4,500 로벅스</b>!</li><li><b>🎆 특별 새해 카운트다운 어드민 어뷰즈</b> — 2026-12-31 23:59:50 KST 카운트다운 10→1초 → <b>2027-01-01 00:00:00 KST 딱 자정</b>에 어드민 어뷰즈 + 새해 업데이트(해돋이 지역·새해 돌연변이·보름달 토끼)가 동시에 열려요! (평소 매주 토요일 17:00 일정은 그대로)</li></ul></div>
 
       <h3>이 스타트 코드에 들어 있는 것</h3>
       <ul class="bullet">
+        <li><b>🌠 v0.6 (파트 6)</b> — <code>ATTENDANCE_REWARDS</code>·<code>c6ClaimAttendance</code>(12일 출석 · KST 자정 · 11일차 로벅스 에그 · 12일차 보름달 토끼) · <code>BOSS_KILL_MILESTONES</code>·<code>c6OnBossKilled</code>(보스 킬 카운트 마일스톤) · <code>BOSS_ALTAR_*</code>·<code>c6AltarOffer</code>·<code>c6InstantCharge</code>·<code>c6TriggerOvercharge</code>(보스 제단 과부하 · 30분 자동) · <code>MERCHANT_ITEMS</code>·<code>c6SpawnMerchant</code>·<code>c6MerchantRestock</code>(떠돌이 상인 · 재입고) · <code>BURNING_QUESTS</code>·<code>c6QuestAdd</code>·<code>c6QuestSkip</code>(버닝 퀘스트 13종) · <code>FISH_TABLE</code>·<code>c6FishPrompt</code>·<code>c6FishResult</code>(외계인 지역 낚시터) · <code>GAMEPASSES</code>·<code>c6BuyGamepass</code>·<code>ROBUX_SPEED_BOOST_COSTS</code>·<code>c6BuySpeedBoost</code>·<code>LUCK_MYTHIC_CHANCES</code>(게임패스 TOP 5 · 20단계 부스트 · 행운 2배 패스) · <code>c6Tick</code>·<code>c6StatusText</code></li>
         <li><b>리더보드 9개 + 화면 HUD</b> — <b>💰 코인 · ⭐ 별똥별 · 📦 팩 · ✨ 별빛조각 · 🧬 돌연변이 · 🎟️ 로벅스 · 🏃 러닝 · ❄️ 눈송이 · 🎄 크리스마스점수</b>. HUD 상태줄에 지역·속도·다음 돌연변이·러닝 배율·도감·<b>어드민 이벤트 남은 시간</b>이 보여요.</li>
         <li><b>내 베이스 7개</b> — <code>buildBasePlot</code>: 파란 베이스 46×46 · 테두리 · 기둥 · 이름 간판 · 둥지 4개 · 러닝머신 · 꾸미기 자리 4칸 · 🐾 펫 자리 3칸. 첫 스폰은 내 베이스, 바닥에 닿으면 넣기!</li>
         <li><b>🐾 펫 자리 3칸 · 펫 가치 · 초당 수익</b> — <code>onPetSlotPrompt</code>·<code>ownedPetList</code>·<code>petIncomePerSec</code>·<code>regionPetValue</code>·<code>formatBigNum</code>: 내 베이스 펫 자리에 가진 펫을 E로 설치(다시 누르면 다음 펫) → 초당 수익 = 가치 ÷ 1,000 코인! 가치는 <b>K/M/B</b> 표기(10K · 10M · 5B · 130B · 150B).</li>
@@ -8755,7 +10522,7 @@ print("🌅 새해 이벤트: NEW_YEAR_EVENT_ENABLED = " .. tostring(G.NEW_YEAR_
       <span class="num bonus">PLAN<b>11</b></span>
       <div>
         <h2 id="roadmap-h">로드맵 &amp; 로블록스에 올리기 전 체크리스트</h2>
-        <p>v0.5.2 완료! 이제 스튜디오에서 ▶ Play 해 보고 올려요</p>
+        <p>v0.6 완료! 이제 스튜디오에서 ▶ Play 해 보고 올려요</p>
       </div>
     </div>
     <div class="step-body">
@@ -8793,7 +10560,7 @@ print("🌅 새해 이벤트: NEW_YEAR_EVENT_ENABLED = " .. tostring(G.NEW_YEAR_
   </section>
 
   <a class="back big" href="./roblox-guide.html">← 로블록스 가이드로</a>
-  <p class="foot">POLPOL · polpol-dot.github.io/POLPOL · 별똥별 줍기 대작전 게임 설계도 v0.5.2 전체 통합판</p>
+  <p class="foot">POLPOL · polpol-dot.github.io/POLPOL · 별똥별 줍기 대작전 게임 설계도 v0.6 (파트 6) 통합 확장판</p>
 
 </main>
 <script>
