@@ -181,7 +181,7 @@
   <div class="hero-inner">
     <p class="kicker">용선생의 시끌벅적 한국사 · Workbook</p>
     <h1>🏯 용선생 한국사 전권 워크북</h1>
-    <p class="hero-sub">1권부터 10권까지, <b>시대별 탭</b>에서 골라 한 권씩 <b>20문제</b>를 풀어요.</p>
+    <p class="hero-sub">1권부터 10권까지, <b>시대별 탭</b>에서 골라 <b>전반·후반 두 편</b>으로 나누어 한 편당 <b>10문제</b>씩 풀어요.</p>
     <span class="hero-rule" aria-hidden="true"></span>
   </div>
 </header>
@@ -189,7 +189,7 @@
 <div class="wrap">
   <section class="stats" id="stats" aria-live="polite">
     <div class="stats-top">
-      <span class="stats-num" id="doneNum">0<small>&nbsp;/ 10</small></span>
+      <span class="stats-num" id="doneNum">0<small>&nbsp;/ 20</small></span>
       <span class="stats-label" id="doneLabel">완료</span>
       <div class="stats-right">
         <div class="stats-pct" id="totalPct">0%</div>
@@ -198,11 +198,11 @@
     </div>
     <div class="bar" role="progressbar" aria-label="완료한 권" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="barFill"></div></div>
     <p class="stats-line">
-      <span>완료 <b id="totalDone">0</b> / 10권</span>
+      <span>완료 <b id="totalDone">0</b> / 20편</span>
       <span>누적 점수 <b id="scoreSum">0</b> / <b id="scoreMax">0</b>점</span>
-      <span>도전한 책 <b id="triedCount">0</b>권 · 맞힌 문제 <b id="totalCorrect">0</b>개</span>
+      <span>도전한 편 <b id="triedCount">0</b>편 · 맞힌 문제 <b id="totalCorrect">0</b>개</span>
     </p>
-    <p class="legend">퀴즈를 채점하면 <b>완료</b>로 표시되고 점수가 합산돼요(권당 20점 · 전체 200점). 다시 풀고 싶은 책은 그 책 퀴즈 페이지에서 <b>🔄 다시 풀기 (리셋)</b>을 누르면 돼요.</p>
+    <p class="legend">퀴즈를 채점하면 <b>완료</b>로 표시되고 점수가 합산돼요(편당 10점 · 전체 200점). 다시 풀고 싶은 편은 그 편 퀴즈 페이지에서 <b>🔄 다시 풀기 (리셋)</b>을 누르면 돼요.</p>
   </section>
 
   <div class="tabs" id="tabs" role="tablist" aria-label="시대 선택"></div>
@@ -226,7 +226,7 @@
 
   <section class="reset-all" aria-labelledby="resetTitle">
     <h2 id="resetTitle">🧹 기록 관리</h2>
-    <p>각 권 퀴즈에서 <b>🔄 다시 풀기 (리셋)</b>을 누르면 그 책의 답안과 점수만 지워져요. 아래 버튼은 10권 전체 기록을 한 번에 지워요.</p>
+    <p>각 편 퀴즈에서 <b>🔄 다시 풀기 (리셋)</b>을 누르면 그 편의 답안과 점수만 지워져요. 아래 버튼은 20편 전체 기록을 한 번에 지워요.</p>
     <button type="button" class="danger-btn" id="resetAllBtn">전체 기록 초기화</button>
   </section>
 </div>
@@ -245,9 +245,76 @@
 
   var SCORES_KEY = "history_quiz_scores_v1";
   var STATE_KEY = "history_quiz_state_v1";
-  var BOOKS = [{"num": 1, "id": "history-01", "title": "우리 역사가 시작되다", "short": "역사 여행에서 고조선·여러 나라까지", "file": "history-01-quiz.html", "img": "assets/history/history-01.jpg", "alt": "두 아이가 언덕에서 움집 마을과 고인돌, 곰과 호랑이가 있는 선사 시대 풍경을 바라보는 그림", "era": "ancient", "eraLabel": "고대", "page": "history-01-quiz.html", "total": 20}, {"num": 2, "id": "history-02", "title": "세 나라가 성장하다", "short": "건국 신화에서 삼국 문화까지", "file": "history-02-quiz.html", "img": "assets/history/history-02.jpg", "alt": "두 아이가 언덕에서 고구려 성곽과 백제 절, 신라 금관과 가야 풍경을 바라보는 그림", "era": "ancient", "eraLabel": "고대", "page": "history-02-quiz.html", "total": 20}, {"num": 3, "id": "history-03", "title": "북쪽엔 발해, 남쪽엔 신라", "short": "수·당 전쟁에서 발해와 호족까지", "file": "history-03-quiz.html", "img": "assets/history/history-03.jpg", "alt": "두 아이가 절벽에서 통일신라 석탑과 붉은 돛의 무역 배, 북쪽 발해의 눈 덮인 성을 바라보는 그림", "era": "ancient", "eraLabel": "고대", "page": "history-03-quiz.html", "total": 20}, {"num": 4, "id": "history-04", "title": "고려의 기틀을 다지다", "short": "후삼국 통일에서 이자겸·묘청까지", "file": "history-04-quiz.html", "img": "assets/history/history-04.jpg", "alt": "두 아이가 고려 성벽 위에서 말을 탄 왕과 군대, 초록 기와 궁궐과 청자를 바라보는 그림", "era": "goryeo", "eraLabel": "고려", "page": "history-04-quiz.html", "total": 20}, {"num": 5, "id": "history-05", "title": "고려, 위기 속에서 길을 찾다", "short": "무신 정변에서 위화도 회군까지", "file": "history-05-quiz.html", "img": "assets/history/history-05.jpg", "alt": "두 아이가 팔만대장경 목판이 쌓인 산사에서 몽골군과 고려 성의 전투를 바라보는 그림", "era": "goryeo", "eraLabel": "고려", "page": "history-05-quiz.html", "total": 20}, {"num": 6, "id": "history-06", "title": "새 나라 조선이 세워지다", "short": "조선 건국에서 조선의 신분까지", "file": "history-06-quiz.html", "img": "assets/history/history-06.jpg", "alt": "두 아이가 한양의 돌다리 위에서 경복궁과 훈민정음을 펼친 임금과 신하들을 바라보는 그림", "era": "joseon", "eraLabel": "조선", "page": "history-06-quiz.html", "total": 20}, {"num": 7, "id": "history-07", "title": "임진왜란과 병자호란을 극복하다", "short": "임진왜란에서 조선 여인까지", "file": "history-07-quiz.html", "img": "assets/history/history-07.jpg", "alt": "두 아이가 언덕에서 거북선과 조선 수군이 왜선에 맞서는 바다를 바라보는 그림", "era": "joseon", "eraLabel": "조선", "page": "history-07-quiz.html", "total": 20}, {"num": 8, "id": "history-08", "title": "근대화를 향한 첫걸음을 내딛다", "short": "세도정치에서 국권 피탈까지", "file": "history-08-quiz.html", "img": "assets/history/history-08.jpg", "alt": "두 아이가 증기 기관차와 전차, 태극기를 든 사람들이 있는 근대 항구 도시를 바라보는 그림", "era": "modern", "eraLabel": "근대", "page": "history-08-quiz.html", "total": 20}, {"num": 9, "id": "history-09", "title": "일본의 지배에서 해방으로", "short": "식민 통치에서 광복 준비까지", "file": "history-09-quiz.html", "img": "assets/history/history-09.jpg", "alt": "두 아이가 언덕 위에서 전차가 다니는 경성과 만세 시위, 멀리 독립군이 오르는 산을 바라보는 그림", "era": "modern", "eraLabel": "근대", "page": "history-09-quiz.html", "total": 20}, {"num": 10, "id": "history-10", "title": "우리가 사는, 우리가 만들 대한민국", "short": "해방·분단에서 오늘의 대한민국까지", "file": "history-10-quiz.html", "img": "assets/history/history-10.jpg", "alt": "두 아이가 햇살 비치는 언덕에서 한강과 다리, 서울의 빌딩과 태극기를 바라보는 그림", "era": "contemporary", "eraLabel": "현대", "page": "history-10-quiz.html", "total": 20}];
+  var BOOKS = [{"num": 1, "id": "history-01-part1", "title": "1권 전반 · 우리 역사가 시작되다", "short": "1~4교시 · 1~10번 · 10문제", "file": "history-01-part1-quiz.html", "img": "assets/history/history-01.jpg", "alt": "두 아이가 언덕에서 움집 마을과 고인돌, 곰과 호랑이가 있는 선사 시대 풍경을 바라보는 그림", "era": "ancient", "eraLabel": "1권 전반", "page": "history-01-part1-quiz.html", "total": 10, "legacy": "history-01", "offset": 0, "legacyTotal": 20, "legacyKey": "caccabbabbaccbcbaaca", "key": "caccabbabb"}, {"num": 1, "id": "history-01-part2", "title": "1권 후반 · 우리 역사가 시작되다", "short": "4~7교시 · 11~20번 · 10문제", "file": "history-01-part2-quiz.html", "img": "assets/history/history-01.jpg", "alt": "두 아이가 언덕에서 움집 마을과 고인돌, 곰과 호랑이가 있는 선사 시대 풍경을 바라보는 그림", "era": "ancient", "eraLabel": "1권 후반", "page": "history-01-part2-quiz.html", "total": 10, "legacy": "history-01", "offset": 10, "legacyTotal": 20, "legacyKey": "caccabbabbaccbcbaaca", "key": "accbcbaaca"}, {"num": 2, "id": "history-02-part1", "title": "2권 전반 · 세 나라가 성장하다", "short": "1~4교시 · 1~10번 · 10문제", "file": "history-02-part1-quiz.html", "img": "assets/history/history-02.jpg", "alt": "두 아이가 언덕에서 고구려 성곽과 백제 절, 신라 금관과 가야 풍경을 바라보는 그림", "era": "ancient", "eraLabel": "2권 전반", "page": "history-02-part1-quiz.html", "total": 10, "legacy": "history-02", "offset": 0, "legacyTotal": 20, "legacyKey": "caabbacbacaabacbccbb", "key": "caabbacbac"}, {"num": 2, "id": "history-02-part2", "title": "2권 후반 · 세 나라가 성장하다", "short": "4~7교시 · 11~20번 · 10문제", "file": "history-02-part2-quiz.html", "img": "assets/history/history-02.jpg", "alt": "두 아이가 언덕에서 고구려 성곽과 백제 절, 신라 금관과 가야 풍경을 바라보는 그림", "era": "ancient", "eraLabel": "2권 후반", "page": "history-02-part2-quiz.html", "total": 10, "legacy": "history-02", "offset": 10, "legacyTotal": 20, "legacyKey": "caabbacbacaabacbccbb", "key": "aabacbccbb"}, {"num": 3, "id": "history-03-part1", "title": "3권 전반 · 북쪽엔 발해, 남쪽엔 신라", "short": "1~4교시 · 1~10번 · 10문제", "file": "history-03-part1-quiz.html", "img": "assets/history/history-03.jpg", "alt": "두 아이가 절벽에서 통일신라 석탑과 붉은 돛의 무역 배, 북쪽 발해의 눈 덮인 성을 바라보는 그림", "era": "ancient", "eraLabel": "3권 전반", "page": "history-03-part1-quiz.html", "total": 10, "legacy": "history-03", "offset": 0, "legacyTotal": 20, "legacyKey": "abbacabbccabccacbaca", "key": "abbacabbcc"}, {"num": 3, "id": "history-03-part2", "title": "3권 후반 · 북쪽엔 발해, 남쪽엔 신라", "short": "4~7교시 · 11~20번 · 10문제", "file": "history-03-part2-quiz.html", "img": "assets/history/history-03.jpg", "alt": "두 아이가 절벽에서 통일신라 석탑과 붉은 돛의 무역 배, 북쪽 발해의 눈 덮인 성을 바라보는 그림", "era": "ancient", "eraLabel": "3권 후반", "page": "history-03-part2-quiz.html", "total": 10, "legacy": "history-03", "offset": 10, "legacyTotal": 20, "legacyKey": "abbacabbccabccacbaca", "key": "abccacbaca"}, {"num": 4, "id": "history-04-part1", "title": "4권 전반 · 고려의 기틀을 다지다", "short": "1~4교시 · 1~10번 · 10문제", "file": "history-04-part1-quiz.html", "img": "assets/history/history-04.jpg", "alt": "두 아이가 고려 성벽 위에서 말을 탄 왕과 군대, 초록 기와 궁궐과 청자를 바라보는 그림", "era": "goryeo", "eraLabel": "4권 전반", "page": "history-04-part1-quiz.html", "total": 10, "legacy": "history-04", "offset": 0, "legacyTotal": 20, "legacyKey": "cbcbaccabbccbabbaaca", "key": "cbcbaccabb"}, {"num": 4, "id": "history-04-part2", "title": "4권 후반 · 고려의 기틀을 다지다", "short": "4~7교시 · 11~20번 · 10문제", "file": "history-04-part2-quiz.html", "img": "assets/history/history-04.jpg", "alt": "두 아이가 고려 성벽 위에서 말을 탄 왕과 군대, 초록 기와 궁궐과 청자를 바라보는 그림", "era": "goryeo", "eraLabel": "4권 후반", "page": "history-04-part2-quiz.html", "total": 10, "legacy": "history-04", "offset": 10, "legacyTotal": 20, "legacyKey": "cbcbaccabbccbabbaaca", "key": "ccbabbaaca"}, {"num": 5, "id": "history-05-part1", "title": "5권 전반 · 고려, 위기 속에서 길을 찾다", "short": "1~4교시 · 1~10번 · 10문제", "file": "history-05-part1-quiz.html", "img": "assets/history/history-05.jpg", "alt": "두 아이가 팔만대장경 목판이 쌓인 산사에서 몽골군과 고려 성의 전투를 바라보는 그림", "era": "goryeo", "eraLabel": "5권 전반", "page": "history-05-part1-quiz.html", "total": 10, "legacy": "history-05", "offset": 0, "legacyTotal": 20, "legacyKey": "bcbcabbcaccabacaabac", "key": "bcbcabbcac"}, {"num": 5, "id": "history-05-part2", "title": "5권 후반 · 고려, 위기 속에서 길을 찾다", "short": "4~7교시 · 11~20번 · 10문제", "file": "history-05-part2-quiz.html", "img": "assets/history/history-05.jpg", "alt": "두 아이가 팔만대장경 목판이 쌓인 산사에서 몽골군과 고려 성의 전투를 바라보는 그림", "era": "goryeo", "eraLabel": "5권 후반", "page": "history-05-part2-quiz.html", "total": 10, "legacy": "history-05", "offset": 10, "legacyTotal": 20, "legacyKey": "bcbcabbcaccabacaabac", "key": "cabacaabac"}, {"num": 6, "id": "history-06-part1", "title": "6권 전반 · 새 나라 조선이 세워지다", "short": "1~4교시 · 1~10번 · 10문제", "file": "history-06-part1-quiz.html", "img": "assets/history/history-06.jpg", "alt": "두 아이가 한양의 돌다리 위에서 경복궁과 훈민정음을 펼친 임금과 신하들을 바라보는 그림", "era": "joseon", "eraLabel": "6권 전반", "page": "history-06-part1-quiz.html", "total": 10, "legacy": "history-06", "offset": 0, "legacyTotal": 20, "legacyKey": "aacbabbcbaacbbccbcac", "key": "aacbabbcba"}, {"num": 6, "id": "history-06-part2", "title": "6권 후반 · 새 나라 조선이 세워지다", "short": "4~8교시 · 11~20번 · 10문제", "file": "history-06-part2-quiz.html", "img": "assets/history/history-06.jpg", "alt": "두 아이가 한양의 돌다리 위에서 경복궁과 훈민정음을 펼친 임금과 신하들을 바라보는 그림", "era": "joseon", "eraLabel": "6권 후반", "page": "history-06-part2-quiz.html", "total": 10, "legacy": "history-06", "offset": 10, "legacyTotal": 20, "legacyKey": "aacbabbcbaacbbccbcac", "key": "acbbccbcac"}, {"num": 7, "id": "history-07-part1", "title": "7권 전반 · 임진왜란과 병자호란을 극복하다", "short": "1~4교시 · 1~10번 · 10문제", "file": "history-07-part1-quiz.html", "img": "assets/history/history-07.jpg", "alt": "두 아이가 언덕에서 거북선과 조선 수군이 왜선에 맞서는 바다를 바라보는 그림", "era": "joseon", "eraLabel": "7권 전반", "page": "history-07-part1-quiz.html", "total": 10, "legacy": "history-07", "offset": 0, "legacyTotal": 20, "legacyKey": "ccbacbbaacabaccacbba", "key": "ccbacbbaac"}, {"num": 7, "id": "history-07-part2", "title": "7권 후반 · 임진왜란과 병자호란을 극복하다", "short": "4~8교시 · 11~20번 · 10문제", "file": "history-07-part2-quiz.html", "img": "assets/history/history-07.jpg", "alt": "두 아이가 언덕에서 거북선과 조선 수군이 왜선에 맞서는 바다를 바라보는 그림", "era": "joseon", "eraLabel": "7권 후반", "page": "history-07-part2-quiz.html", "total": 10, "legacy": "history-07", "offset": 10, "legacyTotal": 20, "legacyKey": "ccbacbbaacabaccacbba", "key": "abaccacbba"}, {"num": 8, "id": "history-08-part1", "title": "8권 전반 · 근대화를 향한 첫걸음을 내딛다", "short": "1~4교시 · 1~10번 · 10문제", "file": "history-08-part1-quiz.html", "img": "assets/history/history-08.jpg", "alt": "두 아이가 증기 기관차와 전차, 태극기를 든 사람들이 있는 근대 항구 도시를 바라보는 그림", "era": "modern", "eraLabel": "8권 전반", "page": "history-08-part1-quiz.html", "total": 10, "legacy": "history-08", "offset": 0, "legacyTotal": 20, "legacyKey": "accabccbaabcaababbcb", "key": "accabccbaa"}, {"num": 8, "id": "history-08-part2", "title": "8권 후반 · 근대화를 향한 첫걸음을 내딛다", "short": "4~7교시 · 11~20번 · 10문제", "file": "history-08-part2-quiz.html", "img": "assets/history/history-08.jpg", "alt": "두 아이가 증기 기관차와 전차, 태극기를 든 사람들이 있는 근대 항구 도시를 바라보는 그림", "era": "modern", "eraLabel": "8권 후반", "page": "history-08-part2-quiz.html", "total": 10, "legacy": "history-08", "offset": 10, "legacyTotal": 20, "legacyKey": "accabccbaabcaababbcb", "key": "bcaababbcb"}, {"num": 9, "id": "history-09-part1", "title": "9권 전반 · 일본의 지배에서 해방으로", "short": "1~4교시 · 1~10번 · 10문제", "file": "history-09-part1-quiz.html", "img": "assets/history/history-09.jpg", "alt": "두 아이가 언덕 위에서 전차가 다니는 경성과 만세 시위, 멀리 독립군이 오르는 산을 바라보는 그림", "era": "modern", "eraLabel": "9권 전반", "page": "history-09-part1-quiz.html", "total": 10, "legacy": "history-09", "offset": 0, "legacyTotal": 20, "legacyKey": "babccaccaabbcacbabac", "key": "babccaccaa"}, {"num": 9, "id": "history-09-part2", "title": "9권 후반 · 일본의 지배에서 해방으로", "short": "4~7교시 · 11~20번 · 10문제", "file": "history-09-part2-quiz.html", "img": "assets/history/history-09.jpg", "alt": "두 아이가 언덕 위에서 전차가 다니는 경성과 만세 시위, 멀리 독립군이 오르는 산을 바라보는 그림", "era": "modern", "eraLabel": "9권 후반", "page": "history-09-part2-quiz.html", "total": 10, "legacy": "history-09", "offset": 10, "legacyTotal": 20, "legacyKey": "babccaccaabbcacbabac", "key": "bbcacbabac"}, {"num": 10, "id": "history-10-part1", "title": "10권 전반 · 우리가 사는, 우리가 만들 대한민국", "short": "1~4교시 · 1~10번 · 10문제", "file": "history-10-part1-quiz.html", "img": "assets/history/history-10.jpg", "alt": "두 아이가 햇살 비치는 언덕에서 한강과 다리, 서울의 빌딩과 태극기를 바라보는 그림", "era": "contemporary", "eraLabel": "10권 전반", "page": "history-10-part1-quiz.html", "total": 10, "legacy": "history-10", "offset": 0, "legacyTotal": 20, "legacyKey": "bbaaccacbaacbbcbabca", "key": "bbaaccacba"}, {"num": 10, "id": "history-10-part2", "title": "10권 후반 · 우리가 사는, 우리가 만들 대한민국", "short": "4~8교시 · 11~20번 · 10문제", "file": "history-10-part2-quiz.html", "img": "assets/history/history-10.jpg", "alt": "두 아이가 햇살 비치는 언덕에서 한강과 다리, 서울의 빌딩과 태극기를 바라보는 그림", "era": "contemporary", "eraLabel": "10권 후반", "page": "history-10-part2-quiz.html", "total": 10, "legacy": "history-10", "offset": 10, "legacyTotal": 20, "legacyKey": "bbaaccacbaacbbcbabca", "key": "acbbcbabca"}];
   var ERAS = [{"key": "all", "label": "전체", "tag": "전체"}, {"key": "ancient", "label": "고대 (1~3권)", "tag": "고대"}, {"key": "goryeo", "label": "고려 (4~5권)", "tag": "고려"}, {"key": "joseon", "label": "조선 (6~7권)", "tag": "조선"}, {"key": "modern", "label": "근대 (8~9권)", "tag": "근대"}, {"key": "contemporary", "label": "현대 (10권)", "tag": "현대"}];
   var TOTAL_BOOKS = BOOKS.length;
+  /* ============ 전편·후편 분할 + 예전 단일 권 기록 읽기 호환 ============
+     예전에 단일 권 ID로 저장한 점수·답안은 지우지 않고, 읽을 때 이 편 구간만
+     잘라 그대로 보여 준다. 새로 이 편을 풀면 이 편 ID 기록이 우선한다. */
+  var LEGACY = {};
+
+  function validScoreRec(rec) {
+    if (!rec || typeof rec !== "object") { return null; }
+    var c = Number(rec.correct), t = Number(rec.total);
+    if (!isFinite(c) || !isFinite(t) || t <= 0 || c < 0) { return null; }
+    return { correct: Math.max(0, Math.min(t, c)), total: t,
+             updatedAt: typeof rec.updatedAt === "string" ? rec.updatedAt : "" };
+  }
+  function countRight(ans, keyStr) {
+    var n = 0;
+    if (!ans || !keyStr) { return 0; }
+    for (var i = 0; i < ans.length && i < keyStr.length; i++) {
+      var v = ans[i];
+      if (typeof v === "number" && v >= 0 && v < 3 && v === (keyStr.charCodeAt(i) - 97)) { n++; }
+    }
+    return n;
+  }
+  function splitPartRecord(p, scores, states) {
+    var own = validScoreRec(scores && scores[p.id]);
+    if (own) { return own; }
+    var os = states && states[p.id];
+    if (os && typeof os === "object") {
+      if (os.graded && os.answers && os.answers.length === p.total && p.key) {
+        return { correct: countRight(os.answers, p.key), total: p.total,
+                 updatedAt: typeof os.updatedAt === "string" ? os.updatedAt : "" };
+      }
+      return null;
+    }
+    if (!p.legacy) { return null; }
+    var ls = states && states[p.legacy];
+    var lr = validScoreRec(scores && scores[p.legacy]);
+    var lq = Number(p.legacyTotal) || 0;
+    if (ls && typeof ls === "object" && ls.answers && ls.answers.length === lq && p.legacyKey) {
+      if (ls.graded) {
+        var slice = [];
+        for (var i = 0; i < p.total; i++) { slice.push(ls.answers[p.offset + i]); }
+        var ks = p.legacyKey.slice(p.offset, p.offset + p.total);
+        return { correct: countRight(slice, ks), total: p.total,
+                 updatedAt: (lr && lr.updatedAt) || (typeof ls.updatedAt === "string" ? ls.updatedAt : "") };
+      }
+      if (!lr) { return null; }
+    }
+    if (lr && lq > 0) {
+      if (p.offset === 0) {
+        var c1 = Math.round(lr.correct * p.total / lq);
+        c1 = Math.max(0, Math.min(p.total, c1));
+        return { correct: c1, total: p.total, updatedAt: lr.updatedAt };
+      }
+      var firstTotal = lq - p.total;
+      var f1 = Math.round(lr.correct * firstTotal / lq);
+      f1 = Math.max(0, Math.min(firstTotal, f1));
+      var c2 = Math.max(0, Math.min(p.total, lr.correct - f1));
+      return { correct: c2, total: p.total, updatedAt: lr.updatedAt };
+    }
+    return null;
+  }
+  var SERIES_PARTS = [{"id": "history-01-part1", "total": 10, "key": "caccabbabb", "legacy": "history-01", "offset": 0, "legacyTotal": 20, "legacyKey": "caccabbabbaccbcbaaca"}, {"id": "history-01-part2", "total": 10, "key": "accbcbaaca", "legacy": "history-01", "offset": 10, "legacyTotal": 20, "legacyKey": "caccabbabbaccbcbaaca"}, {"id": "history-02-part1", "total": 10, "key": "caabbacbac", "legacy": "history-02", "offset": 0, "legacyTotal": 20, "legacyKey": "caabbacbacaabacbccbb"}, {"id": "history-02-part2", "total": 10, "key": "aabacbccbb", "legacy": "history-02", "offset": 10, "legacyTotal": 20, "legacyKey": "caabbacbacaabacbccbb"}, {"id": "history-03-part1", "total": 10, "key": "abbacabbcc", "legacy": "history-03", "offset": 0, "legacyTotal": 20, "legacyKey": "abbacabbccabccacbaca"}, {"id": "history-03-part2", "total": 10, "key": "abccacbaca", "legacy": "history-03", "offset": 10, "legacyTotal": 20, "legacyKey": "abbacabbccabccacbaca"}, {"id": "history-04-part1", "total": 10, "key": "cbcbaccabb", "legacy": "history-04", "offset": 0, "legacyTotal": 20, "legacyKey": "cbcbaccabbccbabbaaca"}, {"id": "history-04-part2", "total": 10, "key": "ccbabbaaca", "legacy": "history-04", "offset": 10, "legacyTotal": 20, "legacyKey": "cbcbaccabbccbabbaaca"}, {"id": "history-05-part1", "total": 10, "key": "bcbcabbcac", "legacy": "history-05", "offset": 0, "legacyTotal": 20, "legacyKey": "bcbcabbcaccabacaabac"}, {"id": "history-05-part2", "total": 10, "key": "cabacaabac", "legacy": "history-05", "offset": 10, "legacyTotal": 20, "legacyKey": "bcbcabbcaccabacaabac"}, {"id": "history-06-part1", "total": 10, "key": "aacbabbcba", "legacy": "history-06", "offset": 0, "legacyTotal": 20, "legacyKey": "aacbabbcbaacbbccbcac"}, {"id": "history-06-part2", "total": 10, "key": "acbbccbcac", "legacy": "history-06", "offset": 10, "legacyTotal": 20, "legacyKey": "aacbabbcbaacbbccbcac"}, {"id": "history-07-part1", "total": 10, "key": "ccbacbbaac", "legacy": "history-07", "offset": 0, "legacyTotal": 20, "legacyKey": "ccbacbbaacabaccacbba"}, {"id": "history-07-part2", "total": 10, "key": "abaccacbba", "legacy": "history-07", "offset": 10, "legacyTotal": 20, "legacyKey": "ccbacbbaacabaccacbba"}, {"id": "history-08-part1", "total": 10, "key": "accabccbaa", "legacy": "history-08", "offset": 0, "legacyTotal": 20, "legacyKey": "accabccbaabcaababbcb"}, {"id": "history-08-part2", "total": 10, "key": "bcaababbcb", "legacy": "history-08", "offset": 10, "legacyTotal": 20, "legacyKey": "accabccbaabcaababbcb"}, {"id": "history-09-part1", "total": 10, "key": "babccaccaa", "legacy": "history-09", "offset": 0, "legacyTotal": 20, "legacyKey": "babccaccaabbcacbabac"}, {"id": "history-09-part2", "total": 10, "key": "bbcacbabac", "legacy": "history-09", "offset": 10, "legacyTotal": 20, "legacyKey": "babccaccaabbcacbabac"}, {"id": "history-10-part1", "total": 10, "key": "bbaaccacba", "legacy": "history-10", "offset": 0, "legacyTotal": 20, "legacyKey": "bbaaccacbaacbbcbabca"}, {"id": "history-10-part2", "total": 10, "key": "acbbcbabca", "legacy": "history-10", "offset": 10, "legacyTotal": 20, "legacyKey": "bbaaccacbaacbbcbabca"}];
+
+  function deriveBookRecord(books, book) {
+    var st = readStates();
+    var states = (st && st.books && typeof st.books === "object") ? st.books : {};
+    return splitPartRecord(book, books || {}, states);
+  }
   var currentEra = "all";
   var toastTimer = null;
 
@@ -307,9 +374,19 @@
     } catch (e) { return empty; }
   }
 
+  function readStates() {
+    var empty = { books: {} };
+    try {
+      var raw = window.localStorage.getItem(STATE_KEY);
+      if (!raw) { return empty; }
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || !data.books || typeof data.books !== "object") { return empty; }
+      return data;
+    } catch (e) { return empty; }
+  }
+
   function findRecord(books, book) {
-    if (books[book.id]) { return books[book.id]; }
-    return null;
+    return deriveBookRecord(books, book);
   }
 
   function stateOf(rec, book) {
@@ -368,7 +445,7 @@
     main.appendChild(el("p", "bk-sub", book.short));
 
     var meta = el("div", "bk-meta");
-    meta.appendChild(el("span", null, "한국사 퀴즈 20문제"));
+    meta.appendChild(el("span", null, "한국사 퀴즈 " + book.total + "문제"));
     meta.appendChild(el("span", null, st.correct !== null ? ("내 점수 " + st.correct + "/" + st.total) : "아직 안 풀었어요"));
     main.appendChild(meta);
     card.appendChild(main);
@@ -459,7 +536,7 @@
     for (var i = 0; i < shown.length; i++) {
       if (isDone(stateOf(findRecord(books, shown[i]), shown[i]))) { doneN++; }
     }
-    head.appendChild(el("span", "era-sub", doneN + " / " + shown.length + "권 완료"));
+    head.appendChild(el("span", "era-sub", doneN + " / " + shown.length + "편 완료"));
     list.appendChild(head);
 
     var grid = el("div", "grid");
@@ -549,23 +626,31 @@
   }
 
   function summarize(scores, state) {
-    var recs = scores && isObj(scores[REC_FIELD]) ? scores[REC_FIELD] : {};
-    var count = 0, correct = 0, total = 0;
-    for (var id in recs) {
-      if (!Object.prototype.hasOwnProperty.call(recs, id)) { continue; }
-      var r = recs[id];
-      if (!isObj(r)) { continue; }
-      var c = Number(r.correct), t = Number(r.total);
-      if (!isFinite(c) || !isFinite(t) || t <= 0 || c < 0) { continue; }
-      count++;
-      correct += Math.max(0, Math.min(t, c));
-      total += t;
-    }
-    var st = state && isObj(state[STATE_FIELD]) ? state[STATE_FIELD] : {};
-    var answered = 0;
-    for (var pid in st) {
-      if (!Object.prototype.hasOwnProperty.call(st, pid)) { continue; }
-      if (isObj(st[pid]) && st[pid].answers && st[pid].answers.length) { answered++; }
+    var sMap = scores && isObj(scores[REC_FIELD]) ? scores[REC_FIELD] : {};
+    var stMap = state && isObj(state[STATE_FIELD]) ? state[STATE_FIELD] : {};
+    var count = 0, correct = 0, total = 0, answered = 0;
+    for (var i = 0; i < BOOKS.length; i++) {
+      var b = BOOKS[i];
+      var r = splitPartRecord(b, sMap, stMap);
+      if (r) {
+        count++;
+        correct += Math.max(0, Math.min(r.total, r.correct));
+        total += r.total;
+      }
+      var arr = null;
+      var s = stMap[b.id];
+      if (s && isObj(s) && s.answers && typeof s.answers.length === "number" && s.answers.length === b.total) { arr = s.answers; }
+      else if (!s && b.legacy) {
+        var l = stMap[b.legacy];
+        if (l && isObj(l) && l.answers && typeof l.answers.length === "number" && l.answers.length === b.legacyTotal) {
+          arr = l.answers.slice(b.offset, b.offset + b.total);
+        }
+      }
+      if (arr) {
+        for (var j = 0; j < arr.length; j++) {
+          if (arr[j] !== null && arr[j] !== undefined) { answered++; break; }
+        }
+      }
     }
     return { count: count, correct: correct, total: total, answered: answered };
   }
@@ -694,7 +779,7 @@
     var resetAllBtn = document.getElementById("resetAllBtn");
     if (resetAllBtn) {
       resetAllBtn.addEventListener("click", function () {
-        var ok = window.confirm("정말 10권 전체 기록을 초기화할까요? 지운 답안과 점수는 되돌릴 수 없어요.");
+        var ok = window.confirm("정말 20편 전체 기록을 초기화할까요? 지운 답안과 점수는 되돌릴 수 없어요.");
         if (!ok) { return; }
         try {
           window.localStorage.removeItem(SCORES_KEY);

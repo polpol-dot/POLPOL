@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f24">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="고정욱 삼국지 1~10권 워크북 — 12편 250문제 퀴즈를 한곳에서. 진행률과 누적 점수, 누적 성적표 연동">
-<title>⚔️ 고정욱 삼국지 워크북 · 1~10권 (12편 250문제)</title>
+<meta name="description" content="고정욱 삼국지 1~10권 워크북 — 20편 250문제 퀴즈를 한곳에서. 진행률과 누적 점수, 누적 성적표 연동">
+<title>⚔️ 고정욱 삼국지 워크북 · 1~10권 (20편 250문제)</title>
 <style>
   :root{
     --night:#0a0f24; --night-2:#0e142e; --night-3:#141c3c;
@@ -195,7 +195,7 @@
   <div class="hero-inner">
     <p class="kicker">고정욱 삼국지 · Workbook</p>
     <h1>⚔️ 고정욱 삼국지 워크북</h1>
-    <p class="hero-sub">1~10권 · <b>12편 250문제</b> · 편별 퀴즈를 하나씩 풀고 <b>누적 성적표</b>에 모아요.</p>
+    <p class="hero-sub">1~10권 · <b>20편 250문제</b> · 편별 퀴즈를 하나씩 풀고 <b>누적 성적표</b>에 모아요.</p>
     <div class="hero-links">
       <a href="./samgukji-scores.html">📊 삼국지 누적 성적표 보기</a>
       <a class="ghost" href="./hub.html">← 대표 허브로</a>
@@ -227,9 +227,9 @@
   <div id="list"></div>
 
   <p class="note">
-    <b>📚 열두 편 안내</b><br>
-    1권 전반 1~150쪽(15문제) · 1권 후반 151~244쪽(10문제) · 2권 1~100쪽(10문제) · 2권 후반 101~244쪽(15문제) · 3권 1~248쪽(25문제) · 4권 1~240쪽(25문제) · 5권 1~232쪽(25문제) · 6권 1~216쪽(25문제) · 7권 1~220쪽(25문제) · 8권 1~224쪽(25문제) · 9권 1~232쪽(25문제) · 10권 1~208쪽(25문제).<br>
-    열두 편을 모두 채우면 250문제 전체 정답률이 돼요.
+    <b>📚 스무 편 안내</b><br>
+    1권 전반 1~150쪽(15문제) · 1권 후반 151~244쪽(10문제) · 2권 1~100쪽(10문제) · 2권 후반 101~244쪽(15문제) · 3권 전반 1~13번(13문제) · 3권 후반 14~25번(12문제) · 4권 전반 1~13번(13문제) · 4권 후반 14~25번(12문제) · 5권 전반 1~13번(13문제) · 5권 후반 14~25번(12문제) · 6권 전반 1~13번(13문제) · 6권 후반 14~25번(12문제) · 7권 전반 1~13번(13문제) · 7권 후반 14~25번(12문제) · 8권 전반 1~13번(13문제) · 8권 후반 14~25번(12문제) · 9권 전반 1~13번(13문제) · 9권 후반 14~25번(12문제) · 10권 전반 1~13번(13문제) · 10권 후반 14~25번(12문제).<br>
+    스무 편을 모두 채우면 250문제 전체 정답률이 돼요.
   </p>
 
   <details class="backup" id="backup">
@@ -252,7 +252,7 @@
 <footer>
   <b>고정욱 삼국지 1 · 일어서는 영웅들</b> · <b>2 · 난세의 간웅</b> · <b>3 · 원소의 참담한 몰락</b> · <b>4 · 꿈틀거리는 와룡</b> · <b>5 · 불타오르는 적벽</b><br>
   <b>6 · 우뚝 선 세 나라</b> · <b>7 · 떨어지는 별들</b> · <b>8 · 천하를 향한 대야망</b> · <b>9 · 멈출 수 없는 출사</b> · <b>10 · 역사는 흐른다</b><br>
-  점수와 답안은 이 브라우저에 저장되고, 열두 퀴즈 페이지와 이 워크북, 성적표가 같은 기록을 함께 씁니다.
+  점수와 답안은 이 브라우저에 저장되고, 스무 퀴즈 페이지와 이 워크북, 성적표가 같은 기록을 함께 씁니다.
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -264,9 +264,82 @@
 
   var SCORES_KEY = "samgukji_quiz_scores_v1";
   var STATE_KEY = "samgukji_quiz_state_v1";
-  var PARTS = [{"id": "samgukji-1-part1", "volume": 1, "mark": "1전", "label": "1권 전반", "title": "1권 전반 · 1~150쪽", "range": "1~7장 · 15문제", "total": 15, "page": "samgukji-1-quiz.html", "series": "고정욱 삼국지 1 · 일어서는 영웅들", "tags": ["도원결의", "황건적", "동탁", "여포"], "img": "assets/samgukji/samgukji-01a.jpg", "alt": "복숭아꽃이 핀 정원에서 유비·관우·장비 세 형제가 술잔을 들고 도원결의를 맺는 그림"}, {"id": "samgukji-1-part2", "volume": 1, "mark": "1후", "label": "1권 후반", "title": "1권 후반 · 151~244쪽", "range": "8~11장 · 10문제", "total": 10, "page": "samgukji-1-part2-quiz.html", "series": "고정욱 삼국지 1 · 일어서는 영웅들", "tags": ["반동탁 연합", "손견", "호로관", "초선"], "img": "assets/samgukji/samgukji-01b.jpg", "alt": "호로관 성 아래에서 관우가 청룡언월도를 높이 들고 장비·유비와 함께 돌격하는 그림"}, {"id": "samgukji-2-part1", "volume": 2, "mark": "2전", "label": "2권 1~100쪽", "title": "2권 1~100쪽", "range": "1~4장 · 10문제", "total": 10, "page": "samgukji-2-part1-quiz.html", "series": "고정욱 삼국지 2 · 난세의 간웅", "tags": ["서주", "헌제", "여포", "원술"], "img": "assets/samgukji/samgukji-02a.jpg", "alt": "장막 앞에서 유비가 성 지도를 펼쳐 들고, 활을 든 여포가 말 위에서 활시위를 당기는 그림"}, {"id": "samgukji-2-part2", "volume": 2, "mark": "2후", "label": "2권 후반", "title": "2권 후반 · 101~244쪽", "range": "5~11장 · 15문제", "total": 15, "page": "samgukji-2-part2-quiz.html", "series": "고정욱 삼국지 2 · 난세의 간웅", "tags": ["하비성", "진궁", "의대조", "관우"], "img": "assets/samgukji/samgukji-02b.jpg", "alt": "해 질 녘 성문 앞에서 관우가 청룡언월도를 들고 적토마와 함께 서 있는 그림"}, {"id": "samgukji-3", "volume": 3, "mark": "3", "label": "3권", "title": "3권 · 1~248쪽", "range": "1~8장 · 25문제", "total": 25, "page": "samgukji-3-quiz.html", "series": "고정욱 삼국지 3 · 원소의 참담한 몰락", "tags": ["오관돌파", "관도대전", "동작대", "제갈량"], "img": "assets/samgukji/samgukji-03.jpg", "alt": "불타는 밤, 관우가 적토마를 타고 청룡언월도를 들어 올리며 불길을 바라보는 그림"}, {"id": "samgukji-4", "volume": 4, "mark": "4", "label": "4권", "title": "4권 · 꿈틀거리는 와룡", "range": "1~8장 · 25문제", "total": 25, "page": "samgukji-4-quiz.html", "series": "고정욱 삼국지 4 · 꿈틀거리는 와룡", "tags": ["삼고초려", "손권", "장판교", "적벽"], "img": "assets/samgukji/samgukji-04.jpg", "alt": "눈 덮인 산속 초가집 앞에서 유비·관우·장비 세 형제가 제갈량을 기다리는 그림"}, {"id": "samgukji-5", "volume": 5, "mark": "5", "label": "5권", "title": "5권 · 불타오르는 적벽", "range": "1~7장 · 25문제", "total": 25, "page": "samgukji-5-quiz.html", "series": "고정욱 삼국지 5 · 불타오르는 적벽", "tags": ["적벽대전", "화용도", "형주", "마초"], "img": "assets/samgukji/samgukji-05.jpg", "alt": "달빛 아래 불타는 적벽의 전선들과 강물에 비친 불길"}, {"id": "samgukji-6", "volume": 6, "mark": "6", "label": "6권", "title": "6권 · 우뚝 선 세 나라", "range": "1~6장 · 25문제", "total": 25, "page": "samgukji-6-quiz.html", "series": "고정욱 삼국지 6 · 우뚝 선 세 나라", "tags": ["가맹관", "낙봉파", "성도", "삼국의 균형"], "img": "assets/samgukji/samgukji-06.jpg", "alt": "높은 산 언덕에서 제갈량과 유비가 황금빛 들판과 세 깃발을 바라보는 그림"}, {"id": "samgukji-7", "volume": 7, "mark": "7", "label": "7권", "title": "7권 · 떨어지는 별들", "range": "1~6장 · 25문제", "total": 25, "page": "samgukji-7-quiz.html", "series": "고정욱 삼국지 7 · 떨어지는 별들", "tags": ["정군산", "맥성", "관우", "위나라"], "img": "assets/samgukji/samgukji-07.jpg", "alt": "별이 쏟아지는 밤하늘 아래 푸른 도포의 관우가 긴 칼을 들고 언덕에 서 있는 그림"}, {"id": "samgukji-8", "volume": 8, "mark": "8", "label": "8권", "title": "8권 · 천하를 향한 대야망", "range": "1~7장 · 25문제", "total": 25, "page": "samgukji-8-quiz.html", "series": "고정욱 삼국지 8 · 천하를 향한 대야망", "tags": ["이릉", "백제성", "칠종칠금", "출사표"], "img": "assets/samgukji/samgukji-08.jpg", "alt": "해 뜨는 산등성이에서 제갈량이 깃발 가득한 군사를 이끌고 북쪽을 바라보는 그림"}, {"id": "samgukji-9", "volume": 9, "mark": "9", "label": "9권", "title": "9권 · 멈출 수 없는 출사", "range": "1~7장 · 25문제", "total": 25, "page": "samgukji-9-quiz.html", "series": "고정욱 삼국지 9 · 멈출 수 없는 출사", "tags": ["목우유마", "오장원", "칠성등", "위연"], "img": "assets/samgukji/samgukji-09.jpg", "alt": "별이 빛나는 밤 오장원에서 제갈량이 수레에 앉고 칠성등과 별똥별이 빛나는 그림"}, {"id": "samgukji-10", "volume": 10, "mark": "10", "label": "10권", "title": "10권 · 역사는 흐른다", "range": "1~9장+해제 · 25문제", "total": 25, "page": "samgukji-10-quiz.html", "series": "고정욱 삼국지 10 · 역사는 흐른다", "tags": ["강유", "촉의 멸망", "오의 멸망", "삼국 통일"], "img": "assets/samgukji/samgukji-10.jpg", "alt": "금빛 해가 떠오르는 큰 강 위로 돛을 올린 함대가 줄지어 내려가는 그림"}];
+  var PARTS = [{"id": "samgukji-1-part1", "volume": 1, "mark": "1전", "label": "1권 전반", "title": "1권 전반 · 1~150쪽", "range": "1~7장 · 15문제", "total": 15, "page": "samgukji-1-quiz.html", "series": "고정욱 삼국지 1 · 일어서는 영웅들", "tags": ["도원결의", "황건적", "동탁", "여포"], "img": "assets/samgukji/samgukji-01a.jpg", "alt": "복숭아꽃이 핀 정원에서 유비·관우·장비 세 형제가 술잔을 들고 도원결의를 맺는 그림", "key": "aacaccbcbabbcab"}, {"id": "samgukji-1-part2", "volume": 1, "mark": "1후", "label": "1권 후반", "title": "1권 후반 · 151~244쪽", "range": "8~11장 · 10문제", "total": 10, "page": "samgukji-1-part2-quiz.html", "series": "고정욱 삼국지 1 · 일어서는 영웅들", "tags": ["반동탁 연합", "손견", "호로관", "초선"], "img": "assets/samgukji/samgukji-01b.jpg", "alt": "호로관 성 아래에서 관우가 청룡언월도를 높이 들고 장비·유비와 함께 돌격하는 그림", "key": "bacbcabcab"}, {"id": "samgukji-2-part1", "volume": 2, "mark": "2전", "label": "2권 1~100쪽", "title": "2권 1~100쪽", "range": "1~4장 · 10문제", "total": 10, "page": "samgukji-2-part1-quiz.html", "series": "고정욱 삼국지 2 · 난세의 간웅", "tags": ["서주", "헌제", "여포", "원술"], "img": "assets/samgukji/samgukji-02a.jpg", "alt": "장막 앞에서 유비가 성 지도를 펼쳐 들고, 활을 든 여포가 말 위에서 활시위를 당기는 그림", "key": "bacababcca"}, {"id": "samgukji-2-part2", "volume": 2, "mark": "2후", "label": "2권 후반", "title": "2권 후반 · 101~244쪽", "range": "5~11장 · 15문제", "total": 15, "page": "samgukji-2-part2-quiz.html", "series": "고정욱 삼국지 2 · 난세의 간웅", "tags": ["하비성", "진궁", "의대조", "관우"], "img": "assets/samgukji/samgukji-02b.jpg", "alt": "해 질 녘 성문 앞에서 관우가 청룡언월도를 들고 적토마와 함께 서 있는 그림", "key": "abcbacbacabcabc"}, {"id": "samgukji-3-part1", "volume": 3, "mark": "3전", "label": "3권 전반", "title": "3권 전반 · 원소의 참담한 몰락", "range": "1~13번 · 13문제", "total": 13, "page": "samgukji-3-part1-quiz.html", "series": "고정욱 삼국지 3 · 원소의 참담한 몰락", "tags": ["오관돌파", "관도대전", "동작대", "제갈량"], "img": "assets/samgukji/samgukji-03.jpg", "alt": "불타는 밤, 관우가 적토마를 타고 청룡언월도를 들어 올리며 불길을 바라보는 그림", "key": "abcabacbacbac", "legacy": "samgukji-3", "offset": 0, "legacyTotal": 25, "legacyKey": "abcabacbacbacbacbacbacbac"}, {"id": "samgukji-3-part2", "volume": 3, "mark": "3후", "label": "3권 후반", "title": "3권 후반 · 원소의 참담한 몰락", "range": "14~25번 · 12문제", "total": 12, "page": "samgukji-3-part2-quiz.html", "series": "고정욱 삼국지 3 · 원소의 참담한 몰락", "tags": ["오관돌파", "관도대전", "동작대", "제갈량"], "img": "assets/samgukji/samgukji-03.jpg", "alt": "불타는 밤, 관우가 적토마를 타고 청룡언월도를 들어 올리며 불길을 바라보는 그림", "key": "bacbacbacbac", "legacy": "samgukji-3", "offset": 13, "legacyTotal": 25, "legacyKey": "abcabacbacbacbacbacbacbac"}, {"id": "samgukji-4-part1", "volume": 4, "mark": "4전", "label": "4권 전반", "title": "4권 전반 · 꿈틀거리는 와룡", "range": "1~13번 · 13문제", "total": 13, "page": "samgukji-4-part1-quiz.html", "series": "고정욱 삼국지 4 · 꿈틀거리는 와룡", "tags": ["삼고초려", "손권", "장판교", "적벽"], "img": "assets/samgukji/samgukji-04.jpg", "alt": "눈 덮인 산속 초가집 앞에서 유비·관우·장비 세 형제가 제갈량을 기다리는 그림", "key": "cabbcbcabccbc", "legacy": "samgukji-4", "offset": 0, "legacyTotal": 25, "legacyKey": "cabbcbcabccbcababbacaabca"}, {"id": "samgukji-4-part2", "volume": 4, "mark": "4후", "label": "4권 후반", "title": "4권 후반 · 꿈틀거리는 와룡", "range": "14~25번 · 12문제", "total": 12, "page": "samgukji-4-part2-quiz.html", "series": "고정욱 삼국지 4 · 꿈틀거리는 와룡", "tags": ["삼고초려", "손권", "장판교", "적벽"], "img": "assets/samgukji/samgukji-04.jpg", "alt": "눈 덮인 산속 초가집 앞에서 유비·관우·장비 세 형제가 제갈량을 기다리는 그림", "key": "ababbacaabca", "legacy": "samgukji-4", "offset": 13, "legacyTotal": 25, "legacyKey": "cabbcbcabccbcababbacaabca"}, {"id": "samgukji-5-part1", "volume": 5, "mark": "5전", "label": "5권 전반", "title": "5권 전반 · 불타오르는 적벽", "range": "1~13번 · 13문제", "total": 13, "page": "samgukji-5-part1-quiz.html", "series": "고정욱 삼국지 5 · 불타오르는 적벽", "tags": ["적벽대전", "화용도", "형주", "마초"], "img": "assets/samgukji/samgukji-05.jpg", "alt": "달빛 아래 불타는 적벽의 전선들과 강물에 비친 불길", "key": "aacabcbcaacab", "legacy": "samgukji-5", "offset": 0, "legacyTotal": 25, "legacyKey": "aacabcbcaacabbaccbabbcbcb"}, {"id": "samgukji-5-part2", "volume": 5, "mark": "5후", "label": "5권 후반", "title": "5권 후반 · 불타오르는 적벽", "range": "14~25번 · 12문제", "total": 12, "page": "samgukji-5-part2-quiz.html", "series": "고정욱 삼국지 5 · 불타오르는 적벽", "tags": ["적벽대전", "화용도", "형주", "마초"], "img": "assets/samgukji/samgukji-05.jpg", "alt": "달빛 아래 불타는 적벽의 전선들과 강물에 비친 불길", "key": "baccbabbcbcb", "legacy": "samgukji-5", "offset": 13, "legacyTotal": 25, "legacyKey": "aacabcbcaacabbaccbabbcbcb"}, {"id": "samgukji-6-part1", "volume": 6, "mark": "6전", "label": "6권 전반", "title": "6권 전반 · 우뚝 선 세 나라", "range": "1~13번 · 13문제", "total": 13, "page": "samgukji-6-part1-quiz.html", "series": "고정욱 삼국지 6 · 우뚝 선 세 나라", "tags": ["가맹관", "낙봉파", "성도", "삼국의 균형"], "img": "assets/samgukji/samgukji-06.jpg", "alt": "높은 산 언덕에서 제갈량과 유비가 황금빛 들판과 세 깃발을 바라보는 그림", "key": "acabaababcaca", "legacy": "samgukji-6", "offset": 0, "legacyTotal": 25, "legacyKey": "acabaababcacabbacbcbccbca"}, {"id": "samgukji-6-part2", "volume": 6, "mark": "6후", "label": "6권 후반", "title": "6권 후반 · 우뚝 선 세 나라", "range": "14~25번 · 12문제", "total": 12, "page": "samgukji-6-part2-quiz.html", "series": "고정욱 삼국지 6 · 우뚝 선 세 나라", "tags": ["가맹관", "낙봉파", "성도", "삼국의 균형"], "img": "assets/samgukji/samgukji-06.jpg", "alt": "높은 산 언덕에서 제갈량과 유비가 황금빛 들판과 세 깃발을 바라보는 그림", "key": "bbacbcbccbca", "legacy": "samgukji-6", "offset": 13, "legacyTotal": 25, "legacyKey": "acabaababcacabbacbcbccbca"}, {"id": "samgukji-7-part1", "volume": 7, "mark": "7전", "label": "7권 전반", "title": "7권 전반 · 떨어지는 별들", "range": "1~13번 · 13문제", "total": 13, "page": "samgukji-7-part1-quiz.html", "series": "고정욱 삼국지 7 · 떨어지는 별들", "tags": ["정군산", "맥성", "관우", "위나라"], "img": "assets/samgukji/samgukji-07.jpg", "alt": "별이 쏟아지는 밤하늘 아래 푸른 도포의 관우가 긴 칼을 들고 언덕에 서 있는 그림", "key": "ccbcabacabcba", "legacy": "samgukji-7", "offset": 0, "legacyTotal": 25, "legacyKey": "ccbcabacabcbaacacbbacbabc"}, {"id": "samgukji-7-part2", "volume": 7, "mark": "7후", "label": "7권 후반", "title": "7권 후반 · 떨어지는 별들", "range": "14~25번 · 12문제", "total": 12, "page": "samgukji-7-part2-quiz.html", "series": "고정욱 삼국지 7 · 떨어지는 별들", "tags": ["정군산", "맥성", "관우", "위나라"], "img": "assets/samgukji/samgukji-07.jpg", "alt": "별이 쏟아지는 밤하늘 아래 푸른 도포의 관우가 긴 칼을 들고 언덕에 서 있는 그림", "key": "acacbbacbabc", "legacy": "samgukji-7", "offset": 13, "legacyTotal": 25, "legacyKey": "ccbcabacabcbaacacbbacbabc"}, {"id": "samgukji-8-part1", "volume": 8, "mark": "8전", "label": "8권 전반", "title": "8권 전반 · 천하를 향한 대야망", "range": "1~13번 · 13문제", "total": 13, "page": "samgukji-8-part1-quiz.html", "series": "고정욱 삼국지 8 · 천하를 향한 대야망", "tags": ["이릉", "백제성", "칠종칠금", "출사표"], "img": "assets/samgukji/samgukji-08.jpg", "alt": "해 뜨는 산등성이에서 제갈량이 깃발 가득한 군사를 이끌고 북쪽을 바라보는 그림", "key": "acbbcabcaccab", "legacy": "samgukji-8", "offset": 0, "legacyTotal": 25, "legacyKey": "acbbcabcaccabaabccbbcaacb"}, {"id": "samgukji-8-part2", "volume": 8, "mark": "8후", "label": "8권 후반", "title": "8권 후반 · 천하를 향한 대야망", "range": "14~25번 · 12문제", "total": 12, "page": "samgukji-8-part2-quiz.html", "series": "고정욱 삼국지 8 · 천하를 향한 대야망", "tags": ["이릉", "백제성", "칠종칠금", "출사표"], "img": "assets/samgukji/samgukji-08.jpg", "alt": "해 뜨는 산등성이에서 제갈량이 깃발 가득한 군사를 이끌고 북쪽을 바라보는 그림", "key": "aabccbbcaacb", "legacy": "samgukji-8", "offset": 13, "legacyTotal": 25, "legacyKey": "acbbcabcaccabaabccbbcaacb"}, {"id": "samgukji-9-part1", "volume": 9, "mark": "9전", "label": "9권 전반", "title": "9권 전반 · 멈출 수 없는 출사", "range": "1~13번 · 13문제", "total": 13, "page": "samgukji-9-part1-quiz.html", "series": "고정욱 삼국지 9 · 멈출 수 없는 출사", "tags": ["목우유마", "오장원", "칠성등", "위연"], "img": "assets/samgukji/samgukji-09.jpg", "alt": "별이 빛나는 밤 오장원에서 제갈량이 수레에 앉고 칠성등과 별똥별이 빛나는 그림", "key": "bcacbaabcabcb", "legacy": "samgukji-9", "offset": 0, "legacyTotal": 25, "legacyKey": "bcacbaabcabcbccacabcbabab"}, {"id": "samgukji-9-part2", "volume": 9, "mark": "9후", "label": "9권 후반", "title": "9권 후반 · 멈출 수 없는 출사", "range": "14~25번 · 12문제", "total": 12, "page": "samgukji-9-part2-quiz.html", "series": "고정욱 삼국지 9 · 멈출 수 없는 출사", "tags": ["목우유마", "오장원", "칠성등", "위연"], "img": "assets/samgukji/samgukji-09.jpg", "alt": "별이 빛나는 밤 오장원에서 제갈량이 수레에 앉고 칠성등과 별똥별이 빛나는 그림", "key": "ccacabcbabab", "legacy": "samgukji-9", "offset": 13, "legacyTotal": 25, "legacyKey": "bcacbaabcabcbccacabcbabab"}, {"id": "samgukji-10-part1", "volume": 10, "mark": "10전", "label": "10권 전반", "title": "10권 전반 · 역사는 흐른다", "range": "1~13번 · 13문제", "total": 13, "page": "samgukji-10-part1-quiz.html", "series": "고정욱 삼국지 10 · 역사는 흐른다", "tags": ["강유", "촉의 멸망", "오의 멸망", "삼국 통일"], "img": "assets/samgukji/samgukji-10.jpg", "alt": "금빛 해가 떠오르는 큰 강 위로 돛을 올린 함대가 줄지어 내려가는 그림", "key": "bcbccbabacbca", "legacy": "samgukji-10", "offset": 0, "legacyTotal": 25, "legacyKey": "bcbccbabacbcabaacabccacba"}, {"id": "samgukji-10-part2", "volume": 10, "mark": "10후", "label": "10권 후반", "title": "10권 후반 · 역사는 흐른다", "range": "14~25번 · 12문제", "total": 12, "page": "samgukji-10-part2-quiz.html", "series": "고정욱 삼국지 10 · 역사는 흐른다", "tags": ["강유", "촉의 멸망", "오의 멸망", "삼국 통일"], "img": "assets/samgukji/samgukji-10.jpg", "alt": "금빛 해가 떠오르는 큰 강 위로 돛을 올린 함대가 줄지어 내려가는 그림", "key": "baacabccacba", "legacy": "samgukji-10", "offset": 13, "legacyTotal": 25, "legacyKey": "bcbccbabacbcabaacabccacba"}];
   var VOLS = [{"n": 1, "title": "일어서는 영웅들"}, {"n": 2, "title": "난세의 간웅"}, {"n": 3, "title": "원소의 참담한 몰락"}, {"n": 4, "title": "꿈틀거리는 와룡"}, {"n": 5, "title": "불타오르는 적벽"}, {"n": 6, "title": "우뚝 선 세 나라"}, {"n": 7, "title": "떨어지는 별들"}, {"n": 8, "title": "천하를 향한 대야망"}, {"n": 9, "title": "멈출 수 없는 출사"}, {"n": 10, "title": "역사는 흐른다"}];
   var TOTAL_Q = 250;
+  /* ============ 전편·후편 분할 + 예전 단일 권 기록 읽기 호환 ============
+     예전에 단일 권 ID로 저장한 점수·답안은 지우지 않고, 읽을 때 이 편 구간만
+     잘라 그대로 보여 준다. 새로 이 편을 풀면 이 편 ID 기록이 우선한다. */
+  var LEGACY = {};
+
+  function validScoreRec(rec) {
+    if (!rec || typeof rec !== "object") { return null; }
+    var c = Number(rec.correct), t = Number(rec.total);
+    if (!isFinite(c) || !isFinite(t) || t <= 0 || c < 0) { return null; }
+    return { correct: Math.max(0, Math.min(t, c)), total: t,
+             updatedAt: typeof rec.updatedAt === "string" ? rec.updatedAt : "" };
+  }
+  function countRight(ans, keyStr) {
+    var n = 0;
+    if (!ans || !keyStr) { return 0; }
+    for (var i = 0; i < ans.length && i < keyStr.length; i++) {
+      var v = ans[i];
+      if (typeof v === "number" && v >= 0 && v < 3 && v === (keyStr.charCodeAt(i) - 97)) { n++; }
+    }
+    return n;
+  }
+  function splitPartRecord(p, scores, states) {
+    var own = validScoreRec(scores && scores[p.id]);
+    if (own) { return own; }
+    var os = states && states[p.id];
+    if (os && typeof os === "object") {
+      if (os.graded && os.answers && os.answers.length === p.total && p.key) {
+        return { correct: countRight(os.answers, p.key), total: p.total,
+                 updatedAt: typeof os.updatedAt === "string" ? os.updatedAt : "" };
+      }
+      return null;
+    }
+    if (!p.legacy) { return null; }
+    var ls = states && states[p.legacy];
+    var lr = validScoreRec(scores && scores[p.legacy]);
+    var lq = Number(p.legacyTotal) || 0;
+    if (ls && typeof ls === "object" && ls.answers && ls.answers.length === lq && p.legacyKey) {
+      if (ls.graded) {
+        var slice = [];
+        for (var i = 0; i < p.total; i++) { slice.push(ls.answers[p.offset + i]); }
+        var ks = p.legacyKey.slice(p.offset, p.offset + p.total);
+        return { correct: countRight(slice, ks), total: p.total,
+                 updatedAt: (lr && lr.updatedAt) || (typeof ls.updatedAt === "string" ? ls.updatedAt : "") };
+      }
+      if (!lr) { return null; }
+    }
+    if (lr && lq > 0) {
+      if (p.offset === 0) {
+        var c1 = Math.round(lr.correct * p.total / lq);
+        c1 = Math.max(0, Math.min(p.total, c1));
+        return { correct: c1, total: p.total, updatedAt: lr.updatedAt };
+      }
+      var firstTotal = lq - p.total;
+      var f1 = Math.round(lr.correct * firstTotal / lq);
+      f1 = Math.max(0, Math.min(firstTotal, f1));
+      var c2 = Math.max(0, Math.min(p.total, lr.correct - f1));
+      return { correct: c2, total: p.total, updatedAt: lr.updatedAt };
+    }
+    return null;
+  }
+  var SERIES_PARTS = [{"id": "samgukji-1-part1", "total": 15, "key": "aacaccbcbabbcab"}, {"id": "samgukji-1-part2", "total": 10, "key": "bacbcabcab"}, {"id": "samgukji-2-part1", "total": 10, "key": "bacababcca"}, {"id": "samgukji-2-part2", "total": 15, "key": "abcbacbacabcabc"}, {"id": "samgukji-3-part1", "total": 13, "key": "abcabacbacbac", "legacy": "samgukji-3", "offset": 0, "legacyTotal": 25, "legacyKey": "abcabacbacbacbacbacbacbac"}, {"id": "samgukji-3-part2", "total": 12, "key": "bacbacbacbac", "legacy": "samgukji-3", "offset": 13, "legacyTotal": 25, "legacyKey": "abcabacbacbacbacbacbacbac"}, {"id": "samgukji-4-part1", "total": 13, "key": "cabbcbcabccbc", "legacy": "samgukji-4", "offset": 0, "legacyTotal": 25, "legacyKey": "cabbcbcabccbcababbacaabca"}, {"id": "samgukji-4-part2", "total": 12, "key": "ababbacaabca", "legacy": "samgukji-4", "offset": 13, "legacyTotal": 25, "legacyKey": "cabbcbcabccbcababbacaabca"}, {"id": "samgukji-5-part1", "total": 13, "key": "aacabcbcaacab", "legacy": "samgukji-5", "offset": 0, "legacyTotal": 25, "legacyKey": "aacabcbcaacabbaccbabbcbcb"}, {"id": "samgukji-5-part2", "total": 12, "key": "baccbabbcbcb", "legacy": "samgukji-5", "offset": 13, "legacyTotal": 25, "legacyKey": "aacabcbcaacabbaccbabbcbcb"}, {"id": "samgukji-6-part1", "total": 13, "key": "acabaababcaca", "legacy": "samgukji-6", "offset": 0, "legacyTotal": 25, "legacyKey": "acabaababcacabbacbcbccbca"}, {"id": "samgukji-6-part2", "total": 12, "key": "bbacbcbccbca", "legacy": "samgukji-6", "offset": 13, "legacyTotal": 25, "legacyKey": "acabaababcacabbacbcbccbca"}, {"id": "samgukji-7-part1", "total": 13, "key": "ccbcabacabcba", "legacy": "samgukji-7", "offset": 0, "legacyTotal": 25, "legacyKey": "ccbcabacabcbaacacbbacbabc"}, {"id": "samgukji-7-part2", "total": 12, "key": "acacbbacbabc", "legacy": "samgukji-7", "offset": 13, "legacyTotal": 25, "legacyKey": "ccbcabacabcbaacacbbacbabc"}, {"id": "samgukji-8-part1", "total": 13, "key": "acbbcabcaccab", "legacy": "samgukji-8", "offset": 0, "legacyTotal": 25, "legacyKey": "acbbcabcaccabaabccbbcaacb"}, {"id": "samgukji-8-part2", "total": 12, "key": "aabccbbcaacb", "legacy": "samgukji-8", "offset": 13, "legacyTotal": 25, "legacyKey": "acbbcabcaccabaabccbbcaacb"}, {"id": "samgukji-9-part1", "total": 13, "key": "bcacbaabcabcb", "legacy": "samgukji-9", "offset": 0, "legacyTotal": 25, "legacyKey": "bcacbaabcabcbccacabcbabab"}, {"id": "samgukji-9-part2", "total": 12, "key": "ccacabcbabab", "legacy": "samgukji-9", "offset": 13, "legacyTotal": 25, "legacyKey": "bcacbaabcabcbccacabcbabab"}, {"id": "samgukji-10-part1", "total": 13, "key": "bcbccbabacbca", "legacy": "samgukji-10", "offset": 0, "legacyTotal": 25, "legacyKey": "bcbccbabacbcabaacabccacba"}, {"id": "samgukji-10-part2", "total": 12, "key": "baacabccacba", "legacy": "samgukji-10", "offset": 13, "legacyTotal": 25, "legacyKey": "bcbccbabacbcabaacabccacba"}];
+
+  function derivedRecords() {
+    var data = readScores();
+    var scores = (data && data.parts && typeof data.parts === "object") ? data.parts : {};
+    var st = readStates();
+    var states = (st && st.parts && typeof st.parts === "object") ? st.parts : {};
+    var out = {};
+    for (var i = 0; i < PARTS.length; i++) {
+      out[PARTS[i].id] = splitPartRecord(PARTS[i], scores, states);
+    }
+    return out;
+  }
   var currentVolume = 0;
   var toastTimer = null;
 
@@ -364,13 +437,23 @@
 
   function answerInfo(part) {
     var st = readStates();
-    var s = (st.parts && st.parts[part.id]) || null;
-    if (!s || !s.answers || typeof s.answers.length !== "number" || s.answers.length !== part.total) { return null; }
-    var n = 0;
-    for (var i = 0; i < s.answers.length; i++) {
-      if (s.answers[i] !== null && s.answers[i] !== undefined) { n++; }
+    var parts = st.parts || {};
+    var s = parts[part.id] || null;
+    var arr = null, graded = false;
+    if (s && s.answers && typeof s.answers.length === "number" && s.answers.length === part.total) {
+      arr = s.answers; graded = !!s.graded;
+    } else if (!s && part.legacy) {
+      var l = parts[part.legacy];
+      if (l && l.answers && typeof l.answers.length === "number" && l.answers.length === part.legacyTotal) {
+        arr = l.answers.slice(part.offset, part.offset + part.total); graded = !!l.graded;
+      }
     }
-    return { n: n, total: part.total, graded: !!s.graded };
+    if (!arr) { return null; }
+    var n = 0;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] !== null && arr[i] !== undefined) { n++; }
+    }
+    return { n: n, total: part.total, graded: graded };
   }
 
   function buildCard(part, rec) {
@@ -482,8 +565,7 @@
   }
 
   function render() {
-    var data = readScores();
-    var parts = data.parts || {};
+    var parts = derivedRecords();
     var shown = PARTS.filter(function (p) { return currentVolume === 0 || p.volume === currentVolume; });
 
     var list = document.getElementById("list");
@@ -600,23 +682,31 @@
   }
 
   function summarize(scores, state) {
-    var recs = scores && isObj(scores[REC_FIELD]) ? scores[REC_FIELD] : {};
-    var count = 0, correct = 0, total = 0;
-    for (var id in recs) {
-      if (!Object.prototype.hasOwnProperty.call(recs, id)) { continue; }
-      var r = recs[id];
-      if (!isObj(r)) { continue; }
-      var c = Number(r.correct), t = Number(r.total);
-      if (!isFinite(c) || !isFinite(t) || t <= 0 || c < 0) { continue; }
-      count++;
-      correct += Math.max(0, Math.min(t, c));
-      total += t;
-    }
-    var st = state && isObj(state[STATE_FIELD]) ? state[STATE_FIELD] : {};
-    var answered = 0;
-    for (var pid in st) {
-      if (!Object.prototype.hasOwnProperty.call(st, pid)) { continue; }
-      if (isObj(st[pid]) && st[pid].answers && st[pid].answers.length) { answered++; }
+    var sMap = scores && isObj(scores[REC_FIELD]) ? scores[REC_FIELD] : {};
+    var stMap = state && isObj(state[STATE_FIELD]) ? state[STATE_FIELD] : {};
+    var count = 0, correct = 0, total = 0, answered = 0;
+    for (var i = 0; i < PARTS.length; i++) {
+      var p = PARTS[i];
+      var r = splitPartRecord(p, sMap, stMap);
+      if (r) {
+        count++;
+        correct += Math.max(0, Math.min(r.total, r.correct));
+        total += r.total;
+      }
+      var arr = null;
+      var s = stMap[p.id];
+      if (s && isObj(s) && s.answers && typeof s.answers.length === "number" && s.answers.length === p.total) { arr = s.answers; }
+      else if (!s && p.legacy) {
+        var l = stMap[p.legacy];
+        if (l && isObj(l) && l.answers && typeof l.answers.length === "number" && l.answers.length === p.legacyTotal) {
+          arr = l.answers.slice(p.offset, p.offset + p.total);
+        }
+      }
+      if (arr) {
+        for (var j = 0; j < arr.length; j++) {
+          if (arr[j] !== null && arr[j] !== undefined) { answered++; break; }
+        }
+      }
     }
     return { count: count, correct: correct, total: total, answered: answered };
   }
