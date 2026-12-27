@@ -1,0 +1,3689 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF7E7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="숫자 라이벌 설계도">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' rx='3' fill='%23FFF4DC'/%3E%3Cpath fill='%232B2547' d='M2 5h12v2H2zM2 7h2v4H2zM12 7h2v3h-2zM4 10h4v4H4z'/%3E%3Cpath fill='%23FFD23F' d='M3 7h10v2H3zM5 11h2v2H5z'/%3E%3Cpath fill='%23E63946' d='M5 7h2v2H5zM8 7h2v2H8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<title>숫자 라이벌 — 게임 설계도 v1.0 · POLPOL</title>
+<meta name="description" content="초4 아드님이 직접 기획한 로블록스 게임 「숫자 라이벌 (Number Rivals)」 v1.0 설계도 — 숫자 총 진화(1 → 1.5 → 2 …) · 데미지 100 환생 · 나사 상점 · 구급상자(나사 120 / 로벅스 99 · 3분) · 6개 세계(석촌 호수 · 귤나무 · 블랙홀 우주 · 바다 속 · 화산 섬 · 얼음 빙하) · 로벅스 패스 4종 + 상품 6종 + 기부함/친구 선물 (모두 ID 0 자리표시 · Studio 안전 테스트 모드) · 원클릭 루아 코드 복사 + Studio 실행 체크리스트">
+<style>
+  @font-face{font-family:'Galmuri11';font-style:normal;font-weight:400;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2') format('woff2');}
+  @font-face{font-family:'Galmuri11';font-style:normal;font-weight:700;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2') format('woff2');}
+
+  :root{
+    --bg:#FFF7E7; --dot:#F2DFC0; --panel:#FFFDF7; --card:#FFFFFF;
+    --ink:#2B2547; --muted:#5E5A7C; --faint:#8E8AA8; --line:#E7DCC8; --border:#2B2547;
+    --accent:#E63946; --accent2:#2FA866; --gold:#FFD23F; --chip:#E63946;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; color:var(--ink); font-family:'Galmuri11','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    font-size:13px; line-height:1.62; word-break:keep-all; overflow-wrap:break-word;
+    background-color:var(--bg);
+    background-image:radial-gradient(var(--dot) 1.2px, transparent 1.3px);
+    background-size:12px 12px;
+    padding-bottom:36px; -webkit-tap-highlight-color:transparent;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:520px; margin:0 auto; padding:calc(14px + env(safe-area-inset-top)) 14px 0;}
+
+  .top-row{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .back{display:inline-flex; align-items:center; gap:4px; padding:6px 10px; background:#fff; border:2px solid var(--border);
+    border-radius:9px; box-shadow:0 3px 0 var(--border); font-weight:700; font-size:12px; line-height:1.2; white-space:nowrap;}
+  .today{display:inline-flex; align-items:center; padding:5px 9px; background:#fff; border:2px solid var(--border);
+    border-radius:9px; box-shadow:0 3px 0 var(--border); font-family:'Press Start 2P',monospace; font-size:8.5px; white-space:nowrap;}
+
+  .hero-main{display:flex; align-items:center; gap:6px; margin-top:10px;}
+  .hero-copy{flex:1 1 auto; min-width:0;}
+  .brand{display:inline-block; font-family:'Press Start 2P','Galmuri11',monospace; font-size:7.5px; letter-spacing:.03em;
+    color:var(--accent); line-height:1.5;}
+  h1{margin:4px 0 4px; font-size:27px; font-weight:700; line-height:1.2; letter-spacing:-.02em;
+    text-shadow:2px 2px 0 rgba(43,37,71,.16);}
+  .lead{margin:0; font-size:12px; color:var(--muted); line-height:1.6;}
+  .version-chip{display:inline-block; margin-top:8px; padding:5px 9px; background:var(--accent); color:#fff;
+    border:2px solid var(--border); border-radius:9px; box-shadow:0 3px 0 var(--border);
+    font-weight:700; font-size:11.5px; line-height:1.5;}
+  .emblem{flex:0 0 78px; width:78px; height:78px; display:grid; place-items:center;}
+  .emblem svg{width:76px; height:76px; display:block;}
+  .date-line{margin:8px 0 0; font-size:11.5px; font-weight:700; color:var(--muted);}
+
+  .note{margin:12px 0 0; padding:10px 12px; background:#FFF3D6; border:2px solid var(--border);
+    border-radius:12px; box-shadow:0 3px 0 var(--border); font-size:11.8px; line-height:1.7;}
+  .note b{color:#8A3B12;}
+
+  .toc{display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0;}
+  .toc a{padding:5px 8px; font-size:11px; font-weight:700; background:#fff; border:2px solid var(--border);
+    border-radius:8px; box-shadow:0 2px 0 var(--border); line-height:1.3;}
+
+  section{margin:16px 0 0; padding:12px 12px 14px; background:var(--panel); border:2.5px solid var(--border);
+    border-radius:15px; box-shadow:0 4px 0 var(--border);}
+  h2{margin:0 0 8px; font-size:17px; font-weight:700; line-height:1.35; display:flex; align-items:center; gap:6px;}
+  h3{margin:14px 0 6px; font-size:13.5px; font-weight:700; line-height:1.4;}
+  .sub{margin:0 0 8px; font-size:11.6px; color:var(--muted); line-height:1.6;}
+
+  .rgrid{display:flex; flex-direction:column; gap:7px;}
+  .rc{display:flex; gap:8px; align-items:flex-start; padding:9px 10px; background:#fff; border:2px solid var(--border);
+    border-radius:12px; box-shadow:0 3px 0 var(--border);}
+  .rc .ic{flex:0 0 30px; width:30px; height:30px; display:grid; place-items:center; background:var(--accent); color:#fff;
+    border:2px solid var(--border); border-radius:8px; font-size:15px; line-height:1;}
+  .rc .rt{margin:0 0 1px; font-size:12.6px; font-weight:700; line-height:1.4;}
+  .rc .rb{margin:0; font-size:11.6px; color:var(--muted); line-height:1.62;}
+  .rc .rb b{color:var(--ink);}
+  .rc[data-c="2"] .ic{background:#2FA866;}
+  .rc[data-c="3"] .ic{background:#7C5CFF;}
+  .rc[data-c="4"] .ic{background:#E4572E;}
+  .rc[data-c="5"] .ic{background:#2F9EDB;}
+
+  .flow{display:flex; flex-direction:column; gap:6px; margin:6px 0 0;}
+  .fi{display:flex; gap:8px; align-items:flex-start; padding:8px 10px; background:#fff; border:2px solid var(--border);
+    border-radius:12px; box-shadow:0 3px 0 var(--border);}
+  .fi .fn{flex:0 0 30px; width:30px; height:30px; display:grid; place-items:center; background:var(--ink); color:#FFD23F;
+    border:2px solid var(--border); border-radius:8px; font-family:'Press Start 2P',monospace; font-size:9px;}
+  .fi .ft{margin:0; font-size:12.3px; font-weight:700; line-height:1.45;}
+  .fi .fb{margin:0; font-size:11.4px; color:var(--muted); line-height:1.6;}
+  .arrow{ text-align:center; font-size:13px; color:var(--accent); line-height:1; margin:-2px 0; }
+
+  .map-card{margin:0 0 8px; padding:9px 10px 10px; background:#fff; border:2px solid var(--border);
+    border-radius:13px; box-shadow:0 3px 0 var(--border);}
+  .map-card:last-child{margin-bottom:0;}
+  .map-head{display:flex; align-items:center; gap:6px; margin:0 0 4px;}
+  .map-num{flex:0 0 auto; padding:3px 7px; color:#fff; border:2px solid var(--border); border-radius:8px;
+    font-weight:700; font-size:11.5px; line-height:1.2; text-shadow:1px 1px 0 rgba(0,0,0,.25);}
+  .map-name{font-size:14.5px; font-weight:700; line-height:1.3;}
+  .map-row{display:grid; grid-template-columns:58px minmax(0,1fr); gap:4px; margin-top:2px; font-size:11.5px; line-height:1.6;}
+  .map-k{font-weight:700; color:#8A3B12;}
+  .map-v{color:var(--muted);}
+  .map-v b{color:var(--ink);}
+  .map-x{margin-top:5px; padding:5px 7px; background:#F3F7FF; border:1.5px dashed #A9BEE4; border-radius:8px;
+    font-size:11px; line-height:1.6; color:#2E3E66;}
+
+  .tab{border:2px solid var(--border); border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 3px 0 var(--border);}
+  .tr{display:grid; gap:4px; align-items:center; padding:7px 8px; border-bottom:2px dashed var(--line);
+    font-size:11.3px; line-height:1.45; font-weight:700;}
+  .tr:last-child{border-bottom:0;}
+  .tr.head{background:#F3F0E6; font-size:10px; color:var(--muted); border-bottom:2px solid var(--border);}
+  .tr .r{text-align:right;}
+  .tr .c{text-align:center;}
+  .c-ev{grid-template-columns:minmax(0,1.1fr) 56px minmax(0,1fr);}
+  .c-up{grid-template-columns:minmax(0,1.08fr) 54px 58px 44px minmax(0,1.2fr);}
+  .c-pass{grid-template-columns:minmax(0,1.35fr) 56px minmax(0,1.25fr);}
+  .c-cmp{grid-template-columns:44px 54px 64px minmax(0,1fr);}
+  .c-med{grid-template-columns:minmax(0,0.95fr) minmax(0,1.2fr);}
+  .tr.warn{background:#FFF6DC;}
+  .tr.sel{background:#EAF7EE;}
+  .sw{display:inline-block; width:11px; height:11px; border-radius:3px; border:1.5px solid var(--border);
+    vertical-align:-1px; margin-right:3px;}
+  .mini{display:block; font-size:9.6px; font-weight:400; color:var(--muted); line-height:1.4;}
+  .big-num{display:inline-block; padding:1px 6px; border:1.5px solid var(--border); border-radius:6px;
+    background:#FFF; font-weight:700;}
+
+  .hbox{margin:10px 0 0; padding:10px 12px; background:#FFF0F6; border:2.5px solid #D9538A; border-radius:13px; box-shadow:0 3px 0 #D9538A;}
+  .hbox .ht{margin:0 0 4px; font-size:12.5px; font-weight:700; color:#A3164F; line-height:1.5;}
+  .hbox .hb{margin:0; font-size:11.4px; line-height:1.68; color:#5A2440;}
+  .hbox .hb b{color:#A3164F;}
+  .okbox{margin:10px 0 0; padding:9px 11px; background:#EAF7EE; border:2.5px solid #2FA866; border-radius:13px; box-shadow:0 3px 0 #2FA866;}
+  .okbox .ot{margin:0 0 3px; font-size:12.3px; font-weight:700; color:#17633A;}
+  .okbox ul{margin:0; padding-left:16px; font-size:11.4px; line-height:1.65; color:#23543A;}
+
+  .chk{list-style:none; padding:0; margin:8px 0 0; display:flex; flex-direction:column; gap:7px;}
+  .chk li{display:flex; gap:8px; align-items:flex-start; padding:8px 10px; background:#fff; border:2px solid var(--border);
+    border-radius:11px; box-shadow:0 2px 0 var(--border); font-size:11.7px; line-height:1.62;}
+  .chk .n{flex:0 0 22px; width:22px; height:22px; display:grid; place-items:center; background:var(--gold); color:var(--ink);
+    border:2px solid var(--border); border-radius:7px; font-family:'Press Start 2P',monospace; font-size:8px; line-height:1;}
+  .chk b{color:var(--ink);}
+  .kbd{display:inline-block; padding:1px 5px; font-size:10.4px; font-weight:700; color:#fff; background:#2E2850;
+    border-radius:5px; border:1.5px solid var(--border); line-height:1.4;}
+
+  .codebox{border:2.5px solid var(--border); border-radius:13px; overflow:hidden; background:#1E1B33; box-shadow:0 4px 0 var(--border);}
+  .codebar{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 9px; background:#2B2547; color:#fff;}
+  .codebar .file{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .codebar .dot{flex:0 0 10px; width:10px; height:10px; border-radius:50%; background:#7CF29A; border:1.5px solid #17351F; display:inline-block;}
+  .copy-btn{flex:0 0 auto; padding:6px 12px; font-family:'Galmuri11',sans-serif; font-weight:700; font-size:12px; color:#2B2547;
+    background:var(--gold); border:2px solid #2B2547; border-radius:8px; box-shadow:0 2px 0 #2B2547; cursor:pointer;}
+  .copy-btn.ok{background:#7CF29A;}
+  pre.code{margin:0; max-height:360px; overflow:auto; padding:10px; font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:10.2px; line-height:1.55; color:#E8E4FF; white-space:pre; tab-size:2;}
+  .codemeta{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0;}
+  .chip{display:inline-block; padding:3px 7px; font-size:10.6px; font-weight:700; background:#fff; border:2px solid var(--border);
+    border-radius:7px; box-shadow:0 2px 0 var(--border);}
+
+  footer{margin:16px 0 0; text-align:center; font-size:10.6px; color:var(--faint); line-height:1.7;}
+  footer b{color:var(--muted);}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="top-row">
+      <a class="back" href="./hub.html">← 대표 허브로</a>
+      <span class="today" id="todayChip">2026.12.27 SUN</span>
+    </div>
+    <div class="hero-main">
+      <div class="hero-copy">
+        <span class="brand">NUMBER RIVALS · GAME DESIGN</span>
+        <h1>🔫 숫자 라이벌</h1>
+        <p class="lead">초등 4학년 아드님이 직접 기획한 로블록스 게임!<br>숫자 총을 키우고, 환생하고, 6개 세계를 누비며 사냥해요!</p>
+        <span class="version-chip">v1.0 — 6개 세계 · 숫자 총 진화 · 환생 · 로벅스 패스 4 + 상품 6 · 🧪 Studio 안전 테스트 모드</span>
+      </div>
+      <div class="emblem" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">
+          <path fill="#2B2547" d="M2 8h20v2H2zM2 10h2v6H2zM20 10h2v4h-2zM6 14h5v6H6zM15 10h3v2h-3z"/>
+          <path fill="#FFD23F" d="M4 10h16v4H4zM7 15h3v4H7z"/>
+          <path fill="#E63946" d="M8 11h2v2H8zM12 11h2v2h-2z"/>
+          <path fill="#FFFFFF" d="M17 11h2v2h-2z"/>
+          <path fill="#7C5CFF" d="M12 6h8v2h-8zM20 4h2v2h-2z"/>
+        </svg>
+      </div>
+    </div>
+    <p class="date-line">v1.0 · 2026.12.27 · ServerScriptService 스크립트 1개로 완성!</p>
+  </header>
+
+<p class="note"><b>「숫자 라이벌」 v1.0</b> — 아드님이 직접 기획한 규칙을 하나도 빠뜨리지 않고 <b>Roblox Studio 서버 스크립트 1개</b>로 만들었어요. 로비에서 <b>15초</b> 기다리면 <b>맵 투표(20초)</b> → 가장 많은 표를 받은 맵으로 전원 이동 → <b>라운드 5분</b> → <b>휴식 30초</b> → 다시 투표! 기본 무기 <b>「1」 모양 숫자 총</b>으로 처치할 때마다 <b>데미지 +0.5</b> · 총 외형 진화 · <b>데미지 100 → 환생</b> · 처치당 <b>나사 +5개</b> · <b>구급상자(나사 120 / 로벅스 99 · 쿨타임 3분)</b> · 세계 1~6 <b>석촌 호수 · 귤나무 · 블랙홀 우주 · 바다 속 · 화산 섬 · 얼음 빙하</b> · 로벅스 <b>패스 4종 + 상품 6종 + 기부함/친구 선물</b>(모두 <b>ID 0 자리표시 · Studio 안전 테스트 모드</b>)까지 전부 들어 있어요!</p>
+<nav class="toc" aria-label="목차"><a href="#rules">핵심 규칙</a><a href="#flow">한 판의 흐름</a><a href="#maps">6개 세계</a><a href="#gun">숫자 총 · 환생</a><a href="#medkit">구급상자 밸런스</a><a href="#shop">상점 업그레이드</a><a href="#robux">로벅스 상품</a><a href="#checklist">Studio 실행</a><a href="#code">루아 코드 복사</a></nav>
+<section id="rules"><h2>📜 핵심 규칙 요약</h2><div class="rgrid"><div class="rc" data-c="1"><span class="ic">🕹️</span><div><p class="rt">한 판의 흐름</p><p class="rb">로비 대기 <b>15초</b> → <b>맵 투표 20초</b> → <b>라운드 5분</b> → <b>휴식 30초</b> → 다시 맵 투표 → 라운드 반복! 최다 득표 맵으로 전원이 이동해요.</p></div></div><div class="rc" data-c="2"><span class="ic">🔫</span><div><p class="rt">숫자 총</p><p class="rb">기본 무기는 <b>「1」 모양 총</b>. 자동 발사 O/X · 🔍 줌 토글 · 조준선 · 사거리 <b>120</b>. 숫자 라벨이 총 위에 떠 있어요!</p></div></div><div class="rc" data-c="3"><span class="ic">💥</span><div><p class="rt">처치 진화</p><p class="rb">적·봇을 처치할 때마다 <b>데미지 +0.5</b> (0환생) &amp; 총 외형 진화 <b>「1」 → 「1.5」 → 「2」 → …</b> · 이번 판에 얻은 총 숫자는 <b>다음 판에도 그대로 유지</b>!</p></div></div><div class="rc" data-c="4"><span class="ic">🌀</span><div><p class="rt">환생</p><p class="rb">데미지 <b>100</b> 달성 → 환생! 데미지가 <b>1</b>로 초기화되는 대신 처치당 상승량이 영구히 커져요 (<b>+0.5 → +1 → +1.5 → +2</b>).</p></div></div><div class="rc" data-c="5"><span class="ic">🔩</span><div><p class="rt">나사 &amp; 상점</p><p class="rb">처치당 <b>나사 +5개</b>. 나사로 <b>체력 업그레이드 · 연사 강화 · 무기 강화</b>를 사고, 구급상자(<b>나사 120개</b>)도 살 수 있어요.</p></div></div><div class="rc" data-c="6"><span class="ic">🧰</span><div><p class="rt">구급상자</p><p class="rb"><b>나사 120개</b> 또는 <b>로벅스 99</b> · 쿨타임 <b>3분</b> · 체력 <b>100% 풀 회복</b>! (원본 999나사/800로벅스를 추천 밸런스로 조정 — 아래에서 이유를 설명해요)</p></div></div><div class="rc" data-c="7"><span class="ic">🤖</span><div><p class="rt">봇 타겟 · 개발자 패널</p><p class="rb">AI 더미(이동 타겟)가 <b>맵마다 5마리</b> 자동 스폰! 혼자서도 Studio에서 바로 테스트할 수 있고, 🛠 개발자 버튼으로 <b>즉시 맵 변경 · 투표 스킵 · 강제 환생</b>도 돼요.</p></div></div><div class="rc" data-c="8"><span class="ic">💰</span><div><p class="rt">로벅스 상품</p><p class="rb"><b>패스 4종 + 상품 6종 + 기부함/친구 선물</b>. 모두 <b>ID = 0 자리표시</b> · <b>🧪 Studio 안전 테스트 모드</b> — 실제 결제(MarketplaceService) 호출은 절대 없어요!</p></div></div></div></section>
+<section id="flow"><h2>🔁 한 판의 흐름</h2><div class="flow"><div class="fi"><span class="fn">01</span><div><p class="ft">🏠 로비 대기실</p><p class="fb">안전 바닥 · 🏆 랭킹판 · 🛒 상점 · 🌀 환생 제단 · 💖 기부함. 첫 입장 뒤 <b>15초</b> 대기</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">02</span><div><p class="ft">🗳️ 맵 투표</p><p class="fb"><b>20초</b> 동안 6개 맵 중 원하는 맵을 눌러요. 가장 많은 표를 받은 맵으로 확정 (동점이면 랜덤)</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">03</span><div><p class="ft">🎮 라운드</p><p class="fb"><b>5분</b> 동안 그 맵에서 사냥! 맵마다 고유 기믹이 발동해요</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">04</span><div><p class="ft">☕ 휴식</p><p class="fb"><b>30초</b> — 로비로 돌아와 체력 풀 회복 + 상점 · 환생 · 구급상자</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">05</span><div><p class="ft">🗳️ 다시 맵 투표</p><p class="fb">휴식이 끝나면 바로 투표 → 2번으로 돌아가 무한 반복!</p></div></div></div></div></section>
+<section id="maps"><h2>🗺️ 정식 확정 6개 세계</h2><p class="sub">6개 맵 모두 실제 지형 + 기믹이 스크립트로 만들어져요. 맵은 서로 겹치지 않게 600칸씩 떨어져 있고, 스폰 위치는 맵마다 안전한 발판 위예요.</p><div class="map-card"><div class="map-head"><span class="map-num" style="background:#FF8FB8">세계 1</span><span class="map-name">🌸 석촌 호수</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">아침 밝은 하늘 · 분홍색 원형 벚꽃 산책길 + 가로등</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>가운데 호수(펜스 없음 · 빠지면 즉사!)</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">호수에 빠지면 즉사</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">둘레 산책길 · 가로등 · 이동 타겟 더미</span></div><div class="map-x">🔢 원형 산책길 반지름 40~68 · 24각도 × 3줄 = 72조각 · 가로등 12개 · 호수 반지름 40 · 높이 Y &lt; 중심-8 이면 즉사</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#FFB347">세계 2</span><span class="map-name">🍊 귤나무</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">맑은 하늘 · 펜스 안 귤나무 7그루</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>하늘에서 떨어지는 귤 — 1초 전 바닥 그림자 경고 → 맞으면 체력 50% 감소!</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">펜스 밖으로 나가면 즉사 · 귤 맞으면 체력 50% 감소</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">귤나무 7그루 그늘 아래 사냥</span></div><div class="map-x">🔢 귤나무 7그루 · 펜스 ±45 (밖으로 나가면 즉사!) · 4초마다 귤 2개 · <b>1초 전 바닥 그림자 경고</b> → 맞으면 <b>체력 -50%</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#7C5CFF">세계 3</span><span class="map-name">🪐 블랙홀 우주</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">별이 가득한 우주 · 가운데 거대 블랙홀</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>5분 안에 게임이 안 끝나면 모든 플레이어와 행성이 블랙홀로 빨려 들어감!</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">태양에 닿으면 즉사 · 지구는 튕겨 나감 · 목성은 천천히 끌어당김</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">화성·수성 행성 발판 · 지구 바운스</span></div><div class="map-x">🔢 블랙홀 반지름 14 · ☀️ 태양 12(즉사) · 🌍 지구 10(튕김) · 🔴 화성 8 · ⚪ 수성 6 · 🟠 목성 16(끌어당김) · 5분 종료 시 <b>블랙홀 5초 연출</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#2F9EDB">세계 4</span><span class="map-name">🦈 바다 속</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">스쿠버 다이버 분위기 · 공기방울 · 해초 · 해저 바위</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>작살 + 숫자 총 지급 · 상어 AI — 작살 12방 처치 → 데미지 +1.0 · 물리면 체력 20% 감소</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">상어에게 물리면 체력 20% 감소 (5번 물리면 사망)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">바닥 보석 — 주우면 체력 50% 회복!</span></div><div class="map-x">🔢 상어 2마리 · 🔱 작살 <b>12방</b> 처치 → <b>데미지 +1</b> · 물리면 <b>체력 -20%</b> (5번이면 사망) · 보석 6개 → <b>체력 +50%</b> · 상어 체력 12</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#E4572E">세계 5</span><span class="map-name">🌋 화산 섬</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">붉은 하늘 · 검은 현무암 섬들 + 좁은 돌다리 + 아래 용암 바다</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>1분마다 화산 폭발 → 불덩이 낙하 (1.5초 전 빨간 경고 원 · 맞으면 체력 30% 감소) · 황금 얼음 크리스탈 = 체력 40% 회복 + 5초 이동속도 1.5배</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">용암 바다에 빠지면 즉사 · 불덩이 맞으면 체력 30% 감소</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">황금 얼음 크리스탈 — 체력 40% 회복 + 5초 속도 1.5배</span></div><div class="map-x">🔢 <b>60초마다 화산 폭발</b> → 불덩이 8개 · <b>1.5초 전 빨간 경고 원</b> → 맞으면 <b>체력 -30%</b> · 황금 얼음 크리스탈 3개 → <b>체력 +40% + 5초 이동속도 ×1.5</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#56B7E8">세계 6</span><span class="map-name">❄️ 얼음 빙하</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">오로라 하늘 · 눈밭과 하늘빛 빙하 발판 + 아래 얼음 바다</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>발판 미끄러움 + 밟으면 3초 뒤 금 가며 부서짐(5초 뒤 복구!) · 30초마다 눈보라 10초 → 황금 눈결정</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">얼음 바다에 빠지면 즉사 · 부서진 발판 아래로 추락</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">황금 눈결정 — 나사 +10개 + 체력 30% 회복!</span></div><div class="map-x">🔢 발판 12개 · 미끄러움(마찰 0.08) · 밟으면 <b>3초 뒤 금 가며 부서짐</b> → <b>5초 뒤 복구</b> · <b>30초마다 눈보라 10초</b> → 황금 눈결정(나사 <b>+10</b> · 체력 <b>+30%</b>)</div></div></section>
+<section id="gun"><h2>🔫 숫자 총 진화 &amp; 환생표</h2><p class="sub">처치할 때마다 총의 숫자가 커지고 외형(색·빛)도 진화해요. 환생하면 숫자는 1로 돌아가지만 처치당 상승량이 영구히 커져서 더 빨리 강해져요!</p><h3>✨ 총 외형 진화 (7단계)</h3><div class="tab"><div class="tr head c-ev"><span>총 숫자 (데미지)</span><span class="c">외형</span><span>이름</span></div><div class="tr c-ev"><span>1 ~ 1.5</span><span class="c"><span class="sw" style="background:#9698A8"></span></span><span>회색 기본 총</span></div><div class="tr c-ev"><span>2 ~ 4.5</span><span class="c"><span class="sw" style="background:#CD7F32"></span></span><span>구리 총</span></div><div class="tr c-ev"><span>5 ~ 9.5</span><span class="c"><span class="sw" style="background:#CDD7E8"></span></span><span>은빛 총</span></div><div class="tr c-ev"><span>10 ~ 24.5</span><span class="c"><span class="sw" style="background:#FFCD3C"></span></span><span>황금 총</span></div><div class="tr c-ev"><span>25 ~ 49.5</span><span class="c"><span class="sw" style="background:#3CD28C"></span></span><span>에메랄드 총 ✨</span></div><div class="tr c-ev"><span>50 ~ 99.5</span><span class="c"><span class="sw" style="background:#FF5AC8"></span></span><span>무지개 총 ✨</span></div><div class="tr c-ev"><span>100 이상</span><span class="c"><span class="sw" style="background:#FFFFFF"></span></span><span>★ 환생 총 ★ ✨</span></div></div><h3>🌀 환생 — 데미지 100 도달 시</h3><div class="tab"><div class="tr head c-ev"><span>환생 횟수</span><span class="c">처치당 상승</span><span>비고</span></div><div class="tr c-ev"><span>0환생</span><span class="c">+0.5</span><span>기본 (0환생)</span></div><div class="tr c-ev"><span>1환생</span><span class="c">+1</span><span>1환생</span></div><div class="tr c-ev"><span>2환생</span><span class="c">+1.5</span><span>2환생</span></div><div class="tr c-ev"><span>3환생+</span><span class="c">+2</span><span>3환생 이상 (캡)</span></div></div><p class="sub" style="margin-top:6px">환생하면 → 데미지 <b>1</b>로 초기화 · 환생 횟수 +1 · 처치당 상승량이 위 표대로 영구히 증가! 아드님 노트 원본은 <b>「킬당 데미지 상승 +2씩」</b>이었어요 → 추천 밸런스는 <b>0환생 +0.5부터 시작해 3환생에서 +2 캡</b>. 원본 숫자(2)도 상수 <code>G.KILL_UPGRADE_USER_NOTE</code> 에 그대로 기록해 두었으니, <code>G.KILL_UPGRADE_BY_REBIRTH</code> 표만 고치면 바로 바꿀 수 있어요.</p><h3>🎯 총 스탯 · 줌 · 자동 발사</h3><div class="tab"><div class="tr head c-med"><span>항목</span><span class="r">값</span></div><div class="tr c-med"><span>기본 발사 간격</span><span class="r">0.35초</span></div><div class="tr c-med"><span>기본 사거리</span><span class="r">120</span></div><div class="tr c-med"><span>자동 에임 각도</span><span class="r">좌우 ±25°</span></div><div class="tr c-med"><span>🔍 줌 ON</span><span class="r">각도 ±12° · 사거리 ×1.6</span></div><div class="tr c-med"><span>🎯 에임 보조 패스</span><span class="r">각도 ×1.8 · 사거리 ×1.3</span></div><div class="tr c-med"><span>🎯 에임 보조 + 줌</span><span class="r">줌 확대 ×3</span></div><div class="tr c-med"><span>자동 발사</span><span class="r">ON / OFF 토글 (기본 ON) — OFF일 땐 💥 발사 버튼</span></div><div class="tr c-med"><span>조준선</span><span class="r">화면 가운데 노란 십자 조준선</span></div></div><div class="okbox"><p class="ot">🗡️ 처치 보상 한눈에</p><ul><li>일반 처치: 데미지 <b>+0.5</b> (0환생 기준) · 나사 <b>+5</b> · 처치 수 +1</li><li>🦈 상어(바다 속)를 🔱 작살 <b>12방</b>으로 처치: 데미지 <b>+1</b> (일반의 2배!)</li><li>처치한 봇은 <b>3초</b> 뒤 다시 등장 (봇 체력 6)</li></ul></div></section>
+<section id="medkit"><h2>🧰 구급상자 &amp; 밸런스 조정 이유</h2><div class="tab"><div class="tr head c-med"><span>구급상자 (v1.0)</span><span class="r">값</span></div><div class="tr c-med"><span>🔩 나사 가격</span><span class="r">120개</span></div><div class="tr c-med"><span>💰 로벅스 가격</span><span class="r">99 로벅스</span></div><div class="tr c-med"><span>⏱️ 쿨타임</span><span class="r">180초 (3분)</span></div><div class="tr c-med"><span>⏱️ 쿨타임 반감 패스</span><span class="r">90초 (1분)</span></div><div class="tr c-med"><span>❤️ 회복량</span><span class="r">체력 100% 풀 회복</span></div></div><h3>❓ 왜 원본 숫자를 바꿨나요?</h3><p class="sub">아드님 노트에는 <b>나사 999개 / 800 로벅스</b>로 적혀 있었어요. "부자연스러우면 바꿔 달라"고 해서 처치당 나사(5개)와 다른 상품 가격을 기준으로 <b>추천 밸런스</b>로 조정했어요.</p><div class="tab"><div class="tr head c-cmp"><span>항목</span><span>원본</span><span>추천 v1.0</span><span>이유</span></div><div class="tr c-cmp"><span>나사</span><span class="c">999</span><span class="c">120</span><span class="mini" style="font-size:10.6px">처치당 +5개 → 999나사는 약 <b>199처치</b>가 필요해 5분 라운드에선 너무 오래 걸려요. <b>120나사 = 24처치</b>면 한 판에 한두 번 쓸 수 있는 현실적인 가격!</span></div><div class="tr c-cmp"><span>로벅스</span><span class="c">800</span><span class="c">99</span><span class="mini" style="font-size:10.6px">다른 상품(패스 199~399 · 나사 팩 50~400)과 비교하면 800 로벅스는 너무 비싸요. <b>99 로벅스</b>는 「구급상자 즉시 구매」 상품(99 로벅스)과 같은 가격으로 부담이 적어요!</span></div><div class="tr c-cmp"><span>쿨타임</span><span class="c">3분</span><span class="c">180초</span><span class="mini" style="font-size:10.6px">원본 그대로 유지!</span></div><div class="tr c-cmp"><span>회복</span><span class="c">풀 회복</span><span class="c">100%</span><span class="mini" style="font-size:10.6px">원본 그대로 유지!</span></div></div><div class="hbox"><p class="ht">🔧 숫자 바꾸고 싶으면 여기만!</p><p class="hb"><code>G.MEDKIT_SCREW_COST</code> = 120 · <code>G.MEDKIT_ROBUX_COST</code> = 99 · <code>G.MEDKIT_COOLDOWN</code> = 180<br>원본 숫자도 <code>G.MEDKIT_USER_NOTE_SCREWS</code> = 999 · <code>G.MEDKIT_USER_NOTE_ROBUX</code> = 800 로 남겨 두었어요.</p></div></section>
+<section id="shop"><h2>🛒 상점 업그레이드 (나사)</h2><p class="sub">처치로 모은 나사로 사는 상점! 오른쪽 <b>🛒 상점</b> 버튼을 누르면 바로 살 수 있어요.</p><div class="tab"><div class="tr head c-up"><span>업그레이드</span><span class="r">첫 비용</span><span class="r">단계마다</span><span class="c">최대</span><span>효과</span></div><div class="tr c-up"><span>❤️ 체력 업그레이드<span class="mini">비용 20 · 35 · 50 · 65 …</span></span><span class="r">20🔩</span><span class="r">+15🔩</span><span class="c">10단계</span><span>최대 체력 +20 → 300</span></div><div class="tr c-up"><span>⚡ 연사 강화<span class="mini">비용 30 · 50 · 70 · 90 …</span></span><span class="r">30🔩</span><span class="r">+20🔩</span><span class="c">7단계</span><span>발사 간격 -0.03초 → 0.14초</span></div><div class="tr c-up"><span>🔫 무기 강화<span class="mini">비용 40 · 65 · 90 · 115 …</span></span><span class="r">40🔩</span><span class="r">+25🔩</span><span class="c">10단계</span><span>데미지 +0.25 → +2.5</span></div><div class="tr c-up"><span>🧰 구급상자<span class="mini">또는 로벅스 99</span></span><span class="r">120🔩</span><span class="r">고정</span><span class="c">쿨타임 180초</span><span>체력 100% 풀 회복</span></div></div><p class="sub" style="margin-top:8px">최고 단계 합계: 체력 <b>875🔩</b> (100 → 300) · 연사 <b>630🔩</b> (0.35 → 0.14초) · 무기 <b>1525🔩</b> (+2.5 데미지). 최고 단계에서는 버튼이 <b>MAX</b>로 바뀌어요.</p></section>
+<section id="robux"><h2>💰 로벅스 상품표 — 패스 4 + 상품 6</h2><p class="sub">아드님이 많이 벌 수 있게 <b>풍성하게</b> 설계했어요! 모든 가격·이름은 스크립트의 <code>G.PRODUCTS</code> 표 한 곳에서 관리하고, 이 페이지 표와 자동으로 대조해요.</p><h3>🎟️ 패스 4종 (한 번 사면 영구!)</h3><div class="tab"><div class="tr head c-pass"><span>패스</span><span class="r">가격</span><span>혜택</span></div><div class="tr c-pass"><span>🔩 영구 나사 2배</span><span class="r">299 R$</span><span>처치 나사 5개 → 10개 (영구 · 2배)</span></div><div class="tr c-pass"><span>🧰 영구 구급상자 쿨타임 반감</span><span class="r">399 R$</span><span>구급상자 쿨타임 180초 → 90초 (영구)</span></div><div class="tr c-pass"><span>👑 VIP 황금 숫자 총 스킨 + 채팅 칭호</span><span class="r">249 R$</span><span>황금 숫자 총 스킨 + 채팅 칭호 [VIP]</span></div><div class="tr c-pass"><span>🎯 자동 에임 보조 + 줌 확대</span><span class="r">199 R$</span><span>에임 각도 ×1.8 · 사거리 ×1.3 · 줌 확대 ×3.0</span></div></div><h3>🔁 개발자 상품 6종 (반복 구매)</h3><div class="tab"><div class="tr head c-pass"><span>상품</span><span class="r">가격</span><span>내용</span></div><div class="tr c-pass"><span>🔩 나사 팩 소</span><span class="r">50 R$</span><span>나사 100개</span></div><div class="tr c-pass"><span>🔩 나사 팩 중</span><span class="r">150 R$</span><span>나사 350개</span></div><div class="tr c-pass"><span>🔩 나사 팩 대</span><span class="r">400 R$</span><span>나사 1,000개</span></div><div class="tr c-pass"><span>🧰 구급상자 즉시 구매</span><span class="r">99 R$</span><span>쿨타임 무시 · 즉시 체력 100% 회복</span></div><div class="tr c-pass"><span>🔫 숫자 총 +1.0 부스트</span><span class="r">75 R$</span><span>숫자 총 데미지 +1.0</span></div><div class="tr c-pass"><span>🗺️ 강제 맵 선택권</span><span class="r">49 R$</span><span>다음 맵 투표에서 내가 고른 맵으로 확정</span></div></div><h3>💖 기부함 · 🎁 친구 선물</h3><div class="tab"><div class="tr head c-pass"><span>메뉴</span><span class="r">가격</span><span>내용</span></div><div class="tr c-pass"><span>💖 기부함</span><span class="r">50~1,000 R$</span><span>제작자(아드님)에게 응원 보내기 — 금액 버튼 50 · 100 · 500 · 1000 (테스트 모드 · 실제 결제 없음)</span></div><div class="tr c-pass"><span>🎁 친구 선물</span><span class="r">테스트</span><span>친구에게 나사 100개 선물 (테스트 모드에서는 나에게 +100나사)</span></div></div><div class="hbox"><p class="ht">🧪 Studio 안전 테스트 모드 — 정직하게 알려요!</p><p class="hb">· 모든 상품의 <b>Product ID / Pass ID 는 %d 자리표시</b>이고 <code>G.TEST_MODE = true</code> 예요.<br>· 스크립트는 <b>실제 결제(MarketplaceService.PromptProductPurchase / PromptGamePassPurchase)를 절대 호출하지 않아요</b> — Studio 에서 버튼을 누르면 <b>무료로 바로 적용</b>돼요.<br>· 나중에 진짜 판매를 붙이려면: Roblox <b>Creator Dashboard</b> 에서 패스·상품을 만들고 ID를 받은 뒤 <code>G.PRODUCTS</code> 의 <code>id = 0</code> 을 실제 ID로 바꾸고, 결제 호출 코드를 따로 연결해야 해요 (v1.1 로드맵).</p></div></section>
+<section id="checklist"><h2>✅ Studio 실행 체크리스트</h2><ol class="chk"><li><span class="n">01</span><span>Roblox Studio → <b>새 Baseplate 경험</b> 만들기 (템플릿: Baseplate).</span></li><li><span class="n">02</span><span>Explorer 에서 <b>ServerScriptService</b> → + → <b>Script</b> 추가 → 기본 코드를 모두 지워요.</span></li><li><span class="n">03</span><span>아래 <b>복사</b> 버튼을 누르고, 스튜디오 코드 창에서 <span class="kbd">Ctrl+V</span> (Mac 은 <span class="kbd">⌘+V</span>) 로 붙여넣어요.</span></li><li><span class="n">04</span><span><b>▶ Play</b> (F5) → Output 에 <b>🚀 [숫자라이벌] v1.0 스크립트 시작!</b> → <b>✅ 1/5 로비 완료</b> → … → <b>✅ 5/5 …</b> → <b>🎮 숫자 라이벌 v1.0 준비 완료!</b> 가 보이고 빨간 오류가 없어야 해요.</span></li><li><span class="n">05</span><span>로비 안전 바닥에서 <b>15초</b> 뒤 첫 <b>맵 투표</b> → 맵을 누르면 라운드 시작! 혼자서도 <b>봇</b>이 자동으로 등장해요.</span></li><li><span class="n">06</span><span>오른쪽 <b>🛠 개발자</b> 버튼 → <b>▶ 라운드 시작 · 🗺 다음 맵으로 이동 · ⏭ 투표 스킵 · 🌀 강제 환생 · 🔩 나사 +100</b> 으로 6개 맵을 빠르게 확인!</span></li><li><span class="n">07</span><span>세계 4 <b>바다 속</b>에서는 <b>🔱 작살</b> 버튼으로 작살 ↔ 숫자 총을 바꿔요 (작살 12방 → 상어 처치 · 데미지 +1.0).</span></li><li><span class="n">08</span><span>오른쪽 <b>💰 로벅스 상점</b>은 <b>🧪 Studio 테스트 모드</b> — 버튼을 누르면 실제 결제 없이 무료로 적용돼요.</span></li><li><span class="n">09</span><span>기본 Baseplate·SpawnLocation 은 로비·6개 맵이 다 만들어진 뒤 스크립트가 자동으로 정리해요 (<b>Terrain 은 유지</b>). 그냥 ▶ Play 하면 끝!</span></li></ol><div class="okbox"><p class="ot">이렇게 되면 성공!</p><ul><li>Output 에 <b>🚀 [숫자라이벌] v1.0 스크립트 시작!</b> → <b>✅ 1/5 …</b> → <b>🎮 숫자 라이벌 v1.0 준비 완료!</b> 로그가 차례대로 찍혀요.</li><li>로비 안전 바닥(노란 스폰 발판) 위에 캐릭터가 <b>안전하게 서 있고</b>, 오른쪽에 버튼 기둥 · 위쪽에 상태바 · 왼쪽 아래에 체력 바가 보여요.</li><li><b>15초</b> 뒤 <b>🗳️ 맵 투표</b> 패널이 뜨고, 맵을 누르면 라운드가 시작돼요.</li><li>라운드에서 숫자 총이 <b>자동 발사</b>되어 봇을 잡고, 총 라벨 숫자가 <b>1 → 1.5 → 2 …</b> 로 커져요.</li></ul></div><div class="hbox"><p class="ht">⚠️ 정직하게: 아직 검증하지 않은 것</p><p class="hb">이 페이지의 스크립트는 <b>Python Luau 파서 + mock Roblox 실행 테스트(오류 0건)</b>까지 통과했지만, <b>Roblox Studio ▶ Play 실제 런타임(물리·카메라·모바일 터치)은 아직 직접 켜서 확인하지 않았어요.</b> 처음 ▶ Play 할 때 Output 로그와 화면을 한 번 확인해 주세요!</p></div></section>
+<section id="code"><h2>📋 루아 코드 — 통째로 복사해서 붙여넣기</h2><p class="sub">ServerScriptService 에 <b>Script 1개</b>를 만들고 아래 <b>복사</b> 버튼 → 코드 창에 붙여넣으면 끝! 맨 위 <code>local G = {}</code> 하나로 모든 상수를 모아 <b>Luau 최상위 local 200개 제한</b>을 피했어요.</p><div class="codemeta"><span class="chip">📄 number_rivals.lua</span><span class="chip">3,423줄</span><span class="chip">약 147 KB</span><span class="chip">ServerScriptService ▸ Script</span></div><div class="codebox"><div class="codebar"><span class="file"><span class="dot" aria-hidden="true"></span>ServerScriptService ▸ 숫자 라이벌 v1.0</span><button type="button" class="copy-btn" aria-label="숫자 라이벌 v1.0 루아 코드 복사">복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════════════════
+--  🔫 숫자 라이벌 (Number Rivals) v1.0 — Roblox Studio 단일 서버 스크립트
+--  초등 4학년 아드님이 직접 기획한 로블록스 게임!
+--  사용법: ServerScriptService 에 Script 1개를 만들고 이 코드를 통째로 붙여넣어요!
+--
+--  ┌─ 게임 규칙 요약 ──────────────────────────────────────────────────────┐
+--  │ · 로비 대기실(안전 바닥 · 랭킹판 · 상점 · 환생 제단)                   │
+--  │   ↔ 라운드(기본 5분) ↔ 휴식 30초 → 맵 투표(20초) → 최다 득표 맵으로 이동 │
+--  │ · 기본 무기 「1」 모양 숫자 총 → 처치할 때마다 데미지 +0.5 &amp; 총 외형 진화 │
+--  │   (이번 판에 얻은 총 숫자는 다음 판에도 그대로 유지!)                    │
+--  │ · 데미지 100 도달 → 환생! 데미지 1로 초기화, 처치당 상승량 영구 증가     │
+--  │   (0환생 +0.5 → 1환생 +1.0 → 2환생 +1.5 → 3환생+ +2.0)                 │
+--  │ · 처치당 나사 +5개 → 체력 업그레이드 · 연사 강화 · 무기 강화           │
+--  │ · 구급상자: 나사 120개 또는 로벅스 99 (쿨타임 3분 · 체력 100% 회복)     │
+--  │ · 세계 1 석촌 호수 · 2 귤나무 · 3 블랙홀 우주 · 4 바다 속 · 5 화산 섬 ·   │
+--  │   6 얼음 빙하 — 6개 맵 모두 실제 지형 + 기믹 구현!                       │
+--  │ · 로벅스: 패스 4종 + 상품 6종 + 기부함/친구 선물 — 모두 ID = 0 자리표시,  │
+--  │   Studio 안전 테스트 모드(실제 결제 호출 절대 없음!)                    │
+--  └───────────────────────────────────────────────────────────────────────┘
+--
+--  🛡️ Luau 안전 규칙 (별똥별 게임에서 배운 것 그대로!)
+--   · 맨 위의 local 은 `local G = {}` 단 1개! (Luau 최상위 local 200개 제한 회피)
+--   · 기본 Baseplate·SpawnLocation 정리는 로비·6개 맵이 100% 만들어진 뒤에만!
+--     (Terrain 은 절대 지우지 않아요)
+--   · 각 단계는 pcall 로 격리하고 Output 에 단계별 로그를 찍어요
+--   · Y &lt; -25 로 떨어지면 안전한 스폰으로 복귀 (위험 맵은 빠지면 즉사 기믹!)
+--   · 실제 MarketplaceService 결제 호출 없음 — Studio 안전 테스트 모드
+-- ═══════════════════════════════════════════════════════════════════════════
+print("🚀 [숫자라이벌] v1.0 스크립트 시작!")
+local G = {}
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ① 기본 정보 · 시간표
+-- ═══════════════════════════════════════════════════════════════════════════
+G.VERSION = "v1.0"
+G.GAME_NAME = "숫자 라이벌"
+G.ENGLISH_NAME = "Number Rivals"
+G.VERSION_READY_LOG = "🎮 숫자 라이벌 v1.0 준비 완료!"
+G.TEST_MODE = true                 -- 🧪 Studio 안전 테스트 모드 (로벅스 상품은 무료 시뮬레이션)
+G.ROBUX_ID_PLACEHOLDER = 0         -- 모든 Product / Pass ID 는 0 자리표시
+G.TICK_STEP = 0.1                  -- 메인 루프 간격 (초)
+G.LOBBY_WAIT_SECONDS = 15          -- 로비 첫 대기 (15초 뒤 첫 맵 투표)
+G.ROUND_SECONDS = 300              -- 라운드 = 기본 5분 (300초)
+G.REST_SECONDS = 30                -- 휴식 30초 (로비에서 상점·환생)
+G.VOTE_SECONDS = 20                -- 맵 투표 20초
+G.SPAWN_FORCE_DELAYS = { 0, 0.1, 0.5 }   -- 스폰 강제 안착 (첫 스폰 + 리스폰)
+G.FALL_LIMIT_Y = -25               -- 🧯 이 높이 아래로 떨어지면 안전 스폰으로 복귀
+G.HAZARD_DEATH_OFFSET = -8         -- 위험 맵(호수·용암·얼음바다·울타리밖) 즉사 높이 (맵 중심 기준)
+G.BASE_WALK_SPEED = 16             -- 기본 이동 속도
+
+-- 스폰 위치 (로비 안전 바닥 위)
+G.SPAWN_SAFE_POS = Vector3.new(0, 5, 12)
+G.LOBBY_FLOOR_SIZE = Vector3.new(120, 2, 120)
+G.LOBBY_FLOOR_POS = Vector3.new(0, 0, 0)
+G.MAP_DISTANCE = 600               -- 맵 사이 간격 (서로 겹치지 않게)
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ② 숫자 총 · 진화 · 환생
+-- ═══════════════════════════════════════════════════════════════════════════
+G.START_DAMAGE = 1                 -- 기본 무기 「1」 모양 총
+G.REBIRTH_DAMAGE = 100             -- 데미지 100 도달 → 환생 가능
+G.REBIRTH_RESET_DAMAGE = 1         -- 환생하면 데미지 1로 초기화
+G.KILL_UPGRADE_BY_REBIRTH = { 0.5, 1.0, 1.5, 2.0 }  -- 0환생 +0.5 · 1환생 +1.0 · 2환생 +1.5 · 3환생+ +2.0 (캡)
+G.KILL_UPGRADE_USER_NOTE = 2.0     -- 아드님 노트 원본: "킬당 데미지 상승 +2씩"
+G.GUN_INTERVAL = 0.35              -- 기본 발사 간격 (초)
+G.GUN_RANGE = 120                  -- 기본 사거리 (스터드)
+G.GUN_HALF_ANGLE_DEG = 25          -- 기본 자동 에임 각도 (좌우 ±25°)
+G.ZOOM_HALF_ANGLE_DEG = 12         -- 🔍 줌 ON: 각도 좁게 (±12°)
+G.ZOOM_RANGE_MULT = 1.6            -- 🔍 줌 ON: 사거리 ×1.6
+G.AIM_ASSIST_CONE_MULT = 1.8       -- 🎯 에임 보조 패스: 각도 ×1.8
+G.AIM_ASSIST_RANGE_MULT = 1.3      -- 🎯 에임 보조 패스: 사거리 ×1.3
+G.AIM_ASSIST_ZOOM_MULT = 3.0       -- 🎯 에임 보조 패스: 줌 확대 ×3.0
+G.BEAM_LIFETIME = 0.15             -- 발사 빔이 보이는 시간 (초)
+G.GUN_TIERS = {                    -- 총 숫자(데미지)에 따라 외형 진화!
+	{ min = 1, name = "회색 기본 총", color = Color3.fromRGB(150, 152, 168), glow = false },
+	{ min = 2, name = "구리 총", color = Color3.fromRGB(205, 127, 50), glow = false },
+	{ min = 5, name = "은빛 총", color = Color3.fromRGB(205, 215, 232), glow = false },
+	{ min = 10, name = "황금 총", color = Color3.fromRGB(255, 205, 60), glow = false },
+	{ min = 25, name = "에메랄드 총", color = Color3.fromRGB(60, 210, 140), glow = true },
+	{ min = 50, name = "무지개 총", color = Color3.fromRGB(255, 90, 200), glow = true },
+	{ min = 100, name = "★ 환생 총 ★", color = Color3.fromRGB(255, 255, 255), glow = true },
+}
+G.VIP_GOLD_COLOR = Color3.fromRGB(255, 215, 0)
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ③ 재화(나사) · 상점 업그레이드 · 구급상자
+-- ═══════════════════════════════════════════════════════════════════════════
+G.SCREWS_PER_KILL = 5              -- 처치당 나사 +5개
+G.SCREW_DOUBLE_MULT = 2            -- 영구 나사 2배 패스 → 5 × 2 = 10개
+
+G.HP_BASE = 100                    -- 기본 최대 체력
+G.HP_UPGRADE_AMOUNT = 20           -- 체력 업그레이드 1단계 = 최대 체력 +20
+G.HP_UPGRADE_BASE_COST = 20        -- Lv0 → 1 비용 (20 나사)
+G.HP_UPGRADE_COST_STEP = 15        -- 단계마다 비용 +15 (20, 35, 50, 65 …)
+G.HP_UPGRADE_MAX_LEVEL = 10        -- 최대 10단계 → 최대 체력 300
+
+G.RATE_UPGRADE_BASE_COST = 30      -- 연사 강화 Lv0 → 1 비용 (30 나사)
+G.RATE_UPGRADE_COST_STEP = 20      -- 단계마다 비용 +20 (30, 50, 70 …)
+G.RATE_UPGRADE_STEP = 0.03         -- 1단계마다 발사 간격 -0.03초
+G.RATE_UPGRADE_MIN = 0.14          -- 최소 발사 간격 0.14초
+G.RATE_UPGRADE_MAX_LEVEL = 7       -- 최대 7단계 (0.35 → 0.14초)
+
+G.POWER_UPGRADE_AMOUNT = 0.25      -- 무기 강화 1단계 = 데미지 +0.25
+G.POWER_UPGRADE_BASE_COST = 40     -- 무기 강화 Lv0 → 1 비용 (40 나사)
+G.POWER_UPGRADE_COST_STEP = 25     -- 단계마다 비용 +25 (40, 65, 90 …)
+G.POWER_UPGRADE_MAX_LEVEL = 10     -- 최대 10단계 → 데미지 +2.5
+
+G.MEDKIT_SCREW_COST = 120          -- 구급상자 · 나사 120개 (원본 999 → 추천 밸런스로 조정)
+G.MEDKIT_ROBUX_COST = 99           -- 구급상자 · 로벅스 99 (원본 800 → 추천 밸런스로 조정)
+G.MEDKIT_USER_NOTE_SCREWS = 999    -- 아드님 노트 원본: 나사 999개
+G.MEDKIT_USER_NOTE_ROBUX = 800     -- 아드님 노트 원본: 800 로벅스
+G.MEDKIT_COOLDOWN = 180            -- 쿨타임 3분 (180초)
+G.MEDKIT_HALF_COOLDOWN = 90        -- 구급상자 쿨타임 반감 패스 → 90초
+G.MEDKIT_HEAL_PERCENT = 100        -- 체력 100% 풀 회복
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ④ 봇 타겟 (AI 더미 · 이동 타겟) — 혼자서 Studio 테스트할 때도 목표가 있어요!
+-- ═══════════════════════════════════════════════════════════════════════════
+G.BOT_COUNT = 5                    -- 맵마다 기본 더미 봇 5마리
+G.BOT_HP = 6                       -- 더미 봇 체력 6 (데미지 1이면 6방)
+G.BOT_RESPAWN_SECONDS = 3          -- 처치 후 3초 뒤 다시 등장
+G.BOT_PATROL_RADIUS = 5            -- 자기 자리 주변 5칸 원을 돌며 이동 (이동 타겟)
+G.BOT_PATROL_SPEED = 1.6           -- 원을 도는 각속도 (라디안/초)
+G.BOT_Y_OFFSET = 2                 -- 봇 발밑에서 몸통 중심까지
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑤ 세계 1 — 석촌 호수
+-- ═══════════════════════════════════════════════════════════════════════════
+G.LAKE_INNER_RADIUS = 40           -- 호수 반지름 (가운데 구멍)
+G.LAKE_OUTER_RADIUS = 68           -- 산책길 바깥 반지름
+G.LAKE_SEGMENTS = 24               -- 산책길을 이루는 조각 수 (24 × 3줄)
+G.LAKE_LAMPS = 12                  -- 가로등 12개
+G.LAKE_WATER_Y = -5                -- 호수 물 표면 높이 (연출용)
+G.LAKE_RING_MID_RADIUS = 54        -- 산책길 한가운데 반지름 (스폰·봇 위치)
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑥ 세계 2 — 귤나무
+-- ═══════════════════════════════════════════════════════════════════════════
+G.ORCHARD_HALF = 45                -- 펜스 한 변의 절반 (펜스 = ±45 · 나가면 즉사!)
+G.ORCHARD_TREES = 7                -- 귤나무 7그루
+G.ORCHARD_TANGERINE_INTERVAL = 4   -- 4초마다 귤이 떨어지는 파도
+G.ORCHARD_TANGERINE_BATCH = 2      -- 한 파도에 2개
+G.ORCHARD_TANGERINE_WARN = 1.0     -- 떨어지기 1초 전 바닥 그림자 경고!
+G.ORCHARD_TANGERINE_DROP_HEIGHT = 60  -- 하늘 60칸 위에서 출발
+G.ORCHARD_TANGERINE_SPEED = 90     -- 떨어지는 속도 (칸/초)
+G.ORCHARD_TANGERINE_PCT = 50       -- 맞으면 체력 50% 감소!
+G.ORCHARD_TANGERINE_RADIUS = 7     -- 귤 착탄 범위 (스터드)
+G.ORCHARD_TANGERINE_INVULN = 1.0   -- 연속 피격 보호 (1초)
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑦ 세계 3 — 블랙홀 우주
+-- ═══════════════════════════════════════════════════════════════════════════
+G.SPACE_BLACKHOLE_RADIUS = 14      -- 가운데 거대 블랙홀
+G.SPACE_EARTH_RADIUS = 10          -- 🌍 지구 — 닿으면 튕겨 나감!
+G.SPACE_MARS_RADIUS = 8            -- 🔴 화성 — 행성 발판
+G.SPACE_MERCURY_RADIUS = 6         -- ⚪ 수성 — 행성 발판
+G.SPACE_JUPITER_RADIUS = 16        -- 🟠 목성 — 천천히 끌어당김!
+G.SPACE_SUN_RADIUS = 12            -- ☀️ 태양 — 닿으면 즉사!
+G.SPACE_EARTH_BOUNCE = 90          -- 지구 튕김 속도
+G.SPACE_EARTH_BOUNCE_COOLDOWN = 0.5
+G.SPACE_JUPITER_PULL_RANGE = 90    -- 목성 끌어당김 범위
+G.SPACE_JUPITER_PULL_SPEED = 7     -- 목성 끌어당김 세기 (칸/초)
+G.SPACE_BLACKHOLE_SEQUENCE_SECONDS = 5   -- 5분 종료 시 블랙홀 연출 5초
+G.SPACE_BLACKHOLE_PULL_SPEED = 70  -- 블랙홀 연출 끌어당김 속도
+G.SPACE_STARS = 46                 -- 배경 별 개수
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑧ 세계 4 — 바다 속
+-- ═══════════════════════════════════════════════════════════════════════════
+G.SEA_SHARK_COUNT = 2              -- 상어 2마리
+G.SEA_SHARK_HP = 12                -- 숫자 총으로도 12 데미지면 처치
+G.SEA_SHARK_HITS_TO_KILL = 12      -- 🔱 작살 12방 → 상어 처치!
+G.SEA_SHARK_KILL_UPGRADE = 1.0     -- 상어 처치 → 데미지 +1.0 (사람 킬 +0.5의 2배!)
+G.SEA_SHARK_BITE_PCT = 20          -- 물리면 체력 20%(1/5) 감소 (5번 물리면 사망)
+G.SEA_SHARK_BITE_COOLDOWN = 1.5    -- 한 상어가 다시 물기까지 1.5초
+G.SEA_SHARK_BITE_RANGE = 6         -- 물기 사거리
+G.SEA_SHARK_SPEED = 10             -- 상어 헤엄 속도
+G.SEA_SHARK_RESPAWN_SECONDS = 6    -- 상어 처치 후 6초 뒤 다시 등장
+G.SEA_SHARK_AGGRO_RANGE = 140
+G.SEA_GEMS = 6                     -- 바닥 보석 6개
+G.SEA_GEM_HEAL_PCT = 50            -- 주우면 체력 50% 회복!
+G.SEA_GEM_RESPAWN = 20             -- 보석 다시 생김 20초
+G.SEA_GEM_PICKUP_RANGE = 5
+G.SEA_DUMMY_BOTS = 2               -- 바다 속에도 더미 봇 2마리
+G.HARPOON_INTERVAL = 0.6           -- 작살 발사 간격
+G.HARPOON_RANGE = 90               -- 작살 사거리
+G.HARPOON_HALF_ANGLE_DEG = 18      -- 작살 자동 조준 각도
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑨ 세계 5 — 화산 섬
+-- ═══════════════════════════════════════════════════════════════════════════
+G.VOLCANO_ERUPT_INTERVAL = 60      -- 1분마다 화산 폭발!
+G.VOLCANO_WARN = 1.5               -- 불덩이 떨어지기 1.5초 전 빨간 경고 원
+G.VOLCANO_FIREBALL_PCT = 30        -- 맞으면 체력 30% 감소
+G.VOLCANO_FIREBALL_RADIUS = 8      -- 불덩이 착탄 범위
+G.VOLCANO_FIREBALLS = 8            -- 폭발 1번에 불덩이 8개
+G.VOLCANO_FIREBALL_DROP_HEIGHT = 70
+G.VOLCANO_FIREBALL_SPEED = 80
+G.VOLCANO_FIREBALL_INVULN = 0.6
+G.VOLCANO_CRYSTAL_HEAL_PCT = 40    -- 황금 얼음 크리스탈 → 체력 40% 회복
+G.VOLCANO_CRYSTAL_SPEED_MULT = 1.5 -- + 5초 동안 이동속도 1.5배!
+G.VOLCANO_CRYSTAL_SPEED_SECONDS = 5
+G.VOLCANO_CRYSTALS = 3             -- 크리스탈 3개
+G.VOLCANO_CRYSTAL_RESPAWN = 15     -- 다시 생김 15초
+G.VOLCANO_CRYSTAL_PICKUP_RANGE = 5
+G.VOLCANO_ICE = false
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑩ 세계 6 — 얼음 빙하
+-- ═══════════════════════════════════════════════════════════════════════════
+G.GLACIER_PLATFORMS = 12           -- 부서지는 얼음 발판 12개
+G.GLACIER_PLATFORM_SIZE = 14
+G.GLACIER_BREAK_DELAY = 3          -- 밟으면 3초 뒤 부서짐!
+G.GLACIER_CRACK_AT = 1.5           -- 1.5초 뒤부터 금 가기 시작
+G.GLACIER_RESTORE_SECONDS = 5      -- 부서진 뒤 5초 뒤 복구!
+G.GLACIER_BLIZZARD_INTERVAL = 30   -- 30초마다 눈보라 타임!
+G.GLACIER_BLIZZARD_SECONDS = 10    -- 눈보라 10초
+G.GLACIER_CRYSTAL_SCREWS = 10      -- 황금 눈결정 → 나사 +10개
+G.GLACIER_CRYSTAL_HEAL_PCT = 30    -- + 체력 30% 회복!
+G.GLACIER_CRYSTAL_COUNT = 3        -- 눈보라 때 눈결정 3개
+G.GLACIER_CRYSTAL_PICKUP_RANGE = 5
+G.GLACIER_SLIP_FRICTION = 0.08     -- 미끄러움 (얼음 마찰력)
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑪ 세계 6개 맵 데이터 (HTML 가이드와 자동 대조!)
+--     center = 맵 중심 좌표 · spawns = 스폰 오프셋 {x, y, z} · botSpots = 봇 자리
+-- ═══════════════════════════════════════════════════════════════════════════
+G.MAPS = {
+	{
+		key = "lake", world = 1, name = "석촌 호수", short = "석촌호수", emoji = "🌸", color = "#FF8FB8",
+		sky = "아침 밝은 하늘 · 분홍색 원형 벚꽃 산책길 + 가로등",
+		gimmick = "가운데 호수(펜스 없음 · 빠지면 즉사!)",
+		hazard = "호수에 빠지면 즉사",
+		reward = "둘레 산책길 · 가로등 · 이동 타겟 더미",
+		center = Vector3.new(600, 0, 0), hazardDeath = true,
+		spawns = { { 54, 4, 0 }, { 38, 4, 38 }, { 0, 4, 54 }, { -38, 4, 38 }, { -54, 4, 0 }, { -38, 4, -38 }, { 0, 4, -54 }, { 38, 4, -38 } },
+		botSpots = { { 54, 2.5, 0 }, { 0, 2.5, 54 }, { -54, 2.5, 0 }, { 0, 2.5, -54 }, { 38, 2.5, 38 }, { -38, 2.5, -38 } },
+	},
+	{
+		key = "orchard", world = 2, name = "귤나무", short = "귤나무", emoji = "🍊", color = "#FFB347",
+		sky = "맑은 하늘 · 펜스 안 귤나무 7그루",
+		gimmick = "하늘에서 떨어지는 귤 — 1초 전 바닥 그림자 경고 → 맞으면 체력 50% 감소!",
+		hazard = "펜스 밖으로 나가면 즉사 · 귤 맞으면 체력 50% 감소",
+		reward = "귤나무 7그루 그늘 아래 사냥",
+		center = Vector3.new(0, 0, 600), hazardDeath = true,
+		spawns = { { 0, 4, 30 }, { 25, 4, 0 }, { -25, 4, 0 }, { 0, 4, -30 }, { 20, 4, 20 }, { -20, 4, -20 } },
+		botSpots = { { 0, 2.5, 0 }, { 20, 2.5, 20 }, { -20, 2.5, 20 }, { 20, 2.5, -20 }, { -20, 2.5, -20 }, { 0, 2.5, 34 } },
+	},
+	{
+		key = "space", world = 3, name = "블랙홀 우주", short = "우주", emoji = "🪐", color = "#7C5CFF",
+		sky = "별이 가득한 우주 · 가운데 거대 블랙홀",
+		gimmick = "5분 안에 게임이 안 끝나면 모든 플레이어와 행성이 블랙홀로 빨려 들어감!",
+		hazard = "태양에 닿으면 즉사 · 지구는 튕겨 나감 · 목성은 천천히 끌어당김",
+		reward = "화성·수성 행성 발판 · 지구 바운스",
+		center = Vector3.new(600, 0, 600), hazardDeath = false,
+		spawns = { { -8, 7, 46 }, { 0, 7, 44 }, { 8, 7, 46 }, { -4, 7, 52 }, { 4, 7, 52 }, { 0, 7, 55 } },
+		botSpots = { { 0, 6, 40 }, { 9, 6, 49 }, { -9, 6, 49 }, { 30, 16, 22 }, { -30, 16, 22 } },
+	},
+	{
+		key = "sea", world = 4, name = "바다 속", short = "바다속", emoji = "🦈", color = "#2F9EDB",
+		sky = "스쿠버 다이버 분위기 · 공기방울 · 해초 · 해저 바위",
+		gimmick = "작살 + 숫자 총 지급 · 상어 AI — 작살 12방 처치 → 데미지 +1.0 · 물리면 체력 20% 감소",
+		hazard = "상어에게 물리면 체력 20% 감소 (5번 물리면 사망)",
+		reward = "바닥 보석 — 주우면 체력 50% 회복!",
+		center = Vector3.new(-600, 0, 0), hazardDeath = false,
+		spawns = { { 0, 4, 22 }, { 18, 4, 10 }, { -18, 4, 10 }, { 18, 4, -10 }, { -18, 4, -10 }, { 0, 4, -22 } },
+		botSpots = { { 26, 2.5, 26 }, { -26, 2.5, 26 }, { 26, 2.5, -26 }, { -26, 2.5, -26 }, { 0, 2.5, 0 } },
+	},
+	{
+		key = "volcano", world = 5, name = "화산 섬", short = "화산섬", emoji = "🌋", color = "#E4572E",
+		sky = "붉은 하늘 · 검은 현무암 섬들 + 좁은 돌다리 + 아래 용암 바다",
+		gimmick = "1분마다 화산 폭발 → 불덩이 낙하 (1.5초 전 빨간 경고 원 · 맞으면 체력 30% 감소) · 황금 얼음 크리스탈 = 체력 40% 회복 + 5초 이동속도 1.5배",
+		hazard = "용암 바다에 빠지면 즉사 · 불덩이 맞으면 체력 30% 감소",
+		reward = "황금 얼음 크리스탈 — 체력 40% 회복 + 5초 속도 1.5배",
+		center = Vector3.new(0, 0, -600), hazardDeath = true,
+		spawns = { { 11, 4, 0 }, { -11, 4, 0 }, { 0, 4, 11 }, { 0, 4, -11 }, { 8, 4, 8 }, { -8, 4, -8 } },
+		botSpots = { { 52, 2.5, 0 }, { -52, 2.5, 0 }, { 0, 2.5, 52 }, { 0, 2.5, -52 }, { 28, 2.5, 0 } },
+	},
+	{
+		key = "glacier", world = 6, name = "얼음 빙하", short = "얼음빙하", emoji = "❄️", color = "#56B7E8",
+		sky = "오로라 하늘 · 눈밭과 하늘빛 빙하 발판 + 아래 얼음 바다",
+		gimmick = "발판 미끄러움 + 밟으면 3초 뒤 금 가며 부서짐(5초 뒤 복구!) · 30초마다 눈보라 10초 → 황금 눈결정",
+		hazard = "얼음 바다에 빠지면 즉사 · 부서진 발판 아래로 추락",
+		reward = "황금 눈결정 — 나사 +10개 + 체력 30% 회복!",
+		center = Vector3.new(-600, 0, -600), hazardDeath = true,
+		spawns = { { -9, 4, 36 }, { 0, 4, 36 }, { 9, 4, 36 }, { -5, 4, 42 }, { 5, 4, 42 } },
+		botSpots = { { -10, 2.5, 14 }, { 10, 2.5, 14 }, { -30, 2.5, -6 }, { 30, 2.5, -26 }, { 10, 2.5, -26 } },
+	},
+}
+
+-- 귤나무 7그루 위치 (맵 중심 기준 오프셋)
+G.ORCHARD_TREE_SPOTS = { { 0, -15 }, { -26, -18 }, { 26, -18 }, { -28, 12 }, { 28, 12 }, { -14, 28 }, { 16, 28 } }
+-- 바다 속 보석 위치 (맵 중심 기준 오프셋)
+G.SEA_GEM_SPOTS = { { 30, 30 }, { -30, 30 }, { 30, -30 }, { -30, -30 }, { 0, 40 }, { 0, -40 } }
+-- 화산 섬 폭발 불덩이 후보 자리 (맵 중심 기준 오프셋)
+G.VOLCANO_SPOTS = { { 0, 0 }, { 52, 0 }, { -52, 0 }, { 0, 52 }, { 0, -52 }, { 28, 0 }, { -28, 0 }, { 0, 28 }, { 0, -28 }, { 52, 8 }, { -52, -8 }, { 0, 11 }, { 11, 0 }, { -11, 0 }, { 0, -11 } }
+-- 화산 섬 황금 얼음 크리스탈 자리 (바깥 섬 4곳)
+G.VOLCANO_CRYSTAL_SPOTS = { { 52, 0 }, { -52, 0 }, { 0, 52 }, { 0, -52 } }
+-- 얼음 빙하 발판 격자 (맵 중심 기준 오프셋)
+G.GLACIER_SPOTS = {
+	{ -30, -26 }, { -10, -26 }, { 10, -26 }, { 30, -26 },
+	{ -30, -6 }, { -10, -6 }, { 10, -6 }, { 30, -6 },
+	{ -30, 14 }, { -10, 14 }, { 10, 14 }, { 30, 14 },
+}
+G.GLACIER_START_PLATFORM = { x = 0, z = 36, sx = 30, sz = 18 }
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑫ 로벅스 상품 (패스 4종 + 개발자 상품 6종 + 기부함 / 친구 선물)
+--     ※ 모든 id = 0 자리표시 · Studio 안전 테스트 모드 (실제 결제 없음)
+-- ═══════════════════════════════════════════════════════════════════════════
+G.PRODUCTS = {
+	{ key = "pass_screw2x", kind = "pass", icon = "🔩", name = "영구 나사 2배", price = 299, id = 0, grant = 0,
+		desc = "처치 나사 5개 → 10개 (영구 · 2배)" },
+	{ key = "pass_medkit_half", kind = "pass", icon = "🧰", name = "영구 구급상자 쿨타임 반감", price = 399, id = 0, grant = 0,
+		desc = "구급상자 쿨타임 180초 → 90초 (영구)" },
+	{ key = "pass_vip_golden_gun", kind = "pass", icon = "👑", name = "VIP 황금 숫자 총 스킨 + 채팅 칭호", price = 249, id = 0, grant = 0,
+		desc = "황금 숫자 총 스킨 + 채팅 칭호 [VIP]" },
+	{ key = "pass_aim_assist", kind = "pass", icon = "🎯", name = "자동 에임 보조 + 줌 확대", price = 199, id = 0, grant = 0,
+		desc = "에임 각도 ×1.8 · 사거리 ×1.3 · 줌 확대 ×3.0" },
+	{ key = "prod_screw_small", kind = "product", icon = "🔩", name = "나사 팩 소", price = 50, id = 0, grant = 100,
+		desc = "나사 100개" },
+	{ key = "prod_screw_medium", kind = "product", icon = "🔩", name = "나사 팩 중", price = 150, id = 0, grant = 350,
+		desc = "나사 350개" },
+	{ key = "prod_screw_large", kind = "product", icon = "🔩", name = "나사 팩 대", price = 400, id = 0, grant = 1000,
+		desc = "나사 1,000개" },
+	{ key = "prod_medkit_now", kind = "product", icon = "🧰", name = "구급상자 즉시 구매", price = 99, id = 0, grant = 0,
+		desc = "쿨타임 무시 · 즉시 체력 100% 회복" },
+	{ key = "prod_damage_boost", kind = "product", icon = "🔫", name = "숫자 총 +1.0 부스트", price = 75, id = 0, grant = 1.0,
+		desc = "숫자 총 데미지 +1.0" },
+	{ key = "prod_force_map", kind = "product", icon = "🗺️", name = "강제 맵 선택권", price = 49, id = 0, grant = 0,
+		desc = "다음 맵 투표에서 내가 고른 맵으로 확정" },
+}
+G.DONATION_TIERS = { 50, 100, 500, 1000 }   -- 기부함 금액 버튼 (로벅스 · 테스트 모드)
+G.GIFT_SCREW_AMOUNT = 100                   -- 친구 선물: 나사 100개 (테스트 모드에서는 나에게 지급)
+G.PRODUCT_KINDS = { pass = 4, product = 6 }
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑬ 서비스 · 폴더 · 상태
+-- ═══════════════════════════════════════════════════════════════════════════
+G.Players = game:GetService("Players")
+G.Workspace = game:GetService("Workspace")
+G.Lighting = game:GetService("Lighting")
+G.RunService = game:GetService("RunService")
+G.TweenService = game:GetService("TweenService")
+
+G.phase = "lobby"            -- "lobby" | "vote" | "round" | "rest"
+G.phaseEndsAt = 0
+G.roundMap = 1               -- 현재(또는 다음) 맵 번호 1~6
+G.roundStartAt = 0
+G.lobbyCountdownStarted = false
+G.slotCounter = 0
+G.mapVotes = {}              -- [player] = mapIndex
+G.stats = {}                 -- [player] = 플레이어 데이터
+G.hud = {}                   -- [player] = HUD 객체 모음
+G.gunModels = {}             -- [player] = 숫자 총 모델
+G.leaderstats = {}           -- [player] = leaderstats 값들
+G.bots = {}                  -- AI 더미 봇 목록
+G.sharks = {}                -- 상어 목록
+G.seaGems = {}               -- 바다 속 보석 목록
+G.projectiles = {}           -- 떨어지는 귤 · 불덩이 + 경고
+G.fxList = {}                -- 잠깐 보였다 사라지는 연출 파트
+G.glacierPlatforms = {}      -- 얼음 빙하 발판 목록
+G.glacierCrystals = {}       -- 황금 눈결정 목록
+G.volcanoCrystals = {}       -- 황금 얼음 크리스탈 목록
+G.space = nil                -- 우주 맵 행성들
+G.blackHoleActive = false
+G.blackHoleStartAt = 0
+G.blackHoleEndsAt = 0
+G.orchardNextWaveAt = 0
+G.volcanoNextEruptAt = 0
+G.glacierNextBlizzardAt = 0
+G.glacierBlizzard = false
+G.glacierBlizzardEndsAt = 0
+G.rankBoardLabel = nil
+G.lastRankUpdate = 0
+G.lastHudSlow = 0
+G.atmosphere = nil
+G.mapFolder = nil
+G.lobbyFolder = nil
+G.fxFolder = nil
+G.botFolder = nil
+G.lobbySpawn = nil
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑭ 공통 도우미
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.formatNumber(v)
+	local r = math.floor((v or 0) * 100 + 0.5) / 100
+	local s = string.format("%.2f", r)
+	s = string.gsub(s, "0+$", "")
+	s = string.gsub(s, "%.$", "")
+	return s
+end
+
+function G.formatTime(sec)
+	local s = math.floor(sec + 0.5)
+	if s &lt; 0 then s = 0 end
+	local m = math.floor(s / 60)
+	local r = s % 60
+	return string.format("%02d:%02d", m, r)
+end
+
+function G.safe(label, fn, ...)
+	local ok, err = pcall(fn, ...)
+	if not ok then
+		warn("[숫자라이벌 에러] " .. tostring(label) .. " — " .. tostring(err))
+	end
+	return ok, err
+end
+
+function G.getCharacter(player)
+	if not player then return nil end
+	return player.Character
+end
+
+function G.getRoot(player)
+	local ch = G.getCharacter(player)
+	if not ch then return nil end
+	return ch:FindFirstChild("HumanoidRootPart")
+end
+
+function G.getHead(player)
+	local ch = G.getCharacter(player)
+	if not ch then return nil end
+	return ch:FindFirstChild("Head")
+end
+
+function G.getHumanoid(player)
+	local ch = G.getCharacter(player)
+	if not ch then return nil end
+	return ch:FindFirstChildOfClass("Humanoid")
+end
+
+function G.playersInGame()
+	local out = {}
+	local list = G.Players:GetPlayers()
+	for i = 1, #list do
+		local p = list[i]
+		if p and G.stats[p] then
+			out[#out + 1] = p
+		end
+	end
+	return out
+end
+
+function G.makePart(parent, name, size, pos, color, material, transparency)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.Position = pos
+	p.Anchored = true
+	p.CanCollide = true
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.Color = color or Color3.fromRGB(200, 200, 200)
+	p.Transparency = transparency or 0
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
+function G.makeBall(parent, name, diameter, pos, color, material, transparency)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Shape = Enum.PartType.Ball
+	p.Size = Vector3.new(diameter, diameter, diameter)
+	p.Position = pos
+	p.Anchored = true
+	p.CanCollide = false
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.Color = color or Color3.fromRGB(200, 200, 200)
+	p.Transparency = transparency or 0
+	p.Parent = parent
+	return p
+end
+
+function G.makeFlat(parent, name, diameter, pos, color, material, transparency)
+	-- 납작한 원반 (경고 원 · 착탄 자국) — 공 모양을 눌러서 만든 원반
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Shape = Enum.PartType.Ball
+	p.Size = Vector3.new(diameter, 0.25, diameter)
+	p.Position = pos
+	p.Anchored = true
+	p.CanCollide = false
+	p.Material = material or Enum.Material.Neon
+	p.Color = color or Color3.fromRGB(255, 80, 60)
+	p.Transparency = transparency or 0.35
+	p.Parent = parent
+	return p
+end
+
+function G.makeBillboard(parentPart, text, width, height, offsetY, textColor, textSize)
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "이름표"
+	bb.Size = UDim2.new(0, width or 140, 0, height or 44)
+	bb.StudsOffset = Vector3.new(0, offsetY or 4, 0)
+	bb.AlwaysOnTop = false
+	bb.MaxDistance = 260
+	bb.Parent = parentPart
+	local tl = Instance.new("TextLabel")
+	tl.Name = "Text"
+	tl.Size = UDim2.new(1, 0, 1, 0)
+	tl.BackgroundTransparency = 1
+	tl.Text = text
+	tl.TextSize = textSize or 20
+	tl.TextColor3 = textColor or Color3.fromRGB(255, 255, 255)
+	tl.TextStrokeTransparency = 0
+	tl.TextStrokeColor3 = Color3.fromRGB(24, 20, 44)
+	tl.Font = Enum.Font.GothamBold
+	tl.TextScaled = false
+	tl.Parent = bb
+	return bb, tl
+end
+
+function G.addFx(part, seconds)
+	G.fxList[#G.fxList + 1] = { part = part, untilAt = time() + (seconds or 0.3) }
+end
+
+function G.tickFx(now)
+	for i = #G.fxList, 1, -1 do
+		local fx = G.fxList[i]
+		if now &gt;= fx.untilAt then
+			if fx.part then fx.part:Destroy() end
+			table.remove(G.fxList, i)
+		end
+	end
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑮ 플레이어 데이터 · HUD 메시지
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.newStats(slot)
+	return {
+		damage = G.START_DAMAGE,      -- 🔫 숫자 총 (다음 판에도 유지!)
+		rebirths = 0,                 -- 🌀 환생 횟수
+		screws = 0,                   -- 🔩 나사
+		kills = 0,                    -- 💀 처치 수
+		deaths = 0,                   -- 사망 수
+		hpLevel = 0, rateLevel = 0, powerLevel = 0,
+		zoom = false,                 -- 🔍 줌 토글
+		autoFire = true,              -- 🎯 자동 발사 O/X
+		weapon = "gun",               -- "gun" | "harpoon"
+		medkitReadyAt = 0,
+		lastGunAt = 0, lastHarpoonAt = 0, lastManualAt = 0,
+		passes = {},                  -- [pass key] = true
+		shots = 0,
+		slot = slot,
+		hazardInvulnUntil = 0,
+		speedBoostUntil = 0,
+		earthBounceReadyAt = 0,
+		forceMapNext = false,         -- 🗺️ 강제 맵 선택권
+		rebirthNotified = false,
+	}
+end
+
+function G.message(player, text)
+	local hh = G.hud[player]
+	if not hh or not hh.toast then return end
+	hh.toast.Text = text
+	hh.toast.Visible = true
+	hh.toastUntil = time() + 3.2
+end
+
+function G.announce(text)
+	print("[숫자라이벌 알림] " .. tostring(text))
+	local list = G.playersInGame()
+	for i = 1, #list do
+		G.message(list[i], text)
+	end
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑯ HUD 만들기 — 위쪽 상태바 · 왼쪽 아래 체력 바 · 오른쪽 버튼 · 가운데 패널들
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.uiFrame(parent, name, pos, size, bgColor, transparency)
+	local f = Instance.new("Frame")
+	f.Name = name
+	f.Position = pos
+	f.Size = size
+	f.BackgroundColor3 = bgColor or Color3.fromRGB(43, 37, 71)
+	f.BackgroundTransparency = transparency or 0
+	f.BorderSizePixel = 2
+	f.BorderColor3 = Color3.fromRGB(24, 20, 44)
+	f.Parent = parent
+	return f
+end
+
+function G.uiLabel(parent, name, text, pos, size, textSize, textColor, xAlign)
+	local l = Instance.new("TextLabel")
+	l.Name = name
+	l.Position = pos
+	l.Size = size
+	l.BackgroundTransparency = 1
+	l.Text = text
+	l.TextSize = textSize or 14
+	l.TextColor3 = textColor or Color3.fromRGB(255, 255, 255)
+	l.Font = Enum.Font.GothamBold
+	l.TextWrapped = true
+	l.TextXAlignment = xAlign or Enum.TextXAlignment.Center
+	l.Parent = parent
+	return l
+end
+
+function G.uiButton(parent, name, text, pos, size, bgColor, textSize, callback)
+	local b = Instance.new("TextButton")
+	b.Name = name
+	b.Position = pos
+	b.Size = size
+	b.Text = text
+	b.TextSize = textSize or 13
+	b.TextColor3 = Color3.fromRGB(255, 255, 255)
+	b.BackgroundColor3 = bgColor or Color3.fromRGB(70, 60, 120)
+	b.BorderSizePixel = 2
+	b.BorderColor3 = Color3.fromRGB(24, 20, 44)
+	b.AutoButtonColor = true
+	b.TextWrapped = true
+	b.Font = Enum.Font.GothamBold
+	b.Parent = parent
+	if callback then
+		b.Activated:Connect(function()
+			G.safe("버튼 " .. tostring(name), callback, b)
+		end)
+	end
+	return b
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑰ HUD 구성 (화면 위쪽 상태바 · 오른쪽 버튼 · 가운데 패널들)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.getPlayerGui(player)
+	local pg = player:FindFirstChild("PlayerGui")
+	if not pg then
+		local ok, res = pcall(function() return player:WaitForChild("PlayerGui", 2) end)
+		if ok then pg = res end
+	end
+	return pg
+end
+
+function G.buildHud(player)
+	local pg = G.getPlayerGui(player)
+	if not pg then return end
+	local old = pg:FindFirstChild("숫자라이벌HUD")
+	if old then old:Destroy() end
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "숫자라이벌HUD"
+	gui.ResetOnSpawn = false
+	gui.Parent = pg
+
+	local hh = { gui = gui, panels = {}, robuxBtns = {}, voteBtns = {}, last = {}, toastUntil = 0, panelOpen = nil }
+
+	-- ── 위쪽 상태바 ──
+	local topBar = G.uiFrame(gui, "상태바", UDim2.new(0, 0, 0, 0), UDim2.new(1, 0, 0, 56), Color3.fromRGB(30, 26, 55), 0.2)
+	hh.topBar = topBar
+	hh.statLabel = G.uiLabel(topBar, "능력치", "🔫 1  🔩 0  💀 0  🌀 0", UDim2.new(0, 8, 0, 2), UDim2.new(1, -16, 0, 26), 16, Color3.fromRGB(255, 240, 150), Enum.TextXAlignment.Left)
+	hh.phaseLabel = G.uiLabel(topBar, "라운드", "🗺️ 로비 · 대기", UDim2.new(0, 8, 0, 28), UDim2.new(1, -16, 0, 24), 13, Color3.fromRGB(235, 235, 255), Enum.TextXAlignment.Left)
+
+	-- ── 체력 바 (왼쪽 아래) ──
+	local hpBar = G.uiFrame(gui, "체력바", UDim2.new(0, 10, 1, -44), UDim2.new(0, 170, 0, 22), Color3.fromRGB(30, 26, 55), 0.15)
+	hh.hpFill = Instance.new("Frame")
+	hh.hpFill.Name = "체력채움"
+	hh.hpFill.Position = UDim2.new(0, 2, 0, 2)
+	hh.hpFill.Size = UDim2.new(1, -4, 1, -4)
+	hh.hpFill.BackgroundColor3 = Color3.fromRGB(60, 220, 110)
+	hh.hpFill.BorderSizePixel = 0
+	hh.hpFill.Parent = hpBar
+	hh.hpLabel = G.uiLabel(hpBar, "체력글자", "❤️ 100 / 100", UDim2.new(0, 0, 0, 0), UDim2.new(1, 0, 1, 0), 13, Color3.fromRGB(255, 255, 255))
+
+	-- ── 조준선 ──
+	hh.crosshair = Instance.new("Frame")
+	hh.crosshair.Name = "조준선"
+	hh.crosshair.Position = UDim2.new(0.5, -7, 0.5, -7)
+	hh.crosshair.Size = UDim2.new(0, 14, 0, 14)
+	hh.crosshair.BackgroundColor3 = Color3.fromRGB(255, 255, 90)
+	hh.crosshair.BackgroundTransparency = 0.15
+	hh.crosshair.BorderSizePixel = 2
+	hh.crosshair.BorderColor3 = Color3.fromRGB(24, 20, 44)
+	hh.crosshair.Parent = gui
+	hh.crosshair.Visible = false
+
+	-- ── 토스트 (가운데 위) ──
+	hh.toast = G.uiLabel(gui, "알림", "", UDim2.new(0.5, -175, 0, 60), UDim2.new(0, 350, 0, 44), 14, Color3.fromRGB(255, 240, 150))
+	hh.toast.BackgroundTransparency = 0.12
+	hh.toast.BackgroundColor3 = Color3.fromRGB(30, 26, 55)
+	hh.toast.Visible = false
+
+	-- ── 오른쪽 버튼 기둥 ──
+	local function sideBtn(i, name, text, cb)
+		return G.uiButton(gui, name, text, UDim2.new(1, -112, 0, 62 + i * 34), UDim2.new(0, 106, 0, 30), Color3.fromRGB(70, 60, 120), 13, cb)
+	end
+	hh.btnZoom = sideBtn(0, "줌버튼", "🔍 줌 OFF", function() G.toggleZoom(player) end)
+	hh.btnAuto = sideBtn(1, "자동발사버튼", "🎯 자동발사 ON", function() G.toggleAutoFire(player) end)
+	hh.btnFire = sideBtn(2, "발사버튼", "💥 발사", function() G.doManualFire(player) end)
+	hh.btnHarpoon = sideBtn(3, "작살버튼", "🔱 작살 OFF", function() G.toggleWeapon(player) end)
+	hh.btnShop = sideBtn(4, "상점버튼", "🛒 상점", function() G.togglePanel(player, "shop") end)
+	hh.btnRebirth = sideBtn(5, "환생버튼", "🌀 환생", function() G.tryRebirth(player) end)
+	hh.btnMedkit = sideBtn(6, "구급상자버튼", "🧰 구급상자", function() G.useMedkitWithScrews(player) end)
+	hh.btnRobux = sideBtn(7, "로벅스버튼", "💰 로벅스 상점", function() G.togglePanel(player, "robux") end)
+	hh.btnDev = sideBtn(8, "개발자버튼", "🛠 개발자", function() G.togglePanel(player, "dev") end)
+
+	-- ── 🛒 상점 패널 ──
+	local shop = G.uiFrame(gui, "상점패널", UDim2.new(0.5, -155, 0.5, -185), UDim2.new(0, 310, 0, 370), Color3.fromRGB(43, 37, 71), 0.05)
+	shop.Visible = false
+	hh.panels.shop = shop
+	G.uiLabel(shop, "제목", "🛒 상점 — 나사로 강해져요!", UDim2.new(0, 10, 0, 6), UDim2.new(1, -50, 0, 30), 15, Color3.fromRGB(255, 240, 150), Enum.TextXAlignment.Left)
+	hh.btnShopClose = G.uiButton(shop, "닫기", "✖", UDim2.new(1, -40, 0, 6), UDim2.new(0, 32, 0, 30), Color3.fromRGB(200, 70, 70), 15, function() G.closePanels(player) end)
+	hh.btnHpUp = G.uiButton(shop, "체력업", "❤️ 체력 업그레이드", UDim2.new(0, 12, 0, 44), UDim2.new(1, -24, 0, 50), Color3.fromRGB(52, 130, 90), 13, function() G.buyHpUpgrade(player) end)
+	hh.btnRateUp = G.uiButton(shop, "연사업", "⚡ 연사 강화", UDim2.new(0, 12, 0, 100), UDim2.new(1, -24, 0, 50), Color3.fromRGB(52, 110, 160), 13, function() G.buyRateUpgrade(player) end)
+	hh.btnPowerUp = G.uiButton(shop, "무기업", "🔫 무기 강화", UDim2.new(0, 12, 0, 156), UDim2.new(1, -24, 0, 50), Color3.fromRGB(150, 90, 50), 13, function() G.buyPowerUpgrade(player) end)
+	hh.btnShopMedkit = G.uiButton(shop, "구급상자", "🧰 구급상자", UDim2.new(0, 12, 0, 212), UDim2.new(1, -24, 0, 50), Color3.fromRGB(140, 60, 110), 13, function() G.useMedkitWithScrews(player) end)
+	G.uiLabel(shop, "안내", "처치하면 나사 +5개! 🧰 구급상자는 체력 100% 회복 · 쿨타임 3분", UDim2.new(0, 12, 0, 270), UDim2.new(1, -24, 0, 40), 12, Color3.fromRGB(200, 200, 230))
+	hh.shopInfo = G.uiLabel(shop, "내나사", "🔩 내 나사: 0개", UDim2.new(0, 12, 0, 314), UDim2.new(1, -24, 0, 26), 13, Color3.fromRGB(255, 240, 150))
+
+	-- ── 💰 로벅스 상점 패널 ──
+	local robux = G.uiFrame(gui, "로벅스패널", UDim2.new(0.5, -160, 0.5, -270), UDim2.new(0, 320, 0, 540), Color3.fromRGB(43, 37, 71), 0.03)
+	robux.Visible = false
+	hh.panels.robux = robux
+	G.uiLabel(robux, "제목", "💰 로벅스 상점 (🧪 테스트 모드 · ID 0)", UDim2.new(0, 8, 0, 4), UDim2.new(1, -44, 0, 26), 13, Color3.fromRGB(255, 240, 150), Enum.TextXAlignment.Left)
+	hh.btnRobuxClose = G.uiButton(robux, "닫기", "✖", UDim2.new(1, -38, 0, 4), UDim2.new(0, 30, 0, 26), Color3.fromRGB(200, 70, 70), 14, function() G.closePanels(player) end)
+	for i = 1, #G.PRODUCTS do
+		local prod = G.PRODUCTS[i]
+		local by = 34 + (i - 1) * 38
+		local bg = Color3.fromRGB(52, 110, 160)
+		if prod.kind == "pass" then bg = Color3.fromRGB(150, 100, 30) end
+		hh.robuxBtns[prod.key] = G.uiButton(robux, "상품_" .. prod.key, "", UDim2.new(0, 10, 0, by), UDim2.new(1, -20, 0, 34), bg, 12, function() G.buyProduct(player, prod.key) end)
+	end
+	hh.btnDonate = G.uiButton(robux, "기부함", "💖 기부함 — 응원 보내기 (테스트 모드)", UDim2.new(0, 10, 0, 34 + 10 * 38 + 4), UDim2.new(1, -20, 0, 32), Color3.fromRGB(170, 60, 120), 12, function() G.doDonation(player) end)
+	hh.btnGift = G.uiButton(robux, "친구선물", "🎁 친구 선물 — 나사 100개 (테스트 모드)", UDim2.new(0, 10, 0, 34 + 10 * 38 + 40), UDim2.new(1, -20, 0, 32), Color3.fromRGB(90, 140, 80), 12, function() G.doGift(player) end)
+	G.uiLabel(robux, "안내", "🧪 Studio 안전 테스트 모드: 실제 결제 없이 무료로 적용돼요! (Product/Pass ID = 0 자리표시)", UDim2.new(0, 10, 0, 34 + 10 * 38 + 78), UDim2.new(1, -20, 0, 36), 11, Color3.fromRGB(200, 200, 230))
+
+	-- ── 🗳️ 맵 투표 패널 ──
+	local vote = G.uiFrame(gui, "투표패널", UDim2.new(0.5, -155, 0.5, -185), UDim2.new(0, 310, 0, 370), Color3.fromRGB(43, 37, 71), 0.05)
+	vote.Visible = false
+	hh.panels.vote = vote
+	hh.voteTitle = G.uiLabel(vote, "제목", "🗳️ 맵 투표 — 20초", UDim2.new(0, 8, 0, 6), UDim2.new(1, -16, 0, 28), 15, Color3.fromRGB(255, 240, 150))
+	for i = 1, #G.MAPS do
+		local mapDef = G.MAPS[i]
+		hh.voteBtns[i] = G.uiButton(vote, "투표_" .. i, "", UDim2.new(0, 12, 0, 40 + (i - 1) * 46), UDim2.new(1, -24, 0, 40), Color3.fromRGB(70, 60, 120), 13, function() G.castVote(player, i) end)
+	end
+	hh.voteInfo = G.uiLabel(vote, "안내", "가장 많은 표를 받은 맵으로 전원 이동! 동점이면 먼저 1등이 된 맵!", UDim2.new(0, 12, 0, 322), UDim2.new(1, -24, 0, 40), 11, Color3.fromRGB(200, 200, 230))
+
+	-- ── 🛠 개발자 테스트 패널 ──
+	local dev = G.uiFrame(gui, "개발자패널", UDim2.new(0, 6, 0.5, -200), UDim2.new(0, 190, 0, 410), Color3.fromRGB(25, 45, 40), 0.06)
+	dev.Visible = false
+	hh.panels.dev = dev
+	G.uiLabel(dev, "제목", "🛠 개발자 테스트", UDim2.new(0, 8, 0, 4), UDim2.new(1, -40, 0, 26), 13, Color3.fromRGB(150, 255, 200), Enum.TextXAlignment.Left)
+	hh.btnDevClose = G.uiButton(dev, "닫기", "✖", UDim2.new(1, -36, 0, 4), UDim2.new(0, 30, 0, 26), Color3.fromRGB(200, 70, 70), 14, function() G.closePanels(player) end)
+	hh.btnDevStart = G.uiButton(dev, "라운드시작", "▶ 라운드 시작", UDim2.new(0, 8, 0, 36), UDim2.new(1, -16, 0, 32), Color3.fromRGB(40, 120, 90), 12, function() G.devStartRound() end)
+	hh.btnDevEnd = G.uiButton(dev, "라운드종료", "⏹ 라운드 종료", UDim2.new(0, 8, 0, 72), UDim2.new(1, -16, 0, 32), Color3.fromRGB(130, 80, 50), 12, function() G.devEndRound() end)
+	hh.btnDevNext = G.uiButton(dev, "다음맵", "🗺 다음 맵으로 이동", UDim2.new(0, 8, 0, 108), UDim2.new(1, -16, 0, 32), Color3.fromRGB(50, 100, 150), 12, function() G.devNextMap() end)
+	hh.btnDevSkip = G.uiButton(dev, "투표스킵", "⏭ 투표 스킵", UDim2.new(0, 8, 0, 144), UDim2.new(1, -16, 0, 32), Color3.fromRGB(80, 90, 150), 12, function() G.devSkipVote() end)
+	hh.btnDevRebirth = G.uiButton(dev, "강제환생", "🌀 강제 환생 (100)", UDim2.new(0, 8, 0, 180), UDim2.new(1, -16, 0, 32), Color3.fromRGB(120, 70, 160), 12, function() G.devForceRebirth(player) end)
+	hh.btnDevScrews = G.uiButton(dev, "나사지급", "🔩 나사 +100", UDim2.new(0, 8, 0, 216), UDim2.new(1, -16, 0, 32), Color3.fromRGB(140, 110, 40), 12, function() G.addScrews(player, 100); G.updateHud(player) end)
+	hh.btnDevHeal = G.uiButton(dev, "풀회복", "❤️ 풀 회복", UDim2.new(0, 8, 0, 252), UDim2.new(1, -16, 0, 32), Color3.fromRGB(140, 50, 60), 12, function() G.applyMaxHp(player, true) end)
+	hh.btnDevBot = G.uiButton(dev, "봇소환", "🤖 봇 소환", UDim2.new(0, 8, 0, 288), UDim2.new(1, -16, 0, 32), Color3.fromRGB(60, 110, 100), 12, function() G.devSpawnBot() end)
+	hh.btnDevTime = G.uiButton(dev, "시간줄이기", "⏱ 시간 -30초", UDim2.new(0, 8, 0, 324), UDim2.new(1, -16, 0, 32), Color3.fromRGB(90, 90, 90), 12, function() G.devSkipTime() end)
+
+	G.hud[player] = hh
+	G.refreshPanels(player)
+end
+
+function G.refreshPanels(player)
+	local hh = G.hud[player]
+	if not hh then return end
+	local anyOpen = hh.panels.shop.Visible or hh.panels.robux.Visible or hh.panels.dev.Visible
+	hh.panels.vote.Visible = (G.phase == "vote") and (not anyOpen)
+end
+
+function G.togglePanel(player, which)
+	local hh = G.hud[player]
+	if not hh or not hh.panels[which] then return end
+	local target = hh.panels[which]
+	local willShow = not target.Visible
+	hh.panels.shop.Visible = false
+	hh.panels.robux.Visible = false
+	hh.panels.dev.Visible = false
+	target.Visible = willShow
+	G.refreshPanels(player)
+	G.updateHud(player)
+end
+
+function G.closePanels(player)
+	local hh = G.hud[player]
+	if not hh then return end
+	hh.panels.shop.Visible = false
+	hh.panels.robux.Visible = false
+	hh.panels.dev.Visible = false
+	G.refreshPanels(player)
+end
+
+function G.setUiText(hh, key, obj, text)
+	if hh.last[key] ~= text then
+		hh.last[key] = text
+		obj.Text = text
+	end
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑱ HUD 갱신 (값이 바뀔 때만 글자를 바꿔서 렉이 없어요)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.updateHud(player)
+	local hh = G.hud[player]
+	local st = G.stats[player]
+	if not hh or not st then return end
+	local now = time()
+
+	local statText = "🔫 " .. G.formatNumber(G.gunDamage(player)) .. "  🔩 " .. tostring(st.screws) .. "  💀 " .. tostring(st.kills) .. "  🌀 " .. tostring(st.rebirths)
+	if st.passes.pass_vip_golden_gun then statText = "👑 " .. statText end
+	G.setUiText(hh, "stat", hh.statLabel, statText)
+
+	local m = G.MAPS[G.roundMap]
+	local left = G.phaseEndsAt - now
+	if left &lt; 0 then left = 0 end
+	local phaseText = ""
+	if G.phase == "round" then
+		phaseText = string.format("%s 세계 %d · %s · ⏱️ %s", m.emoji, m.world, m.name, G.formatTime(left))
+		if G.roundMap == 3 and G.blackHoleActive then
+			phaseText = "🪐 세계 3 · 블랙홀 우주 · 🌀 블랙홀에 빨려 들어가는 중!"
+		elseif G.roundMap == 6 and G.glacierBlizzard then
+			phaseText = phaseText .. " · ❄️ 눈보라!"
+		end
+	elseif G.phase == "vote" then
+		phaseText = "🗳️ 맵 투표 — " .. G.formatTime(left) .. " 남음"
+	elseif G.phase == "rest" then
+		phaseText = "☕ 휴식 — " .. G.formatTime(left) .. " 뒤 맵 투표"
+	else
+		phaseText = "🏠 로비 대기 — " .. G.formatTime(left) .. " 뒤 첫 맵 투표"
+	end
+	G.setUiText(hh, "phase", hh.phaseLabel, phaseText)
+
+	local hum = G.getHumanoid(player)
+	local mx = G.maxHpFor(player)
+	local hp = 0
+	if hum then hp = hum.Health end
+	G.setUiText(hh, "hp", hh.hpLabel, "❤️ " .. tostring(math.ceil(hp)) .. " / " .. tostring(mx))
+	local ratio = 0
+	if mx &gt; 0 then ratio = hp / mx end
+	if ratio &lt; 0 then ratio = 0 end
+	if ratio &gt; 1 then ratio = 1 end
+	local q = math.floor(ratio * 50 + 0.5) / 50
+	if hh.last.hpRatio ~= q then
+		hh.last.hpRatio = q
+		hh.hpFill.Size = UDim2.new(q, 0, 1, -4)
+	end
+
+	hh.crosshair.Visible = (G.phase == "round")
+	if hh.toastUntil and now &gt;= hh.toastUntil then
+		hh.toast.Visible = false
+	end
+
+	G.setUiText(hh, "btnZoom", hh.btnZoom, st.zoom and "🔍 줌 ON" or "🔍 줌 OFF")
+	G.setUiText(hh, "btnAuto", hh.btnAuto, st.autoFire and "🎯 자동발사 ON" or "🎯 자동발사 OFF")
+	hh.btnHarpoon.Visible = (G.phase == "round" and G.roundMap == 4)
+	G.setUiText(hh, "btnHarpoon", hh.btnHarpoon, st.weapon == "harpoon" and "🔱 작살 ON" or "🔱 작살 OFF")
+	G.setUiText(hh, "btnRebirth", hh.btnRebirth, (st.damage &gt;= G.REBIRTH_DAMAGE) and "🌀 환생 가능!" or ("🌀 환생 " .. G.formatNumber(st.damage) .. "/" .. tostring(G.REBIRTH_DAMAGE)))
+	local cdLeft = (st.medkitReadyAt or 0) - now
+	if cdLeft &gt; 0 then
+		G.setUiText(hh, "btnMedkit", hh.btnMedkit, "🧰 쿨타임 " .. tostring(math.ceil(cdLeft)) .. "초")
+	else
+		G.setUiText(hh, "btnMedkit", hh.btnMedkit, "🧰 구급상자 " .. tostring(G.MEDKIT_SCREW_COST) .. "🔩")
+	end
+
+	-- 🛒 상점 버튼 글자
+	local hpCost = G.hpUpgradeCost(st)
+	local rateCost = G.rateUpgradeCost(st)
+	local powerCost = G.powerUpgradeCost(st)
+	if st.hpLevel &gt;= G.HP_UPGRADE_MAX_LEVEL then
+		G.setUiText(hh, "btnHpUp", hh.btnHpUp, "❤️ 체력 업그레이드 · MAX Lv " .. tostring(st.hpLevel) .. " (최대 체력 " .. tostring(mx) .. ")")
+	else
+		G.setUiText(hh, "btnHpUp", hh.btnHpUp, "❤️ 체력 +" .. tostring(G.HP_UPGRADE_AMOUNT) .. " · " .. tostring(hpCost) .. "🔩 · Lv " .. tostring(st.hpLevel) .. "/" .. tostring(G.HP_UPGRADE_MAX_LEVEL))
+	end
+	if st.rateLevel &gt;= G.RATE_UPGRADE_MAX_LEVEL then
+		G.setUiText(hh, "btnRateUp", hh.btnRateUp, "⚡ 연사 강화 · MAX Lv " .. tostring(st.rateLevel) .. " (간격 " .. string.format("%.2f", G.fireInterval(player)) .. "초)")
+	else
+		G.setUiText(hh, "btnRateUp", hh.btnRateUp, "⚡ 연사 강화 (" .. string.format("%.2f", G.fireInterval(player)) .. "초) · " .. tostring(rateCost) .. "🔩 · Lv " .. tostring(st.rateLevel) .. "/" .. tostring(G.RATE_UPGRADE_MAX_LEVEL))
+	end
+	if st.powerLevel &gt;= G.POWER_UPGRADE_MAX_LEVEL then
+		G.setUiText(hh, "btnPowerUp", hh.btnPowerUp, "🔫 무기 강화 · MAX Lv " .. tostring(st.powerLevel) .. " (데미지 +" .. G.formatNumber(st.powerLevel * G.POWER_UPGRADE_AMOUNT) .. ")")
+	else
+		G.setUiText(hh, "btnPowerUp", hh.btnPowerUp, "🔫 무기 강화 +" .. G.formatNumber(G.POWER_UPGRADE_AMOUNT) .. " · " .. tostring(powerCost) .. "🔩 · Lv " .. tostring(st.powerLevel) .. "/" .. tostring(G.POWER_UPGRADE_MAX_LEVEL))
+	end
+	if cdLeft &gt; 0 then
+		G.setUiText(hh, "btnShopMedkit", hh.btnShopMedkit, "🧰 구급상자 — 쿨타임 " .. tostring(math.ceil(cdLeft)) .. "초 남음")
+	else
+		G.setUiText(hh, "btnShopMedkit", hh.btnShopMedkit, "🧰 구급상자 — " .. tostring(G.MEDKIT_SCREW_COST) .. "🔩 (체력 100% 회복)")
+	end
+	G.setUiText(hh, "shopInfo", hh.shopInfo, "🔩 내 나사: " .. tostring(st.screws) .. "개 · 처치당 +" .. tostring(G.screwsPerKill(player)) .. "개")
+
+	-- 💰 로벅스 상점 버튼 글자
+	for i = 1, #G.PRODUCTS do
+		local prod = G.PRODUCTS[i]
+		local btn = hh.robuxBtns[prod.key]
+		if btn then
+			if prod.kind == "pass" and st.passes[prod.key] then
+				G.setUiText(hh, "rb_" .. prod.key, btn, "✅ " .. prod.icon .. " " .. prod.name .. " — 보유 중")
+			else
+				G.setUiText(hh, "rb_" .. prod.key, btn, prod.icon .. " " .. prod.name .. " — " .. tostring(prod.price) .. " R$")
+			end
+		end
+	end
+
+	-- 🗳️ 투표 버튼 글자
+	if G.phase == "vote" then
+		G.setUiText(hh, "voteTitle", hh.voteTitle, "🗳️ 맵 투표 — " .. G.formatTime(left) .. " 남음")
+		for i = 1, #G.MAPS do
+			local md = G.MAPS[i]
+			local cnt = G.voteCount(i)
+			local mark = ""
+			if G.mapVotes[player] == i then mark = " ✅" end
+			G.setUiText(hh, "vote_" .. i, hh.voteBtns[i], tostring(i) .. ". " .. md.emoji .. " " .. md.name .. " · " .. tostring(cnt) .. "표" .. mark)
+		end
+	end
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑲ 체력 · 속도 · 나사 · 데미지 · 처치 보상
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.maxHpFor(player)
+	local st = G.stats[player]
+	if not st then return G.HP_BASE end
+	return G.HP_BASE + st.hpLevel * G.HP_UPGRADE_AMOUNT
+end
+
+function G.applyMaxHp(player, healFull)
+	local hum = G.getHumanoid(player)
+	if not hum then return end
+	local mx = G.maxHpFor(player)
+	if hum.MaxHealth ~= mx then hum.MaxHealth = mx end
+	if healFull then
+		hum.Health = mx
+	elseif hum.Health &gt; mx then
+		hum.Health = mx
+	end
+end
+
+function G.healPercent(player, pct)
+	local hum = G.getHumanoid(player)
+	if not hum then return false end
+	if hum.Health &lt;= 0 then return false end
+	local mx = hum.MaxHealth or G.HP_BASE
+	if mx &lt;= 0 then mx = G.HP_BASE end
+	local newHp = hum.Health + mx * pct / 100
+	if newHp &gt; mx then newHp = mx end
+	hum.Health = newHp
+	G.updateHud(player)
+	return true
+end
+
+function G.damagePercent(player, pct, invulnSeconds)
+	local st = G.stats[player]
+	local hum = G.getHumanoid(player)
+	if not st or not hum then return false end
+	if hum.Health &lt;= 0 then return false end
+	local now = time()
+	if now &lt; (st.hazardInvulnUntil or 0) then return false end
+	local mx = hum.MaxHealth or G.HP_BASE
+	if mx &lt;= 0 then mx = G.HP_BASE end
+	local dmg = mx * pct / 100
+	local newHp = hum.Health - dmg
+	if newHp &lt; 0 then newHp = 0 end
+	hum.Health = newHp
+	st.hazardInvulnUntil = now + (invulnSeconds or 0.5)
+	if newHp &lt;= 0 then
+		G.onPlayerDied(player, "피해")
+	end
+	G.updateHud(player)
+	return true
+end
+
+function G.killPlayer(player, reason)
+	local hum = G.getHumanoid(player)
+	if hum and hum.Health &gt; 0 then
+		hum.Health = 0
+		G.onPlayerDied(player, reason or "즉사")
+	end
+end
+
+function G.onPlayerDied(player, reason)
+	local st = G.stats[player]
+	if not st then return end
+	st.deaths = st.deaths + 1
+	G.message(player, "💀 " .. tostring(reason or "쓰러졌어요") .. " — 잠시 뒤 안전한 스폰에서 다시 시작!")
+end
+
+function G.getWalkSpeed(player)
+	local st = G.stats[player]
+	local base = G.BASE_WALK_SPEED
+	if st and time() &lt; (st.speedBoostUntil or 0) then
+		return base * G.VOLCANO_CRYSTAL_SPEED_MULT
+	end
+	return base
+end
+
+function G.applySpeed(player)
+	local hum = G.getHumanoid(player)
+	if not hum then return end
+	local want = G.getWalkSpeed(player)
+	if hum.WalkSpeed ~= want then hum.WalkSpeed = want end
+end
+
+function G.screwsPerKill(player)
+	local st = G.stats[player]
+	if st and st.passes and st.passes.pass_screw2x then
+		return G.SCREWS_PER_KILL * G.SCREW_DOUBLE_MULT
+	end
+	return G.SCREWS_PER_KILL
+end
+
+function G.addScrews(player, n)
+	local st = G.stats[player]
+	if not st then return end
+	st.screws = st.screws + n
+	G.updateLeaderstats(player)
+end
+
+function G.killUpgradeFor(player)
+	local st = G.stats[player]
+	local r = 0
+	if st then r = st.rebirths or 0 end
+	local idx = r + 1
+	if idx &gt; #G.KILL_UPGRADE_BY_REBIRTH then idx = #G.KILL_UPGRADE_BY_REBIRTH end
+	return G.KILL_UPGRADE_BY_REBIRTH[idx]
+end
+
+function G.addDamage(player, amount)
+	local st = G.stats[player]
+	if not st then return end
+	st.damage = st.damage + amount
+	if math.abs(st.damage - math.floor(st.damage * 100 + 0.5) / 100) &lt; 0.0001 then
+		st.damage = math.floor(st.damage * 100 + 0.5) / 100
+	end
+	G.updateGunModel(player)
+	if st.damage &gt;= G.REBIRTH_DAMAGE and not st.rebirthNotified then
+		st.rebirthNotified = true
+		G.message(player, "🌀 데미지 " .. tostring(G.REBIRTH_DAMAGE) .. " 달성! 이제 환생할 수 있어요! (🌀 환생 버튼)")
+	end
+end
+
+function G.rewardKill(player, kind)
+	local st = G.stats[player]
+	if not st then return end
+	st.kills = st.kills + 1
+	local up = G.killUpgradeFor(player)
+	if kind == "shark" then up = G.SEA_SHARK_KILL_UPGRADE end
+	G.addDamage(player, up)
+	local screws = G.screwsPerKill(player)
+	G.addScrews(player, screws)
+	G.updateLeaderstats(player)
+	G.updateHud(player)
+end
+
+function G.tryRebirth(player)
+	local st = G.stats[player]
+	if not st then return false end
+	if st.damage &lt; G.REBIRTH_DAMAGE then
+		G.message(player, "🌀 환생은 데미지 " .. tostring(G.REBIRTH_DAMAGE) .. " 이상일 때! (지금 " .. G.formatNumber(st.damage) .. ")")
+		return false
+	end
+	st.rebirths = st.rebirths + 1
+	st.damage = G.REBIRTH_RESET_DAMAGE
+	st.rebirthNotified = false
+	G.updateGunModel(player)
+	G.updateLeaderstats(player)
+	G.updateHud(player)
+	local newUp = G.killUpgradeFor(player)
+	G.announce("🌀 " .. player.Name .. " 님이 " .. tostring(st.rebirths) .. "번째 환생! 이제 처치당 데미지 +" .. G.formatNumber(newUp) .. "!")
+	return true
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑳ 상점 업그레이드 (체력 · 연사 · 무기) · 구급상자
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.hpUpgradeCost(st)
+	return G.HP_UPGRADE_BASE_COST + st.hpLevel * G.HP_UPGRADE_COST_STEP
+end
+
+function G.rateUpgradeCost(st)
+	return G.RATE_UPGRADE_BASE_COST + st.rateLevel * G.RATE_UPGRADE_COST_STEP
+end
+
+function G.powerUpgradeCost(st)
+	return G.POWER_UPGRADE_BASE_COST + st.powerLevel * G.POWER_UPGRADE_COST_STEP
+end
+
+function G.buyHpUpgrade(player)
+	local st = G.stats[player]
+	if not st then return false end
+	if st.hpLevel &gt;= G.HP_UPGRADE_MAX_LEVEL then
+		G.message(player, "❤️ 체력 업그레이드는 이미 최고 레벨이에요!")
+		return false
+	end
+	local cost = G.hpUpgradeCost(st)
+	if st.screws &lt; cost then
+		G.message(player, "🔩 나사가 부족해요! 체력 업그레이드 = " .. tostring(cost) .. "개 (지금 " .. tostring(st.screws) .. "개)")
+		return false
+	end
+	st.screws = st.screws - cost
+	st.hpLevel = st.hpLevel + 1
+	G.applyMaxHp(player, true)
+	G.updateLeaderstats(player)
+	G.updateHud(player)
+	G.message(player, "❤️ 체력 업그레이드 Lv " .. tostring(st.hpLevel) .. "! 최대 체력 " .. tostring(G.maxHpFor(player)) .. " (풀 회복)")
+	return true
+end
+
+function G.buyRateUpgrade(player)
+	local st = G.stats[player]
+	if not st then return false end
+	if st.rateLevel &gt;= G.RATE_UPGRADE_MAX_LEVEL then
+		G.message(player, "⚡ 연사 강화는 이미 최고 레벨이에요!")
+		return false
+	end
+	local cost = G.rateUpgradeCost(st)
+	if st.screws &lt; cost then
+		G.message(player, "🔩 나사가 부족해요! 연사 강화 = " .. tostring(cost) .. "개 (지금 " .. tostring(st.screws) .. "개)")
+		return false
+	end
+	st.screws = st.screws - cost
+	st.rateLevel = st.rateLevel + 1
+	G.updateLeaderstats(player)
+	G.updateHud(player)
+	G.message(player, "⚡ 연사 강화 Lv " .. tostring(st.rateLevel) .. "! 발사 간격 " .. string.format("%.2f", G.fireInterval(player)) .. "초")
+	return true
+end
+
+function G.buyPowerUpgrade(player)
+	local st = G.stats[player]
+	if not st then return false end
+	if st.powerLevel &gt;= G.POWER_UPGRADE_MAX_LEVEL then
+		G.message(player, "🔫 무기 강화는 이미 최고 레벨이에요!")
+		return false
+	end
+	local cost = G.powerUpgradeCost(st)
+	if st.screws &lt; cost then
+		G.message(player, "🔩 나사가 부족해요! 무기 강화 = " .. tostring(cost) .. "개 (지금 " .. tostring(st.screws) .. "개)")
+		return false
+	end
+	st.screws = st.screws - cost
+	st.powerLevel = st.powerLevel + 1
+	G.updateGunModel(player)
+	G.updateLeaderstats(player)
+	G.updateHud(player)
+	G.message(player, "🔫 무기 강화 Lv " .. tostring(st.powerLevel) .. "! 데미지 +" .. G.formatNumber(G.POWER_UPGRADE_AMOUNT) .. " → 지금 " .. G.formatNumber(G.gunDamage(player)))
+	return true
+end
+
+function G.medkitCooldownFor(player)
+	local st = G.stats[player]
+	if st and st.passes and st.passes.pass_medkit_half then return G.MEDKIT_HALF_COOLDOWN end
+	return G.MEDKIT_COOLDOWN
+end
+
+function G.useMedkitWithScrews(player)
+	local st = G.stats[player]
+	if not st then return false end
+	local now = time()
+	local cdLeft = (st.medkitReadyAt or 0) - now
+	if cdLeft &gt; 0 then
+		G.message(player, "🧰 구급상자 쿨타임 중! " .. tostring(math.ceil(cdLeft)) .. "초 남았어요")
+		return false
+	end
+	if st.screws &lt; G.MEDKIT_SCREW_COST then
+		G.message(player, "🔩 나사가 부족해요! 구급상자 = 나사 " .. tostring(G.MEDKIT_SCREW_COST) .. "개 (지금 " .. tostring(st.screws) .. "개)")
+		return false
+	end
+	st.screws = st.screws - G.MEDKIT_SCREW_COST
+	st.medkitReadyAt = now + G.medkitCooldownFor(player)
+	G.applyMaxHp(player, true)
+	G.updateLeaderstats(player)
+	G.updateHud(player)
+	G.message(player, "🧰 구급상자 사용! 체력 100% 회복! (다음 사용까지 " .. tostring(G.medkitCooldownFor(player)) .. "초)")
+	return true
+end
+
+-- 🧰 로벅스 99 구급상자 (Studio 테스트 모드 — 무료로 즉시 회복)
+function G.useMedkitRobux(player)
+	local st = G.stats[player]
+	if not st then return false end
+	G.applyMaxHp(player, true)
+	G.updateHud(player)
+	G.message(player, "🧪 Studio 테스트 모드 — 🧰 구급상자(" .. tostring(G.MEDKIT_ROBUX_COST) .. " 로벅스) 즉시 사용! 체력 100% 회복!")
+	return true
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉑ 로벅스 상품 (패스 4종 + 상품 6종 + 기부함 / 친구 선물)
+--     ※ 실제 결제(MarketplaceService) 호출 없음! Studio 안전 테스트 모드!
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.findProduct(key)
+	for i = 1, #G.PRODUCTS do
+		if G.PRODUCTS[i].key == key then return G.PRODUCTS[i] end
+	end
+	return nil
+end
+
+function G.applyPassEffect(player, key)
+	local st = G.stats[player]
+	if not st then return end
+	if key == "pass_vip_golden_gun" then
+		G.updateGunModel(player)
+	elseif key == "pass_aim_assist" then
+		-- 사거리·각도는 gunRange / gunHalfAngle 이 패스 보유 여부를 매번 확인해요
+	elseif key == "pass_medkit_half" then
+		-- medkitCooldownFor 가 패스 보유 여부를 확인해요
+	elseif key == "pass_screw2x" then
+		-- screwsPerKill 이 패스 보유 여부를 확인해요
+	end
+	G.updateHud(player)
+end
+
+function G.grantProduct(player, prod)
+	local st = G.stats[player]
+	if not st then return end
+	if prod.key == "prod_screw_small" or prod.key == "prod_screw_medium" or prod.key == "prod_screw_large" then
+		G.addScrews(player, prod.grant)
+	elseif prod.key == "prod_medkit_now" then
+		G.applyMaxHp(player, true)
+	elseif prod.key == "prod_damage_boost" then
+		G.addDamage(player, prod.grant)
+	elseif prod.key == "prod_force_map" then
+		st.forceMapNext = true
+	end
+end
+
+function G.buyProduct(player, key)
+	local prod = G.findProduct(key)
+	local st = G.stats[player]
+	if not prod or not st then return false end
+	local isPass = (prod.kind == "pass")
+	if isPass and st.passes[prod.key] then
+		G.message(player, "✅ [" .. prod.name .. "] 이미 보유 중인 패스예요!")
+		return false
+	end
+	if prod.kind == "pass" then
+		st.passes[prod.key] = true
+		G.applyPassEffect(player, prod.key)
+		G.message(player, "🧪 Studio 테스트 모드 — [" .. prod.name .. "] 무료 적용! (" .. tostring(prod.price) .. " 로벅스 자리표시)")
+	elseif prod.kind == "product" then
+		G.grantProduct(player, prod)
+		G.message(player, "🧪 Studio 테스트 모드 — [" .. prod.name .. "] 무료 적용! (" .. tostring(prod.price) .. " 로벅스 자리표시)")
+	elseif prod.kind == "donation" then
+		G.message(player, "💖 기부함 — Studio 테스트 모드 (실제 결제 없음 · 응원 고마워요!)")
+	elseif prod.kind == "gift" then
+		G.addScrews(player, G.GIFT_SCREW_AMOUNT)
+		G.message(player, "🎁 친구 선물 (Studio 테스트 모드) — 나사 +" .. tostring(G.GIFT_SCREW_AMOUNT) .. "개 지급!")
+	end
+	G.updateLeaderstats(player)
+	G.updateHud(player)
+	return true
+end
+
+function G.doDonation(player)
+	local st = G.stats[player]
+	if not st then return end
+	G.message(player, "💖 기부함 (테스트 모드) — 금액 버튼: " .. tostring(G.DONATION_TIERS[1]) .. " / " .. tostring(G.DONATION_TIERS[2]) .. " / " .. tostring(G.DONATION_TIERS[3]) .. " / " .. tostring(G.DONATION_TIERS[4]) .. " 로벅스 · 실제 결제 없음!")
+	return true
+end
+
+function G.doGift(player)
+	local st = G.stats[player]
+	if not st then return false end
+	G.addScrews(player, G.GIFT_SCREW_AMOUNT)
+	G.updateLeaderstats(player)
+	G.updateHud(player)
+	G.message(player, "🎁 친구 선물 (Studio 테스트 모드) — 나사 +" .. tostring(G.GIFT_SCREW_AMOUNT) .. "개 지급!")
+	return true
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉒ leaderstats · 랭킹판
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.setupLeaderstats(player)
+	local old = player:FindFirstChild("leaderstats")
+	if old then old:Destroy() end
+	local ls = Instance.new("Folder")
+	ls.Name = "leaderstats"
+	ls.Parent = player
+	local kills = Instance.new("IntValue")
+	kills.Name = "처치"
+	kills.Value = 0
+	kills.Parent = ls
+	local screws = Instance.new("IntValue")
+	screws.Name = "나사"
+	screws.Value = 0
+	screws.Parent = ls
+	local rebirths = Instance.new("IntValue")
+	rebirths.Name = "환생"
+	rebirths.Value = 0
+	rebirths.Parent = ls
+	G.leaderstats[player] = { kills = kills, screws = screws, rebirths = rebirths }
+end
+
+function G.updateLeaderstats(player)
+	local ls = G.leaderstats[player]
+	local st = G.stats[player]
+	if not ls or not st then return end
+	if ls.kills then ls.kills.Value = st.kills end
+	if ls.screws then ls.screws.Value = st.screws end
+	if ls.rebirths then ls.rebirths.Value = st.rebirths end
+end
+
+function G.updateRankingBoard()
+	local label = G.rankBoardLabel
+	if not label then return end
+	local list = G.playersInGame()
+	local rows = {}
+	for i = 1, #list do
+		local p = list[i]
+		local st = G.stats[p]
+		if st then
+			rows[#rows + 1] = { name = p.Name, damage = st.damage, kills = st.kills, rebirths = st.rebirths }
+		end
+	end
+	table.sort(rows, function(a, b)
+		if a.damage == b.damage then return a.kills &gt; b.kills end
+		return a.damage &gt; b.damage
+	end)
+	local lines = { "🏆 숫자 라이벌 랭킹 🏆" }
+	for i = 1, math.min(5, #rows) do
+		local r = rows[i]
+		lines[#lines + 1] = tostring(i) .. "위 " .. r.name .. " — 🔫 " .. G.formatNumber(r.damage) .. " · 💀 " .. tostring(r.kills) .. " · 🌀 " .. tostring(r.rebirths)
+	end
+	if #rows == 0 then lines[#lines + 1] = "(아직 플레이어가 없어요)" end
+	label.Text = table.concat(lines, "\n")
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉓ 숫자 총 — 데미지 · 사거리 · 줌 · 자동 발사 · 총 모델 진화
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.gunTierFor(damage)
+	local tier = G.GUN_TIERS[1]
+	for i = 1, #G.GUN_TIERS do
+		if damage &gt;= G.GUN_TIERS[i].min then tier = G.GUN_TIERS[i] end
+	end
+	return tier
+end
+
+function G.gunDamage(player)
+	local st = G.stats[player]
+	if not st then return G.START_DAMAGE end
+	return st.damage + st.powerLevel * G.POWER_UPGRADE_AMOUNT
+end
+
+function G.fireInterval(player)
+	local st = G.stats[player]
+	if not st then return G.GUN_INTERVAL end
+	local iv = G.GUN_INTERVAL - st.rateLevel * G.RATE_UPGRADE_STEP
+	if iv &lt; G.RATE_UPGRADE_MIN then iv = G.RATE_UPGRADE_MIN end
+	return iv
+end
+
+function G.hasAimAssist(player)
+	local st = G.stats[player]
+	return st ~= nil and st.passes ~= nil and st.passes.pass_aim_assist == true
+end
+
+function G.gunRange(player)
+	local st = G.stats[player]
+	local range = G.GUN_RANGE
+	if st and st.zoom then
+		if G.hasAimAssist(player) then
+			range = range * G.AIM_ASSIST_ZOOM_MULT
+		else
+			range = range * G.ZOOM_RANGE_MULT
+		end
+	end
+	if G.hasAimAssist(player) then
+		range = range * G.AIM_ASSIST_RANGE_MULT
+	end
+	return range
+end
+
+function G.gunHalfAngle(player)
+	local st = G.stats[player]
+	local deg = G.GUN_HALF_ANGLE_DEG
+	if st and st.zoom then deg = G.ZOOM_HALF_ANGLE_DEG end
+	if G.hasAimAssist(player) then deg = deg * G.AIM_ASSIST_CONE_MULT end
+	if deg &gt; 85 then deg = 85 end
+	return deg
+end
+
+function G.gunBeamColor(player)
+	local st = G.stats[player]
+	if st and st.passes and st.passes.pass_vip_golden_gun then return G.VIP_GOLD_COLOR end
+	if st then return G.gunTierFor(st.damage).color end
+	return Color3.fromRGB(255, 255, 255)
+end
+
+function G.buildGunModel(player)
+	local ch = G.getCharacter(player)
+	if not ch then return end
+	local old = G.gunModels[player]
+	if old and old.model then old.model:Destroy() end
+	local model = Instance.new("Model")
+	model.Name = "숫자총"
+	local body = G.makePart(model, "총몸통", Vector3.new(0.7, 0.7, 1.6), Vector3.new(0, 0, 0), Color3.fromRGB(150, 152, 168))
+	body.Anchored = true
+	body.CanCollide = false
+	local barrel = G.makePart(model, "총열", Vector3.new(0.32, 0.32, 1.5), Vector3.new(0, 0, 0), Color3.fromRGB(150, 152, 168))
+	barrel.Anchored = true
+	barrel.CanCollide = false
+	local grip = G.makePart(model, "손잡이", Vector3.new(0.4, 0.8, 0.45), Vector3.new(0, 0, 0), Color3.fromRGB(150, 152, 168))
+	grip.Anchored = true
+	grip.CanCollide = false
+	local harpoon = G.makePart(model, "작살", Vector3.new(0.18, 0.18, 4.2), Vector3.new(0, 0, 0), Color3.fromRGB(90, 230, 255), Enum.Material.Neon, 1)
+	harpoon.Anchored = true
+	harpoon.CanCollide = false
+	local light = Instance.new("PointLight")
+	light.Brightness = 2
+	light.Range = 10
+	light.Color = Color3.fromRGB(255, 255, 255)
+	light.Enabled = false
+	light.Parent = body
+	local bb, tl = G.makeBillboard(body, "1", 96, 46, 1.6, Color3.fromRGB(255, 240, 150), 26)
+	G.gunModels[player] = { model = model, body = body, barrel = barrel, grip = grip, harpoon = harpoon, label = tl, light = light }
+	model.PrimaryPart = body
+	model.Parent = ch
+	G.updateGunModel(player)
+end
+
+function G.updateGunModel(player)
+	local st = G.stats[player]
+	local gun = G.gunModels[player]
+	if not st or not gun then return end
+	local tier = G.gunTierFor(st.damage)
+	local vip = st.passes ~= nil and st.passes.pass_vip_golden_gun == true
+	local color = tier.color
+	if vip then color = G.VIP_GOLD_COLOR end
+	if gun.body then gun.body.Color = color end
+	if gun.barrel then gun.barrel.Color = color end
+	if gun.grip then gun.grip.Color = color end
+	local glow = tier.glow or vip
+	if gun.light then
+		gun.light.Enabled = glow
+		gun.light.Color = color
+	end
+	if gun.label then
+		gun.label.Text = G.formatNumber(G.gunDamage(player))
+	end
+	if gun.model then
+		gun.model.Name = "숫자총_" .. G.formatNumber(G.gunDamage(player))
+	end
+end
+
+function G.positionGun(player)
+	local gun = G.gunModels[player]
+	local head = G.getHead(player)
+	if not gun or not head then return end
+	local base = head.CFrame * CFrame.new(0.9, -0.4, -1.3)
+	if gun.body then gun.body.CFrame = base end
+	if gun.barrel then gun.barrel.CFrame = base * CFrame.new(0, 0.05, -1.45) end
+	if gun.grip then gun.grip.CFrame = base * CFrame.new(0, -0.6, 0.45) end
+end
+
+function G.positionHarpoon(player)
+	local gun = G.gunModels[player]
+	local st = G.stats[player]
+	local head = G.getHead(player)
+	if not gun or not st or not head or not gun.harpoon then return end
+	local show = (st.weapon == "harpoon")
+	local want = 1
+	if show then want = 0 end
+	if gun.harpoon.Transparency ~= want then gun.harpoon.Transparency = want end
+	if show then
+		gun.harpoon.CFrame = head.CFrame * CFrame.new(0.9, -0.4, -2.0)
+	end
+end
+
+function G.spawnBeam(fromPos, toPos, color)
+	local diff = toPos - fromPos
+	local dist = diff.Magnitude
+	if dist &lt; 0.2 then return nil end
+	local beam = Instance.new("Part")
+	beam.Name = "빔"
+	beam.Anchored = true
+	beam.CanCollide = false
+	beam.Material = Enum.Material.Neon
+	beam.Color = color or Color3.fromRGB(255, 255, 255)
+	beam.Size = Vector3.new(0.25, 0.25, dist)
+	beam.CFrame = CFrame.lookAt(fromPos + diff * 0.5, toPos)
+	beam.Parent = G.fxFolder or G.Workspace
+	G.addFx(beam, G.BEAM_LIFETIME)
+	return beam
+end
+
+function G.targetPos(target)
+	if target.kind == "bot" then return target.bot.pos end
+	if target.kind == "shark" then return target.shark.pos end
+	if target.kind == "player" then
+		local root = G.getRoot(target.player)
+		if root then return root.Position end
+	end
+	return nil
+end
+
+function G.findGunTarget(player, origin, dir, range, cosHalf)
+	local best = nil
+	local bestDist = range + 1
+	for i = 1, #G.bots do
+		local bot = G.bots[i]
+		if bot.alive and bot.map == G.roundMap then
+			local v = bot.pos - origin
+			local dist = v.Magnitude
+			if dist &gt; 0.5 and dist &lt;= range then
+				local dot = (v.X * dir.X + v.Y * dir.Y + v.Z * dir.Z) / dist
+				if dot &gt;= cosHalf and dist &lt; bestDist then
+					best = { kind = "bot", bot = bot, dist = dist }
+					bestDist = dist
+				end
+			end
+		end
+	end
+	if G.roundMap == 4 then
+		for i = 1, #G.sharks do
+			local shark = G.sharks[i]
+			if shark.alive then
+				local v = shark.pos - origin
+				local dist = v.Magnitude
+				if dist &gt; 0.5 and dist &lt;= range then
+					local dot = (v.X * dir.X + v.Y * dir.Y + v.Z * dir.Z) / dist
+					if dot &gt;= cosHalf and dist &lt; bestDist then
+						best = { kind = "shark", shark = shark, dist = dist }
+						bestDist = dist
+					end
+				end
+			end
+		end
+	end
+	local list = G.playersInGame()
+	for i = 1, #list do
+		local p2 = list[i]
+		if p2 ~= player then
+			local root = G.getRoot(p2)
+			local hum = G.getHumanoid(p2)
+			if root and hum and hum.Health &gt; 0 then
+				local v = root.Position - origin
+				local dist = v.Magnitude
+				if dist &gt; 0.5 and dist &lt;= range then
+					local dot = (v.X * dir.X + v.Y * dir.Y + v.Z * dir.Z) / dist
+					if dot &gt;= cosHalf and dist &lt; bestDist then
+						best = { kind = "player", player = p2, dist = dist }
+						bestDist = dist
+					end
+				end
+			end
+		end
+	end
+	return best
+end
+
+function G.findSharkTarget(player, origin, dir, range, cosHalf)
+	local best = nil
+	local bestDist = range + 1
+	for i = 1, #G.sharks do
+		local shark = G.sharks[i]
+		if shark.alive then
+			local v = shark.pos - origin
+			local dist = v.Magnitude
+			if dist &gt; 0.5 and dist &lt;= range then
+				local dot = (v.X * dir.X + v.Y * dir.Y + v.Z * dir.Z) / dist
+				if dot &gt;= cosHalf and dist &lt; bestDist then
+					best = { kind = "shark", shark = shark, dist = dist }
+					bestDist = dist
+				end
+			end
+		end
+	end
+	return best
+end
+
+function G.applyGunHit(player, target, dmg)
+	if target.kind == "bot" then
+		G.damageBot(player, target.bot, dmg)
+	elseif target.kind == "shark" then
+		G.damageShark(player, target.shark, dmg, "gun")
+	elseif target.kind == "player" then
+		G.damagePlayer(target.player, dmg, "gun", player)
+	end
+end
+
+function G.tryGunShot(player, now)
+	local st = G.stats[player]
+	if not st then return false end
+	if G.phase ~= "round" then return false end
+	local root = G.getRoot(player)
+	local head = G.getHead(player)
+	if not root or not head then return false end
+	local interval = G.fireInterval(player)
+	if now &lt; (st.lastGunAt or 0) + interval then return false end
+	st.lastGunAt = now
+	local origin = head.Position
+	local lv = head.CFrame.LookVector
+	local dir = Vector3.new(lv.X, lv.Y, lv.Z)
+	if dir.Magnitude &lt; 0.001 then dir = Vector3.new(0, 0, -1) end
+	dir = dir.Unit
+	local range = G.gunRange(player)
+	local cosHalf = math.cos(math.rad(G.gunHalfAngle(player)))
+	local target = G.findGunTarget(player, origin, dir, range, cosHalf)
+	local dmg = G.gunDamage(player)
+	st.shots = (st.shots or 0) + 1
+	if target then
+		local tp = G.targetPos(target)
+		if tp then G.spawnBeam(origin, tp, G.gunBeamColor(player)) end
+		G.applyGunHit(player, target, dmg)
+	else
+		G.spawnBeam(origin, origin + dir * 45, G.gunBeamColor(player))
+	end
+	return true
+end
+
+function G.tryHarpoonShot(player, now)
+	local st = G.stats[player]
+	if not st then return false end
+	if G.phase ~= "round" or G.roundMap ~= 4 then return false end
+	if now &lt; (st.lastHarpoonAt or 0) + G.HARPOON_INTERVAL then return false end
+	local root = G.getRoot(player)
+	local head = G.getHead(player)
+	if not root or not head then return false end
+	st.lastHarpoonAt = now
+	local origin = head.Position
+	local lv = head.CFrame.LookVector
+	local dir = Vector3.new(lv.X, lv.Y, lv.Z)
+	if dir.Magnitude &lt; 0.001 then dir = Vector3.new(0, 0, -1) end
+	dir = dir.Unit
+	local cosHalf = math.cos(math.rad(G.HARPOON_HALF_ANGLE_DEG))
+	local target = G.findSharkTarget(player, origin, dir, G.HARPOON_RANGE, cosHalf)
+	local color = Color3.fromRGB(90, 230, 255)
+	st.shots = (st.shots or 0) + 1
+	if target then
+		G.spawnBeam(origin, target.shark.pos, color)
+		G.harpoonHitShark(player, target.shark)
+	else
+		G.spawnBeam(origin, origin + dir * 45, color)
+	end
+	return true
+end
+
+function G.toggleZoom(player)
+	local st = G.stats[player]
+	if not st then return end
+	st.zoom = not st.zoom
+	G.message(player, st.zoom and "🔍 줌 ON — 조준 각도가 좁아지고 사거리가 길어져요!" or "🔍 줌 OFF")
+	G.updateHud(player)
+end
+
+function G.toggleAutoFire(player)
+	local st = G.stats[player]
+	if not st then return end
+	st.autoFire = not st.autoFire
+	G.message(player, st.autoFire and "🎯 자동 발사 ON!" or "🎯 자동 발사 OFF — 💥 발사 버튼으로 쏘세요!")
+	G.updateHud(player)
+end
+
+function G.toggleWeapon(player)
+	local st = G.stats[player]
+	if not st then return end
+	if G.phase ~= "round" or G.roundMap ~= 4 then
+		G.message(player, "🔱 작살은 세계 4 바다 속에서만 쓸 수 있어요!")
+		return
+	end
+	if st.weapon == "harpoon" then
+		st.weapon = "gun"
+		G.message(player, "🔫 숫자 총으로 바꿨어요!")
+	else
+		st.weapon = "harpoon"
+		G.message(player, "🔱 작살로 바꿨어요! 상어에게 12방 맞히면 데미지 +1.0!")
+	end
+	G.updateHud(player)
+end
+
+function G.doManualFire(player)
+	local st = G.stats[player]
+	if not st then return end
+	if G.phase ~= "round" then return end
+	local now = time()
+	st.lastGunAt = 0
+	st.lastHarpoonAt = 0
+	if st.weapon == "harpoon" then
+		G.tryHarpoonShot(player, now)
+	else
+		G.tryGunShot(player, now)
+	end
+end
+
+function G.damagePlayer(victim, amount, reason, killer)
+	local hum = G.getHumanoid(victim)
+	if not hum then return false end
+	if hum.Health &lt;= 0 then return false end
+	local newHp = hum.Health - amount
+	if newHp &lt; 0 then newHp = 0 end
+	hum.Health = newHp
+	if newHp &lt;= 0 then
+		if killer and killer ~= victim and G.stats[killer] then
+			G.rewardKill(killer, "normal")
+		end
+		G.onPlayerDied(victim, reason == "gun" and "총에 맞았어요" or "쓰러졌어요")
+	end
+	G.updateHud(victim)
+	return true
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉔ 봇 타겟 (AI 더미) — 혼자서도 Studio에서 바로 테스트!
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.updateBotLabel(bot)
+	if bot.label then
+		bot.label.Text = "🤖 " .. G.formatNumber(bot.hp) .. " / " .. G.formatNumber(bot.maxHp)
+	end
+end
+
+function G.spawnBot(mapIndex, homePos)
+	local body = G.makePart(G.botFolder, "더미봇", Vector3.new(3, 4, 2), homePos, Color3.fromRGB(120, 190, 255))
+	body.Anchored = true
+	body.CanCollide = false
+	local head = G.makeBall(G.botFolder, "봇머리", 2.2, homePos + Vector3.new(0, G.BOT_Y_OFFSET, 0), Color3.fromRGB(255, 220, 130))
+	head.CanCollide = false
+	local bb, tl = G.makeBillboard(body, "", 110, 34, 3.4, Color3.fromRGB(255, 240, 150), 18)
+	bb.Name = "봇이름표"
+	local bot = {
+		kind = "dummy", map = mapIndex, alive = true,
+		hp = G.BOT_HP, maxHp = G.BOT_HP,
+		home = homePos, pos = homePos,
+		phase = math.random() * math.pi * 2,
+		body = body, head = head, label = tl, respawnAt = 0,
+	}
+	G.updateBotLabel(bot)
+	G.bots[#G.bots + 1] = bot
+	return bot
+end
+
+function G.respawnBot(bot)
+	bot.alive = true
+	bot.hp = bot.maxHp
+	bot.pos = bot.home
+	if bot.body then
+		bot.body.Transparency = 0
+		bot.body.Position = bot.home
+	end
+	if bot.head then
+		bot.head.Transparency = 0
+		bot.head.Position = bot.home + Vector3.new(0, G.BOT_Y_OFFSET, 0)
+	end
+	G.updateBotLabel(bot)
+end
+
+function G.damageBot(killer, bot, dmg)
+	if not bot.alive then return end
+	bot.hp = bot.hp - dmg
+	if bot.hp &lt;= 0 then
+		bot.hp = 0
+		G.killBot(killer, bot)
+	else
+		G.updateBotLabel(bot)
+	end
+end
+
+function G.killBot(killer, bot)
+	if not bot.alive then return end
+	bot.alive = false
+	bot.respawnAt = time() + G.BOT_RESPAWN_SECONDS
+	if bot.body then bot.body.Transparency = 1 end
+	if bot.head then bot.head.Transparency = 1 end
+	if bot.label then bot.label.Text = "💨" end
+	if killer and G.stats[killer] then
+		G.rewardKill(killer, "normal")
+	end
+end
+
+function G.tickBots(now)
+	for i = 1, #G.bots do
+		local bot = G.bots[i]
+		if not bot.alive then
+			if now &gt;= bot.respawnAt then
+				G.respawnBot(bot)
+			end
+		else
+			bot.phase = bot.phase + G.BOT_PATROL_SPEED * G.TICK_STEP
+			local nx = bot.home.X + math.cos(bot.phase) * G.BOT_PATROL_RADIUS
+			local nz = bot.home.Z + math.sin(bot.phase) * G.BOT_PATROL_RADIUS
+			bot.pos = Vector3.new(nx, bot.home.Y, nz)
+			if bot.body then bot.body.Position = bot.pos end
+			if bot.head then bot.head.Position = bot.pos + Vector3.new(0, G.BOT_Y_OFFSET, 0) end
+		end
+	end
+end
+
+function G.clearBots()
+	for i = 1, #G.bots do
+		local bot = G.bots[i]
+		if bot.body then bot.body:Destroy() end
+		if bot.head then bot.head:Destroy() end
+	end
+	G.bots = {}
+	for i = 1, #G.sharks do
+		local shark = G.sharks[i]
+		if shark.body then shark.body:Destroy() end
+		if shark.fin then shark.fin:Destroy() end
+		if shark.tail then shark.tail:Destroy() end
+	end
+	G.sharks = {}
+end
+
+function G.spawnBotsForMap(mapIndex)
+	G.clearBots()
+	local m = G.MAPS[mapIndex]
+	local count = G.BOT_COUNT
+	if mapIndex == 4 then count = G.SEA_DUMMY_BOTS end
+	local spots = m.botSpots
+	for i = 1, count do
+		local sp = spots[((i - 1) % #spots) + 1]
+		local home = Vector3.new(m.center.X + sp[1], m.center.Y + sp[2], m.center.Z + sp[3])
+		G.spawnBot(mapIndex, home)
+	end
+	if mapIndex == 4 then
+		for i = 1, G.SEA_SHARK_COUNT do
+			G.spawnShark(i)
+		end
+	end
+end
+
+function G.devSpawnBot()
+	local mapIndex = G.roundMap
+	if G.phase ~= "round" then mapIndex = 1 end
+	local m = G.MAPS[mapIndex]
+	local spots = m.botSpots
+	local sp = spots[math.random(1, #spots)]
+	local home = Vector3.new(m.center.X + sp[1], m.center.Y + sp[2], m.center.Z + sp[3])
+	local bot = G.spawnBot(mapIndex, home)
+	G.announce("🤖 테스트 봇이 등장했어요!")
+	return bot
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉕ 상어 (세계 4 바다 속) — 작살 12방 처치 → 데미지 +1.0 · 물리면 체력 20% 감소
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.updateSharkLabel(shark)
+	if shark.label then
+		shark.label.Text = "🦈 작살 " .. tostring(shark.hits) .. "/" .. tostring(G.SEA_SHARK_HITS_TO_KILL) .. " · 총 " .. G.formatNumber(math.ceil(shark.hp)) .. "/" .. tostring(G.SEA_SHARK_HP)
+	end
+end
+
+function G.spawnShark(index)
+	local m = G.MAPS[4]
+	local c = m.center
+	local offs = { { 44, 4, 30 }, { -44, 4, -30 }, { 44, 4, -30 }, { -44, 4, 30 } }
+	local o = offs[index] or offs[1]
+	local home = Vector3.new(c.X + o[1], c.Y + 4, c.Z + o[3])
+	local body = G.makePart(G.botFolder, "상어몸통", Vector3.new(3.6, 2.2, 7), home, Color3.fromRGB(110, 140, 170))
+	body.Anchored = true
+	body.CanCollide = false
+	local fin = G.makePart(G.botFolder, "상어지느러미", Vector3.new(0.6, 2.2, 2.4), home + Vector3.new(0, 1.8, 0), Color3.fromRGB(140, 170, 200))
+	fin.Anchored = true
+	fin.CanCollide = false
+	local tail = G.makePart(G.botFolder, "상어꼬리", Vector3.new(2.6, 2.4, 0.6), home + Vector3.new(0, 0, 3.8), Color3.fromRGB(140, 170, 200))
+	tail.Anchored = true
+	tail.CanCollide = false
+	local bb, tl = G.makeBillboard(body, "", 190, 36, 3.6, Color3.fromRGB(255, 220, 120), 18)
+	bb.Name = "상어이름표"
+	local shark = {
+		kind = "shark", alive = true,
+		hp = G.SEA_SHARK_HP, maxHp = G.SEA_SHARK_HP, hits = 0,
+		home = home, pos = home,
+		body = body, fin = fin, tail = tail, label = tl,
+		nextBiteAt = 0, respawnAt = 0, index = index,
+	}
+	G.updateSharkLabel(shark)
+	G.sharks[#G.sharks + 1] = shark
+	return shark
+end
+
+function G.respawnShark(shark)
+	shark.alive = true
+	shark.hp = shark.maxHp
+	shark.hits = 0
+	shark.pos = shark.home
+	if shark.body then
+		shark.body.Transparency = 0
+		shark.body.Position = shark.home
+	end
+	if shark.fin then
+		shark.fin.Transparency = 0
+		shark.fin.Position = shark.home + Vector3.new(0, 1.8, 0)
+	end
+	if shark.tail then
+		shark.tail.Transparency = 0
+		shark.tail.Position = shark.home + Vector3.new(0, 0, 3.8)
+	end
+	G.updateSharkLabel(shark)
+end
+
+function G.seaSharkBite(shark, player)
+	local hit = G.damagePercent(player, G.SEA_SHARK_BITE_PCT, 0.4)
+	if hit then
+		G.message(player, "🦈 앗! 상어에게 물렸어요! 체력 -" .. tostring(G.SEA_SHARK_BITE_PCT) .. "%")
+	end
+end
+
+function G.damageShark(killer, shark, dmg, cause)
+	if not shark.alive then return end
+	shark.hp = shark.hp - dmg
+	if shark.hp &lt;= 0 then
+		shark.hp = 0
+		G.killShark(killer, shark, "gun")
+	else
+		G.updateSharkLabel(shark)
+	end
+end
+
+function G.harpoonHitShark(killer, shark)
+	if not shark.alive then return end
+	shark.hits = shark.hits + 1
+	if shark.hits &gt;= G.SEA_SHARK_HITS_TO_KILL then
+		G.killShark(killer, shark, "harpoon")
+	else
+		G.updateSharkLabel(shark)
+	end
+end
+
+function G.killShark(killer, shark, cause)
+	if not shark.alive then return end
+	shark.alive = false
+	shark.respawnAt = time() + G.SEA_SHARK_RESPAWN_SECONDS
+	if shark.body then shark.body.Transparency = 1 end
+	if shark.fin then shark.fin.Transparency = 1 end
+	if shark.tail then shark.tail.Transparency = 1 end
+	if shark.label then shark.label.Text = "💨" end
+	if killer and G.stats[killer] then
+		if cause == "harpoon" then
+			G.rewardKill(killer, "shark")
+			G.announce("🦈 " .. killer.Name .. " 님이 상어를 작살 " .. tostring(G.SEA_SHARK_HITS_TO_KILL) .. "방으로 처치! 데미지 +" .. G.formatNumber(G.SEA_SHARK_KILL_UPGRADE) .. "!")
+		else
+			G.rewardKill(killer, "normal")
+			G.announce("🦈 " .. killer.Name .. " 님이 상어를 숫자 총으로 처치!")
+		end
+	end
+end
+
+function G.tickSharks(now)
+	local c = G.MAPS[4].center
+	local players = G.playersInGame()
+	for i = 1, #G.sharks do
+		local shark = G.sharks[i]
+		if not shark.alive then
+			if now &gt;= shark.respawnAt then G.respawnShark(shark) end
+		else
+			local target = nil
+			local best = 1e9
+			for j = 1, #players do
+				local p = players[j]
+				local root = G.getRoot(p)
+				local hum = G.getHumanoid(p)
+				if root and hum and hum.Health &gt; 0 then
+					local d = (root.Position - shark.pos).Magnitude
+					if d &lt; best then
+						best = d
+						target = p
+					end
+				end
+			end
+			if target and best &lt;= G.SEA_SHARK_AGGRO_RANGE then
+				local root = G.getRoot(target)
+				local dx = root.Position.X - shark.pos.X
+				local dz = root.Position.Z - shark.pos.Z
+				local flat = math.sqrt(dx * dx + dz * dz)
+				if flat &gt; 0.01 then
+					local step = G.SEA_SHARK_SPEED * G.TICK_STEP
+					if step &gt; flat then step = flat end
+					local nx = shark.pos.X + (dx / flat) * step
+					local nz = shark.pos.Z + (dz / flat) * step
+					shark.pos = Vector3.new(nx, c.Y + 4, nz)
+				end
+				if best &lt;= G.SEA_SHARK_BITE_RANGE and now &gt;= shark.nextBiteAt then
+					shark.nextBiteAt = now + G.SEA_SHARK_BITE_COOLDOWN
+					G.seaSharkBite(shark, target)
+				end
+			end
+			if shark.body then shark.body.Position = shark.pos end
+			if shark.fin then shark.fin.Position = shark.pos + Vector3.new(0, 1.8, 0) end
+			if shark.tail then shark.tail.Position = shark.pos + Vector3.new(0, 0, 3.8) end
+		end
+	end
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉖ 세계 만들기 — 로비 대기실 (안전 바닥 · 랭킹판 · 상점 · 환생 제단 · 기부함)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.buildLobby()
+	local folder = Instance.new("Folder")
+	folder.Name = "NR_로비"
+	folder.Parent = G.Workspace
+	G.lobbyFolder = folder
+
+	-- 안전 바닥 (120 × 2 × 120 · 윗면 Y = 1)
+	G.lobbyFloor = G.makePart(folder, "안전바닥", G.LOBBY_FLOOR_SIZE, G.LOBBY_FLOOR_POS, Color3.fromRGB(255, 240, 200))
+	G.makePart(folder, "로비테두리", Vector3.new(124, 1.2, 124), Vector3.new(0, -1.2, 0), Color3.fromRGB(58, 49, 87))
+
+	-- 로비스폰 (우리 스폰 · 기본 SpawnLocation 은 나중에 정리)
+	local sp = Instance.new("SpawnLocation")
+	sp.Name = "NR_로비스폰"
+	sp.Size = Vector3.new(12, 1, 12)
+	sp.Position = Vector3.new(0, 1.5, 12)
+	sp.Anchored = true
+	sp.CanCollide = true
+	sp.Color = Color3.fromRGB(255, 210, 63)
+	sp.Duration = 0
+	sp.Parent = folder
+	G.lobbySpawn = sp
+
+	-- 🏆 랭킹판
+	local board = G.makePart(folder, "랭킹판", Vector3.new(24, 13, 0.8), Vector3.new(0, 8.5, -34), Color3.fromRGB(58, 49, 87))
+	G.makePart(folder, "랭킹기둥L", Vector3.new(1.5, 8, 1.5), Vector3.new(-10, 3, -34), Color3.fromRGB(120, 100, 60))
+	G.makePart(folder, "랭킹기둥R", Vector3.new(1.5, 8, 1.5), Vector3.new(10, 3, -34), Color3.fromRGB(120, 100, 60))
+	local bb, tl = G.makeBillboard(board, "🏆 숫자 라이벌 랭킹 🏆", 380, 210, 0, Color3.fromRGB(255, 240, 150), 24)
+	bb.Name = "랭킹글자"
+	G.rankBoardLabel = tl
+
+	-- 🛒 상점
+	local shopStand = G.makePart(folder, "상점", Vector3.new(10, 6, 6), Vector3.new(-32, 4, -14), Color3.fromRGB(255, 170, 60))
+	local shopBB = G.makeBillboard(shopStand, "🛒 상점 (오른쪽 🛒 버튼)", 210, 46, 5, Color3.fromRGB(255, 255, 255), 20)
+	shopBB.Name = "상점간판"
+	G.makePart(folder, "상점지붕", Vector3.new(12, 0.8, 8), Vector3.new(-32, 7.4, -14), Color3.fromRGB(220, 90, 60))
+
+	-- 🌀 환생 제단
+	local altar = G.makePart(folder, "환생제단", Vector3.new(14, 0.6, 14), Vector3.new(32, 1.3, -14), Color3.fromRGB(150, 90, 220), Enum.Material.Neon, 0.05)
+	local beam = G.makePart(folder, "환생제단빛기둥", Vector3.new(2, 12, 2), Vector3.new(32, 7.3, -14), Color3.fromRGB(190, 130, 255), Enum.Material.Neon, 0.6)
+	beam.CanCollide = false
+	local altarBB = G.makeBillboard(altar, "🌀 환생 제단 — 데미지 100 → 환생!", 250, 46, 4, Color3.fromRGB(230, 200, 255), 19)
+	altarBB.Name = "환생제단간판"
+	for i = 1, 4 do
+		local ox = -6
+		local oz = -6
+		if i == 2 then ox = 6 end
+		if i == 3 then oz = 6 end
+		if i == 4 then ox = 6; oz = 6 end
+		G.makePart(folder, "환생기둥" .. i, Vector3.new(1, 5, 1), Vector3.new(32 + ox, 3.5, -14 + oz), Color3.fromRGB(150, 110, 220))
+	end
+
+	-- 💖 기부함
+	local don = G.makePart(folder, "기부함", Vector3.new(6, 6, 5), Vector3.new(0, 4, -20), Color3.fromRGB(240, 110, 170))
+	local donBB = G.makeBillboard(don, "💖 기부함 (테스트 모드)", 190, 42, 4.5, Color3.fromRGB(255, 220, 240), 19)
+	donBB.Name = "기부함간판"
+
+	-- 가로등 4개 (로비 장식)
+	local lampSpots = { { -26, 26 }, { 26, 26 }, { -26, -34 }, { 26, -34 } }
+	for i = 1, #lampSpots do
+		local ls = lampSpots[i]
+		G.makePart(folder, "로비가로등기둥" .. i, Vector3.new(0.6, 8, 0.6), Vector3.new(ls[1], 5, ls[2]), Color3.fromRGB(245, 245, 255))
+		local lamp = G.makeBall(folder, "로비가로등불" .. i, 2.2, Vector3.new(ls[1], 9.4, ls[2]), Color3.fromRGB(255, 230, 160), Enum.Material.Neon, 0.1)
+		local pl = Instance.new("PointLight")
+		pl.Brightness = 2
+		pl.Range = 20
+		pl.Color = Color3.fromRGB(255, 225, 160)
+		pl.Parent = lamp
+	end
+	G.updateRankingBoard()
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉗ 세계 1 — 석촌 호수 (분홍 원형 벚꽃 산책길 + 가로등 + 가운데 호수)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.buildMapLake()
+	local m = G.MAPS[1]
+	local c = m.center
+	local folder = Instance.new("Folder")
+	folder.Name = "NR_세계1_석촌호수"
+	folder.Parent = G.mapFolder
+
+	-- 가운데 호수 (물 · 연출용 · 펜스 없음 → 빠지면 아래로 떨어져 즉사!)
+	local water = G.makePart(folder, "호수물", Vector3.new(220, 1, 220), Vector3.new(c.X, c.Y + G.LAKE_WATER_Y, c.Z), Color3.fromRGB(120, 190, 235), Enum.Material.SmoothPlastic, 0.35)
+	water.CanCollide = false
+
+	-- 분홍색 원형 산책길: 24 각도 × 3줄 (안쪽 40 → 바깥쪽 68)
+	local rings = { { 40, 50 }, { 50, 59 }, { 59, 68 } }
+	for i = 1, G.LAKE_SEGMENTS do
+		local a = (i - 1) / G.LAKE_SEGMENTS * math.pi * 2
+		for r = 1, #rings do
+			local r0 = rings[r][1]
+			local r1 = rings[r][2]
+			local mid = (r0 + r1) / 2
+			local width = r1 - r0 + 0.4
+			local chord = 2 * r1 * math.sin(math.pi / G.LAKE_SEGMENTS) + 0.6
+			local px = c.X + math.cos(a) * mid
+			local pz = c.Z + math.sin(a) * mid
+			local color = Color3.fromRGB(255, 170, 200)
+			if (i + r) % 2 == 0 then color = Color3.fromRGB(255, 205, 225) end
+			local tile = G.makePart(folder, "벚꽃산책길", Vector3.new(width, 2, chord), Vector3.new(px, c.Y + (i % 3) * 0.012, pz), color)
+			tile.Size = Vector3.new(width, 2, chord)
+			tile.CFrame = CFrame.new(px, c.Y + (i % 3) * 0.012, pz) * CFrame.Angles(0, -a, 0)
+		end
+	end
+
+	-- 가로등 12개 (산책길 바깥쪽)
+	for i = 1, G.LAKE_LAMPS do
+		local a = (i - 1) / G.LAKE_LAMPS * math.pi * 2
+		local px = c.X + math.cos(a) * 65
+		local pz = c.Z + math.sin(a) * 65
+		local pole = G.makePart(folder, "가로등기둥", Vector3.new(0.6, 9, 0.6), Vector3.new(px, c.Y + 5.5, pz), Color3.fromRGB(245, 245, 255))
+		pole.CanCollide = false
+		local lamp = G.makeBall(folder, "가로등불", 2.4, Vector3.new(px, c.Y + 10.2, pz), Color3.fromRGB(255, 230, 160), Enum.Material.Neon, 0.1)
+		local pl = Instance.new("PointLight")
+		pl.Brightness = 3
+		pl.Range = 22
+		pl.Color = Color3.fromRGB(255, 225, 160)
+		pl.Parent = lamp
+	end
+
+	-- 떨어져 있는 벚꽃잎 24장 (장식)
+	for i = 1, 24 do
+		local a = i * 0.72
+		local r = 43 + (i % 5) * 5
+		local petal = G.makeFlat(folder, "벚꽃잎", 1.4, Vector3.new(c.X + math.cos(a) * r, c.Y + 1.2, c.Z + math.sin(a) * r), Color3.fromRGB(255, 150, 190), Enum.Material.SmoothPlastic, 0.2)
+		petal.CanCollide = false
+	end
+end
+
+function G.tickLake(now)
+	-- 호수·바깥으로 떨어지면 tickPlayerHazards 의 hazardDeath (Y &lt; 중심 - 8) 가 즉사 처리!
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉘ 세계 2 — 귤나무 (펜스 안 귤나무 7그루 · 나가면 즉사 · 귤 떨어짐)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.buildOrchardTree(folder, x, z, baseY)
+	local trunk = G.makePart(folder, "귤나무기둥", Vector3.new(2.2, 7, 2.2), Vector3.new(x, baseY + 4.5, z), Color3.fromRGB(139, 90, 43))
+	trunk.CanCollide = false
+	G.makeBall(folder, "귤나무잎", 9, Vector3.new(x, baseY + 9.5, z), Color3.fromRGB(60, 160, 80))
+	G.makeBall(folder, "귤나무잎", 6.5, Vector3.new(x + 2.4, baseY + 11, z - 1), Color3.fromRGB(75, 175, 90))
+	G.makeBall(folder, "귤나무잎", 6.5, Vector3.new(x - 2.4, baseY + 10.8, z + 1), Color3.fromRGB(75, 175, 90))
+	for k = 1, 5 do
+		local ang = k * 1.3
+		local fx = x + math.cos(ang) * 3.4
+		local fz = z + math.sin(ang) * 3.4
+		local fy = baseY + 9.0 + (k % 2) * 1.4
+		G.makeBall(folder, "귤", 1.7, Vector3.new(fx, fy, fz), Color3.fromRGB(255, 150, 30))
+	end
+end
+
+function G.buildMapOrchard()
+	local m = G.MAPS[2]
+	local c = m.center
+	local folder = Instance.new("Folder")
+	folder.Name = "NR_세계2_귤나무"
+	folder.Parent = G.mapFolder
+
+	G.makePart(folder, "귤밭바닥", Vector3.new(90, 2, 90), Vector3.new(c.X, c.Y, c.Z), Color3.fromRGB(120, 190, 90))
+	local half = G.ORCHARD_HALF
+
+	-- 펜스 (모양만 · 통과는 되지만 밖으로 나가면 즉사!)
+	for side = 0, 3 do
+		for i = 0, 12 do
+			local t = -half + (2 * half) * i / 12
+			local px = c.X + t
+			local pz = c.Z - half
+			if side == 1 then pz = c.Z + half end
+			if side == 2 then px = c.X - half; pz = c.Z + t end
+			if side == 3 then px = c.X + half; pz = c.Z + t end
+			local post = G.makePart(folder, "펜스기둥", Vector3.new(0.6, 4.4, 0.6), Vector3.new(px, c.Y + 3.2, pz), Color3.fromRGB(140, 95, 50))
+			post.CanCollide = false
+		end
+		local rx = c.X
+		local rz = c.Z - half
+		local sx = 2 * half + 0.6
+		local sz = 0.35
+		if side == 1 then rz = c.Z + half end
+		if side == 2 then rx = c.X - half; rz = c.Z; sx = 0.35; sz = 2 * half + 0.6 end
+		if side == 3 then rx = c.X + half; rz = c.Z; sx = 0.35; sz = 2 * half + 0.6 end
+		for lvl = 1, 2 do
+			local rail = G.makePart(folder, "펜스레일", Vector3.new(sx, 0.3, sz), Vector3.new(rx, c.Y + 2.2 + lvl * 1.4, rz), Color3.fromRGB(170, 120, 70))
+			rail.CanCollide = false
+		end
+	end
+
+	-- 귤나무 7그루
+	for i = 1, #G.ORCHARD_TREE_SPOTS do
+		local sp = G.ORCHARD_TREE_SPOTS[i]
+		G.buildOrchardTree(folder, c.X + sp[1], c.Z + sp[2], c.Y)
+	end
+end
+
+function G.spawnProjectile(kind, x, z, now, groundY)
+	local pr = { kind = kind, x = x, z = z, groundY = groundY or 1, state = "warn", warnUntil = now, y = groundY or 1 }
+	local color = Color3.fromRGB(255, 150, 40)
+	local shadowColor = Color3.fromRGB(110, 70, 20)
+	local ballSize = 3
+	if kind == "tangerine" then
+		pr.warnDuration = G.ORCHARD_TANGERINE_WARN
+		pr.dropHeight = G.ORCHARD_TANGERINE_DROP_HEIGHT
+		pr.speed = G.ORCHARD_TANGERINE_SPEED
+		pr.radius = G.ORCHARD_TANGERINE_RADIUS
+		pr.pct = G.ORCHARD_TANGERINE_PCT
+		pr.invuln = G.ORCHARD_TANGERINE_INVULN
+		pr.label = "🍊 귤에 맞았다! 체력 -" .. tostring(G.ORCHARD_TANGERINE_PCT) .. "%"
+	else
+		pr.warnDuration = G.VOLCANO_WARN
+		pr.dropHeight = G.VOLCANO_FIREBALL_DROP_HEIGHT
+		pr.speed = G.VOLCANO_FIREBALL_SPEED
+		pr.radius = G.VOLCANO_FIREBALL_RADIUS
+		pr.pct = G.VOLCANO_FIREBALL_PCT
+		pr.invuln = G.VOLCANO_FIREBALL_INVULN
+		pr.label = "🔥 불덩이에 맞았다! 체력 -" .. tostring(G.VOLCANO_FIREBALL_PCT) .. "%"
+		color = Color3.fromRGB(255, 110, 20)
+		shadowColor = Color3.fromRGB(255, 50, 40)
+		ballSize = 4.4
+	end
+	pr.warnUntil = now + pr.warnDuration
+	pr.shadow = G.makeFlat(G.fxFolder, kind .. "_경고원", pr.radius * 2, Vector3.new(x, pr.groundY + 0.2, z), shadowColor, Enum.Material.Neon, 0.35)
+	pr.part = G.makeBall(G.fxFolder, kind, ballSize, Vector3.new(x, pr.groundY + pr.dropHeight, z), color, Enum.Material.Neon, 0.1)
+	pr.part.Transparency = 1
+	G.projectiles[#G.projectiles + 1] = pr
+	return pr
+end
+
+function G.spawnTangerine(now)
+	local m = G.MAPS[2]
+	local c = m.center
+	local span = G.ORCHARD_HALF - 8
+	local dx = (math.random() - 0.5) * 2 * span
+	local dz = (math.random() - 0.5) * 2 * span
+	return G.spawnProjectile("tangerine", c.X + dx, c.Z + dz, now, c.Y + 1)
+end
+
+function G.resolveProjectileImpact(pr, now)
+	if pr.shadow then pr.shadow:Destroy() end
+	if pr.part then pr.part:Destroy() end
+	local splashColor = Color3.fromRGB(255, 150, 40)
+	if pr.kind ~= "tangerine" then splashColor = Color3.fromRGB(255, 90, 30) end
+	local splash = G.makeFlat(G.fxFolder, "착탄", pr.radius * 2, Vector3.new(pr.x, pr.groundY + 0.25, pr.z), splashColor, Enum.Material.Neon, 0.4)
+	G.addFx(splash, 0.35)
+	local players = G.playersInGame()
+	for i = 1, #players do
+		local p = players[i]
+		local root = G.getRoot(p)
+		if root then
+			local dx = root.Position.X - pr.x
+			local dz = root.Position.Z - pr.z
+			local flat = math.sqrt(dx * dx + dz * dz)
+			if flat &lt;= pr.radius then
+				local hit = G.damagePercent(p, pr.pct, pr.invuln)
+				if hit then
+					G.message(p, pr.label)
+				end
+			end
+		end
+	end
+end
+
+function G.tickProjectiles(now)
+	for i = #G.projectiles, 1, -1 do
+		local pr = G.projectiles[i]
+		if pr.state == "warn" then
+			if now &gt;= pr.warnUntil then
+				pr.state = "fall"
+				pr.y = pr.groundY + pr.dropHeight
+				pr.part.Transparency = 0.1
+				pr.part.Position = Vector3.new(pr.x, pr.y, pr.z)
+				if pr.shadow then pr.shadow.Transparency = 0.6 end
+			end
+		elseif pr.state == "fall" then
+			pr.y = pr.y - pr.speed * G.TICK_STEP
+			pr.part.Position = Vector3.new(pr.x, pr.y, pr.z)
+			if pr.y &lt;= pr.groundY + 1.2 then
+				G.resolveProjectileImpact(pr, now)
+				table.remove(G.projectiles, i)
+			end
+		end
+	end
+end
+
+function G.tickOrchard(now)
+	local m = G.MAPS[2]
+	local c = m.center
+	-- 펜스 밖으로 나가면 즉사!
+	local players = G.playersInGame()
+	for i = 1, #players do
+		local p = players[i]
+		local root = G.getRoot(p)
+		if root then
+			local pos = root.Position
+			if math.abs(pos.X - c.X) &gt; G.ORCHARD_HALF or math.abs(pos.Z - c.Z) &gt; G.ORCHARD_HALF then
+				G.killPlayer(p, "펜스 밖으로 나가서!")
+			end
+		end
+	end
+	-- 4초마다 귤 2개가 하늘에서!
+	if now &gt;= (G.orchardNextWaveAt or 0) then
+		G.orchardNextWaveAt = now + G.ORCHARD_TANGERINE_INTERVAL
+		for i = 1, G.ORCHARD_TANGERINE_BATCH do
+			G.spawnTangerine(now)
+		end
+	end
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉙ 세계 3 — 블랙홀 우주 (지구 · 화성 · 수성 · 목성 · 태양 · 블랙홀)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.buildMapSpace()
+	local m = G.MAPS[3]
+	local c = m.center
+	local folder = Instance.new("Folder")
+	folder.Name = "NR_세계3_블랙홀우주"
+	folder.Parent = G.mapFolder
+
+	-- 별 46개
+	for i = 1, G.SPACE_STARS do
+		local ang = i * 2.399963
+		local r = 60 + (i % 7) * 22
+		local y = c.Y + 36 + (i % 9) * 10
+		local sx = c.X + math.cos(ang) * r
+		local sz = c.Z + math.sin(ang) * r
+		G.makeBall(folder, "별", 1.4 + (i % 3) * 0.6, Vector3.new(sx, y, sz), Color3.fromRGB(255, 255, 240), Enum.Material.Neon, 0.1)
+	end
+
+	-- 🕳️ 가운데 거대 블랙홀
+	local bhPos = Vector3.new(c.X, c.Y + 10, c.Z)
+	local bhCore = G.makeBall(folder, "블랙홀", G.SPACE_BLACKHOLE_RADIUS * 2, bhPos, Color3.fromRGB(5, 5, 12))
+	local bhGlow = G.makeBall(folder, "블랙홀빛", G.SPACE_BLACKHOLE_RADIUS * 2 + 7, bhPos, Color3.fromRGB(120, 60, 255), Enum.Material.Neon, 0.72)
+
+	-- 🌍 지구 (닿으면 튕겨 나감!) · 🔴 화성 · ⚪ 수성 · 🟠 목성 (천천히 끌어당김) · ☀️ 태양 (즉사!)
+	local earthPos = Vector3.new(c.X + 64, c.Y + 10, c.Z - 38)
+	local earth = G.makeBall(folder, "지구", G.SPACE_EARTH_RADIUS * 2, earthPos, Color3.fromRGB(60, 150, 230))
+	G.makeBall(folder, "지구대륙", G.SPACE_EARTH_RADIUS * 1.5, earthPos + Vector3.new(1.5, 1.5, -1.5), Color3.fromRGB(90, 190, 110), Enum.Material.SmoothPlastic, 0.05)
+	local marsPos = Vector3.new(c.X, c.Y + 8, c.Z - 70)
+	local mars = G.makeBall(folder, "화성", G.SPACE_MARS_RADIUS * 2, marsPos, Color3.fromRGB(200, 90, 60))
+	local mercuryPos = Vector3.new(c.X - 58, c.Y + 6, c.Z + 30)
+	local mercury = G.makeBall(folder, "수성", G.SPACE_MERCURY_RADIUS * 2, mercuryPos, Color3.fromRGB(170, 170, 170))
+	local jupiterPos = Vector3.new(c.X + 70, c.Y + 18, c.Z + 46)
+	local jupiter = G.makeBall(folder, "목성", G.SPACE_JUPITER_RADIUS * 2, jupiterPos, Color3.fromRGB(220, 180, 120))
+	local sunPos = Vector3.new(c.X - 74, c.Y + 10, c.Z - 40)
+	local sun = G.makeBall(folder, "태양", G.SPACE_SUN_RADIUS * 2, sunPos, Color3.fromRGB(255, 190, 50), Enum.Material.Neon, 0.05)
+	local sunLight = Instance.new("PointLight")
+	sunLight.Brightness = 5
+	sunLight.Range = 60
+	sunLight.Color = Color3.fromRGB(255, 200, 90)
+	sunLight.Parent = sun
+
+	-- 플레이어 스폰 소행성 (블랙홀에서 46칸 떨어진 안전한 돌)
+	G.makePart(folder, "스폰소행성", Vector3.new(30, 3, 20), Vector3.new(c.X, c.Y + 2, c.Z + 46), Color3.fromRGB(120, 110, 130))
+	G.makePart(folder, "소행성2", Vector3.new(18, 2, 18), Vector3.new(c.X + 40, c.Y + 2, c.Z + 8), Color3.fromRGB(110, 100, 125))
+	G.makePart(folder, "소행성3", Vector3.new(18, 2, 18), Vector3.new(c.X - 40, c.Y + 2, c.Z + 8), Color3.fromRGB(110, 100, 125))
+
+	G.space = {
+		center = c,
+		blackHole = { part = bhCore, glow = bhGlow, home = bhPos, radius = G.SPACE_BLACKHOLE_RADIUS },
+		earth = { part = earth, home = earthPos, radius = G.SPACE_EARTH_RADIUS },
+		mars = { part = mars, home = marsPos, radius = G.SPACE_MARS_RADIUS },
+		mercury = { part = mercury, home = mercuryPos, radius = G.SPACE_MERCURY_RADIUS },
+		jupiter = { part = jupiter, home = jupiterPos, radius = G.SPACE_JUPITER_RADIUS },
+		sun = { part = sun, home = sunPos, radius = G.SPACE_SUN_RADIUS },
+	}
+end
+
+function G.tickSpace(now)
+	local c = G.MAPS[3].center
+	local sp = G.space
+	if not sp then return end
+	if G.blackHoleActive then
+		G.tickBlackHole(now)
+		return
+	end
+	local players = G.playersInGame()
+	for i = 1, #players do
+		local p = players[i]
+		local st = G.stats[p]
+		local root = G.getRoot(p)
+		local hum = G.getHumanoid(p)
+		if st and root and hum and hum.Health &gt; 0 then
+			local pos = root.Position
+			local dSun = (pos - sp.sun.home).Magnitude
+			if dSun &lt;= sp.sun.radius + 2.5 then
+				G.killPlayer(p, "☀️ 태양에 닿았어요! 즉사!")
+			else
+				local dEarth = (pos - sp.earth.home).Magnitude
+				if dEarth &lt;= sp.earth.radius + 4 and now &gt;= (st.earthBounceReadyAt or 0) then
+					local away = (pos - sp.earth.home)
+					if away.Magnitude &lt; 0.01 then away = Vector3.new(0, 1, 0) end
+					root.AssemblyLinearVelocity = away.Unit * G.SPACE_EARTH_BOUNCE + Vector3.new(0, 30, 0)
+					st.earthBounceReadyAt = now + G.SPACE_EARTH_BOUNCE_COOLDOWN
+					G.message(p, "🌍 지구에 튕겨 나갔어요!")
+				end
+				local dJup = (pos - sp.jupiter.home).Magnitude
+				if dJup &lt;= G.SPACE_JUPITER_PULL_RANGE then
+					local pullDir = (sp.jupiter.home - pos)
+					if pullDir.Magnitude &gt; 0.01 then
+						local v = root.AssemblyLinearVelocity or Vector3.new(0, 0, 0)
+						root.AssemblyLinearVelocity = v + pullDir.Unit * (G.SPACE_JUPITER_PULL_SPEED * G.TICK_STEP)
+					end
+				end
+			end
+		end
+	end
+end
+
+function G.triggerBlackHole(now)
+	G.blackHoleActive = true
+	G.blackHoleStartAt = now
+	G.blackHoleEndsAt = now + G.SPACE_BLACKHOLE_SEQUENCE_SECONDS
+	G.announce("🌀 5분이 지나 아무도 끝내지 못했어요! 블랙홀이 모든 행성과 플레이어를 빨려 들어가게 해요!!")
+end
+
+function G.tickBlackHole(now)
+	local sp = G.space
+	if not sp then return end
+	local total = G.SPACE_BLACKHOLE_SEQUENCE_SECONDS
+	local t = (now - G.blackHoleStartAt) / total
+	if t &lt; 0 then t = 0 end
+	if t &gt; 1 then t = 1 end
+	local bhPos = sp.blackHole.home
+	local names = { "earth", "mars", "mercury", "jupiter", "sun" }
+	for i = 1, #names do
+		local planet = sp[names[i]]
+		if planet and planet.part then
+			local pos = planet.home + (bhPos - planet.home) * (t * t)
+			planet.part.Position = pos
+		end
+	end
+	if sp.blackHole.glow then
+		sp.blackHole.glow.Transparency = 0.72 - t * 0.5
+	end
+	local players = G.playersInGame()
+	for i = 1, #players do
+		local p = players[i]
+		local root = G.getRoot(p)
+		local hum = G.getHumanoid(p)
+		if root and hum and hum.Health &gt; 0 then
+			local toCenter = bhPos - root.Position
+			local dist = toCenter.Magnitude
+			if dist &lt;= sp.blackHole.radius + 2 then
+				G.killPlayer(p, "🌀 블랙홀에 빨려 들어갔어요!")
+			elseif dist &gt; 0.01 then
+				local speed = G.SPACE_BLACKHOLE_PULL_SPEED * (0.4 + t)
+				root.AssemblyLinearVelocity = toCenter.Unit * speed
+			end
+		end
+	end
+end
+
+function G.resetBlackHoleVisuals()
+	G.blackHoleActive = false
+	local sp = G.space
+	if not sp then return end
+	local names = { "earth", "mars", "mercury", "jupiter", "sun" }
+	for i = 1, #names do
+		local planet = sp[names[i]]
+		if planet and planet.part then
+			planet.part.Position = planet.home
+		end
+	end
+	if sp.blackHole.glow then sp.blackHole.glow.Transparency = 0.72 end
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉚ 세계 4 — 바다 속 (스쿠버 · 작살 + 숫자 총 · 상어 AI · 보석 · 해초/바위/공기방울)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.buildMapSea()
+	local m = G.MAPS[4]
+	local c = m.center
+	local folder = Instance.new("Folder")
+	folder.Name = "NR_세계4_바다속"
+	folder.Parent = G.mapFolder
+
+	G.makePart(folder, "해저바닥", Vector3.new(120, 2, 120), Vector3.new(c.X, c.Y, c.Z), Color3.fromRGB(214, 196, 140))
+
+	-- 해초 16그루
+	for i = 1, 16 do
+		local a = i * 0.9
+		local r = 40 + (i % 3) * 9
+		local h = 7 + (i % 4) * 2
+		local wx = c.X + math.cos(a) * r
+		local wz = c.Z + math.sin(a) * r
+		local weed = G.makePart(folder, "해초", Vector3.new(0.9, h, 0.9), Vector3.new(wx, c.Y + 1 + h / 2, wz), Color3.fromRGB(40, 150, 110))
+		weed.CanCollide = false
+		local weed2 = G.makePart(folder, "해초", Vector3.new(0.7, h * 0.6, 0.7), Vector3.new(wx + 1.2, c.Y + 1 + h * 0.3, wz + 0.6), Color3.fromRGB(60, 180, 130))
+		weed2.CanCollide = false
+	end
+
+	-- 해저 바위 6개
+	local rockSpots = { { 50, 34 }, { -50, 34 }, { 50, -34 }, { -50, -34 }, { 34, 52 }, { -34, -52 } }
+	for i = 1, #rockSpots do
+		local rs = rockSpots[i]
+		G.makeBall(folder, "해저바위", 11 + (i % 3) * 2, Vector3.new(c.X + rs[1], c.Y + 3, c.Z + rs[2]), Color3.fromRGB(90, 110, 130))
+	end
+
+	-- 공기방울 (ParticleEmitter 4곳)
+	local bubbleSpots = { { 0, 20 }, { 20, -10 }, { -20, -10 }, { 0, -24 } }
+	for i = 1, #bubbleSpots do
+		local bs = bubbleSpots[i]
+		local emitterHost = G.makePart(folder, "공기방울", Vector3.new(0.4, 0.4, 0.4), Vector3.new(c.X + bs[1], c.Y + 5, c.Z + bs[2]), Color3.fromRGB(200, 240, 255), Enum.Material.Neon, 1)
+		emitterHost.CanCollide = false
+		local pe = Instance.new("ParticleEmitter")
+		pe.Name = "공기방울"
+		pe.Rate = 6
+		pe.Lifetime = NumberRange.new(1.5, 3)
+		pe.Speed = NumberRange.new(4, 8)
+		pe.Size = NumberRange.new(0.4, 1.2)
+		pe.Color = ColorSequence.new(Color3.fromRGB(200, 240, 255))
+		pe.Transparency = NumberSequence.new(0.3)
+		pe.Parent = emitterHost
+	end
+
+	-- 💎 바닥 보석 6개 (주우면 체력 50% 회복!)
+	G.seaGems = {}
+	for i = 1, #G.SEA_GEM_SPOTS do
+		local gs = G.SEA_GEM_SPOTS[i]
+		local pos = Vector3.new(c.X + gs[1], c.Y + 3.2, c.Z + gs[2])
+		local gem = G.makeBall(folder, "보석", 2.4, pos, Color3.fromRGB(90, 255, 230), Enum.Material.Neon, 0.05)
+		local pl = Instance.new("PointLight")
+		pl.Brightness = 2
+		pl.Range = 10
+		pl.Color = Color3.fromRGB(90, 255, 230)
+		pl.Parent = gem
+		G.seaGems[#G.seaGems + 1] = { part = gem, pos = pos, active = true, respawnAt = 0 }
+	end
+end
+
+function G.tickSea(now)
+	local players = G.playersInGame()
+	-- 💎 보석 줍기
+	for i = 1, #G.seaGems do
+		local gem = G.seaGems[i]
+		if not gem.active then
+			if now &gt;= gem.respawnAt then
+				gem.active = true
+				gem.part.Transparency = 0.05
+				gem.part.Position = gem.pos
+			end
+		else
+			for j = 1, #players do
+				local p = players[j]
+				local root = G.getRoot(p)
+				local hum = G.getHumanoid(p)
+				if root and hum and hum.Health &gt; 0 then
+					if (root.Position - gem.pos).Magnitude &lt;= G.SEA_GEM_PICKUP_RANGE then
+						gem.active = false
+						gem.respawnAt = now + G.SEA_GEM_RESPAWN
+						gem.part.Transparency = 1
+						gem.part.Position = gem.pos + Vector3.new(0, -50, 0)
+						G.healPercent(p, G.SEA_GEM_HEAL_PCT)
+						G.message(p, "💎 보석 획득! 체력 +" .. tostring(G.SEA_GEM_HEAL_PCT) .. "% 회복!")
+						break
+					end
+				end
+			end
+		end
+	end
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉛ 세계 5 — 화산 섬 (붉은 하늘 · 현무암 섬 · 좁은 돌다리 · 용암 바다 · 화산 폭발)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.buildMapVolcano()
+	local m = G.MAPS[5]
+	local c = m.center
+	local folder = Instance.new("Folder")
+	folder.Name = "NR_세계5_화산섬"
+	folder.Parent = G.mapFolder
+
+	-- 용암 바다 (빠지면 즉사!)
+	local lava = G.makePart(folder, "용암바다", Vector3.new(240, 2, 240), Vector3.new(c.X, c.Y - 10, c.Z), Color3.fromRGB(255, 90, 30), Enum.Material.Neon, 0.12)
+	lava.CanCollide = false
+
+	-- 가운데 화산 섬 + 화산 3층
+	G.makePart(folder, "화산섬중앙", Vector3.new(30, 2, 30), Vector3.new(c.X, c.Y, c.Z), Color3.fromRGB(45, 42, 50))
+	G.makePart(folder, "화산1", Vector3.new(16, 4, 16), Vector3.new(c.X, c.Y + 3, c.Z), Color3.fromRGB(60, 52, 56))
+	G.makePart(folder, "화산2", Vector3.new(11, 4, 11), Vector3.new(c.X, c.Y + 6.5, c.Z), Color3.fromRGB(70, 58, 58))
+	G.makePart(folder, "화산3", Vector3.new(6, 3, 6), Vector3.new(c.X, c.Y + 9.5, c.Z), Color3.fromRGB(80, 62, 60))
+	G.makeBall(folder, "용암분화구", 4.5, Vector3.new(c.X, c.Y + 11.4, c.Z), Color3.fromRGB(255, 120, 30), Enum.Material.Neon, 0.05)
+
+	-- 바깥 현무암 섬 4곳
+	local offs = { { 52, 0 }, { -52, 0 }, { 0, 52 }, { 0, -52 } }
+	for i = 1, 4 do
+		local o = offs[i]
+		G.makePart(folder, "바깥섬" .. i, Vector3.new(20, 2, 20), Vector3.new(c.X + o[1], c.Y, c.Z + o[2]), Color3.fromRGB(45, 42, 50))
+	end
+
+	-- 좁은 돌다리 4개 (폭 5 · 섬과 섬을 잇는 스릴!)
+	G.makePart(folder, "돌다리X+", Vector3.new(27, 1.2, 5), Vector3.new(c.X + 28.5, c.Y + 0.4, c.Z), Color3.fromRGB(75, 70, 80))
+	G.makePart(folder, "돌다리X-", Vector3.new(27, 1.2, 5), Vector3.new(c.X - 28.5, c.Y + 0.4, c.Z), Color3.fromRGB(75, 70, 80))
+	G.makePart(folder, "돌다리Z+", Vector3.new(5, 1.2, 27), Vector3.new(c.X, c.Y + 0.4, c.Z + 28.5), Color3.fromRGB(75, 70, 80))
+	G.makePart(folder, "돌다리Z-", Vector3.new(5, 1.2, 27), Vector3.new(c.X, c.Y + 0.4, c.Z - 28.5), Color3.fromRGB(75, 70, 80))
+
+	-- 💎 황금 얼음 크리스탈 3개 (체력 40% 회복 + 5초 이동속도 1.5배)
+	G.volcanoCrystals = {}
+	for i = 1, G.VOLCANO_CRYSTALS do
+		local sp = G.VOLCANO_CRYSTAL_SPOTS[i]
+		local pos = Vector3.new(c.X + sp[1], c.Y + 3.4, c.Z + sp[2])
+		local part = G.makeBall(folder, "황금얼음크리스탈", 3.2, pos, Color3.fromRGB(255, 230, 120), Enum.Material.Neon, 0.05)
+		local pl = Instance.new("PointLight")
+		pl.Brightness = 3
+		pl.Range = 14
+		pl.Color = Color3.fromRGB(255, 230, 120)
+		pl.Parent = part
+		G.volcanoCrystals[#G.volcanoCrystals + 1] = { part = part, pos = pos, active = true, respawnAt = 0 }
+	end
+end
+
+function G.triggerVolcanoEruption(now)
+	G.announce("🌋 화산 폭발!! 불덩이가 쏟아집니다 — 빨간 경고 원을 피하세요!")
+	local eruption = G.makeBall(G.fxFolder, "화산폭발", 12, Vector3.new(G.MAPS[5].center.X, G.MAPS[5].center.Y + 16, G.MAPS[5].center.Z), Color3.fromRGB(255, 140, 30), Enum.Material.Neon, 0.2)
+	G.addFx(eruption, 1.0)
+	-- 겹치지 않게 자리 섞기
+	local spots = {}
+	for i = 1, #G.VOLCANO_SPOTS do spots[i] = G.VOLCANO_SPOTS[i] end
+	for i = #spots, 2, -1 do
+		local j = math.random(1, i)
+		spots[i], spots[j] = spots[j], spots[i]
+	end
+	local c = G.MAPS[5].center
+	local count = G.VOLCANO_FIREBALLS
+	if count &gt; #spots then count = #spots end
+	for i = 1, count do
+		local sp = spots[i]
+		G.spawnProjectile("fireball", c.X + sp[1], c.Z + sp[2], now, c.Y + 1)
+	end
+end
+
+function G.tickVolcano(now)
+	-- ⏰ 1분마다 화산 폭발!
+	if now &gt;= (G.volcanoNextEruptAt or 0) then
+		G.volcanoNextEruptAt = now + G.VOLCANO_ERUPT_INTERVAL
+		G.triggerVolcanoEruption(now)
+	end
+	-- 💎 황금 얼음 크리스탈 줍기
+	local players = G.playersInGame()
+	for i = 1, #G.volcanoCrystals do
+		local cr = G.volcanoCrystals[i]
+		if not cr.active then
+			if now &gt;= cr.respawnAt then
+				cr.active = true
+				cr.part.Transparency = 0.05
+				cr.part.Position = cr.pos
+			end
+		else
+			for j = 1, #players do
+				local p = players[j]
+				local root = G.getRoot(p)
+				local hum = G.getHumanoid(p)
+				if root and hum and hum.Health &gt; 0 then
+					if (root.Position - cr.pos).Magnitude &lt;= G.VOLCANO_CRYSTAL_PICKUP_RANGE then
+						cr.active = false
+						cr.respawnAt = now + G.VOLCANO_CRYSTAL_RESPAWN
+						cr.part.Transparency = 1
+						cr.part.Position = cr.pos + Vector3.new(0, -60, 0)
+						G.healPercent(p, G.VOLCANO_CRYSTAL_HEAL_PCT)
+						local st = G.stats[p]
+						if st then st.speedBoostUntil = now + G.VOLCANO_CRYSTAL_SPEED_SECONDS end
+						G.applySpeed(p)
+						G.message(p, "💎 황금 얼음 크리스탈! 체력 +" .. tostring(G.VOLCANO_CRYSTAL_HEAL_PCT) .. "% · " .. tostring(G.VOLCANO_CRYSTAL_SPEED_SECONDS) .. "초 동안 이동속도 ×" .. tostring(G.VOLCANO_CRYSTAL_SPEED_MULT) .. "!")
+						break
+					end
+				end
+			end
+		end
+	end
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉜ 세계 6 — 얼음 빙하 (오로라 하늘 · 미끄러운 발판 · 3초 뒤 부서짐 · 눈보라)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.buildMapGlacier()
+	local m = G.MAPS[6]
+	local c = m.center
+	local folder = Instance.new("Folder")
+	folder.Name = "NR_세계6_얼음빙하"
+	folder.Parent = G.mapFolder
+
+	-- 얼음 바다 (빠지면 즉사!)
+	local sea = G.makePart(folder, "얼음바다", Vector3.new(240, 2, 240), Vector3.new(c.X, c.Y - 10, c.Z), Color3.fromRGB(150, 220, 255), Enum.Material.Ice, 0.25)
+	sea.CanCollide = false
+
+	-- 시작 발판 (안 부서지는 튼튼한 눈밭!)
+	local st = G.GLACIER_START_PLATFORM
+	G.makePart(folder, "시작발판", Vector3.new(st.sx, 2, st.sz), Vector3.new(c.X + st.x, c.Y, c.Z + st.z), Color3.fromRGB(235, 245, 255))
+
+	-- 부서지는 얼음 발판 12개
+	G.glacierPlatforms = {}
+	for i = 1, #G.GLACIER_SPOTS do
+		local sp = G.GLACIER_SPOTS[i]
+		local pos = Vector3.new(c.X + sp[1], c.Y, c.Z + sp[2])
+		local part = G.makePart(folder, "얼음발판" .. i, Vector3.new(G.GLACIER_PLATFORM_SIZE, 2, G.GLACIER_PLATFORM_SIZE), pos, Color3.fromRGB(160, 225, 255), Enum.Material.Ice)
+		pcall(function()
+			part.CustomPhysicalProperties = PhysicalProperties.new(G.GLACIER_SLIP_FRICTION, 0.3, 0.5)
+		end)
+		G.glacierPlatforms[#G.glacierPlatforms + 1] = { part = part, pos = pos, state = "solid", steppedAt = nil, cracked = false, brokenUntil = 0 }
+	end
+
+	-- 🌌 오로라 띠 5개
+	local auroraColors = { Color3.fromRGB(80, 255, 180), Color3.fromRGB(90, 200, 255), Color3.fromRGB(170, 120, 255) }
+	for i = 1, 5 do
+		local col = auroraColors[((i - 1) % 3) + 1]
+		local ax = c.X - 40 + i * 20
+		local ay = c.Y + 70 + (i % 3) * 6
+		local az = c.Z - 50 + i * 14
+		local a = G.makePart(folder, "오로라", Vector3.new(160, 10, 1.5), Vector3.new(ax, ay, az), col, Enum.Material.Neon, 0.55)
+		a.CanCollide = false
+		a.CFrame = CFrame.new(ax, ay, az) * CFrame.Angles(0, i * 0.3, math.rad(12))
+	end
+
+	-- 눈 언덕 (장식)
+	local hillSpots = { { -70, -20 }, { 70, -20 }, { -70, 20 }, { 70, 20 } }
+	for i = 1, #hillSpots do
+		local hs = hillSpots[i]
+		G.makeBall(folder, "눈언덕", 26, Vector3.new(c.X + hs[1], c.Y + 1, c.Z + hs[2]), Color3.fromRGB(240, 248, 255))
+	end
+end
+
+function G.crackGlacierPlatform(pl)
+	pl.cracked = true
+	if pl.part then
+		pl.part.Transparency = 0.25
+		pl.part.Color = Color3.fromRGB(120, 170, 220)
+	end
+end
+
+function G.breakGlacierPlatform(pl, now)
+	pl.state = "broken"
+	pl.brokenUntil = now + G.GLACIER_RESTORE_SECONDS
+	if pl.part then
+		pl.part.CanCollide = false
+		pl.part.Transparency = 0.65
+		pl.part.Color = Color3.fromRGB(90, 140, 200)
+	end
+end
+
+function G.restoreGlacierPlatform(pl)
+	pl.state = "solid"
+	pl.steppedAt = nil
+	pl.cracked = false
+	pl.brokenUntil = 0
+	if pl.part then
+		pl.part.CanCollide = true
+		pl.part.Transparency = 0
+		pl.part.Color = Color3.fromRGB(160, 225, 255)
+	end
+end
+
+function G.standingOnGlacierPlatform(pl, c)
+	local half = G.GLACIER_PLATFORM_SIZE / 2 + 1.5
+	local players = G.playersInGame()
+	for i = 1, #players do
+		local p = players[i]
+		local root = G.getRoot(p)
+		local hum = G.getHumanoid(p)
+		if root and hum and hum.Health &gt; 0 then
+			local pos = root.Position
+			if math.abs(pos.X - pl.pos.X) &lt;= half and math.abs(pos.Z - pl.pos.Z) &lt;= half then
+				if pos.Y &gt; c.Y - 1 and pos.Y &lt; c.Y + 6 then
+					return p
+				end
+			end
+		end
+	end
+	return nil
+end
+
+function G.clearGlacierCrystals()
+	for i = 1, #G.glacierCrystals do
+		local cr = G.glacierCrystals[i]
+		if cr.part then cr.part:Destroy() end
+	end
+	G.glacierCrystals = {}
+end
+
+function G.startBlizzard(now)
+	local c = G.MAPS[6].center
+	G.glacierBlizzard = true
+	G.glacierBlizzardEndsAt = now + G.GLACIER_BLIZZARD_SECONDS
+	G.glacierNextBlizzardAt = now + G.GLACIER_BLIZZARD_INTERVAL
+	G.Lighting.FogEnd = 45
+	G.Lighting.FogColor = Color3.fromRGB(235, 245, 255)
+	G.announce("❄️ 눈보라 타임 " .. tostring(G.GLACIER_BLIZZARD_SECONDS) .. "초! 🌟 황금 눈결정을 주우세요 (나사 +" .. tostring(G.GLACIER_CRYSTAL_SCREWS) .. " · 체력 +" .. tostring(G.GLACIER_CRYSTAL_HEAL_PCT) .. "%)!")
+	G.clearGlacierCrystals()
+	local n = #G.glacierPlatforms
+	if n &gt; 0 then
+		for i = 1, G.GLACIER_CRYSTAL_COUNT do
+			local idx = math.random(1, n)
+			local pl = G.glacierPlatforms[idx]
+			local pos = Vector3.new(pl.pos.X, c.Y + 3.4, pl.pos.Z)
+			local part = G.makeBall(G.fxFolder, "황금눈결정", 3, pos, Color3.fromRGB(255, 240, 120), Enum.Material.Neon, 0.05)
+			local l = Instance.new("PointLight")
+			l.Brightness = 3
+			l.Range = 12
+			l.Color = Color3.fromRGB(255, 240, 120)
+			l.Parent = part
+			G.glacierCrystals[#G.glacierCrystals + 1] = { part = part, pos = pos, active = true }
+		end
+	end
+end
+
+function G.endBlizzard(now)
+	G.glacierBlizzard = false
+	local a = G.ATMOSPHERES[7]
+	if a then
+		G.Lighting.FogEnd = a.fogEnd
+		G.Lighting.FogColor = a.fog
+	end
+	G.clearGlacierCrystals()
+	G.announce("❄️ 눈보라 끝! 다음 눈보라는 " .. tostring(G.GLACIER_BLIZZARD_INTERVAL) .. "초 뒤!")
+end
+
+function G.tickGlacier(now)
+	local c = G.MAPS[6].center
+	-- ❄️ 얼음 발판: 밟으면 1.5초 뒤 금 → 3초 뒤 부서짐 → 5초 뒤 복구
+	for i = 1, #G.glacierPlatforms do
+		local pl = G.glacierPlatforms[i]
+		if pl.state == "broken" then
+			if now &gt;= pl.brokenUntil then
+				G.restoreGlacierPlatform(pl)
+			end
+		else
+			local stepper = G.standingOnGlacierPlatform(pl, c)
+			if stepper then
+				if not pl.steppedAt then
+					pl.steppedAt = now
+				end
+				local elapsed = now - pl.steppedAt
+				if elapsed &gt;= G.GLACIER_BREAK_DELAY then
+					G.breakGlacierPlatform(pl, now)
+					G.message(stepper, "💥 얼음 발판이 부서졌어요! " .. tostring(G.GLACIER_RESTORE_SECONDS) .. "초 뒤에 다시 생겨요!")
+				elseif elapsed &gt;= G.GLACIER_CRACK_AT and not pl.cracked then
+					G.crackGlacierPlatform(pl)
+					G.message(stepper, "⚠️ 얼음 발판에 금이 가요! 곧 부서져요!")
+				end
+			end
+		end
+	end
+	-- 🌨️ 30초마다 눈보라 10초
+	if not G.glacierBlizzard then
+		if now &gt;= (G.glacierNextBlizzardAt or 0) then
+			G.startBlizzard(now)
+		end
+	elseif now &gt;= G.glacierBlizzardEndsAt then
+		G.endBlizzard(now)
+	end
+	-- 🌟 황금 눈결정 줍기 (나사 +10 · 체력 30% 회복)
+	local players = G.playersInGame()
+	for i = 1, #G.glacierCrystals do
+		local cr = G.glacierCrystals[i]
+		if cr.active and cr.part then
+			for j = 1, #players do
+				local p = players[j]
+				local root = G.getRoot(p)
+				local hum = G.getHumanoid(p)
+				if root and hum and hum.Health &gt; 0 then
+					if (root.Position - cr.pos).Magnitude &lt;= G.GLACIER_CRYSTAL_PICKUP_RANGE then
+						cr.active = false
+						cr.part:Destroy()
+						cr.part = nil
+						G.addScrews(p, G.GLACIER_CRYSTAL_SCREWS)
+						G.healPercent(p, G.GLACIER_CRYSTAL_HEAL_PCT)
+						G.updateLeaderstats(p)
+						G.updateHud(p)
+						G.message(p, "🌟 황금 눈결정 획득! 나사 +" .. tostring(G.GLACIER_CRYSTAL_SCREWS) .. " · 체력 +" .. tostring(G.GLACIER_CRYSTAL_HEAL_PCT) .. "%!")
+						break
+					end
+				end
+			end
+		end
+	end
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉝ 분위기(조명) — 로비 + 세계 1~6
+-- ═══════════════════════════════════════════════════════════════════════════
+G.ATMOSPHERES = {
+	-- [1] 로비 대기실
+	{ clock = 14, brightness = 2.5, ambient = Color3.fromRGB(150, 150, 160), outdoor = Color3.fromRGB(170, 170, 180), fog = Color3.fromRGB(190, 220, 255), fogStart = 200, fogEnd = 3000, density = 0.25, atmo = Color3.fromRGB(190, 220, 255), haze = 0 },
+	-- [2] 세계 1 아침 석촌 호수
+	{ clock = 9.5, brightness = 3, ambient = Color3.fromRGB(170, 160, 170), outdoor = Color3.fromRGB(195, 180, 190), fog = Color3.fromRGB(255, 225, 235), fogStart = 300, fogEnd = 3000, density = 0.3, atmo = Color3.fromRGB(255, 225, 240), haze = 0.2 },
+	-- [3] 세계 2 귤나무 맑은 낮
+	{ clock = 12, brightness = 3, ambient = Color3.fromRGB(160, 165, 155), outdoor = Color3.fromRGB(180, 185, 170), fog = Color3.fromRGB(200, 235, 255), fogStart = 300, fogEnd = 3000, density = 0.25, atmo = Color3.fromRGB(200, 235, 255), haze = 0 },
+	-- [4] 세계 3 우주
+	{ clock = 0, brightness = 0.5, ambient = Color3.fromRGB(40, 40, 70), outdoor = Color3.fromRGB(50, 50, 90), fog = Color3.fromRGB(10, 10, 30), fogStart = 0, fogEnd = 2500, density = 0.1, atmo = Color3.fromRGB(40, 30, 80), haze = 0 },
+	-- [5] 세계 4 바다 속
+	{ clock = 12, brightness = 1.6, ambient = Color3.fromRGB(40, 110, 150), outdoor = Color3.fromRGB(50, 120, 160), fog = Color3.fromRGB(20, 110, 170), fogStart = 5, fogEnd = 220, density = 0.4, atmo = Color3.fromRGB(30, 120, 180), haze = 0.4 },
+	-- [6] 세계 5 화산 섬
+	{ clock = 18, brightness = 2, ambient = Color3.fromRGB(120, 60, 45), outdoor = Color3.fromRGB(140, 70, 50), fog = Color3.fromRGB(90, 30, 20), fogStart = 40, fogEnd = 500, density = 0.45, atmo = Color3.fromRGB(90, 30, 20), haze = 0.6 },
+	-- [7] 세계 6 얼음 빙하 (오로라 밤)
+	{ clock = 0.5, brightness = 1.8, ambient = Color3.fromRGB(70, 90, 130), outdoor = Color3.fromRGB(80, 100, 140), fog = Color3.fromRGB(150, 190, 230), fogStart = 40, fogEnd = 600, density = 0.3, atmo = Color3.fromRGB(120, 180, 230), haze = 0.3 },
+}
+
+function G.applyAtmosphere(index)
+	local a = G.ATMOSPHERES[index] or G.ATMOSPHERES[1]
+	local L = G.Lighting
+	L.ClockTime = a.clock
+	L.Brightness = a.brightness
+	L.Ambient = a.ambient
+	L.OutdoorAmbient = a.outdoor
+	L.FogColor = a.fog
+	L.FogStart = a.fogStart
+	L.FogEnd = a.fogEnd
+	if not G.atmosphere then
+		local atmo = Instance.new("Atmosphere")
+		atmo.Name = "NR_대기"
+		atmo.Parent = L
+		G.atmosphere = atmo
+	end
+	G.atmosphere.Density = a.density
+	G.atmosphere.Color = a.atmo
+	G.atmosphere.Haze = a.haze
+	G.atmosphere.Glare = 0
+	G.atmosphere.Decay = a.atmo
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉞ 스폰 · 캐릭터 · 플레이어 연결
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.mapSpawnPoint(mapIndex, slot)
+	local m = G.MAPS[mapIndex]
+	if not m then return G.SPAWN_SAFE_POS end
+	local sps = m.spawns
+	local i = ((slot or 1) - 1) % #sps + 1
+	local o = sps[i]
+	return Vector3.new(m.center.X + o[1], m.center.Y + o[2], m.center.Z + o[3])
+end
+
+function G.spawnPosFor(player)
+	local st = G.stats[player]
+	if G.phase == "round" and st then
+		return G.mapSpawnPoint(G.roundMap, st.slot)
+	end
+	return G.SPAWN_SAFE_POS
+end
+
+function G.teleportChar(player, pos)
+	local root = G.getRoot(player)
+	if not root then return false end
+	root.CFrame = CFrame.new(pos)
+	root.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+	return true
+end
+
+function G.forceSpawn(player)
+	G.teleportChar(player, G.spawnPosFor(player))
+end
+
+function G.onCharacterAdded(player, character)
+	local st = G.stats[player]
+	if not st then return end
+	if not character then character = player.Character end
+	G.applyMaxHp(player, true)
+	G.buildGunModel(player)
+	G.updateGunModel(player)
+	G.forceSpawn(player)
+	for i = 2, #G.SPAWN_FORCE_DELAYS do
+		local d = G.SPAWN_FORCE_DELAYS[i]
+		task.delay(d, function()
+			if G.stats[player] then
+				G.forceSpawn(player)
+			end
+		end)
+	end
+	G.applySpeed(player)
+	G.updateHud(player)
+end
+
+function G.onPlayerAdded(player)
+	if not G.stats[player] then
+		G.slotCounter = G.slotCounter + 1
+		G.stats[player] = G.newStats(G.slotCounter)
+		if G.phase == "round" then
+			G.stats[player].weapon = (G.roundMap == 4) and "harpoon" or "gun"
+		end
+	end
+	pcall(G.setupLeaderstats, player)
+	G.safe("HUD " .. tostring(player.Name), G.buildHud, player)
+	pcall(function()
+		player.CharacterAdded:Connect(function(ch)
+			G.onCharacterAdded(player, ch)
+		end)
+	end)
+	if player.Character then
+		G.onCharacterAdded(player, player.Character)
+	end
+	G.updateLeaderstats(player)
+	G.updateHud(player)
+	if G.phase == "lobby" and G.lobbyCountdownStarted ~= true then
+		G.lobbyCountdownStarted = true
+		G.phaseEndsAt = time() + G.LOBBY_WAIT_SECONDS
+	end
+	local st = G.stats[player]
+	print("👋 " .. tostring(player.Name) .. " 님이 숫자 라이벌에 들어왔어요! (🔫 " .. G.formatNumber(st.damage) .. " · 🌀 환생 " .. tostring(st.rebirths) .. ")")
+end
+
+function G.onPlayerRemoving(player)
+	G.stats[player] = nil
+	G.gunModels[player] = nil
+	G.hud[player] = nil
+	G.leaderstats[player] = nil
+	G.mapVotes[player] = nil
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉟ 라운드 → 휴식 30초 → 맵 투표 → 최다 득표 맵으로 전원 이동!
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.refreshPanelsAll()
+	local list = G.playersInGame()
+	for i = 1, #list do
+		G.refreshPanels(list[i])
+	end
+end
+
+function G.clearRoundEntities()
+	for i = #G.projectiles, 1, -1 do
+		local pr = G.projectiles[i]
+		if pr.shadow then pr.shadow:Destroy() end
+		if pr.part then pr.part:Destroy() end
+	end
+	G.projectiles = {}
+	G.clearGlacierCrystals()
+end
+
+function G.prepareMapRound(mapIndex, now)
+	G.clearRoundEntities()
+	G.orchardNextWaveAt = 0
+	G.volcanoNextEruptAt = 0
+	G.glacierNextBlizzardAt = 0
+	G.glacierBlizzard = false
+	G.resetBlackHoleVisuals()
+	if mapIndex == 2 then
+		G.orchardNextWaveAt = now + G.ORCHARD_TANGERINE_INTERVAL
+	elseif mapIndex == 4 then
+		for i = 1, #G.seaGems do
+			local gem = G.seaGems[i]
+			gem.active = true
+			gem.respawnAt = 0
+			gem.part.Transparency = 0.05
+			gem.part.Position = gem.pos
+		end
+	elseif mapIndex == 5 then
+		G.volcanoNextEruptAt = now + G.VOLCANO_ERUPT_INTERVAL
+		for i = 1, #G.volcanoCrystals do
+			local cr = G.volcanoCrystals[i]
+			cr.active = true
+			cr.respawnAt = 0
+			cr.part.Transparency = 0.05
+			cr.part.Position = cr.pos
+		end
+	elseif mapIndex == 6 then
+		G.glacierNextBlizzardAt = now + G.GLACIER_BLIZZARD_INTERVAL
+		for i = 1, #G.glacierPlatforms do
+			G.restoreGlacierPlatform(G.glacierPlatforms[i])
+		end
+	end
+end
+
+function G.startRound(mapIndex)
+	local now = time()
+	if not mapIndex or mapIndex &lt; 1 or mapIndex &gt; #G.MAPS then mapIndex = 1 end
+	G.roundMap = mapIndex
+	G.roundStartAt = now
+	G.phase = "round"
+	G.phaseEndsAt = now + G.ROUND_SECONDS
+	G.mapVotes = {}
+	local m = G.MAPS[mapIndex]
+	G.prepareMapRound(mapIndex, now)
+	G.spawnBotsForMap(mapIndex)
+	G.applyAtmosphere(mapIndex + 1)
+	local players = G.playersInGame()
+	for i = 1, #players do
+		local p = players[i]
+		local st = G.stats[p]
+		if st then
+			st.weapon = (mapIndex == 4) and "harpoon" or "gun"
+			st.hazardInvulnUntil = 0
+			st.speedBoostUntil = 0
+			st.lastGunAt = 0
+			st.lastHarpoonAt = 0
+			G.applyMaxHp(p, true)
+			G.teleportChar(p, G.mapSpawnPoint(mapIndex, st.slot))
+			G.applySpeed(p)
+			G.updateHud(p)
+		end
+	end
+	G.refreshPanelsAll()
+	G.announce("🎮 세계 " .. tostring(m.world) .. " — " .. m.emoji .. " " .. m.name .. " 라운드 시작! " .. G.formatTime(G.ROUND_SECONDS) .. " 동안 사냥!")
+	G.updateRankingBoard()
+end
+
+function G.endRound()
+	local now = time()
+	G.clearRoundEntities()
+	G.clearBots()
+	G.resetBlackHoleVisuals()
+	G.glacierBlizzard = false
+	G.applyAtmosphere(1)
+	local players = G.playersInGame()
+	for i = 1, #players do
+		local p = players[i]
+		local st = G.stats[p]
+		if st then
+			st.weapon = "gun"
+			st.speedBoostUntil = 0
+			st.hazardInvulnUntil = 0
+			G.applyMaxHp(p, true)
+			G.teleportChar(p, G.SPAWN_SAFE_POS)
+			G.applySpeed(p)
+			G.updateHud(p)
+		end
+	end
+	G.phase = "rest"
+	G.phaseEndsAt = now + G.REST_SECONDS
+	G.mapVotes = {}
+	G.refreshPanelsAll()
+	G.announce("☕ 라운드 종료! 휴식 " .. tostring(G.REST_SECONDS) .. "초 — 로비에서 상점·환생을 이용하고 곧 맵 투표!")
+end
+
+function G.beginVote()
+	G.phase = "vote"
+	G.phaseEndsAt = time() + G.VOTE_SECONDS
+	G.mapVotes = {}
+	local players = G.playersInGame()
+	for i = 1, #players do
+		local p = players[i]
+		local hh = G.hud[p]
+		if hh then
+			hh.panels.shop.Visible = false
+			hh.panels.robux.Visible = false
+			hh.panels.dev.Visible = false
+			G.refreshPanels(p)
+			G.updateHud(p)
+		end
+	end
+	G.announce("🗳️ 맵 투표 시작! " .. tostring(G.VOTE_SECONDS) .. "초 안에 원하는 맵을 누르세요!")
+end
+
+function G.voteCount(mapIndex)
+	local n = 0
+	for _, idx in pairs(G.mapVotes) do
+		if idx == mapIndex then n = n + 1 end
+	end
+	return n
+end
+
+function G.castVote(player, mapIndex)
+	if G.phase ~= "vote" then
+		G.message(player, "🗳️ 지금은 투표 시간이 아니에요!")
+		return false
+	end
+	if not mapIndex or mapIndex &lt; 1 or mapIndex &gt; #G.MAPS then return false end
+	if not G.stats[player] then return false end
+	G.mapVotes[player] = mapIndex
+	local m = G.MAPS[mapIndex]
+	G.message(player, "🗳️ " .. m.emoji .. " " .. m.name .. " 에 투표했어요!")
+	G.updateHud(player)
+	return true
+end
+
+function G.finishVote()
+	local winner = nil
+	-- 🗺️ 강제 맵 선택권: 이번 투표에서 내가 고른 맵으로 확정!
+	for pl, mapIdx in pairs(G.mapVotes) do
+		local st = G.stats[pl]
+		if st and st.forceMapNext then
+			winner = mapIdx
+			st.forceMapNext = false
+			G.announce("🗺️ 강제 맵 선택권 사용! " .. G.MAPS[winner].name .. " 으로 확정!")
+			break
+		end
+	end
+	if not winner then
+		local counts = {}
+		for i = 1, #G.MAPS do counts[i] = 0 end
+		for pl, mapIdx in pairs(G.mapVotes) do
+			if counts[mapIdx] then counts[mapIdx] = counts[mapIdx] + 1 end
+		end
+		local bestCount = 0
+		for i = 1, #G.MAPS do
+			if counts[i] &gt; bestCount then bestCount = counts[i] end
+		end
+		if bestCount &lt;= 0 then
+			winner = math.random(1, #G.MAPS)
+		else
+			local tied = {}
+			for i = 1, #G.MAPS do
+				if counts[i] == bestCount then tied[#tied + 1] = i end
+			end
+			winner = tied[math.random(1, #tied)]
+		end
+	end
+	G.announce("🗳️ 투표 결과: " .. G.MAPS[winner].emoji .. " " .. G.MAPS[winner].name .. "! 지금 이동합니다!")
+	G.startRound(winner)
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㊱ 개발자 테스트 버튼 (혼자서도 6개 맵을 바로 확인!)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.devStartRound()
+	G.startRound(G.roundMap)
+end
+
+function G.devEndRound()
+	if G.phase == "round" then
+		G.endRound()
+	end
+end
+
+function G.devNextMap()
+	local nextMap = (G.roundMap % #G.MAPS) + 1
+	G.startRound(nextMap)
+end
+
+function G.devSkipVote()
+	if G.phase == "vote" then
+		G.finishVote()
+	end
+end
+
+function G.devForceRebirth(player)
+	local st = G.stats[player]
+	if not st then return end
+	st.damage = G.REBIRTH_DAMAGE
+	G.tryRebirth(player)
+end
+
+function G.devSkipTime()
+	G.phaseEndsAt = G.phaseEndsAt - 30
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㊲ 낙하 방지 · 위험 지대 · 메인 틱
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.tickPlayerHazards(now)
+	local m = G.MAPS[G.roundMap]
+	local players = G.playersInGame()
+	for i = 1, #players do
+		local p = players[i]
+		local root = G.getRoot(p)
+		local hum = G.getHumanoid(p)
+		if root and hum then
+			if m.hazardDeath then
+				if root.Position.Y &lt; m.center.Y + G.HAZARD_DEATH_OFFSET and hum.Health &gt; 0 then
+					G.killPlayer(p, "맵 아래로 떨어져서")
+				end
+			elseif root.Position.Y &lt; G.FALL_LIMIT_Y then
+				G.teleportChar(p, G.spawnPosFor(p))
+				G.message(p, "🧯 낙하 방지! 안전한 스폰으로 복귀했어요.")
+			end
+		end
+	end
+end
+
+function G.tickRound(now)
+	if G.roundMap == 1 then
+		pcall(G.tickLake, now)
+	elseif G.roundMap == 2 then
+		pcall(G.tickOrchard, now)
+	elseif G.roundMap == 3 then
+		pcall(G.tickSpace, now)
+	elseif G.roundMap == 4 then
+		pcall(G.tickSea, now)
+	elseif G.roundMap == 5 then
+		pcall(G.tickVolcano, now)
+	elseif G.roundMap == 6 then
+		pcall(G.tickGlacier, now)
+	end
+	pcall(G.tickSharks, now)
+	pcall(G.tickProjectiles, now)
+	pcall(G.tickPlayerHazards, now)
+	local left = G.phaseEndsAt - now
+	if left &lt;= 0 then
+		if G.roundMap == 3 and not G.blackHoleActive then
+			G.triggerBlackHole(now)
+		elseif G.roundMap == 3 and G.blackHoleActive and now &lt; G.blackHoleEndsAt then
+			-- 🌀 블랙홀 연출이 끝날 때까지 기다려요
+		else
+			G.endRound()
+		end
+	end
+end
+
+function G.tickPlayers(now)
+	local players = G.playersInGame()
+	for i = 1, #players do
+		local p = players[i]
+		local st = G.stats[p]
+		local root = G.getRoot(p)
+		local hum = G.getHumanoid(p)
+		if st then
+			if root then
+				if G.phase ~= "round" and root.Position.Y &lt; G.FALL_LIMIT_Y then
+					G.teleportChar(p, G.SPAWN_SAFE_POS)
+					G.message(p, "🧯 낙하 방지! 로비로 복귀했어요.")
+				end
+				G.positionGun(p)
+				G.positionHarpoon(p)
+			end
+			if G.phase == "round" and hum and hum.Health &gt; 0 and st.autoFire then
+				if st.weapon == "harpoon" then
+					pcall(G.tryHarpoonShot, p, now)
+				else
+					pcall(G.tryGunShot, p, now)
+				end
+			end
+			G.applySpeed(p)
+			G.updateHud(p)
+		end
+	end
+end
+
+function G.tick()
+	local now = time()
+	local players = G.playersInGame()
+	if #players &gt; 0 then
+		if G.phase == "lobby" then
+			if G.phaseEndsAt &gt; 0 and now &gt;= G.phaseEndsAt then
+				G.beginVote()
+			end
+		elseif G.phase == "vote" then
+			if now &gt;= G.phaseEndsAt then
+				G.finishVote()
+			end
+		elseif G.phase == "round" then
+			G.tickRound(now)
+		elseif G.phase == "rest" then
+			if now &gt;= G.phaseEndsAt then
+				G.beginVote()
+			end
+		end
+		G.tickPlayers(now)
+		G.tickBots(now)
+	end
+	G.tickFx(now)
+	if now &gt;= G.lastRankUpdate + 1 then
+		G.lastRankUpdate = now
+		G.updateRankingBoard()
+	end
+end
+
+function G.startMainLoop()
+	task.spawn(function()
+		while true do
+			task.wait(G.TICK_STEP)
+			local ok, err = pcall(G.tick)
+			if not ok then
+				warn("[숫자라이벌 에러] 메인 루프 — " .. tostring(err))
+			end
+		end
+	end)
+	print("🔁 메인 루프 시작 — " .. tostring(G.TICK_STEP) .. "초마다 G.tick 실행")
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㊳ 기본 Baseplate·SpawnLocation 정리 (로비·맵이 100% 만들어진 뒤에만!)
+--     · Terrain 은 절대 지우지 않아요
+--     · 우리 로비 스폰(G.lobbySpawn) · 우리 맵은 절대 지우지 않아요
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.cleanupDefaultWorld()
+	local removed = 0
+	local kids = G.Workspace:GetChildren()
+	for i = 1, #kids do
+		local obj = kids[i]
+		if obj ~= G.lobbySpawn then
+			if not obj:IsA("Terrain") then
+				if obj:IsA("BasePart") and (obj.Name == "Baseplate" or obj.Name == "Base Plate") then
+					obj:Destroy()
+					removed = removed + 1
+				elseif obj:IsA("SpawnLocation") and obj ~= G.lobbySpawn then
+					obj:Destroy()
+					removed = removed + 1
+				end
+			end
+		end
+	end
+	print("🧹 기본 Baseplate·SpawnLocation 정리 완료: " .. tostring(removed) .. "개 제거 (Terrain · 우리 로비 · 6개 맵은 그대로!)")
+end
+
+function G.startRuntime()
+	pcall(G.cleanupDefaultWorld)
+	G.applyAtmosphere(1)
+	pcall(function()
+		G.Players.PlayerAdded:Connect(function(player)
+			G.onPlayerAdded(player)
+		end)
+		G.Players.PlayerRemoving:Connect(function(player)
+			G.onPlayerRemoving(player)
+		end)
+	end)
+	local existing = G.Players:GetPlayers()
+	for i = 1, #existing do
+		pcall(G.onPlayerAdded, existing[i])
+	end
+	G.startMainLoop()
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㊴ 시작! (단계별 pcall 격리 + 단계별 로그)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.init()
+	G.mapFolder = Instance.new("Folder")
+	G.mapFolder.Name = "NR_맵"
+	G.mapFolder.Parent = G.Workspace
+	G.fxFolder = Instance.new("Folder")
+	G.fxFolder.Name = "NR_효과"
+	G.fxFolder.Parent = G.Workspace
+	G.botFolder = Instance.new("Folder")
+	G.botFolder.Name = "NR_봇"
+	G.botFolder.Parent = G.Workspace
+
+	local ok1 = G.safe("로비", G.buildLobby)
+	if ok1 then print("✅ 1/5 로비 완료 — 안전 바닥 · 스폰 · 랭킹판 · 상점 · 환생 제단 · 기부함") end
+
+	local okLake = G.safe("세계1", G.buildMapLake)
+	local okOrchard = G.safe("세계2", G.buildMapOrchard)
+	if okLake and okOrchard then print("✅ 2/5 세계 1~2 완료 — 🌸 석촌 호수 · 🍊 귤나무") end
+
+	local okSpace = G.safe("세계3", G.buildMapSpace)
+	local okSea = G.safe("세계4", G.buildMapSea)
+	if okSpace and okSea then print("✅ 3/5 세계 3~4 완료 — 🪐 블랙홀 우주 · 🦈 바다 속") end
+
+	local okVolcano = G.safe("세계5", G.buildMapVolcano)
+	local okGlacier = G.safe("세계6", G.buildMapGlacier)
+	if okVolcano and okGlacier then print("✅ 4/5 세계 5~6 완료 — 🌋 화산 섬 · ❄️ 얼음 빙하") end
+
+	local ok5 = G.safe("시작", G.startRuntime)
+	if ok5 then print("✅ 5/5 기본 Baseplate·SpawnLocation 정리 + 플레이어 연결 + 메인 루프 완료") end
+
+	print(G.VERSION_READY_LOG)
+	if not (ok1 and okLake and okOrchard and okSpace and okSea and okVolcano and okGlacier and ok5) then
+		warn("[숫자라이벌 에러] 일부 단계에서 오류가 났어요 — Output 의 빨간 글씨를 확인하세요!")
+	end
+end
+
+G.init()</code></pre></div></section>
+<footer><b>POLPOL · 숫자 라이벌 (Number Rivals) v1.0</b><br>아드님의 아이디어로 만든 로블록스 게임 설계도 · 2026.12.27<br><a href="./hub.html">← 대표 허브로 돌아가기</a></footer>
+</main>
+<script>
+(function () {
+  'use strict';
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    if (ta.setSelectionRange) { ta.setSelectionRange(0, text.length); }
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        function () { done(true); },
+        function () { done(fallbackCopy(text)); }
+      );
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+  var buttons = document.querySelectorAll('.copy-btn');
+  Array.prototype.forEach.call(buttons, function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest ? btn.closest('.codebox') : null;
+      var code = box ? box.querySelector('pre.code code') : null;
+      if (!code) { return; }
+      copyText(code.textContent, function (ok) {
+        btn.textContent = ok ? '복사됨!' : '길게 눌러 복사';
+        btn.classList.toggle('ok', ok);
+        window.setTimeout(function () {
+          btn.textContent = '복사';
+          btn.classList.remove('ok');
+        }, 1600);
+      });
+    });
+  });
+  // 오늘 날짜 (한국 시간) — 칩에 표시
+  try {
+    var now = new Date();
+    var kst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+    var days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    var chip = document.getElementById('todayChip');
+    if (chip) {
+      chip.textContent = kst.getFullYear() + '.' + ('0' + (kst.getMonth() + 1)).slice(-2) + '.' + ('0' + kst.getDate()).slice(-2) + ' ' + days[kst.getDay()];
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
