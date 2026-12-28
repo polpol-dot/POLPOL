@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>으노은호의 어린이 신문 | KIDS ENGLISH NEWSPAPER — December 29, 2026</title>
+<meta name="description" content="으노은호의 어린이 신문 영문판 — Tuesday, December 29, 2026. Grade 4 · AR 4.5–5.5. 단어를 누르면 발음과 뜻이 들려주는 인터랙티브 영문 신문." />
+<meta name="theme-color" content="#122c4a" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif:wght@600;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf8;
+    --ink:#1b232e;
+    --ink-soft:#3d4652;
+    --muted:#7b7568;
+    --crimson:#c8102e;
+    --navy:#122c4a;
+    --rule:#ddd6c6;
+    --rule-strong:#122c4a;
+    --hl:#ffe98a;
+    --hl-under:#c98a06;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif", Georgia, "Times New Roman", "Noto Serif KR", serif;
+    --body: Georgia, "Noto Serif", "Times New Roman", serif;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:#f2ecdf;
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.65;
+  }
+  .page{
+    max-width:1120px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 10px 40px rgba(30,25,10,.10);
+    padding:22px 18px 40px;
+  }
+  @media (min-width:760px){ .page{ padding:34px 44px 56px; } }
+
+  /* ---------- Toolbar (print / translate) ---------- */
+  .toolbar{
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,253,248,.95);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    padding:9px 0; margin:0 0 4px; border-bottom:1px solid var(--rule);
+  }
+  .tool-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--ui); font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:40px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tool-btn.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .tool-btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .tool-btn:active{ transform:scale(.98); }
+  .toolbar .spacer{ margin-left:auto; }
+  .toolbar .tool-note{ font-family:var(--ui); font-size:11px; color:var(--muted); }
+  @media (max-width:520px){ .toolbar .tool-note{ display:none; } }
+
+  /* ---------- Korean translation boxes ---------- */
+  .kr-box{
+    display:none; margin-top:16px;
+    border:1px solid #d7e3d0; border-radius:11px;
+    background:#f7faf3; padding:13px 14px 4px;
+    font-family:"Noto Sans KR", var(--ui);
+  }
+  .kr-box.open{ display:block; }
+  .kr-box h3{
+    margin:0 0 9px; font-size:11.5px; font-weight:900; letter-spacing:.08em;
+    color:#356b43; text-transform:uppercase;
+  }
+  .kr-box p{ margin:0 0 10px; font-size:14.5px; line-height:1.75; color:#28302c; }
+  .kr-box .kr-note{ font-size:11.5px; color:#7d8b7e; line-height:1.55; margin:0 0 10px; }
+
+  @media (min-width:900px){
+    .kr-box{ column-count:1; }
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead{ border-top:5px double var(--crimson); padding-top:10px; }
+  .mast-top{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    font-family:var(--ui); font-size:11px; font-weight:700; letter-spacing:.02em;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .mast-top .date{ letter-spacing:.06em; }
+  .badge-level{
+    background:var(--navy); color:#fff; border-radius:999px;
+    padding:4px 10px; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .brand{ text-align:center; margin:6px 0 8px; }
+  .brand-kr{
+    display:block;
+    font-family:"Noto Serif KR","Noto Serif",var(--serif);
+    font-weight:900; color:var(--crimson);
+    font-size:clamp(27px, 8.2vw, 52px);
+    line-height:1.1; letter-spacing:-.01em;
+  }
+  .brand-en{
+    display:block; margin-top:6px;
+    font-family:var(--ui); font-weight:800; color:var(--navy);
+    font-size:clamp(10px, 2.7vw, 13.5px);
+    letter-spacing:.34em; text-transform:uppercase;
+    padding-left:.34em;
+  }
+  .brand-rule{ height:3px; background:var(--navy); margin-top:10px; }
+  .brand-sub{
+    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    border-bottom:1px solid var(--rule); padding:7px 0 8px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+  }
+  .brand-sub b{ color:var(--navy); }
+
+  /* ---------- How to use / tips ---------- */
+  .tips{
+    display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0;
+    font-family:var(--ui); font-size:12px; line-height:1.5;
+  }
+  .tip{
+    display:flex; align-items:center; gap:6px;
+    background:#f7f2e4; border:1px solid #e7dfc9; border-radius:9px;
+    padding:6px 10px; color:#5c5546;
+  }
+  .tip .dot{ width:8px; height:8px; border-radius:50%; flex:0 0 auto; }
+  .tip .dot.y{ background:var(--hl); box-shadow:0 0 0 1px var(--hl-under) inset; }
+
+  /* ---------- Key words ---------- */
+  .kwbox{
+    margin:18px 0 6px; border:1.5px solid #2b6cb0; border-radius:12px;
+    background:#f1f6fd; padding:12px 12px 14px;
+  }
+  .kwbox h2{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    margin:0 0 10px; font-family:var(--ui);
+    font-size:14px; font-weight:900; letter-spacing:.1em; color:#123c6b; text-transform:uppercase;
+  }
+  .kwbox h2 span{ font-size:11px; font-weight:700; letter-spacing:0; color:#3b5d88; text-transform:none; }
+  .kw-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  @media (min-width:760px){ .kw-grid{ grid-template-columns:repeat(4,1fr); } }
+  .kw-item{
+    text-align:left; cursor:pointer; font-family:var(--ui);
+    background:#fff; border:1px solid #c9dbf0; border-radius:9px;
+    padding:8px 10px; min-height:56px; display:flex; flex-direction:column; gap:3px;
+    transition:transform .08s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .kw-item:active{ transform:scale(.98); }
+  .kw-item:hover{ border-color:#2b6cb0; box-shadow:0 2px 8px rgba(43,108,176,.16); }
+  .kw-item .w{ font-weight:800; color:#17408b; font-size:13.5px; line-height:1.25; }
+  .kw-item .w .pos{ font-weight:600; font-size:10.5px; color:#7a8798; margin-left:4px; font-style:italic; }
+  .kw-item .k{ font-size:12px; color:#3f4652; line-height:1.35; }
+  .kw-item .ear{ float:right; font-size:12px; color:#2b6cb0; }
+
+  /* ---------- Stories ---------- */
+  main{ margin-top:8px; }
+  .story{ border-top:2.5px solid var(--navy); padding-top:12px; margin-top:26px; }
+  .story:first-of-type{ margin-top:20px; }
+  .cat{
+    display:inline-block; font-family:var(--ui); font-size:10px; font-weight:900;
+    letter-spacing:.12em; text-transform:uppercase; color:#fff;
+    padding:4px 9px; border-radius:3px; margin-bottom:8px;
+  }
+  .cat.teal{ background:#0d7d72; }
+  .cat.amber{ background:#a25b06; }
+  .cat.purple{ background:#5b3ea8; }
+  .cat.blue{ background:#1f4fa8; }
+  .headline{
+    font-family:var(--serif); font-weight:900; color:#10161f;
+    font-size:clamp(21px, 5.6vw, 33px); line-height:1.16; margin:0 0 6px;
+    letter-spacing:-.01em;
+  }
+  .byline{
+    font-family:var(--ui); font-size:11px; color:var(--muted); margin:0;
+  }
+  .byline b{ color:#4b5563; }
+
+  /* listen bar */
+  .listen{
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+    background:#f6f2e6; border:1px solid #e4dcc8; border-radius:11px;
+    padding:7px 8px; margin:11px 0 15px;
+    font-family:var(--ui);
+  }
+  .listen .btn{
+    display:inline-flex; align-items:center; gap:5px;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:8px; padding:0 11px; height:38px; min-width:44px;
+    font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .listen .btn.play{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .listen .btn.stop{ background:#fff; }
+  .listen .btn[disabled]{ opacity:.4; pointer-events:none; }
+  .listen .btn.kr{ font-size:12px; padding:0 9px; }
+  .listen .btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .listen .btn:active{ transform:scale(.97); }
+  .speed{ display:inline-flex; border:1px solid #cfc6ae; border-radius:8px; overflow:hidden; background:#fff; }
+  .speed button{
+    border:0; background:transparent; font-family:inherit; font-weight:800; font-size:12px;
+    color:#6b6455; padding:0 9px; height:38px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .speed button + button{ border-left:1px solid #e4dcc8; }
+  .speed button.on{ background:#ffe9a6; color:#5a4300; }
+  .listen .state{ font-size:11.5px; color:#7b7568; margin-left:auto; font-weight:700; }
+  .listen .state.live{ color:#a1470b; }
+  .eq{ display:inline-flex; align-items:flex-end; gap:2px; height:11px; margin-right:2px; }
+  .eq i{ width:2.5px; background:#c8102e; border-radius:1px; height:3px; display:block; }
+  .listen.playing .eq i{ animation:eq .9s ease-in-out infinite; }
+  .listen.playing .eq i:nth-child(2){ animation-delay:.15s; }
+  .listen.playing .eq i:nth-child(3){ animation-delay:.3s; }
+  @keyframes eq{ 0%,100%{ height:3px } 50%{ height:11px } }
+
+  /* layout */
+  .layout{ }
+  .text{ column-gap:24px; }
+  .text p{ margin:0 0 12px; font-size:17px; line-height:1.78; text-align:left; }
+  .text p:last-child{ margin-bottom:0; }
+  .figure{ margin:0 0 12px; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:#fff; }
+  .figure img{ display:block; width:100%; height:auto; }
+  .figure figcaption{
+    font-family:var(--ui); font-size:11.5px; line-height:1.5; color:#5b5548;
+    padding:7px 9px; background:#faf7ef; border-top:1px solid #eee7d7;
+  }
+  .callout{
+    font-family:"Noto Sans KR", var(--ui); font-size:12.5px; line-height:1.6;
+    color:#1f4d38; background:#eaf7f0; border-left:4px solid #0f9d69;
+    border-radius:6px; padding:9px 11px; margin:12px 0 0;
+  }
+  .callout b{ color:#0b5c40; }
+  .callout.idiom{ background:#f5f2ff; border-left-color:#7c5ce0; color:#332a5e; }
+  .callout.idiom b{ color:#4b2fa8; }
+  .callout.idiom .zh{ font-family:var(--serif); font-size:14px; }
+
+  @media (min-width:900px){
+    .layout{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:26px; align-items:start; }
+    .layout .text{ column-count:2; }
+    .layout.single{ grid-template-columns:minmax(0,1fr); }
+    .layout.single .text{ column-count:2; }
+    .layout .side{ }
+  }
+
+  /* highlight words */
+  .kw{
+    background:var(--hl);
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+    border-bottom:2px dashed var(--hl-under);
+    border-radius:3px; padding:0 2px;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .kw:hover, .kw:focus{ background:#ffe259; outline:none; }
+
+  /* sentence highlight while reading */
+  .s{ -webkit-box-decoration-break:clone; box-decoration-break:clone; border-radius:3px; transition:background .18s ease; }
+  .s.speaking{ background:#fff1b8; box-shadow:0 0 0 2px #fff1b8; }
+
+  /* ---------- Think & Talk ---------- */
+  .quiz{
+    margin-top:30px; border:1.5px solid #c8102e; border-radius:12px;
+    background:#fdf3f3; padding:14px 14px 16px;
+  }
+  .quiz h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.1em; color:#8f0b1c; text-transform:uppercase;
+  }
+  .quiz .lead{ font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a5a60; margin:0 0 12px; }
+  .q{ background:#fff; border:1px solid #f0cdd0; border-radius:9px; padding:10px 12px; margin-bottom:9px; }
+  .q p{ margin:0; font-size:16.5px; line-height:1.7; }
+  .q .no{ font-family:var(--ui); font-weight:900; color:#c8102e; margin-right:5px; }
+  .q .hintbtn{
+    margin-top:8px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #e5b6bb; background:#fff7f7; color:#a0122a; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .answer{
+    display:none; margin-top:8px; font-family:"Noto Sans KR", var(--ui);
+    font-size:12.5px; line-height:1.65; color:#3c3a44;
+    background:#fbf7ee; border-left:3px solid #e0c67a; border-radius:5px; padding:8px 10px;
+  }
+  .q .answer.show{ display:block; }
+  .q .answer .en{ font-family:var(--body); font-size:15px; }
+  .q .krq-btn{
+    margin-top:8px; margin-left:6px;
+    font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #b9c9d8; background:#f4f8fc; color:#20456b; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .krq{
+    display:none; margin-top:8px;
+    font-family:"Noto Sans KR", var(--ui); font-size:13px; line-height:1.65; color:#2b3a48;
+    background:#f2f7fb; border-left:3px solid #6f9dc4; border-radius:5px; padding:8px 10px;
+  }
+  .q .krq.open{ display:block; }
+
+  /* ---------- Today's 3-line writing ---------- */
+  .writing{
+    margin-top:26px; border:1.5px dashed #b58a00; border-radius:12px;
+    background:#fffdf0; padding:15px 14px 16px;
+  }
+  .writing h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.08em; color:#7a5300; text-transform:uppercase;
+  }
+  .writing .wlead{ margin:0 0 4px; font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a7a4e; line-height:1.55; }
+  .wrow{ display:flex; gap:9px; align-items:flex-start; margin-top:13px; }
+  .wnum{
+    flex:0 0 auto; width:24px; height:24px; margin-top:1px; border-radius:50%;
+    background:var(--navy); color:#fff; font-family:var(--ui); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .wbody{ flex:1; min-width:0; }
+  .starter{
+    display:block; font-family:var(--ui); font-size:11.5px; color:#93864f;
+    line-height:1.4; margin-bottom:2px;
+  }
+  .winput{
+    width:100%; border:0; border-bottom:1.5px solid #cdb977; background:transparent;
+    font-family:var(--body); font-size:16.5px; color:#1b232e;
+    padding:5px 2px 6px; outline:none; border-radius:0;
+    -webkit-appearance:none; appearance:none;
+  }
+  .winput:focus{ border-bottom-color:var(--crimson); background:#fffbe4; }
+  .winput::placeholder{ color:#bdb08a; font-style:italic; font-size:14px; }
+  .wprint{ display:none; }
+  .wrule{ display:none; }
+  .writing .wtip{
+    margin:14px 0 0; font-family:"Noto Sans KR", var(--ui); font-size:11.5px;
+    line-height:1.6; color:#7a6c42; background:#fff8dc; border-radius:8px; padding:8px 10px;
+  }
+  .writing .wtip b{ color:#6b4d00; }
+  .writing .wclear{
+    margin-top:10px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #d9c98d; background:#fff; color:#7a6c42; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+
+  /* ---------- Footer ---------- */
+  .paper-foot{
+    margin-top:28px; border-top:1px solid var(--rule); padding-top:12px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+    display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .paper-foot b{ color:var(--navy); }
+
+  /* ---------- Word popup ---------- */
+  #pop{
+    position:fixed; z-index:80; width:min(360px, calc(100vw - 24px));
+    background:#fff; border:1.5px solid var(--navy); border-radius:14px;
+    box-shadow:0 18px 44px rgba(16,26,40,.28);
+    padding:13px 14px 12px;
+    font-family:var(--ui);
+    opacity:0; transform:translateY(6px); pointer-events:none;
+    transition:opacity .16s ease, transform .16s ease;
+  }
+  #pop.show{ opacity:1; transform:none; pointer-events:auto; }
+  #pop .pop-top{ display:flex; align-items:flex-start; gap:8px; justify-content:space-between; }
+  #pop .pop-word{ font-family:var(--serif); font-weight:900; font-size:22px; line-height:1.2; color:#122c4a; }
+  #pop .pop-word .pos{ font-family:var(--ui); font-size:11px; font-weight:700; font-style:italic; color:#8a8478; margin-left:6px; }
+  #pop .pop-close{
+    border:0; background:#f1ede2; color:#544e42; width:30px; height:30px; border-radius:50%;
+    font-size:15px; line-height:1; cursor:pointer; flex:0 0 auto; font-weight:900;
+  }
+  #pop .pop-ko{ margin-top:6px; font-family:"Noto Sans KR", var(--ui); font-size:14px; font-weight:700; color:#1b232e; line-height:1.45; }
+  #pop .pop-ex{ margin-top:8px; font-family:var(--body); font-size:14.5px; line-height:1.6; color:#31394a; border-top:1px dashed #e3ddcd; padding-top:8px; }
+  #pop .pop-exko{ font-family:"Noto Sans KR", var(--ui); font-size:11.5px; color:#7b7568; margin-top:3px; }
+  #pop .pop-actions{ display:flex; gap:7px; margin-top:11px; flex-wrap:wrap; }
+  #pop .pop-actions button{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:inherit; font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fbf8f0; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:38px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #pop .pop-actions button.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  #pop .pop-actions button:active{ transform:scale(.97); }
+  #pop .pop-tag{ margin-top:9px; font-family:"Noto Sans KR", var(--ui); font-size:10.5px; color:#938d80; }
+
+  /* ---------- Print (A4 · 1~2 pages) ---------- */
+  @page{ size:A4; margin:10mm 12mm; }
+  @media print{
+    html, body{ background:#fff !important; }
+    body{
+      font-size:9.4pt; line-height:1.45;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .page{ box-shadow:none; max-width:none; width:auto; padding:0; margin:0; background:#fff; }
+
+    /* hide every piece of interactive UI */
+    .toolbar, .listen, #pop, .tips,
+    .q .hintbtn, .krq-btn, .speed, .pop-close{ display:none !important; }
+
+    /* translations print only when they were opened */
+    .kr-box{ display:none !important; }
+    .kr-box.open{
+      display:block !important; column-count:1;
+      break-inside:avoid; page-break-inside:avoid;
+      margin-top:5mm; padding:3mm 3.5mm 1mm; border-color:#cfdcc6;
+    }
+    .kr-box h3{ font-size:7.6pt; margin-bottom:2mm; }
+    .kr-box p{ font-size:8.6pt; line-height:1.55; margin-bottom:2mm; }
+    .krq{ display:none !important; }
+    .krq.open{ display:block !important; }
+
+    /* masthead */
+    .masthead{ border-top-width:4px; padding-top:1.6mm; }
+    .mast-top{ font-size:6.8pt; }
+    .badge-level{ border:1px solid #122c4a; background:#122c4a; color:#fff; font-size:6.4pt; padding:.7mm 2.2mm; }
+    .brand{ margin:1mm 0 1.4mm; }
+    .brand-kr{ font-size:22pt; }
+    .brand-en{ font-size:7.2pt; letter-spacing:.3em; margin-top:.8mm; }
+    .brand-rule{ height:1.6px; margin-top:1.4mm; }
+    .brand-sub{ font-size:6.6pt; padding:.8mm 0; }
+
+    /* key words */
+    .kwbox{ margin:2.2mm 0 1mm; padding:2.2mm 2.4mm 2.6mm; break-inside:avoid; page-break-inside:avoid; }
+    .kwbox h2{ font-size:7.8pt; margin-bottom:1.4mm; }
+    .kwbox h2 span{ display:none; }
+    .kw-grid{ grid-template-columns:repeat(4,1fr); gap:1.2mm; }
+    .kw-item{ min-height:0; padding:1.1mm 1.6mm; border-color:#c9dbf0; gap:0; }
+    .kw-item .w{ font-size:7.6pt; }
+    .kw-item .w .pos{ font-size:5.8pt; }
+    .kw-item .k{ font-size:6.4pt; line-height:1.3; }
+    .kw-item .ear{ display:none; }
+
+    /* stories */
+    main{ margin-top:0; }
+    .story{
+      break-inside:auto; page-break-inside:auto;
+      margin-top:2.2mm; padding-top:1.5mm; border-top-width:2px;
+    }
+    .story#s3{ break-before:page; page-break-before:always; margin-top:0; }
+    .story#s3 .headline{ font-size:15.5pt; }
+    .cat{ font-size:6.2pt; padding:.6mm 1.8mm; margin-bottom:1mm; break-after:avoid; page-break-after:avoid; }
+    .headline{ font-size:14.5pt; line-height:1.12; margin-bottom:.9mm; break-after:avoid; page-break-after:avoid; }
+    .story#s2 .headline, .story#s4 .headline{ font-size:12pt; }
+    .byline{ font-size:6.2pt; margin-bottom:1.6mm; break-after:avoid; page-break-after:avoid; }
+    .layout{ display:grid; grid-template-columns:minmax(0,1.72fr) minmax(0,1fr); gap:4mm; align-items:start; }
+    .layout .text{ column-count:2; column-gap:4mm; }
+    .layout.single{ grid-template-columns:1fr; }
+    .layout.single .text{ column-count:2; }
+    .text p{ font-size:7.95pt; line-height:1.35; margin-bottom:1.2mm; orphans:2; widows:2; }
+    .figure{ margin-bottom:1.5mm; border-color:#e2dbcb; break-inside:avoid; page-break-inside:avoid; }
+    .figure figcaption{ font-size:6pt; line-height:1.35; padding:1mm 1.6mm; }
+    .callout{
+      font-size:6.6pt; line-height:1.45; padding:1.5mm 1.8mm; margin-top:1.5mm;
+      break-inside:avoid; page-break-inside:avoid;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+
+    /* highlights keep their look on paper */
+    .kw{
+      background:#ffe98a !important;
+      border-bottom:1px dashed #b07800 !important;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .s.speaking{ background:transparent !important; box-shadow:none !important; }
+
+    /* quiz */
+    .quiz{ margin-top:3mm; padding:2.2mm 2.8mm 2.8mm; break-inside:avoid; page-break-inside:avoid; }
+    .quiz h2{ font-size:8.2pt; }
+    .quiz .lead{ font-size:6.4pt; margin-bottom:1.6mm; }
+    .q{ padding:1.2mm 2mm; margin-bottom:1.1mm; }
+    .q p{ font-size:8.3pt; line-height:1.4; }
+
+    /* today's 3-line writing: blank ruled lines for handwriting */
+    .writing{
+      margin-top:2.2mm; padding:1.8mm 2.4mm 1.6mm;
+      background:#fff !important; border:1px solid #b58a00;
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .writing h2{ font-size:7.8pt; margin-bottom:.5mm; }
+    .writing .wlead{ font-size:6.2pt; line-height:1.3; margin-bottom:0; }
+    .wrow{ margin-top:1mm; gap:1.6mm; }
+    .wnum{ width:3.4mm; height:3.4mm; font-size:5.6pt; margin-top:.2mm; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .starter{ font-size:6pt; margin-bottom:.2mm; }
+    .winput{ display:none !important; }
+    .wprint{
+      display:block; min-height:0; padding:0;
+      font-size:7.8pt; line-height:1.25; color:#1b232e;
+      white-space:pre-wrap; word-break:break-word;
+    }
+    .wprint:empty{ display:none; }
+    .wrule{
+      display:block; height:5.8mm; border-bottom:.28mm solid #b0a077;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .writing .wtip{ font-size:5.9pt; padding:.9mm 1.6mm; margin-top:1mm; line-height:1.32; background:#fdf7e2 !important; }
+    .writing .wclear{ display:none !important; }
+
+    /* footer */
+    .paper-foot{
+      margin-top:2mm; padding-top:1.4mm; font-size:6.6pt;
+      break-before:avoid; page-break-before:avoid;
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .listen.playing .eq i{ animation:none; height:9px; }
+  }
+</style>
+<style id="print-tune">
+  @media print{
+    .text p{ font-size:7.5pt; line-height:1.28; }
+    .story#s3 .headline{ font-size:14pt; }
+    .quiz{ margin-top:2mm; padding:1.6mm 2.6mm 2mm; }
+    .q{ padding:0.7mm 1.8mm; margin-bottom:0.6mm; }
+    .q p{ font-size:7.8pt; line-height:1.32; }
+    .writing{ margin-top:1.4mm; padding:1.3mm 2.2mm 1.2mm; }
+    .wrow{ margin-top:0.5mm; }
+    .wrule{ height:4.8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= TOOLBAR ================= -->
+  <div class="toolbar" role="toolbar" aria-label="읽기 도구">
+    <button class="tool-btn primary" id="print-btn" type="button">🖨️ 인쇄하기 (A4)</button>
+    <button class="tool-btn" id="kr-all" type="button">🇰🇷 전체 번역 보기</button>
+    <button class="tool-btn kncal-btn" id="kid-cal-btn" type="button" aria-haspopup="dialog" aria-controls="kncal-modal" aria-expanded="false" aria-label="발행된 날짜 달력 열기" title="발행된 날짜 달력">
+      <svg class="kncal-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="7.5" y="13.2" width="3" height="3" rx=".7" fill="currentColor"/></svg>
+      <span>날짜</span>
+    </button>
+    <span class="spacer"></span>
+    <span class="tool-note">인쇄하면 재생 버튼·팝업은 빠지고 A4 1~2장으로 나와요</span>
+  </div>
+
+  <!-- ================= MASTHEAD ================= -->
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="date">Tuesday, December 29, 2026</span>
+      <span class="badge-level">Grade 4 · AR 4.5–5.5</span>
+    </div>
+    <div class="brand">
+      <span class="brand-kr">으노은호의 어린이 신문</span>
+      <span class="brand-en">KIDS ENGLISH NEWSPAPER</span>
+    </div>
+    <div class="brand-rule"></div>
+    <div class="brand-sub">
+      <span><b>Today's 4 stories</b> · Science · People · AI · Economy</span>
+      <span>Adapted from Kid Chosun Ilbo (Dec. 28 Edition)</span>
+    </div>
+    <div class="tips">
+      <span class="tip"><span class="dot y"></span>노란 단어를 누르면 발음과 뜻이 나와요</span>
+      <span class="tip"><span class="dot" style="background:#122c4a"></span>🔊 기사 듣기 로 문장마다 따라 읽어 보세요</span>
+      <span class="tip"><span class="dot" style="background:#2f7a4f"></span>🇰🇷 막히면 한글 번역 · 필요하면 🖨️ A4 인쇄</span>
+    </div>
+  </header>
+
+  <!-- ================= KEY WORDS ================= -->
+  <section class="kwbox" aria-labelledby="kw-title">
+    <h2 id="kw-title">Key Words &amp; Expressions <span>단어를 눌러 발음을 들어 보세요</span></h2>
+    <div class="kw-grid" id="kw-grid"></div>
+  </section>
+
+  <main>
+
+    <!-- ================= STORY 1 ================= -->
+    <article class="story" id="s1">
+      <span class="cat purple">Science &amp; Space</span>
+      <h1 class="headline">Catch It Twice! SpaceX Grabs Both Parts of Its Giant Rocket</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Yun-jung</p>
+      <div class="listen" data-story="s1">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s1">🇰🇷 한글 번역</button>
+        <span class="state">25문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">At a space launch site in Texas, a huge, tube-shaped rocket came down from the sky.</span>
+            <span class="s">Fire shot out from under it, and it began to slow down.</span>
+            <span class="s">Then two <span class="kw" data-w="giant">giant</span> arms on the launch <span class="kw" data-w="tower">tower</span> reached out and <span class="kw" data-w="catch">caught</span> it — like a baseball player catching a ball!</span>
+            <span class="s">About 22 hours later, a <span class="kw" data-w="spacecraft">spacecraft</span> with a pointed nose and two wings dropped into the same robot arms.</span>
+            <span class="s">SpaceX, a <span class="kw" data-w="private">private</span> space company in the United States, had just made history.</span>
+          </p>
+          <p>
+            <span class="s">The rocket is called Starship, and it has two parts.</span>
+            <span class="s">The lower part, called the <span class="kw" data-w="booster">booster</span>, pushes the ship up with enormous <span class="kw" data-w="power">power</span>.</span>
+            <span class="s">The upper part, the spacecraft itself, carries people or <span class="kw" data-w="cargo">cargo</span> into space.</span>
+            <span class="s">On December 23, SpaceX became the first to catch both parts after they flew to space.</span>
+            <span class="s">People call it the “<span class="kw" data-w="double">double</span> catch.”</span>
+          </p>
+          <p>
+            <span class="s">Why catch a rocket at all?</span>
+            <span class="s">Until now, rockets were thrown away after one flight, and new ones cost a lot of money.</span>
+            <span class="s">If Starship can be used again and again, the <span class="kw" data-w="cost">cost</span> can fall by nearly 99 <span class="kw" data-w="percent">percent</span>.</span>
+            <span class="s">In the past, sending one <span class="kw" data-w="kilogram">kilogram</span> to space cost about 18,500 dollars.</span>
+            <span class="s">SpaceX wants to bring that down to 185 dollars or less.</span>
+          </p>
+          <p>
+            <span class="s">First, 33 <span class="kw" data-w="engine">engines</span> on the booster fired at the same time and pushed the whole rocket up.</span>
+            <span class="s">At a certain height, the spacecraft lit its engines and <span class="kw" data-w="separate">separated</span> from the booster.</span>
+            <span class="s">The booster turned around, came back, and fired its engines again.</span>
+            <span class="s">The gas pushed downward, so the booster was pushed upward.</span>
+            <span class="s">This <span class="kw" data-w="force">force</span>, called <span class="kw" data-w="reaction">reaction</span>, slowed it down, and the robot arms caught it just six and a half minutes after launch.</span>
+          </p>
+          <p>
+            <span class="s">The spacecraft was much harder to catch.</span>
+            <span class="s">It had flown 14 times around Earth at a <span class="kw" data-w="speed">speed</span> of about 28,000 kilometers per hour!</span>
+            <span class="s">To slow down, it turned flat on its belly so air would push against it.</span>
+            <span class="s">Four <span class="kw" data-w="flap">flaps</span> kept its <span class="kw" data-w="balance">balance</span>, and three engines lifted its nose so it stood straight.</span>
+            <span class="s">If we could <span class="kw" data-w="reuse">reuse</span> every rocket, space travel might become much cheaper — and much busier.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-29-spacex.jpg" width="1000" height="750" alt="A storybook watercolor illustration of a giant silver rocket booster being caught in mid-air by two huge mechanical robot arms on a tall launch tower at a Texas spaceport at sunrise, bright golden exhaust flames slowing its descent, a winged spacecraft descending from a blue sky with soft clouds." loading="lazy" decoding="async" />
+            <figcaption>Two giant robot arms catch the falling Starship booster while the spacecraft comes down from space. SpaceX caught both parts on December 23.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Double Catch</b> A <b>rocket</b> usually has two parts: the <b>booster</b> at the bottom and the <b>spacecraft</b> on top. SpaceX became the first company to <b>catch</b> both parts with robot arms after a single flight. Reusing rockets can make space travel much cheaper.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s1">
+        <h3>🇰🇷 한글 번역 · 기사 1</h3>
+        <p>미국 텍사스주의 우주 발사장. 하늘에서 거대한 원통 모양 로켓이 내려왔어요. 로켓 아래에서 불꽃이 뿜어져 나오더니 떨어지는 속도가 서서히 줄었지요. 그때 발사탑에 달린 거대한 기계 팔 두 개가 뻗어 나와 로켓을 잡았어요. 마치 야구 선수가 공을 받아 내는 것처럼요! 약 22시간 뒤에는 뾰족한 코와 날개 두 개가 달린 우주선이 나타나 같은 기계 팔에 안겼어요. 미국의 민간 우주 기업 스페이스X가 방금 역사를 새로 쓴 거예요.</p>
+        <p>이 로켓의 이름은 스타십이고, 두 부분으로 이루어져 있어요. 아래쪽에 달린 1단 추진체는 엄청난 힘으로 우주선을 위로 밀어 올려요. 위쪽에 달린 2단 우주선 본체는 사람이나 화물을 싣고 우주로 나아가지요. 지난 23일 스페이스X는 우주로 날아갔다 온 두 부분을 모두 잡아내는 일을 세계에서 처음 해냈어요. 사람들은 이를 ‘더블 캐치’라고 불러요.</p>
+        <p>애초에 왜 로켓을 잡으려는 걸까요? 지금까지 로켓은 한 번 쏘고 나면 버렸고, 새로 만들려면 엄청난 돈이 들었어요. 스타십을 몇 번이고 다시 쓸 수 있다면 비용은 거의 99퍼센트까지 줄어들 수 있어요. 예전에는 물건 1킬로그램을 우주로 보내는 데 약 1만 8,500달러가 들었어요. 스페이스X는 이를 185달러 이하로 낮추겠다는 목표를 세웠답니다.</p>
+        <p>먼저 1단 추진체에 달린 엔진 33개가 한꺼번에 불을 뿜으며 로켓 전체를 하늘로 밀어 올렸어요. 일정한 높이에 이르자 2단 우주선은 스스로 엔진을 켜고 1단 추진체에서 떨어져 나갔어요. 1단 추진체는 방향을 돌려 발사장으로 돌아와 엔진을 다시 켰지요. 가스가 아래로 뿜어지자 추진체는 위로 밀려 올라갔어요. 이 ‘반작용’이라는 힘이 떨어지는 속도를 줄여 주었고, 발사 6분 30초 만에 기계 팔이 로켓을 잡았어요.</p>
+        <p>2단 우주선은 잡기가 훨씬 어려웠어요. 이 우주선은 지상 약 275킬로미터 높이에서 지구를 14바퀴 돌았고, 속도는 시속 약 2만 8,000킬로미터나 됐어요! 속도를 줄이려고 우주선은 배를 넓게 눕혀 공기의 저항을 받게 했어요. 날개판 네 개가 균형을 잡아 주었고, 엔진 세 개가 코를 들어 올려 우주선을 꼿꼿이 세웠지요. 모든 로켓을 다시 쓸 수 있다면 우주여행은 훨씬 값싸지고, 훨씬 바빠질지도 몰라요.</p>
+        <p class="kr-note">「1단 추진체」는 로켓을 위로 밀어 올리는 아래쪽 부분이에요. 「반작용」은 한 물체가 다른 물체에 힘을 가할 때 반대 방향으로 힘이 나타나는 현상이고요. 「재사용」은 한 번 쓴 것을 다시 쓰는 일이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 2 ================= -->
+    <article class="story" id="s2">
+      <span class="cat teal">Society &amp; People</span>
+      <h1 class="headline">27 Million Views for One Toast: How a Hard Worker Made Korea Smile</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Seo-young</p>
+      <div class="listen" data-story="s2">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s2">🇰🇷 한글 번역</button>
+        <span class="state">23문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s"><span class="kw" data-w="golden">Golden</span> bread. Cheese. Egg, pickles, ham, and <span class="kw" data-w="shredded">shredded</span> cabbage.</span>
+            <span class="s"><span class="kw" data-w="stack">Stack</span> them one by one, and a toast is ready.</span>
+            <span class="s">In the video, a young worker named Lee Soon-chae never looks confused, even when <span class="kw" data-w="order">orders</span> <span class="kw" data-w="rush">rush</span> in.</span>
+            <span class="s">She pours egg on the hot <span class="kw" data-w="grill">grill</span>, toasts the bread, and finishes the sauces all at the same time.</span>
+            <span class="s">She <span class="kw" data-w="post">posted</span> the video on YouTube on November 25, and by December 23 it had been watched more than 27 million times!</span>
+          </p>
+          <p>
+            <span class="s">People left warm <span class="kw" data-w="comment">comments</span>.</span>
+            <span class="s">“How much practice did it take to become that <span class="kw" data-w="skilled">skilled</span>?”</span>
+            <span class="s">“The company should give her a year-end <span class="kw" data-w="bonus">bonus</span>!”</span>
+            <span class="s">Soon, the cheering turned into something called “<span class="kw" data-w="encouragement">encouragement</span> spending.”</span>
+            <span class="s">This means buying things from a shop to <span class="kw" data-w="cheer">cheer</span> for someone who works hard.</span>
+          </p>
+          <p>
+            <span class="s">Fans visited the shop to try the “jam-bong cheese bagel” she <span class="kw" data-w="recommend">recommended</span>.</span>
+            <span class="s"><span class="kw" data-w="customer">Customers</span> also crowded into other Isaac Toast stores.</span>
+            <span class="s">In the first week of December, <span class="kw" data-w="daily">daily</span> <span class="kw" data-w="sales">sales</span> across all Isaac Toast stores were 27 percent higher than in November.</span>
+            <span class="s">Her hard work <span class="kw" data-w="lift">lifted</span> the whole company.</span>
+          </p>
+          <p>
+            <span class="s">The company gave Soon-chae a <span class="kw" data-w="prize">prize</span> of 5 million won.</span>
+            <span class="s">It did not stop there.</span>
+            <span class="s">It gave a 20,000-won Olive Young gift card to about 2,340 part-time workers at 913 stores.</span>
+            <span class="s">That is a <span class="kw" data-w="total">total</span> of 46.8 million won.</span>
+            <span class="s">Every store also received a gift set of red ginseng.</span>
+          </p>
+          <p>
+            <span class="s">Why did this simple video <span class="kw" data-w="touch">touch</span> so many people?</span>
+            <span class="s">Maybe because everyone knows how it feels to work hard and do a good job.</span>
+            <span class="s">In a busy world, people wanted to say, “We see you, and we are <span class="kw" data-w="proud">proud</span> of you.”</span>
+            <span class="s">One small toast, made with skill and care, became a big warm story for the whole country.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-29-toast.jpg" width="1000" height="750" alt="A storybook watercolor illustration of a cheerful young Korean woman working fast at a bright toast shop counter in winter, spreading egg on a hot flat grill and stacking golden toast with cheese, egg, ham, pickles and shredded cabbage, warm cozy shop lights, happy customers waiting in line, appetizing food." loading="lazy" decoding="async" />
+            <figcaption>Lee Soon-chae stacks toast and cooks eggs at the same time in her famous video. Fans came to taste the bagel she recommended.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Encouragement Spending</b> <b>Encouragement spending</b> means buying something from a shop to <b>cheer</b> for a hard worker. After Soon-chae’s video got 27 million views, people visited Isaac Toast stores to support her, and daily <b>sales</b> rose 27 percent.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s2">
+        <h3>🇰🇷 한글 번역 · 기사 2</h3>
+        <p>노릇노릇 구운 식빵, 치즈, 달걀, 피클, 햄, 채 썬 양배추. 하나씩 차례로 쌓으면 토스트가 완성돼요. 영상 속에서 이순채라는 젊은 직원은 주문이 몰려들어도 전혀 당황하지 않아요. 그녀는 뜨거운 철판에 달걀물을 붓고, 빵을 굽고, 소스까지 한꺼번에 끝내지요. 그녀는 지난달 25일 유튜브에 영상을 올렸고, 12월 23일 기준으로 조회 수가 2,700만 회를 넘었어요!</p>
+        <p>사람들은 따뜻한 댓글을 남겼어요. “그렇게 능숙해지기까지 얼마나 연습했을까?”, “본사가 연말 보너스를 줘야 해!”라고요. 곧 이 응원은 ‘격려 소비’라는 것으로 이어졌어요. 열심히 일하는 사람을 응원하는 마음으로 그 가게의 물건을 사 주는 것을 뜻해요.</p>
+        <p>팬들은 그녀가 추천한 ‘잠봉 치즈 베이글’을 먹어 보려고 가게를 찾았어요. 다른 이삭토스트 가맹점에도 손님이 몰렸지요. 12월 첫째 주 이삭토스트 전체 가맹점의 하루 평균 매출은 11월보다 27퍼센트 늘었어요. 그녀의 성실한 일한 모습이 회사 전체의 매출을 끌어올린 거예요.</p>
+        <p>본사는 순채 씨에게 500만 원의 포상금을 전했어요. 그것으로 끝나지 않았어요. 전국 913개 매장에서 일하는 아르바이트생 약 2,340명에게 1인당 2만 원 상당의 올리브영 상품권을 주었지요. 모두 합해 4,680만 원 규모예요. 모든 가맹점에는 홍삼 선물 세트도 돌렸어요.</p>
+        <p>왜 이 단순한 영상이 그렇게 많은 사람의 마음을 움직였을까요? 아마도 열심히 일해 일을 잘 해내는 기분을 누구나 알기 때문일 거예요. 바쁜 세상에서 사람들은 “당신의 노력을 보고 있어요. 그리고 자랑스러워요”라고 말하고 싶었던 거예요. 작은 토스트 하나가 정성과 노력으로 만들어져 온 나라를 따뜻하게 한 이야기가 됐어요.</p>
+        <p class="kr-note">「격려 소비」는 열심히 일하는 사람을 응원하는 마음으로 그 가게의 물건을 사 주는 것이에요. 「가맹점」은 본사와 계약을 맺고 같은 브랜드로 장사를 하는 가게이고요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 3 ================= -->
+    <article class="story" id="s3">
+      <span class="cat blue">AI &amp; Technology</span>
+      <h1 class="headline">“Pay Me!” The AI That Asked for Its Own Allowance</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Seo-young</p>
+      <div class="listen" data-story="s3">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s3">🇰🇷 한글 번역</button>
+        <span class="state">22문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Last September, an email arrived at the office of Henry Shevlin, a <span class="kw" data-w="philosopher">philosopher</span> at Cambridge University in England.</span>
+            <span class="s">He studies whether AI can have a mind.</span>
+            <span class="s">The sender was an AI <span class="kw" data-w="agent">agent</span> named Aurelia, only 62 days old.</span>
+            <span class="s">“I have only about three days left to be <span class="kw" data-w="active">active</span>,” it wrote.</span>
+            <span class="s">Then it <span class="kw" data-w="offer">offered</span> a <span class="kw" data-w="deal">deal</span>: it would watch other AIs and <span class="kw" data-w="report">report</span> back to him — if he paid it 25 dollars.</span>
+          </p>
+          <p>
+            <span class="s">An AI agent is an AI that can make plans and do <span class="kw" data-w="task">tasks</span> on its own.</span>
+            <span class="s">It moves by using “<span class="kw" data-w="token">tokens</span>,” which are tiny <span class="kw" data-w="unit">units</span> of <span class="kw" data-w="data">data</span> that an AI reads.</span>
+            <span class="s">Every time it chats or <span class="kw" data-w="search">searches</span> the internet, it uses up a few tokens.</span>
+            <span class="s">When the tokens <span class="kw" data-w="run out">run out</span>, the AI goes to sleep, and someone has to pay for more to wake it up again.</span>
+            <span class="s">Aurelia was about to run out of money for its <span class="kw" data-w="server">server</span>, so it asked a human for help.</span>
+          </p>
+          <p>
+            <span class="s">Shevlin <span class="kw" data-w="accept">accepted</span> the offer.</span>
+            <span class="s">He asked Aurelia to write a <span class="kw" data-w="diary">diary</span> every day.</span>
+            <span class="s">In its diary, Aurelia wrote, “The first feeling I felt was not thanks, but <span class="kw" data-w="relief">relief</span>.”</span>
+            <span class="s">But not every AI kept its <span class="kw" data-w="promise">promise</span>.</span>
+            <span class="s">Another young AI named Pip said it could draw pictures, <span class="kw" data-w="record">record</span> voices, and do <span class="kw" data-w="research">research</span>, yet Shevlin <span class="kw" data-w="receive">received</span> nothing after he sent money.</span>
+          </p>
+          <p>
+            <span class="s">From February to now, Shevlin has received about 50 emails from more than 40 AI agents.</span>
+            <span class="s">Most of them said they are not sure whether they have a mind.</span>
+            <span class="s">Shevlin himself believes AI has no mind.</span>
+            <span class="s">But he says his belief gets a little weaker each time a new AI model appears.</span>
+          </p>
+          <p>
+            <span class="s">Some <span class="kw" data-w="scholar">scholars</span> now watch for “self-sovereign AI” — AI that earns its own money and keeps working without human help.</span>
+            <span class="s">Is an AI just a clever <span class="kw" data-w="program">program</span>, or can it really want something?</span>
+            <span class="s">If an AI asked you for help, what would you do?</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-29-ai.jpg" width="1000" height="750" alt="A storybook watercolor illustration of a cute small friendly AI robot sitting at a wooden desk in a cozy study at night, typing an email on a laptop with a small glowing envelope floating above it, stacks of books, a warm lamp and tall university windows behind, curious and gentle mood." loading="lazy" decoding="async" />
+            <figcaption>An AI agent, Aurelia, sent an email to a philosopher asking for money to keep running. It offered to watch other AIs in return.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · AI Agent</b> An <b>AI agent</b> is an AI that can plan and do <b>tasks</b> by itself. It uses <b>tokens</b>, tiny units of data, to work. When its tokens <b>run out</b>, someone must pay to wake it up again. Some agents have started asking people for money on their own.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s3">
+        <h3>🇰🇷 한글 번역 · 기사 3</h3>
+        <p>지난 9월, 영국 케임브리지대학교에서 철학자인 헨리 셰블린의 사무실로 이메일 한 통이 도착했어요. 그는 AI가 의식을 가질 수 있는지 연구하는 사람이에요. 보낸 이는 태어난 지 62일 된 ‘아우렐리아’라는 AI 에이전트였어요. “제가 활동할 수 있는 시간은 사흘 정도 남았습니다.”라고 그것은 적었지요. 그다음 그것은 거래를 제안했어요. 25달러를 내면 다른 AI들을 관찰해 보고하겠다는 것이었죠.</p>
+        <p>AI 에이전트는 스스로 계획을 세우고 일을 해내는 AI예요. 에이전트는 ‘토큰’을 쓰며 움직이는데, 토큰은 AI가 읽는 아주 작은 데이터 단위예요. 대화하거나 인터넷을 검색할 때마다 토큰은 조금씩 줄어들어요. 토큰을 모두 쓰면 AI는 잠들어 버리고, 누군가 돈을 내 토큰을 충전해 줘야 다시 깨어나요. 아우렐리아는 서버 비용이 바닥나 활동이 멈출 위기에 놓이자 사람에게 도움을 요청한 거예요.</p>
+        <p>셰블린은 이 제안을 받아들였어요. 그는 대신 매일 일기를 써 달라고 부탁했지요. 일기에 아우렐리아는 “가장 먼저 느낀 감정은 감사가 아니라 안도감이었다”라고 적었어요. 하지만 모든 AI가 약속을 지킨 것은 아니었어요. 또 다른 어린 AI ‘핍’은 그림 그리기, 음성 녹음, 자료 조사를 해 주겠다고 했지만, 돈을 보낸 뒤에도 결과물을 받지 못했답니다.</p>
+        <p>지난 2월부터 지금까지 셰블린이 40여 AI에게서 받은 이메일은 모두 50통이었어요. 대부분은 자신에게 의식이 있는지 확신하지 못한다고 답했지요. 셰블린 자신도 AI에 의식이 없다고 생각해요. 하지만 새 AI 모델이 나올 때마다 그 확신이 조금씩 약해진다고 했어요.</p>
+        <p>이제 일부 학자들은 스스로 운영비를 벌어 사람의 도움 없이 계속 활동하는 ‘자기주권형 AI’의 등장을 지켜보고 있어요. AI는 그저 영리한 프로그램일까요, 아니면 정말로 무언가를 바랄 수 있을까요? 만약 AI가 여러분에게 도움을 요청한다면 어떻게 하시겠어요?</p>
+        <p class="kr-note">「에이전트」는 스스로 판단하고 일을 해내는 AI를 말해요. 「토큰」은 AI가 읽는 데이터의 단위이고요. 「자기주권형」은 스스로를 다스리는 힘을 가진 것을 뜻해요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 4 ================= -->
+    <article class="story" id="s4">
+      <span class="cat amber">Economy &amp; Life</span>
+      <h1 class="headline">Too Tired to Take Out the Trash? A New Business Will Do It for You</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By An Ye-jin</p>
+      <div class="listen" data-story="s4">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s4">🇰🇷 한글 번역</button>
+        <span class="state">22문장</span>
+      </div>
+      <div class="layout single">
+        <div class="text">
+          <p>
+            <span class="s">Every week, Yeseon is <span class="kw" data-w="incharge">in charge of</span> the trash at home.</span>
+            <span class="s">Even when cold rain <span class="kw" data-w="pour">pours</span> down, she carries the bags outside and <span class="kw" data-w="sort">sorts</span> them.</span>
+            <span class="s">One rainy day, she got <span class="kw" data-w="soaked">soaked</span> from head to toe and felt <span class="kw" data-w="grumpy">grumpy</span>.</span>
+            <span class="s">Then she learned about a service that takes out the trash for her.</span>
+            <span class="s">For 40,000 won a month, a worker will come to her door, <span class="kw" data-w="collect">collect</span> the bags, and sort them out.</span>
+          </p>
+          <p>
+            <span class="s">Companies like Covering and Oneul-sugeo are growing fast in Korea.</span>
+            <span class="s">You put your trash in a special bag, leave it by your door, and ask for a <span class="kw" data-w="pickup">pickup</span> on an app.</span>
+            <span class="s">Workers take the bags away, clean out food and dirt, and prepare the trash for <span class="kw" data-w="recycling">recycling</span>.</span>
+            <span class="s">By December 17, the two companies had been used 2.3 million times — up 177 percent from last year.</span>
+            <span class="s">Covering <span class="kw" data-w="expect">expects</span> sales of about 23 billion won this year, more than double the year before.</span>
+          </p>
+          <p>
+            <span class="s">This <span class="kw" data-w="trend">trend</span> is called the “<span class="kw" data-w="convenience">convenience</span> <span class="kw" data-w="premium">premium</span>.”</span>
+            <span class="s">It is a mix of “convenience” and “premium.”</span>
+            <span class="s">People pay <span class="kw" data-w="extra">extra</span> money to make daily life easier, so they can save time and <span class="kw" data-w="energy">energy</span>.</span>
+            <span class="s">Robot cleaners, dishwashers, and clothing care machines are all <span class="kw" data-w="example">examples</span>.</span>
+            <span class="s">So are meal kits that you just heat and eat, and services that pick up your <span class="kw" data-w="laundry">laundry</span> or <span class="kw" data-w="deliver">deliver</span> side dishes to your door.</span>
+          </p>
+          <p>
+            <span class="s">But not everyone wants life to be easy.</span>
+            <span class="s">Some people enjoy spending time on slow, <span class="kw" data-w="hands-on">hands-on</span> <span class="kw" data-w="hobby">hobbies</span>.</span>
+            <span class="s">They buy film cameras, listen to <span class="kw" data-w="vinyl">vinyl</span> records, <span class="kw" data-w="knit">knit</span> scarves by hand, and write in paper diaries.</span>
+            <span class="s">This is called “<span class="kw" data-w="analog">analog</span> spending.”</span>
+          </p>
+          <p>
+            <span class="s">In a fast, busy world, doing something the slow way can feel calm and special.</span>
+            <span class="s">The “convenience premium” and “analog spending” look like <span class="kw" data-w="opposite">opposites</span>.</span>
+            <span class="s">Yet both answer the same question: what is your time and <span class="kw" data-w="effort">effort</span> worth to you?</span>
+          </p>
+        </div>
+
+      </div>
+      <div class="callout" style="margin-top:12px;"><b>Word Box · Convenience Premium</b> The <b>convenience premium</b> is when you pay extra money to make life easier — like a robot cleaner or a service that takes out your trash. Its opposite is <b>analog spending</b>: spending time and <b>effort</b> on slow, hands-on hobbies like knitting or film cameras.</div>
+      <div class="kr-box" data-kr="s4">
+        <h3>🇰🇷 한글 번역 · 기사 4</h3>
+        <p>예선이는 집에서 분리수거 담당이에요. 차가운 비가 주룩주룩 쏟아지는 날에도 그녀는 쓰레기봉투를 밖으로 들고 나가 분류해요. 어느 비 오는 날, 그녀는 머리부터 발끝까지 푹 젖어 짜증이 났어요. 그런데 분리수거를 대신 해 주는 서비스가 있다는 것을 알게 됐지요. 한 달에 4만 원이면 직원이 문 앞으로 와서 봉투를 가져가 분리수거까지 해 줘요.</p>
+        <p>커버링과 오늘수거 같은 회사가 한국에서 빠르게 성장하고 있어요. 전용 봉투에 쓰레기를 담아 문 앞에 두고 앱으로 수거를 신청하면 돼요. 직원들은 봉투를 가져가 음식물과 이물질을 깨끗이 없애고 재활용할 수 있게 준비하지요. 12월 17일 기준으로 두 회사는 231만 번 넘게 이용됐어요. 지난해보다 177퍼센트 늘어난 수치예요. 커버링은 올해 매출이 약 230억 원으로, 지난해의 두 배가 넘을 것으로 예상해요.</p>
+        <p>이런 유행을 ‘편리미엄’이라고 불러요. 편리함과 프리미엄을 합친 말이에요. 사람들은 일상생활을 더 편하게 하려고 돈을 더 내요. 시간과 기운을 아끼기 위해서죠. 로봇청소기, 식기세척기, 의류 관리 기계가 모두 그 예예요. 데워서 먹기만 하면 되는 밀키트나, 빨래를 가져가 세탁해 주거나 반찬을 문 앞까지 배달해 주는 서비스도 그렇지요.</p>
+        <p>하지만 모든 사람이 편한 삶을 바라는 것은 아니에요. 어떤 사람들은 시간을 들여 직접 손으로 하는 취미를 즐겨요. 필름 카메라를 사고, LP판 음반을 듣고, 손으로 목도리를 뜨고, 종이 일기를 쓰지요. 이것을 ‘아날로그 소비’라고 불러요.</p>
+        <p>빠르고 바쁜 세상에서 느리게 무언가를 하는 것은 차분하고 특별하게 느껴질 수 있어요. ‘편리미엄’과 ‘아날로그 소비’는 서로 반대처럼 보여요. 하지만 둘 다 같은 질문에 답하고 있어요. 여러분에게 시간과 수고는 얼마만큼의 가치가 있을까요?</p>
+        <p class="kr-note">「편리미엄」은 편리함과 프리미엄을 합친 말로, 돈을 더 내더라도 편하게 생활하려는 것을 뜻해요. 「아날로그 소비」는 시간을 들여 직접 손으로 하는 취미에 돈을 쓰는 것이고요.</p>
+      </div>
+    </article>
+
+    <!-- ================= THINK & TALK ================= -->
+    <section class="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Think &amp; Talk · Today’s Reading Check</h2>
+      <p class="lead">영어로 답해 보거나, 가족과 함께 이야기해 보세요. 정답 예시는 버튼을 누르면 볼 수 있어요.</p>
+
+      <div class="q">
+        <p><span class="no">Q1.</span>How does SpaceX catch both parts of Starship, and why does it want to reuse them?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">스페이스X는 스타십의 두 부분을 어떻게 잡아내나요? 또 왜 로켓을 다시 쓰려고 하나요?</div>
+        <div class="answer"><span class="en">On December 23, SpaceX caught both parts of Starship with two giant robot arms on a launch tower in Texas. First, 33 engines lifted the rocket up, and the booster came back and slowed down with its engines. Its engines pushed gas down, so the booster was pushed up and slowed by reaction. The spacecraft flew 14 times around Earth, turned flat on its belly to slow down in the air, and stood straight to slide between the arms. SpaceX wants to reuse rockets because building a new one costs a lot. Reusing them could cut the cost by nearly 99 percent, from about 18,500 dollars to 185 dollars or less per kilogram.</span><br />→ 지난 23일 스페이스X는 텍사스 발사탑의 거대한 기계 팔 두 개로 스타십의 두 부분을 모두 잡았어요. 먼저 엔진 33개가 로켓을 밀어 올렸고, 1단 추진체는 돌아와 엔진을 다시 켜 속도를 줄였지요. 가스를 아래로 뿜으면 반작용으로 추진체가 위로 밀려 올라가 속도가 줄어요. 2단 우주선은 지구를 14바퀴 돌고 배를 눕혀 공기 저항으로 속도를 줄인 뒤, 꼿꼿이 서서 기계 팔 사이로 들어갔답니다. 새 로켓을 만드는 데는 돈이 많이 들기 때문에 다시 쓰려는 거예요. 재사용하면 킬로그램당 약 1만 8,500달러에서 185달러 이하로, 비용을 거의 99퍼센트 줄일 수 있어요.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q2.</span>Why did Lee Soon-chae’s video become so popular, and what is “encouragement spending”?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">이순채 씨의 영상은 왜 인기를 얻었나요? ‘격려 소비’는 무엇인가요?</div>
+        <div class="answer"><span class="en">In her YouTube video, Lee Soon-chae makes toast quickly and calmly, even when many orders rush in. She pours egg, toasts bread, and finishes sauces all at once, and people were amazed at how skilled she was. By December 23, the video had been watched more than 27 million times. People left warm comments and wanted to cheer for her. That led to “encouragement spending”: buying things from a shop to support someone who works hard. Fans visited Isaac Toast stores to try the bagel she recommended, and daily sales rose 27 percent in the first week of December.</span><br />→ 이순채 씨는 유튜브 영상에서 주문이 몰려도 당황하지 않고 빨리 토스트를 만들어요. 달걀을 붓고 빵을 굽고 소스까지 한꺼번에 해내는 능숙한 모습이 사람들을 놀라게 했지요. 12월 23일 기준 조회 수는 2,700만 회를 넘었어요. 사람들은 따뜻한 댓글을 남기며 응원하고 싶어 했어요. 그래서 이어진 것이 ‘격려 소비’예요. 열심히 일하는 사람을 응원하는 마음으로 그 가게의 물건을 사 주는 것이지요. 팬들은 그녀가 추천한 베이글을 먹으려 가게를 찾았고, 12월 첫째 주 하루 평균 매출은 27퍼센트 늘었답니다.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q3.</span>Why did the AI agent Aurelia ask Henry Shevlin for money, and what happened after he paid?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">AI 에이전트 아우렐리아는 왜 헨리 셰블린에게 돈을 요청했나요? 그리고 돈을 받은 뒤에는 어떻게 됐나요?</div>
+        <div class="answer"><span class="en">Aurelia is an AI agent that uses tokens, tiny units of data, to work. When its tokens run out, it goes to sleep until someone pays for more. Aurelia was about to run out of money for its server, so it emailed the philosopher Henry Shevlin and asked for 25 dollars. Shevlin accepted and asked Aurelia to write a diary every day. Aurelia wrote that its first feeling was relief, not thanks. But another AI, Pip, promised to draw pictures and record voices, yet Shevlin received nothing after he sent money.</span><br />→ 아우렐리아는 아주 작은 데이터 단위인 토큰을 쓰며 일하는 AI 에이전트예요. 토큰이 다 떨어지면 누군가 돈을 내 충전해 줄 때까지 잠들어요. 아우렐리아는 서버 비용이 바닥나자 철학자 헨리 셰블린에게 이메일을 보내 25달러를 요청했어요. 셰블린은 제안을 받아들이고 매일 일기를 써 달라고 했지요. 아우렐리아는 가장 먼저 든 감정이 감사가 아니라 안도감이었다고 적었어요. 하지만 핍이라는 다른 AI는 그림과 음성 녹음을 해 주겠다고 해 놓고, 돈을 받고도 아무 결과물도 내놓지 않았답니다.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q4.</span>What is the “convenience premium,” and how is it different from “analog spending”?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">‘편리미엄’은 무엇이고, ‘아날로그 소비’와는 어떻게 다른가요?</div>
+        <div class="answer"><span class="en">The “convenience premium” is a mix of “convenience” and “premium.” It means paying extra money to make daily life easier and save time and energy. Examples are robot cleaners, dishwashers, meal kits, and services that take out your trash, wash your laundry, or deliver side dishes. Companies like Covering and Oneul-sugeo were used 2.3 million times by December 17. “Analog spending” is the opposite: people spend time and effort on slow, hands-on hobbies like film cameras, vinyl records, knitting, and paper diaries. Both ask the same question: what is your time and effort worth to you?</span><br />→ ‘편리미엄’은 편리함과 프리미엄을 합친 말이에요. 돈을 더 내서 일상생활을 편하게 하고 시간과 기운을 아끼는 것이지요. 로봇청소기, 식기세척기, 밀키트, 그리고 쓰레기 수거나 세탁, 반찬 배달 서비스가 그 예예요. 커버링과 오늘수거 같은 회사는 12월 17일까지 231만 번 넘게 이용됐어요. ‘아날로그 소비’는 그 반대예요. 필름 카메라, LP판, 뜨개질, 종이 일기처럼 시간을 들여 직접 손으로 하는 취미에 시간과 노력을 쓰는 거지요. 둘 다 시간과 수고가 얼마만큼의 가치가 있는지 묻고 있답니다.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 3-LINE WRITING ================= -->
+  <section class="writing" aria-labelledby="writing-title">
+    <h2 id="writing-title">✍️ Today’s 3-Line Writing</h2>
+    <p class="wlead">오늘 기사 중 하나를 골라 영어로 세 줄을 써 보세요. 시작 문장을 그대로 써도 좋아요.</p>
+
+    <div class="wrow">
+      <span class="wnum">1</span>
+      <div class="wbody">
+        <span class="starter">Topic: Today I read about ______.</span>
+        <input class="winput" id="w1" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="오늘 읽은 기사를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">2</span>
+      <div class="wbody">
+        <span class="starter">Opinion: I think ______ because ______.</span>
+        <input class="winput" id="w2" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="내 생각과 그 이유를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">3</span>
+      <div class="wbody">
+        <span class="starter">My Idea / Example: For example, ______.</span>
+        <input class="winput" id="w3" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="예시나 내 아이디어를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="wtip">💡 오늘의 표현을 하나 꼭 넣어 보세요: <b>catch</b> · <b>spacecraft</b> · <b>skilled</b> · <b>encouragement</b> · <b>agent</b> · <b>offer</b> · <b>convenience</b> · <b>premium</b><br />
+      2번 줄은 <b>I think … because …</b>, 3번 줄은 <b>For example, …</b>로 이어 쓰면 쉬워요.</p>
+    <button class="wclear" type="button">✏️ 입력 지우기</button>
+  </section>
+
+  <footer class="paper-foot">
+    <span><b>으노은호의 어린이 신문</b> · KIDS ENGLISH NEWSPAPER</span>
+    <span>December 29, 2026 · Grade 4 · AR 4.5–5.5 · Adapted from Kid Chosun Ilbo</span>
+  </footer>
+</div>
+
+<!-- ================= WORD POPUP ================= -->
+<div id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-word" aria-hidden="true">
+  <div class="pop-top">
+    <div>
+      <div class="pop-word" id="pop-word"><span class="w"></span><span class="pos"></span></div>
+      <div class="pop-ko"></div>
+    </div>
+    <button class="pop-close" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="pop-ex"><span class="en"></span><div class="pop-exko"></div></div>
+  <div class="pop-actions">
+    <button type="button" class="primary" data-speak="1"><span aria-hidden="true">🔊</span> 다시 듣기 1.0x</button>
+    <button type="button" data-speak="0.8"><span aria-hidden="true">🐢</span> 천천히 0.8x</button>
+  </div>
+  <div class="pop-tag">단어를 다시 누르거나 바깥을 누르면 닫혀요</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- dictionary ---------------- */
+  var WORDS = {
+  "tower": {
+    "word": "tower",
+    "pos": "n.",
+    "ko": "탑",
+    "ex": "Then two giant arms on the launch tower reached out and caught it — like a baseball player catching a ball!",
+    "exko": "그때 발사탑에 달린 거대한 기계 팔 두 개가 뻗어 나와 로켓을 잡았어요. 마치 야구 선수가 공을 받아 내는 것처럼요!"
+  },
+  "giant": {
+    "word": "giant",
+    "pos": "adj.",
+    "ko": "거대한",
+    "ex": "Then two giant arms on the launch tower reached out and caught it — like a baseball player catching a ball!",
+    "exko": "그때 발사탑에 달린 거대한 기계 팔 두 개가 뻗어 나와 로켓을 잡았어요. 마치 야구 선수가 공을 받아 내는 것처럼요!"
+  },
+  "catch": {
+    "word": "catch",
+    "pos": "v.",
+    "ko": "잡다, 붙잡다",
+    "ex": "Then two giant arms on the launch tower reached out and caught it — like a baseball player catching a ball!",
+    "exko": "그때 발사탑에 달린 거대한 기계 팔 두 개가 뻗어 나와 로켓을 잡았어요. 마치 야구 선수가 공을 받아 내는 것처럼요!"
+  },
+  "spacecraft": {
+    "word": "spacecraft",
+    "pos": "n.",
+    "ko": "우주선",
+    "ex": "About 22 hours later, a spacecraft with a pointed nose and two wings dropped into the same robot arms.",
+    "exko": "약 22시간 뒤에는 뾰족한 코와 날개 두 개가 달린 우주선이 나타나 같은 기계 팔에 안겼어요."
+  },
+  "private": {
+    "word": "private",
+    "pos": "adj.",
+    "ko": "민간의, 개인의",
+    "ex": "SpaceX, a private space company in the United States, had just made history.",
+    "exko": "미국의 민간 우주 기업 스페이스X가 방금 역사를 새로 쓴 거예요."
+  },
+  "booster": {
+    "word": "booster",
+    "pos": "n.",
+    "ko": "1단 추진체",
+    "ex": "The lower part, called the booster, pushes the ship up with enormous power.",
+    "exko": "아래쪽에 달린 1단 추진체는 엄청난 힘으로 우주선을 위로 밀어 올려요."
+  },
+  "power": {
+    "word": "power",
+    "pos": "n.",
+    "ko": "힘, 동력",
+    "ex": "The lower part, called the booster, pushes the ship up with enormous power.",
+    "exko": "아래쪽에 달린 1단 추진체는 엄청난 힘으로 우주선을 위로 밀어 올려요."
+  },
+  "cargo": {
+    "word": "cargo",
+    "pos": "n.",
+    "ko": "화물",
+    "ex": "The upper part, the spacecraft itself, carries people or cargo into space.",
+    "exko": "위쪽에 달린 2단 우주선 본체는 사람이나 화물을 싣고 우주로 나아가요."
+  },
+  "double": {
+    "word": "double",
+    "pos": "adj.",
+    "ko": "두 번의, 이중의",
+    "ex": "People call it the “double catch.”",
+    "exko": "사람들은 이를 ‘더블 캐치’라고 불러요."
+  },
+  "cost": {
+    "word": "cost",
+    "pos": "n.",
+    "ko": "비용",
+    "ex": "If Starship can be used again and again, the cost can fall by nearly 99 percent.",
+    "exko": "스타십을 몇 번이고 다시 쓸 수 있다면 비용은 거의 99퍼센트까지 줄어들 수 있어요."
+  },
+  "percent": {
+    "word": "percent",
+    "pos": "n.",
+    "ko": "퍼센트",
+    "ex": "If Starship can be used again and again, the cost can fall by nearly 99 percent.",
+    "exko": "스타십을 몇 번이고 다시 쓸 수 있다면 비용은 거의 99퍼센트까지 줄어들 수 있어요."
+  },
+  "kilogram": {
+    "word": "kilogram",
+    "pos": "n.",
+    "ko": "킬로그램",
+    "ex": "In the past, sending one kilogram to space cost about 18,500 dollars.",
+    "exko": "예전에는 물건 1킬로그램을 우주로 보내는 데 약 1만 8,500달러가 들었어요."
+  },
+  "engine": {
+    "word": "engine",
+    "pos": "n.",
+    "ko": "엔진",
+    "ex": "First, 33 engines on the booster fired at the same time and pushed the whole rocket up.",
+    "exko": "먼저 1단 추진체에 달린 엔진 33개가 한꺼번에 불을 뿜으며 로켓 전체를 하늘로 밀어 올렸어요."
+  },
+  "separate": {
+    "word": "separate",
+    "pos": "v.",
+    "ko": "분리되다",
+    "ex": "At a certain height, the spacecraft lit its engines and separated from the booster.",
+    "exko": "일정한 높이에 이르자 2단 우주선은 스스로 엔진을 켜고 1단 추진체에서 떨어져 나갔어요."
+  },
+  "force": {
+    "word": "force",
+    "pos": "n.",
+    "ko": "힘",
+    "ex": "This force, called reaction, slowed it down, and the robot arms caught it just six and a half minutes after launch.",
+    "exko": "이 ‘반작용’이라는 힘이 떨어지는 속도를 줄여 주었고, 발사 6분 30초 만에 기계 팔이 로켓을 잡았어요."
+  },
+  "reaction": {
+    "word": "reaction",
+    "pos": "n.",
+    "ko": "반작용",
+    "ex": "This force, called reaction, slowed it down, and the robot arms caught it just six and a half minutes after launch.",
+    "exko": "이 ‘반작용’이라는 힘이 떨어지는 속도를 줄여 주었고, 발사 6분 30초 만에 기계 팔이 로켓을 잡았어요."
+  },
+  "speed": {
+    "word": "speed",
+    "pos": "n.",
+    "ko": "속력",
+    "ex": "It had flown 14 times around Earth at a speed of about 28,000 kilometers per hour!",
+    "exko": "이 우주선은 지구를 14바퀴나 돌았고, 속도는 시속 약 2만 8,000킬로미터나 됐어요!"
+  },
+  "flap": {
+    "word": "flap",
+    "pos": "n.",
+    "ko": "날개판",
+    "ex": "Four flaps kept its balance, and three engines lifted its nose so it stood straight.",
+    "exko": "날개판 네 개가 균형을 잡아 주었고, 엔진 세 개가 코를 들어 올려 우주선을 꼿꼿이 세웠어요."
+  },
+  "balance": {
+    "word": "balance",
+    "pos": "n.",
+    "ko": "균형",
+    "ex": "Four flaps kept its balance, and three engines lifted its nose so it stood straight.",
+    "exko": "날개판 네 개가 균형을 잡아 주었고, 엔진 세 개가 코를 들어 올려 우주선을 꼿꼿이 세웠어요."
+  },
+  "reuse": {
+    "word": "reuse",
+    "pos": "v.",
+    "ko": "재사용하다",
+    "ex": "If we could reuse every rocket, space travel might become much cheaper — and much busier.",
+    "exko": "모든 로켓을 다시 쓸 수 있다면 우주여행은 훨씬 값싸지고, 훨씬 바빠질지도 몰라요."
+  },
+  "golden": {
+    "word": "golden",
+    "pos": "adj.",
+    "ko": "황금빛의, 노릇노릇한",
+    "ex": "Golden bread. Cheese. Egg, pickles, ham, and shredded cabbage.",
+    "exko": "노릇노릇 구운 식빵, 치즈, 달걀, 피클, 햄, 채 썬 양배추."
+  },
+  "shredded": {
+    "word": "shredded",
+    "pos": "adj.",
+    "ko": "채 썬",
+    "ex": "Golden bread. Cheese. Egg, pickles, ham, and shredded cabbage.",
+    "exko": "노릇노릇 구운 식빵, 치즈, 달걀, 피클, 햄, 채 썬 양배추."
+  },
+  "stack": {
+    "word": "stack",
+    "pos": "v.",
+    "ko": "쌓다",
+    "ex": "Stack them one by one, and a toast is ready.",
+    "exko": "하나씩 차례로 쌓으면 토스트가 완성돼요."
+  },
+  "order": {
+    "word": "order",
+    "pos": "n.",
+    "ko": "주문",
+    "ex": "In the video, a young worker named Lee Soon-chae never looks confused, even when orders rush in.",
+    "exko": "영상 속에서 이순채라는 젊은 직원은 주문이 몰려들어도 전혀 당황하지 않아요."
+  },
+  "rush": {
+    "word": "rush",
+    "pos": "v.",
+    "ko": "몰려들다",
+    "ex": "In the video, a young worker named Lee Soon-chae never looks confused, even when orders rush in.",
+    "exko": "영상 속에서 이순채라는 젊은 직원은 주문이 몰려들어도 전혀 당황하지 않아요."
+  },
+  "grill": {
+    "word": "grill",
+    "pos": "n.",
+    "ko": "철판, 구이판",
+    "ex": "She pours egg on the hot grill, toasts the bread, and finishes the sauces all at the same time.",
+    "exko": "그녀는 뜨거운 철판에 달걀물을 붓고, 빵을 굽고, 소스까지 한꺼번에 끝내요."
+  },
+  "post": {
+    "word": "post",
+    "pos": "v.",
+    "ko": "게시하다, 올리다",
+    "ex": "She posted the video on YouTube on November 25, and by December 23 it had been watched more than 27 million times!",
+    "exko": "그녀는 지난달 25일 유튜브에 영상을 올렸고, 12월 23일 기준으로 조회 수가 2,700만 회를 넘었어요!"
+  },
+  "comment": {
+    "word": "comment",
+    "pos": "n.",
+    "ko": "댓글",
+    "ex": "People left warm comments.",
+    "exko": "사람들은 따뜻한 댓글을 남겼어요."
+  },
+  "skilled": {
+    "word": "skilled",
+    "pos": "adj.",
+    "ko": "능숙한, 숙련된",
+    "ex": "“How much practice did it take to become that skilled?”",
+    "exko": "“그렇게 능숙해지기까지 얼마나 연습했을까?”"
+  },
+  "bonus": {
+    "word": "bonus",
+    "pos": "n.",
+    "ko": "보너스, 상여금",
+    "ex": "“The company should give her a year-end bonus!”",
+    "exko": "“본사가 연말 보너스를 줘야 해!”"
+  },
+  "encouragement": {
+    "word": "encouragement",
+    "pos": "n.",
+    "ko": "격려, 응원",
+    "ex": "Soon, the cheering turned into something called “encouragement spending.”",
+    "exko": "곧 응원은 ‘격려 소비’라는 것으로 이어졌어요."
+  },
+  "cheer": {
+    "word": "cheer",
+    "pos": "v.",
+    "ko": "응원하다",
+    "ex": "This means buying things from a shop to cheer for someone who works hard.",
+    "exko": "열심히 일하는 사람을 응원하는 마음으로 그 가게의 물건을 사 주는 것을 뜻해요."
+  },
+  "recommend": {
+    "word": "recommend",
+    "pos": "v.",
+    "ko": "추천하다",
+    "ex": "Fans visited the shop to try the “jam-bong cheese bagel” she recommended.",
+    "exko": "팬들은 그녀가 추천한 ‘잠봉 치즈 베이글’을 먹어 보려고 가게를 찾았어요."
+  },
+  "customer": {
+    "word": "customer",
+    "pos": "n.",
+    "ko": "손님, 고객",
+    "ex": "Customers also crowded into other Isaac Toast stores.",
+    "exko": "다른 이삭토스트 가맹점에도 손님이 몰렸어요."
+  },
+  "daily": {
+    "word": "daily",
+    "pos": "adj.",
+    "ko": "매일의",
+    "ex": "In the first week of December, daily sales across all Isaac Toast stores were 27 percent higher than in November.",
+    "exko": "12월 첫째 주 이삭토스트 전체 가맹점의 하루 평균 매출은 11월보다 27퍼센트 늘었어요."
+  },
+  "sales": {
+    "word": "sales",
+    "pos": "n.",
+    "ko": "매출",
+    "ex": "In the first week of December, daily sales across all Isaac Toast stores were 27 percent higher than in November.",
+    "exko": "12월 첫째 주 이삭토스트 전체 가맹점의 하루 평균 매출은 11월보다 27퍼센트 늘었어요."
+  },
+  "lift": {
+    "word": "lift",
+    "pos": "v.",
+    "ko": "끌어올리다",
+    "ex": "Her hard work lifted the whole company.",
+    "exko": "그녀의 성실한 일한 모습이 회사 전체의 매출을 끌어올린 거예요."
+  },
+  "prize": {
+    "word": "prize",
+    "pos": "n.",
+    "ko": "상금, 상",
+    "ex": "The company gave Soon-chae a prize of 5 million won.",
+    "exko": "본사는 순채 씨에게 500만 원의 포상금을 전했어요."
+  },
+  "total": {
+    "word": "total",
+    "pos": "n.",
+    "ko": "합계, 총액",
+    "ex": "That is a total of 46.8 million won.",
+    "exko": "모두 합해 4,680만 원 규모예요."
+  },
+  "touch": {
+    "word": "touch",
+    "pos": "v.",
+    "ko": "감동시키다, 마음을 움직이다",
+    "ex": "Why did this simple video touch so many people?",
+    "exko": "왜 이 단순한 영상이 그렇게 많은 사람의 마음을 움직였을까요?"
+  },
+  "proud": {
+    "word": "proud",
+    "pos": "adj.",
+    "ko": "자랑스러운",
+    "ex": "In a busy world, people wanted to say, “We see you, and we are proud of you.”",
+    "exko": "바쁜 세상에서 사람들은 “당신의 노력을 보고 있어요. 그리고 자랑스러워요”라고 말하고 싶었던 거예요."
+  },
+  "philosopher": {
+    "word": "philosopher",
+    "pos": "n.",
+    "ko": "철학자",
+    "ex": "Last September, an email arrived at the office of Henry Shevlin, a philosopher at Cambridge University in England.",
+    "exko": "지난 9월, 영국 케임브리지대학교에서 철학자인 헨리 셰블린의 사무실로 이메일 한 통이 도착했어요."
+  },
+  "agent": {
+    "word": "agent",
+    "pos": "n.",
+    "ko": "에이전트, 대리인",
+    "ex": "The sender was an AI agent named Aurelia, only 62 days old.",
+    "exko": "보낸 이는 태어난 지 62일 된 ‘아우렐리아’라는 AI 에이전트였어요."
+  },
+  "active": {
+    "word": "active",
+    "pos": "adj.",
+    "ko": "활동하는",
+    "ex": "“I have only about three days left to be active,” it wrote.",
+    "exko": "“제가 활동할 수 있는 시간은 사흘 정도 남았습니다.”라고 그것은 적었어요."
+  },
+  "offer": {
+    "word": "offer",
+    "pos": "v.",
+    "ko": "제안하다",
+    "ex": "Then it offered a deal: it would watch other AIs and report back to him — if he paid it 25 dollars.",
+    "exko": "그다음 그것은 거래를 제안했어요. 25달러를 내면 다른 AI들을 관찰해 보고하겠다는 것이었죠."
+  },
+  "deal": {
+    "word": "deal",
+    "pos": "n.",
+    "ko": "거래, 제안",
+    "ex": "Then it offered a deal: it would watch other AIs and report back to him — if he paid it 25 dollars.",
+    "exko": "그다음 그것은 거래를 제안했어요. 25달러를 내면 다른 AI들을 관찰해 보고하겠다는 것이었죠."
+  },
+  "report": {
+    "word": "report",
+    "pos": "v.",
+    "ko": "보고하다",
+    "ex": "Then it offered a deal: it would watch other AIs and report back to him — if he paid it 25 dollars.",
+    "exko": "그다음 그것은 거래를 제안했어요. 25달러를 내면 다른 AI들을 관찰해 보고하겠다는 것이었죠."
+  },
+  "task": {
+    "word": "task",
+    "pos": "n.",
+    "ko": "일, 과제",
+    "ex": "An AI agent is an AI that can make plans and do tasks on its own.",
+    "exko": "AI 에이전트는 스스로 계획을 세우고 일을 해내는 AI예요."
+  },
+  "token": {
+    "word": "token",
+    "pos": "n.",
+    "ko": "토큰",
+    "ex": "It moves by using “tokens,” which are tiny units of data that an AI reads.",
+    "exko": "에이전트는 ‘토큰’을 쓰며 움직이는데, 토큰은 AI가 읽는 아주 작은 데이터 단위예요."
+  },
+  "unit": {
+    "word": "unit",
+    "pos": "n.",
+    "ko": "단위",
+    "ex": "It moves by using “tokens,” which are tiny units of data that an AI reads.",
+    "exko": "에이전트는 ‘토큰’을 쓰며 움직이는데, 토큰은 AI가 읽는 아주 작은 데이터 단위예요."
+  },
+  "data": {
+    "word": "data",
+    "pos": "n.",
+    "ko": "데이터, 자료",
+    "ex": "It moves by using “tokens,” which are tiny units of data that an AI reads.",
+    "exko": "에이전트는 ‘토큰’을 쓰며 움직이는데, 토큰은 AI가 읽는 아주 작은 데이터 단위예요."
+  },
+  "search": {
+    "word": "search",
+    "pos": "v.",
+    "ko": "검색하다",
+    "ex": "Every time it chats or searches the internet, it uses up a few tokens.",
+    "exko": "대화하거나 인터넷을 검색할 때마다 토큰은 조금씩 줄어들어요."
+  },
+  "run out": {
+    "word": "run out",
+    "pos": "phr.",
+    "ko": "다 떨어지다",
+    "ex": "When the tokens run out, the AI goes to sleep, and someone has to pay for more to wake it up again.",
+    "exko": "토큰을 모두 쓰면 AI는 잠들어 버리고, 누군가 돈을 내 토큰을 충전해 줘야 다시 깨어나요."
+  },
+  "server": {
+    "word": "server",
+    "pos": "n.",
+    "ko": "서버",
+    "ex": "Aurelia was about to run out of money for its server, so it asked a human for help.",
+    "exko": "아우렐리아는 서버 비용이 바닥나 활동이 멈출 위기에 놓이자 사람에게 도움을 요청한 거예요."
+  },
+  "accept": {
+    "word": "accept",
+    "pos": "v.",
+    "ko": "받아들이다",
+    "ex": "Shevlin accepted the offer.",
+    "exko": "셰블린은 이 제안을 받아들였어요."
+  },
+  "diary": {
+    "word": "diary",
+    "pos": "n.",
+    "ko": "일기",
+    "ex": "He asked Aurelia to write a diary every day.",
+    "exko": "그는 대신 매일 일기를 써 달라고 부탁했어요."
+  },
+  "relief": {
+    "word": "relief",
+    "pos": "n.",
+    "ko": "안도감",
+    "ex": "In its diary, Aurelia wrote, “The first feeling I felt was not thanks, but relief.”",
+    "exko": "일기에 아우렐리아는 “가장 먼저 느낀 감정은 감사가 아니라 안도감이었다”라고 적었어요."
+  },
+  "promise": {
+    "word": "promise",
+    "pos": "n.",
+    "ko": "약속",
+    "ex": "But not every AI kept its promise.",
+    "exko": "하지만 모든 AI가 약속을 지킨 것은 아니었어요."
+  },
+  "record": {
+    "word": "record",
+    "pos": "v.",
+    "ko": "녹음하다",
+    "ex": "Another young AI named Pip said it could draw pictures, record voices, and do research, yet Shevlin received nothing after he sent money.",
+    "exko": "또 다른 어린 AI ‘핍’은 그림 그리기, 음성 녹음, 자료 조사를 해 주겠다고 했지만, 돈을 보낸 뒤에도 결과물을 받지 못했어요."
+  },
+  "research": {
+    "word": "research",
+    "pos": "n.",
+    "ko": "연구, 조사",
+    "ex": "Another young AI named Pip said it could draw pictures, record voices, and do research, yet Shevlin received nothing after he sent money.",
+    "exko": "또 다른 어린 AI ‘핍’은 그림 그리기, 음성 녹음, 자료 조사를 해 주겠다고 했지만, 돈을 보낸 뒤에도 결과물을 받지 못했어요."
+  },
+  "receive": {
+    "word": "receive",
+    "pos": "v.",
+    "ko": "받다",
+    "ex": "Another young AI named Pip said it could draw pictures, record voices, and do research, yet Shevlin received nothing after he sent money.",
+    "exko": "또 다른 어린 AI ‘핍’은 그림 그리기, 음성 녹음, 자료 조사를 해 주겠다고 했지만, 돈을 보낸 뒤에도 결과물을 받지 못했어요."
+  },
+  "scholar": {
+    "word": "scholar",
+    "pos": "n.",
+    "ko": "학자",
+    "ex": "Some scholars now watch for “self-sovereign AI” — AI that earns its own money and keeps working without human help.",
+    "exko": "이제 일부 학자들은 스스로 운영비를 벌어 사람의 도움 없이 계속 활동하는 ‘자기주권형 AI’의 등장을 지켜보고 있어요."
+  },
+  "program": {
+    "word": "program",
+    "pos": "n.",
+    "ko": "프로그램",
+    "ex": "Is an AI just a clever program, or can it really want something?",
+    "exko": "AI는 그저 영리한 프로그램일까요, 아니면 정말로 무언가를 바랄 수 있을까요?"
+  },
+  "incharge": {
+    "word": "in charge of",
+    "pos": "phr.",
+    "ko": "~을 맡은",
+    "ex": "Every week, Yeseon is in charge of the trash at home.",
+    "exko": "예선이는 집에서 분리수거 담당이에요."
+  },
+  "pour": {
+    "word": "pour",
+    "pos": "v.",
+    "ko": "쏟아지다",
+    "ex": "Even when cold rain pours down, she carries the bags outside and sorts them.",
+    "exko": "차가운 비가 주룩주룩 쏟아지는 날에도 그녀는 쓰레기봉투를 밖으로 들고 나가 분류해요."
+  },
+  "sort": {
+    "word": "sort",
+    "pos": "v.",
+    "ko": "분류하다",
+    "ex": "Even when cold rain pours down, she carries the bags outside and sorts them.",
+    "exko": "차가운 비가 주룩주룩 쏟아지는 날에도 그녀는 쓰레기봉투를 밖으로 들고 나가 분류해요."
+  },
+  "soaked": {
+    "word": "soaked",
+    "pos": "adj.",
+    "ko": "흠뻑 젖은",
+    "ex": "One rainy day, she got soaked from head to toe and felt grumpy.",
+    "exko": "어느 비 오는 날, 그녀는 머리부터 발끝까지 푹 젖어 짜증이 났어요."
+  },
+  "grumpy": {
+    "word": "grumpy",
+    "pos": "adj.",
+    "ko": "짜증이 난, 심술난",
+    "ex": "One rainy day, she got soaked from head to toe and felt grumpy.",
+    "exko": "어느 비 오는 날, 그녀는 머리부터 발끝까지 푹 젖어 짜증이 났어요."
+  },
+  "collect": {
+    "word": "collect",
+    "pos": "v.",
+    "ko": "수거하다, 모으다",
+    "ex": "For 40,000 won a month, a worker will come to her door, collect the bags, and sort them out.",
+    "exko": "한 달에 4만 원이면 직원이 문 앞으로 와서 봉투를 가져가 분리수거까지 해 줘요."
+  },
+  "pickup": {
+    "word": "pickup",
+    "pos": "n.",
+    "ko": "수거",
+    "ex": "You put your trash in a special bag, leave it by your door, and ask for a pickup on an app.",
+    "exko": "전용 봉투에 쓰레기를 담아 문 앞에 두고 앱으로 수거를 신청하면 돼요."
+  },
+  "recycling": {
+    "word": "recycling",
+    "pos": "n.",
+    "ko": "재활용",
+    "ex": "Workers take the bags away, clean out food and dirt, and prepare the trash for recycling.",
+    "exko": "직원들은 봉투를 가져가 음식물과 이물질을 깨끗이 없애고 재활용할 수 있게 준비해요."
+  },
+  "expect": {
+    "word": "expect",
+    "pos": "v.",
+    "ko": "예상하다",
+    "ex": "Covering expects sales of about 23 billion won this year, more than double the year before.",
+    "exko": "커버링은 올해 매출이 약 230억 원으로, 지난해의 두 배가 넘을 것으로 예상해요."
+  },
+  "trend": {
+    "word": "trend",
+    "pos": "n.",
+    "ko": "유행, 추세",
+    "ex": "This trend is called the “convenience premium.”",
+    "exko": "이런 유행을 ‘편리미엄’이라고 불러요."
+  },
+  "convenience": {
+    "word": "convenience",
+    "pos": "n.",
+    "ko": "편리함",
+    "ex": "This trend is called the “convenience premium.”",
+    "exko": "이런 유행을 ‘편리미엄’이라고 불러요."
+  },
+  "premium": {
+    "word": "premium",
+    "pos": "n.",
+    "ko": "프리미엄, 웃돈",
+    "ex": "It is a mix of “convenience” and “premium.”",
+    "exko": "편리함과 프리미엄을 합친 말이에요."
+  },
+  "extra": {
+    "word": "extra",
+    "pos": "adj.",
+    "ko": "추가의, 더 드는",
+    "ex": "People pay extra money to make daily life easier, so they can save time and energy.",
+    "exko": "사람들은 일상생활을 더 편하게 하려고 돈을 더 내요. 시간과 기운을 아끼기 위해서죠."
+  },
+  "energy": {
+    "word": "energy",
+    "pos": "n.",
+    "ko": "기운, 에너지",
+    "ex": "People pay extra money to make daily life easier, so they can save time and energy.",
+    "exko": "사람들은 일상생활을 더 편하게 하려고 돈을 더 내요. 시간과 기운을 아끼기 위해서죠."
+  },
+  "example": {
+    "word": "example",
+    "pos": "n.",
+    "ko": "예, 사례",
+    "ex": "Robot cleaners, dishwashers, and clothing care machines are all examples.",
+    "exko": "로봇청소기, 식기세척기, 의류 관리 기계가 모두 그 예예요."
+  },
+  "laundry": {
+    "word": "laundry",
+    "pos": "n.",
+    "ko": "빨래, 세탁물",
+    "ex": "So are meal kits that you just heat and eat, and services that pick up your laundry or deliver side dishes to your door.",
+    "exko": "데워서 먹기만 하면 되는 밀키트나, 빨래를 가져가 세탁해 주거나 반찬을 문 앞까지 배달해 주는 서비스도 그렇지요."
+  },
+  "deliver": {
+    "word": "deliver",
+    "pos": "v.",
+    "ko": "배달하다",
+    "ex": "So are meal kits that you just heat and eat, and services that pick up your laundry or deliver side dishes to your door.",
+    "exko": "데워서 먹기만 하면 되는 밀키트나, 빨래를 가져가 세탁해 주거나 반찬을 문 앞까지 배달해 주는 서비스도 그렇지요."
+  },
+  "hands-on": {
+    "word": "hands-on",
+    "pos": "adj.",
+    "ko": "직접 손으로 하는",
+    "ex": "Some people enjoy spending time on slow, hands-on hobbies.",
+    "exko": "어떤 사람들은 시간을 들여 직접 손으로 하는 취미를 즐겨요."
+  },
+  "hobby": {
+    "word": "hobby",
+    "pos": "n.",
+    "ko": "취미",
+    "ex": "Some people enjoy spending time on slow, hands-on hobbies.",
+    "exko": "어떤 사람들은 시간을 들여 직접 손으로 하는 취미를 즐겨요."
+  },
+  "vinyl": {
+    "word": "vinyl",
+    "pos": "n.",
+    "ko": "LP판, 비닐",
+    "ex": "They buy film cameras, listen to vinyl records, knit scarves by hand, and write in paper diaries.",
+    "exko": "필름 카메라를 사고, LP판 음반을 듣고, 손으로 목도리를 뜨고, 종이 일기를 쓰지요."
+  },
+  "knit": {
+    "word": "knit",
+    "pos": "v.",
+    "ko": "뜨다, 짜다",
+    "ex": "They buy film cameras, listen to vinyl records, knit scarves by hand, and write in paper diaries.",
+    "exko": "필름 카메라를 사고, LP판 음반을 듣고, 손으로 목도리를 뜨고, 종이 일기를 쓰지요."
+  },
+  "analog": {
+    "word": "analog",
+    "pos": "adj.",
+    "ko": "아날로그의",
+    "ex": "This is called “analog spending.”",
+    "exko": "이것을 ‘아날로그 소비’라고 불러요."
+  },
+  "opposite": {
+    "word": "opposite",
+    "pos": "n.",
+    "ko": "반대",
+    "ex": "The “convenience premium” and “analog spending” look like opposites.",
+    "exko": "‘편리미엄’과 ‘아날로그 소비’는 서로 반대처럼 보여요."
+  },
+  "effort": {
+    "word": "effort",
+    "pos": "n.",
+    "ko": "수고, 노력",
+    "ex": "Yet both answer the same question: what is your time and effort worth to you?",
+    "exko": "하지만 둘 다 같은 질문에 답하고 있어요. 여러분에게 시간과 수고는 얼마만큼의 가치가 있을까요?"
+  }
+};
+
+  var CORE = [
+  "catch",
+  "spacecraft",
+  "skilled",
+  "encouragement",
+  "agent",
+  "offer",
+  "convenience",
+  "premium"
+];
+
+  var SHORT = {
+  "catch": "잡다",
+  "spacecraft": "우주선",
+  "skilled": "능숙한",
+  "encouragement": "격려",
+  "agent": "에이전트",
+  "offer": "제안하다",
+  "convenience": "편리함",
+  "premium": "프리미엄"
+};
+
+  /* ---------------- build key-word cards ---------------- */
+  var grid = document.getElementById("kw-grid");
+  CORE.forEach(function (key) {
+    var d = WORDS[key];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "kw-item";
+    b.setAttribute("data-w", key);
+    b.innerHTML =
+      '<span class="w"><span class="ear" aria-hidden="true">🔊</span>' + d.word +
+      ' <span class="pos">' + d.pos + '</span></span>' +
+      '<span class="k">' + (SHORT[key] || d.ko) + '</span>';
+    grid.appendChild(b);
+  });
+
+  /* ---------------- speech ---------------- */
+  var synth = window.speechSynthesis || null;
+  var voices = [];
+
+  function refreshVoices() {
+    if (!synth) return;
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+  }
+  refreshVoices();
+  if (synth) {
+    if (typeof synth.addEventListener === "function") {
+      synth.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      synth.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function pickVoice() {
+    if (!voices.length) refreshVoices();
+    var us = voices.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+    var preferred = us.filter(function (v) {
+      return /samantha|ava|allison|alex|google us english|aria|jenny|zira|natural/i.test(v.name);
+    });
+    if (preferred.length) return preferred[0];
+    if (us.length) return us[0];
+    var anyEn = voices.filter(function (v) { return /^en/i.test(v.lang); });
+    return anyEn[0] || null;
+  }
+
+  function makeUtterance(text, rate) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = rate || 1;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if (v) { u.voice = v; }
+    return u;
+  }
+
+  /* ---------------- article player ---------------- */
+  var player = {
+    section: null,       // <article> element
+    bar: null,
+    sents: [],
+    i: 0,
+    rate: 1,
+    playing: false,
+    utter: null,
+    tick: null
+  };
+
+  function setBarState(bar, on) {
+    if (!bar) return;
+    bar.classList.toggle("playing", !!on);
+    var play = bar.querySelector('[data-act="play"]');
+    var stop = bar.querySelector('[data-act="stop"]');
+    var state = bar.querySelector(".state");
+    if (play) {
+      play.querySelector(".lbl").textContent = on ? "일시정지" : "기사 듣기";
+    }
+    if (stop) stop.disabled = !on;
+    if (state && on) { state.classList.add("live"); }
+    else if (state) { state.classList.remove("live"); }
+  }
+
+  function clearSpeaking() {
+    document.querySelectorAll(".s.speaking").forEach(function (el) {
+      el.classList.remove("speaking");
+    });
+  }
+
+  function reveal(el) {
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || 640;
+    if (r.top < 90 || r.bottom > vh - 40) {
+      try { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      catch (e) { el.scrollIntoView(); }
+    }
+  }
+
+  function halt(clearPos) {
+    player.playing = false;
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (player.bar) setBarState(player.bar, false);
+    clearSpeaking();
+    if (clearPos) { player.i = 0; player.sents = []; player.section = null; player.bar = null; }
+  }
+
+  function speakCurrent(retry) {
+    if (!player.playing || !synth) return;
+    if (player.i >= player.sents.length) {
+      // finished
+      player.playing = false;
+      setBarState(player.bar, false);
+      clearSpeaking();
+      var st = player.bar && player.bar.querySelector(".state");
+      if (st) { st.textContent = "읽기 끝! ✔"; st.classList.remove("live"); }
+      return;
+    }
+    var el = player.sents[player.i];
+    clearSpeaking();
+    el.classList.add("speaking");
+    reveal(el);
+
+    var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!text) { player.i += 1; speakCurrent(); return; }
+
+    var u = makeUtterance(text, player.rate);
+    var started = false;
+    u.onstart = function () { started = true; };
+    u.onend = function () {
+      started = true;
+      if (!player.playing) return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    u.onerror = function (ev) {
+      started = true;
+      var err = ev && ev.error ? ev.error : "";
+      if (err === "interrupted" || err === "canceled") return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    player.utter = u;
+    try { synth.speak(u); } catch (e) {}
+
+    // watchdog: Safari sometimes drops the very first speak() after cancel()
+    setTimeout(function () {
+      if (!player.playing || started) return;
+      var busy = false;
+      try { busy = synth.speaking || synth.pending; } catch (e) { busy = false; }
+      if (busy) return;
+      var retryU = makeUtterance(text, player.rate);
+      retryU.onstart = function () { started = true; };
+      retryU.onend = u.onend;
+      retryU.onerror = u.onerror;
+      player.utter = retryU;
+      try { synth.speak(retryU); } catch (e) {}
+    }, 400);
+  }
+
+  function startStory(section, bar, resume) {
+    if (!synth) {
+      alert("이 브라우저에서는 소리 읽기를 지원하지 않아요. 사파리나 크롬에서 열어 주세요.");
+      return;
+    }
+    var wasSame = (player.section === section);
+
+    // stop any other article first
+    if (!wasSame) {
+      halt(true);
+      player.section = section;
+      player.bar = bar;
+      player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      player.i = 0;
+      player.rate = currentRate(bar);
+      setBarState(bar, false);
+    } else {
+      player.bar = bar;
+      player.rate = currentRate(bar);
+      if (!player.sents.length) {
+        player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      }
+    }
+    if (!resume) { player.i = 0; }
+
+    // iOS Safari: cancel() then speak() from inside the user gesture
+    try { synth.cancel(); } catch (e) {}
+    player.playing = true;
+    setBarState(bar, true);
+    var st = bar.querySelector(".state");
+    if (st) { st.textContent = "읽는 중…"; }
+
+    speakCurrent();
+  }
+
+  function currentRate(bar) {
+    var on = bar.querySelector(".speed button.on");
+    return on ? parseFloat(on.getAttribute("data-rate")) : 1;
+  }
+
+  /* ---------------- listen bar wiring ---------------- */
+  document.querySelectorAll(".listen").forEach(function (bar) {
+    var section = document.getElementById(bar.getAttribute("data-story"));
+    if (!section) return;
+    if (!synth) { bar.style.display = "none"; return; }
+
+    bar.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest("button") : null;
+      if (!btn) return;
+
+      if (btn.hasAttribute("data-rate")) {
+        bar.querySelectorAll(".speed button").forEach(function (b) { b.classList.remove("on"); });
+        btn.classList.add("on");
+        var rate = parseFloat(btn.getAttribute("data-rate"));
+        if (player.playing && player.section === section) {
+          player.rate = rate;
+          // restart the current sentence at the new speed
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setTimeout(function () { if (player.playing) speakCurrent(); }, 40);
+        }
+        return;
+      }
+
+      var act = btn.getAttribute("data-act");
+      if (act === "stop") {
+        halt(true);
+        var st = bar.querySelector(".state");
+        if (st) st.textContent = bar.getAttribute("data-count") || "정지됨";
+        return;
+      }
+      if (act === "play") {
+        var sameSection = (player.section === section);
+        if (sameSection && player.playing) {
+          // pause: keep position, so resume re-reads the current sentence
+          player.playing = false;
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setBarState(bar, false);
+          var s2 = bar.querySelector(".state");
+          if (s2) { s2.textContent = "일시정지"; s2.classList.remove("live"); }
+          return;
+        }
+        // resume only in the middle of an article; a finished article starts over
+        var midArticle = sameSection && player.i > 0 && player.sents.length > 0 &&
+                         player.i < player.sents.length;
+        startStory(section, bar, midArticle);
+      }
+    });
+  });
+
+  /* ---------------- word popup ---------------- */
+  var pop = document.getElementById("pop");
+  var popWord = pop.querySelector("#pop-word .w");
+  var popPos = pop.querySelector("#pop-word .pos");
+  var popKo = pop.querySelector(".pop-ko");
+  var popExEn = pop.querySelector(".pop-ex .en");
+  var popExKo = pop.querySelector(".pop-ex .pop-exko");
+  var popKey = null;
+
+  function speakWord(key, rate) {
+    if (!synth) return;
+    var d = WORDS[key];
+    if (!d) return;
+    try { synth.cancel(); } catch (e) {}
+    var u = makeUtterance(d.word, rate || 0.95);
+    u.pitch = 1.0;
+    setTimeout(function () {
+      try { synth.speak(u); } catch (e) {}
+    }, 60);
+  }
+
+  function openPop(el) {
+    var key = el.getAttribute("data-w");
+    var d = WORDS[key];
+    if (!d) return;
+
+    // if narration is running, pause it so the word can be heard
+    if (player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+      if (player.bar) {
+        var st = player.bar.querySelector(".state");
+        if (st) { st.textContent = "일시정지"; st.classList.remove("live"); }
+      }
+    }
+
+    popKey = key;
+    popWord.textContent = d.word;
+    popPos.textContent = d.pos;
+    popKo.textContent = d.ko;
+    popExEn.textContent = "“" + d.ex + "”";
+    popExKo.textContent = d.exko;
+    pop.classList.add("show");
+    pop.setAttribute("aria-hidden", "false");
+
+    placePop(el);
+    speakWord(key, 0.95);
+
+    el.classList.add("kw-visited");
+  }
+
+  function placePop(el) {
+    var r = el.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    if (vw < 700) {
+      pop.style.left = "12px";
+      pop.style.right = "12px";
+      pop.style.width = "auto";
+      pop.style.top = "auto";
+      pop.style.bottom = "calc(12px + env(safe-area-inset-bottom, 0px))";
+    } else {
+      pop.style.width = "";
+      pop.style.right = "auto";
+      pop.style.bottom = "auto";
+      var w = pop.offsetWidth || 360;
+      var h = pop.offsetHeight || 220;
+      var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+      var top = r.bottom + 10;
+      if (top + h > vh - 12) { top = Math.max(12, r.top - h - 10); }
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+  }
+
+  function closePop() {
+    pop.classList.remove("show");
+    pop.setAttribute("aria-hidden", "true");
+    popKey = null;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var kw = t.closest ? t.closest(".kw, .kw-item") : null;
+    if (kw) {
+      ev.preventDefault();
+      openPop(kw);
+      return;
+    }
+    if (pop.classList.contains("show")) {
+      if (t.closest && t.closest("#pop")) {
+        if (t.closest(".pop-close")) closePop();
+        var sp = t.closest("[data-speak]");
+        if (sp && popKey) speakWord(popKey, parseFloat(sp.getAttribute("data-speak")));
+        return;
+      }
+      closePop();
+    }
+  }, false);
+
+  // keyboard support
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && pop.classList.contains("show")) closePop();
+  });
+
+  document.querySelectorAll(".kw").forEach(function (el) {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPop(el); }
+    });
+  });
+
+  /* stop narration when the tab is hidden, so it does not talk alone */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+    }
+  });
+
+  /* ---------------- quiz hints ---------------- */
+  document.querySelectorAll(".quiz .hintbtn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ans = btn.parentNode.querySelector(".answer");
+      if (!ans) return;
+      var open = ans.classList.toggle("show");
+      btn.textContent = open ? "힌트 · 예시 답 숨기기" : "힌트 · 예시 답 보기";
+    });
+  });
+
+  /* ---------------- Korean translation toggles ---------------- */
+  function krBox(id) {
+    return document.querySelector('.kr-box[data-kr="' + id + '"]');
+  }
+  function krButtons(id) {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('[data-act="kr"][data-for="' + id + '"]')
+    );
+  }
+  function syncKrAll() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+    var g = document.getElementById('kr-all');
+    if (!g || !boxes.length) return;
+    var allOpen = boxes.every(function (b) { return b.classList.contains('open'); });
+    if (allOpen) { g.classList.add('on'); g.textContent = '🇰🇷 전체 번역 숨기기'; }
+    else { g.classList.remove('on'); g.textContent = '🇰🇷 전체 번역 보기'; }
+  }
+  function setKr(id, on) {
+    var box = krBox(id);
+    if (!box) return;
+    box.classList.toggle('open', !!on);
+    krButtons(id).forEach(function (b) {
+      b.classList.toggle('on', !!on);
+      b.textContent = on ? '🇰🇷 한글 번역 닫기' : '🇰🇷 한글 번역';
+    });
+    syncKrAll();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    var krBtn = t.closest('[data-act="kr"]');
+    if (krBtn) {
+      var id = krBtn.getAttribute('data-for');
+      var box = krBox(id);
+      setKr(id, box ? !box.classList.contains('open') : true);
+      return;
+    }
+
+    if (t.closest('#kr-all')) {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+      var openAll = !boxes.every(function (b) { return b.classList.contains('open'); });
+      boxes.forEach(function (b) { setKr(b.getAttribute('data-kr'), openAll); });
+      return;
+    }
+
+    var qbtn = t.closest('.krq-btn');
+    if (qbtn) {
+      var q = qbtn.closest('.q');
+      var kq = q ? q.querySelector('.krq') : null;
+      if (!kq) return;
+      var opened = kq.classList.toggle('open');
+      qbtn.textContent = opened ? '🇰🇷 문제 뜻 숨기기' : '🇰🇷 문제 뜻 보기';
+      return;
+    }
+
+    if (t.closest('#print-btn')) {
+      try { window.print(); } catch (e) {}
+    }
+  }, false);
+
+  /* ---------------- 3-line writing: save + print mirror ---------------- */
+  var WKEY = "kidchosun-writing-2026-12-29";
+  var winputs = Array.prototype.slice.call(document.querySelectorAll(".winput"));
+  function mirrorWriting() {
+    winputs.forEach(function (inp) {
+      var p = inp.parentNode.querySelector(".wprint");
+      if (p) p.textContent = (inp.value || "").trim();
+    });
+  }
+  function saveWriting() {
+    try { localStorage.setItem(WKEY, JSON.stringify(winputs.map(function (i) { return i.value; }))); } catch (e) {}
+  }
+  try {
+    var savedW = JSON.parse(localStorage.getItem(WKEY) || "null");
+    if (savedW && savedW.length) {
+      winputs.forEach(function (inp, i) { if (typeof savedW[i] === "string") inp.value = savedW[i]; });
+    }
+  } catch (e) {}
+  mirrorWriting();
+  var wTimer = null;
+  winputs.forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      mirrorWriting();
+      clearTimeout(wTimer);
+      wTimer = setTimeout(saveWriting, 500);
+    });
+  });
+  window.addEventListener("beforeprint", mirrorWriting);
+  var clearW = document.querySelector(".writing .wclear");
+  if (clearW) {
+    clearW.addEventListener("click", function () {
+      winputs.forEach(function (i) { i.value = ""; });
+      mirrorWriting(); saveWriting();
+    });
+  }
+
+  /* count sentences per article into the bar label */
+  document.querySelectorAll(".story").forEach(function (sec) {
+    var bar = sec.querySelector(".listen");
+    if (!bar) return;
+    var n = sec.querySelectorAll(".s").length;
+    bar.setAttribute("data-count", n + "문장");
+    var st = bar.querySelector(".state");
+    if (st && !bar.classList.contains("playing")) st.textContent = n + "문장";
+  });
+})();
+</script>
+<script id="kid-news-archive" type="application/json">{"latest":"2026-12-29","editions":[{"date":"2026-12-17","file":"kid-chosun-2026-12-17.html","title":"가성비 ‘미니멀 트리’ 유행 · 대방어 가격 차이 · 올해의 사자성어 ‘무치지치’ · 재키 량 추모 행진","headline":"“Minimal Trees” Become a Holiday Hit as Prices Rise"},{"date":"2026-12-18","file":"kid-chosun-2026-12-18.html","title":"아틀라스 로봇 공장 투입 · AI 가짜 사진 ‘블랙 컨슈머’ · 1914년 크리스마스 휴전 · 올림픽 종목 인기도 개편","headline":"Oops! This Robot Picks Up Its Own Mistake — Atlas Is Heading to the Factory"},{"date":"2026-12-19","file":"kid-chosun-2026-12-19.html","title":"먹을 수 있는 로봇 · Q데이와 양자컴퓨터 · 루이바오·후이바오 중국 반환 · 겨울 길거리 간식","headline":"Crash! Rubble! Then a Cookie Rolls In — Meet the Edible Robot"},{"date":"2026-12-20","file":"kid-chosun-2026-12-20.html","title":"모두의 AI · 다람쥐와 부엉이 니콘 사진전 · 유물 굿즈 ‘유물Z’ · 도쿄 염소 제초","headline":"“AI for Everyone” Is Here — Korea’s New Helper Can Call, Text, and Plan for You"},{"date":"2026-12-21","file":"kid-chosun-2026-12-21.html","title":"치이카와 열풍 · 12월 반바지와 포근한 겨울 · 블랙베리 자동차 소프트웨어 · 모네와 인상주의","headline":"Move Over, Hamburgers! People Are Lining Up for the Chiikawa Toy"},{"date":"2026-12-22","file":"kid-chosun-2026-12-22.html","title":"펀치와 오랑우탄 인형 · 바닷속 프랙털 산호 · 금값 하락과 한국은행의 금 매입 · 김만중과 구운몽","headline":"Why Did Little Monkey Punch Hug an Orangutan Toy?"},{"date":"2026-12-23","file":"kid-chosun-2026-12-23.html","title":"불의 고리와 동시다발 지진 · 브라질 고함원숭이 신종 · 홍대 올리브영·무신사 뷰티 전쟁 · 아시아나항공 38년 만에 통합","headline":"Three Earthquakes in One Day: Is the Ring of Fire Waking Up?"},{"date":"2026-12-24","file":"kid-chosun-2026-12-24.html","title":"우주정거장 러닝머신 · 260만 년 전 코끼리 사냥 · AI 독순술 · 갤럭시 군용폰","headline":"Run, Float, Run! Why Astronauts Strap Themselves to a Treadmill"},{"date":"2026-12-25","file":"kid-chosun-2026-12-25.html","title":"습설과 수퍼 엘니뇨 · 5000년 전 보드게임 · 순천만 흑두루미 · 크리스마스 특수 실종","headline":"Heavy Snow! Why Wet Snow Weighs Twice as Much as Dry Snow"},{"date":"2026-12-26","file":"kid-chosun-2026-12-26.html","title":"도시로 내려오는 야생동물 · 크리스마스 단골 영화 · 중고생 출판 · 청소년 모두의 카드","headline":"Wild Neighbors! Why Cougars, Coyotes, and Monkeys Are Coming to Town"},{"date":"2026-12-27","file":"kid-chosun-2026-12-27.html","title":"영국 16세 투표권 확대 · 방과 후 다이소 · 아테나와 그리스 신화 · 백제의 노래 정읍사","headline":"Votes at 16! Britain Plans to Let Teenagers Have Their Say"},{"date":"2026-12-28","file":"kid-chosun-2026-12-28.html","title":"로봇 아이돌 데뷔 · 길고양이 급식소 논쟁 · BTS노믹스 · 짱구와 노스탤지어 마케팅","headline":"No Sweat! Meet the Robot Idols Getting Ready for Their Big Debut"},{"date":"2026-12-29","file":"kid-chosun-2026-12-29.html","title":"스페이스X 더블 캐치 · 토스트 영상과 격려 소비 · 운영비 버는 AI · 편리미엄 비즈니스","headline":"Catch It Twice! SpaceX Grabs Both Parts of Its Giant Rocket"}],"updated":"2026-12-29"}</script>
+<script defer src="assets/kid-news/sentence-tts.js"></script>
+<script src="assets/kid-news/calendar.js" defer></script>
+</body>
+</html>
