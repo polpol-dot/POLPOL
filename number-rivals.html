@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-<title>숫자 라이벌 — 게임 설계도 v1.0 · POLPOL</title>
-<meta name="description" content="초4 아드님이 직접 기획한 로블록스 게임 「숫자 라이벌 (Number Rivals)」 v1.0 설계도 — 숫자 총 진화(1 → 1.5 → 2 …) · 데미지 100 환생 · 나사 상점 · 구급상자(나사 120 / 로벅스 99 · 3분) · 6개 세계(석촌 호수 · 귤나무 · 블랙홀 우주 · 바다 속 · 화산 섬 · 얼음 빙하) · 로벅스 패스 4종 + 상품 6종 + 기부함/친구 선물 (모두 ID 0 자리표시 · Studio 안전 테스트 모드) · 원클릭 루아 코드 복사 + Studio 실행 체크리스트">
+<title>숫자 라이벌 — 게임 설계도 v1.2 · POLPOL</title>
+<meta name="description" content="초4 아드님이 직접 기획한 로블록스 게임 「숫자 라이벌 (Number Rivals)」 v1.2 설계도 — 숫자 총 진화(1 → 1.5 → 2 …) · 데미지 100 환생 · 나사 상점 · 구급상자(나사 120 / 로벅스 99 · 3분) · 9개 세계(석촌 호수 · 귤나무 · 블랙홀 우주 · 바다 속 · 화산 섬 · 얼음 빙하 · 리그 · Falling down · 기본 평지) · 로벅스 패스 6종 + 상품 10종 + 기부함/친구 선물 (모두 ID 0 자리표시 · Studio 안전 테스트 모드) · 원클릭 루아 코드 복사 + Studio 실행 체크리스트">
 <style>
   @font-face{font-family:'Galmuri11';font-style:normal;font-weight:400;font-display:swap;
     src:url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2') format('woff2');}
@@ -176,8 +176,8 @@
       <div class="hero-copy">
         <span class="brand">NUMBER RIVALS · GAME DESIGN</span>
         <h1>🔫 숫자 라이벌</h1>
-        <p class="lead">초등 4학년 아드님이 직접 기획한 로블록스 게임!<br>숫자 총을 키우고, 환생하고, 6개 세계를 누비며 사냥해요!</p>
-        <span class="version-chip">v1.0 — 6개 세계 · 숫자 총 진화 · 환생 · 로벅스 패스 4 + 상품 6 · 🧪 Studio 안전 테스트 모드</span>
+        <p class="lead">초등 4학년 아드님이 직접 기획한 로블록스 게임!<br>숫자 총을 키우고, 환생하고, 9개 세계를 누비며 사냥해요!</p>
+        <span class="version-chip">v1.2 — 9개 세계(🏆 리그 · 🍯 Falling down · 🟩 기본 평지 추가) · 로벅스 패스 6 + 상품 10 · 🧪 Studio 안전 테스트 모드</span>
       </div>
       <div class="emblem" aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">
@@ -189,21 +189,21 @@
         </svg>
       </div>
     </div>
-    <p class="date-line">v1.0 · 2026.12.27 · ServerScriptService 스크립트 1개로 완성!</p>
+    <p class="date-line">v1.2 · 2026.12.28 · ServerScriptService 스크립트 1개로 완성!</p>
   </header>
 
-<p class="note"><b>「숫자 라이벌」 v1.0</b> — 아드님이 직접 기획한 규칙을 하나도 빠뜨리지 않고 <b>Roblox Studio 서버 스크립트 1개</b>로 만들었어요. 로비에서 <b>15초</b> 기다리면 <b>맵 투표(20초)</b> → 가장 많은 표를 받은 맵으로 전원 이동 → <b>라운드 5분</b> → <b>휴식 30초</b> → 다시 투표! 기본 무기 <b>「1」 모양 숫자 총</b>으로 처치할 때마다 <b>데미지 +0.5</b> · 총 외형 진화 · <b>데미지 100 → 환생</b> · 처치당 <b>나사 +5개</b> · <b>구급상자(나사 120 / 로벅스 99 · 쿨타임 3분)</b> · 세계 1~6 <b>석촌 호수 · 귤나무 · 블랙홀 우주 · 바다 속 · 화산 섬 · 얼음 빙하</b> · 로벅스 <b>패스 4종 + 상품 6종 + 기부함/친구 선물</b>(모두 <b>ID 0 자리표시 · Studio 안전 테스트 모드</b>)까지 전부 들어 있어요!</p>
-<nav class="toc" aria-label="목차"><a href="#rules">핵심 규칙</a><a href="#flow">한 판의 흐름</a><a href="#maps">6개 세계</a><a href="#gun">숫자 총 · 환생</a><a href="#medkit">구급상자 밸런스</a><a href="#shop">상점 업그레이드</a><a href="#robux">로벅스 상품</a><a href="#checklist">Studio 실행</a><a href="#code">루아 코드 복사</a></nav>
-<section id="rules"><h2>📜 핵심 규칙 요약</h2><div class="rgrid"><div class="rc" data-c="1"><span class="ic">🕹️</span><div><p class="rt">한 판의 흐름</p><p class="rb">로비 대기 <b>15초</b> → <b>맵 투표 20초</b> → <b>라운드 5분</b> → <b>휴식 30초</b> → 다시 맵 투표 → 라운드 반복! 최다 득표 맵으로 전원이 이동해요.</p></div></div><div class="rc" data-c="2"><span class="ic">🔫</span><div><p class="rt">숫자 총</p><p class="rb">기본 무기는 <b>「1」 모양 총</b>. 자동 발사 O/X · 🔍 줌 토글 · 조준선 · 사거리 <b>120</b>. 숫자 라벨이 총 위에 떠 있어요!</p></div></div><div class="rc" data-c="3"><span class="ic">💥</span><div><p class="rt">처치 진화</p><p class="rb">적·봇을 처치할 때마다 <b>데미지 +0.5</b> (0환생) &amp; 총 외형 진화 <b>「1」 → 「1.5」 → 「2」 → …</b> · 이번 판에 얻은 총 숫자는 <b>다음 판에도 그대로 유지</b>!</p></div></div><div class="rc" data-c="4"><span class="ic">🌀</span><div><p class="rt">환생</p><p class="rb">데미지 <b>100</b> 달성 → 환생! 데미지가 <b>1</b>로 초기화되는 대신 처치당 상승량이 영구히 커져요 (<b>+0.5 → +1 → +1.5 → +2</b>).</p></div></div><div class="rc" data-c="5"><span class="ic">🔩</span><div><p class="rt">나사 &amp; 상점</p><p class="rb">처치당 <b>나사 +5개</b>. 나사로 <b>체력 업그레이드 · 연사 강화 · 무기 강화</b>를 사고, 구급상자(<b>나사 120개</b>)도 살 수 있어요.</p></div></div><div class="rc" data-c="6"><span class="ic">🧰</span><div><p class="rt">구급상자</p><p class="rb"><b>나사 120개</b> 또는 <b>로벅스 99</b> · 쿨타임 <b>3분</b> · 체력 <b>100% 풀 회복</b>! (원본 999나사/800로벅스를 추천 밸런스로 조정 — 아래에서 이유를 설명해요)</p></div></div><div class="rc" data-c="7"><span class="ic">🤖</span><div><p class="rt">봇 타겟 · 개발자 패널</p><p class="rb">AI 더미(이동 타겟)가 <b>맵마다 5마리</b> 자동 스폰! 혼자서도 Studio에서 바로 테스트할 수 있고, 🛠 개발자 버튼으로 <b>즉시 맵 변경 · 투표 스킵 · 강제 환생</b>도 돼요.</p></div></div><div class="rc" data-c="8"><span class="ic">💰</span><div><p class="rt">로벅스 상품</p><p class="rb"><b>패스 4종 + 상품 6종 + 기부함/친구 선물</b>. 모두 <b>ID = 0 자리표시</b> · <b>🧪 Studio 안전 테스트 모드</b> — 실제 결제(MarketplaceService) 호출은 절대 없어요!</p></div></div></div></section>
-<section id="flow"><h2>🔁 한 판의 흐름</h2><div class="flow"><div class="fi"><span class="fn">01</span><div><p class="ft">🏠 로비 대기실</p><p class="fb">안전 바닥 · 🏆 랭킹판 · 🛒 상점 · 🌀 환생 제단 · 💖 기부함. 첫 입장 뒤 <b>15초</b> 대기</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">02</span><div><p class="ft">🗳️ 맵 투표</p><p class="fb"><b>20초</b> 동안 6개 맵 중 원하는 맵을 눌러요. 가장 많은 표를 받은 맵으로 확정 (동점이면 랜덤)</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">03</span><div><p class="ft">🎮 라운드</p><p class="fb"><b>5분</b> 동안 그 맵에서 사냥! 맵마다 고유 기믹이 발동해요</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">04</span><div><p class="ft">☕ 휴식</p><p class="fb"><b>30초</b> — 로비로 돌아와 체력 풀 회복 + 상점 · 환생 · 구급상자</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">05</span><div><p class="ft">🗳️ 다시 맵 투표</p><p class="fb">휴식이 끝나면 바로 투표 → 2번으로 돌아가 무한 반복!</p></div></div></div></div></section>
-<section id="maps"><h2>🗺️ 정식 확정 6개 세계</h2><p class="sub">6개 맵 모두 실제 지형 + 기믹이 스크립트로 만들어져요. 맵은 서로 겹치지 않게 600칸씩 떨어져 있고, 스폰 위치는 맵마다 안전한 발판 위예요.</p><div class="map-card"><div class="map-head"><span class="map-num" style="background:#FF8FB8">세계 1</span><span class="map-name">🌸 석촌 호수</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">아침 밝은 하늘 · 분홍색 원형 벚꽃 산책길 + 가로등</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>가운데 호수(펜스 없음 · 빠지면 즉사!)</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">호수에 빠지면 즉사</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">둘레 산책길 · 가로등 · 이동 타겟 더미</span></div><div class="map-x">🔢 원형 산책길 반지름 40~68 · 24각도 × 3줄 = 72조각 · 가로등 12개 · 호수 반지름 40 · 높이 Y &lt; 중심-8 이면 즉사</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#FFB347">세계 2</span><span class="map-name">🍊 귤나무</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">맑은 하늘 · 펜스 안 귤나무 7그루</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>하늘에서 떨어지는 귤 — 1초 전 바닥 그림자 경고 → 맞으면 체력 50% 감소!</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">펜스 밖으로 나가면 즉사 · 귤 맞으면 체력 50% 감소</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">귤나무 7그루 그늘 아래 사냥</span></div><div class="map-x">🔢 귤나무 7그루 · 펜스 ±45 (밖으로 나가면 즉사!) · 4초마다 귤 2개 · <b>1초 전 바닥 그림자 경고</b> → 맞으면 <b>체력 -50%</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#7C5CFF">세계 3</span><span class="map-name">🪐 블랙홀 우주</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">별이 가득한 우주 · 가운데 거대 블랙홀</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>5분 안에 게임이 안 끝나면 모든 플레이어와 행성이 블랙홀로 빨려 들어감!</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">태양에 닿으면 즉사 · 지구는 튕겨 나감 · 목성은 천천히 끌어당김</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">화성·수성 행성 발판 · 지구 바운스</span></div><div class="map-x">🔢 블랙홀 반지름 14 · ☀️ 태양 12(즉사) · 🌍 지구 10(튕김) · 🔴 화성 8 · ⚪ 수성 6 · 🟠 목성 16(끌어당김) · 5분 종료 시 <b>블랙홀 5초 연출</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#2F9EDB">세계 4</span><span class="map-name">🦈 바다 속</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">스쿠버 다이버 분위기 · 공기방울 · 해초 · 해저 바위</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>작살 + 숫자 총 지급 · 상어 AI — 작살 12방 처치 → 데미지 +1.0 · 물리면 체력 20% 감소</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">상어에게 물리면 체력 20% 감소 (5번 물리면 사망)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">바닥 보석 — 주우면 체력 50% 회복!</span></div><div class="map-x">🔢 상어 2마리 · 🔱 작살 <b>12방</b> 처치 → <b>데미지 +1</b> · 물리면 <b>체력 -20%</b> (5번이면 사망) · 보석 6개 → <b>체력 +50%</b> · 상어 체력 12</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#E4572E">세계 5</span><span class="map-name">🌋 화산 섬</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">붉은 하늘 · 검은 현무암 섬들 + 좁은 돌다리 + 아래 용암 바다</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>1분마다 화산 폭발 → 불덩이 낙하 (1.5초 전 빨간 경고 원 · 맞으면 체력 30% 감소) · 황금 얼음 크리스탈 = 체력 40% 회복 + 5초 이동속도 1.5배</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">용암 바다에 빠지면 즉사 · 불덩이 맞으면 체력 30% 감소</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">황금 얼음 크리스탈 — 체력 40% 회복 + 5초 속도 1.5배</span></div><div class="map-x">🔢 <b>60초마다 화산 폭발</b> → 불덩이 8개 · <b>1.5초 전 빨간 경고 원</b> → 맞으면 <b>체력 -30%</b> · 황금 얼음 크리스탈 3개 → <b>체력 +40% + 5초 이동속도 ×1.5</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#56B7E8">세계 6</span><span class="map-name">❄️ 얼음 빙하</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">오로라 하늘 · 눈밭과 하늘빛 빙하 발판 + 아래 얼음 바다</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>발판 미끄러움 + 밟으면 3초 뒤 금 가며 부서짐(5초 뒤 복구!) · 30초마다 눈보라 10초 → 황금 눈결정</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">얼음 바다에 빠지면 즉사 · 부서진 발판 아래로 추락</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">황금 눈결정 — 나사 +10개 + 체력 30% 회복!</span></div><div class="map-x">🔢 발판 12개 · 미끄러움(마찰 0.08) · 밟으면 <b>3초 뒤 금 가며 부서짐</b> → <b>5초 뒤 복구</b> · <b>30초마다 눈보라 10초</b> → 황금 눈결정(나사 <b>+10</b> · 체력 <b>+30%</b>)</div></div></section>
+<p class="note"><b>「숫자 라이벌」 v1.2</b> — 아드님이 직접 기획한 규칙을 하나도 빠뜨리지 않고 <b>Roblox Studio 서버 스크립트 1개</b>로 만들었어요. 로비에서 <b>15초</b> 기다리면 <b>맵 투표(20초)</b> → 가장 많은 표를 받은 맵으로 전원 이동 → <b>라운드 5분</b> → <b>휴식 30초</b> → 다시 투표! 기본 무기 <b>「1」 모양 숫자 총</b>으로 처치할 때마다 <b>데미지 +0.5</b> · 총 외형 진화 · <b>데미지 100 → 환생</b> · 처치당 <b>나사 +5개</b> · <b>구급상자(나사 120 / 로벅스 99 · 쿨타임 3분)</b> · 9개 세계 <b>석촌 호수 · 귤나무 · 블랙홀 우주 · 바다 속 · 화산 섬 · 얼음 빙하 · 🏆 리그 · 🍯 Falling down · 🟩 기본 평지</b> · 로벅스 <b>패스 6종 + 상품 10종 + 기부함/친구 선물</b>(모두 <b>ID 0 자리표시 · Studio 안전 테스트 모드</b>)까지 전부 들어 있어요!</p>
+<nav class="toc" aria-label="목차"><a href="#rules">핵심 규칙</a><a href="#flow">한 판의 흐름</a><a href="#maps">9개 세계</a><a href="#gun">숫자 총 · 환생</a><a href="#medkit">구급상자 밸런스</a><a href="#shop">상점 업그레이드</a><a href="#robux">로벅스 상품</a><a href="#checklist">Studio 실행</a><a href="#code">루아 코드 복사</a></nav>
+<section id="rules"><h2>📜 핵심 규칙 요약</h2><div class="rgrid"><div class="rc" data-c="1"><span class="ic">🕹️</span><div><p class="rt">한 판의 흐름</p><p class="rb">로비 대기 <b>15초</b> → <b>맵 투표 20초</b> → <b>라운드 5분</b> → <b>휴식 30초</b> → 다시 맵 투표 → 라운드 반복! 최다 득표 맵으로 전원이 이동해요.</p></div></div><div class="rc" data-c="2"><span class="ic">🔫</span><div><p class="rt">숫자 총</p><p class="rb">기본 무기는 <b>「1」 모양 총</b>. 자동 발사 O/X · 🔍 줌 토글 · 조준선 · 사거리 <b>120</b>. 숫자 라벨이 총 위에 떠 있어요!</p></div></div><div class="rc" data-c="3"><span class="ic">💥</span><div><p class="rt">처치 진화</p><p class="rb">적·봇을 처치할 때마다 <b>데미지 +0.5</b> (0환생) &amp; 총 외형 진화 <b>「1」 → 「1.5」 → 「2」 → …</b> · 이번 판에 얻은 총 숫자는 <b>다음 판에도 그대로 유지</b>!</p></div></div><div class="rc" data-c="4"><span class="ic">🌀</span><div><p class="rt">환생</p><p class="rb">데미지 <b>100</b> 달성 → 환생! 데미지가 <b>1</b>로 초기화되는 대신 처치당 상승량이 영구히 커져요 (<b>+0.5 → +1 → +1.5 → +2</b>).</p></div></div><div class="rc" data-c="5"><span class="ic">🔩</span><div><p class="rt">나사 &amp; 상점</p><p class="rb">처치당 <b>나사 +5개</b>. 나사로 <b>체력 업그레이드 · 연사 강화 · 무기 강화</b>를 사고, 구급상자(<b>나사 120개</b>)도 살 수 있어요.</p></div></div><div class="rc" data-c="6"><span class="ic">🧰</span><div><p class="rt">구급상자</p><p class="rb"><b>나사 120개</b> 또는 <b>로벅스 99</b> · 쿨타임 <b>3분</b> · 체력 <b>100% 풀 회복</b>! (원본 999나사/800로벅스를 추천 밸런스로 조정 — 아래에서 이유를 설명해요)</p></div></div><div class="rc" data-c="7"><span class="ic">🤖</span><div><p class="rt">봇 타겟 · 개발자 패널</p><p class="rb">AI 더미(이동 타겟)가 <b>맵마다 5마리</b> 자동 스폰! 혼자서도 Studio에서 바로 테스트할 수 있고, 🛠 개발자 버튼으로 <b>즉시 맵 변경 · 투표 스킵 · 강제 환생</b>도 돼요.</p></div></div><div class="rc" data-c="8"><span class="ic">💰</span><div><p class="rt">로벅스 상품</p><p class="rb"><b>패스 6종 + 상품 10종 + 기부함/친구 선물</b>. 모두 <b>ID = 0 자리표시</b> · <b>🧪 Studio 안전 테스트 모드</b> — 실제 결제(MarketplaceService) 호출은 절대 없어요!</p></div></div></div></section>
+<section id="flow"><h2>🔁 한 판의 흐름</h2><div class="flow"><div class="fi"><span class="fn">01</span><div><p class="ft">🏠 로비 대기실</p><p class="fb">안전 바닥 · 🏆 랭킹판 · 🛒 상점 · 🌀 환생 제단 · 💖 기부함. 첫 입장 뒤 <b>15초</b> 대기</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">02</span><div><p class="ft">🗳️ 맵 투표</p><p class="fb"><b>20초</b> 동안 9개 맵 중 원하는 맵을 눌러요. 가장 많은 표를 받은 맵으로 확정 (동점이면 랜덤)</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">03</span><div><p class="ft">🎮 라운드</p><p class="fb"><b>5분</b> 동안 그 맵에서 사냥! 맵마다 고유 기믹이 발동해요</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">04</span><div><p class="ft">☕ 휴식</p><p class="fb"><b>30초</b> — 로비로 돌아와 체력 풀 회복 + 상점 · 환생 · 구급상자</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">05</span><div><p class="ft">🗳️ 다시 맵 투표</p><p class="fb">휴식이 끝나면 바로 투표 → 2번으로 돌아가 무한 반복!</p></div></div></div></div></section>
+<section id="maps"><h2>🗺️ 정식 확정 9개 세계</h2><p class="sub">9개 맵 모두 실제 지형 + 기믹이 스크립트로 만들어져요. 맵은 서로 겹치지 않게 600칸씩 떨어져 있고, 스폰 위치는 맵마다 안전한 발판 위예요.</p><div class="map-card"><div class="map-head"><span class="map-num" style="background:#FF8FB8">세계 1</span><span class="map-name">🌸 석촌 호수</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">아침 밝은 하늘 · 분홍색 원형 벚꽃 산책길 + 가로등</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>가운데 호수(펜스 없음 · 빠지면 즉사!)</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">호수에 빠지면 즉사</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">둘레 산책길 · 가로등 · 이동 타겟 더미</span></div><div class="map-x">🔢 원형 산책길 반지름 40~68 · 24각도 × 3줄 = 72조각 · 가로등 12개 · 호수 반지름 40 · 높이 Y &lt; 중심-8 이면 즉사</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#FFB347">세계 2</span><span class="map-name">🍊 귤나무</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">맑은 하늘 · 펜스 안 귤나무 7그루</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>하늘에서 떨어지는 귤 — 1초 전 바닥 그림자 경고 → 맞으면 체력 50% 감소!</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">펜스 밖으로 나가면 즉사 · 귤 맞으면 체력 50% 감소</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">귤나무 7그루 그늘 아래 사냥</span></div><div class="map-x">🔢 귤나무 7그루 · 펜스 ±45 (밖으로 나가면 즉사!) · 4초마다 귤 2개 · <b>1초 전 바닥 그림자 경고</b> → 맞으면 <b>체력 -50%</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#7C5CFF">세계 3</span><span class="map-name">🪐 블랙홀 우주</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">별이 가득한 우주 · 가운데 거대 블랙홀</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>5분 안에 게임이 안 끝나면 모든 플레이어와 행성이 블랙홀로 빨려 들어감!</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">태양에 닿으면 즉사 · 지구는 튕겨 나감 · 목성은 천천히 끌어당김</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">화성·수성 행성 발판 · 지구 바운스</span></div><div class="map-x">🔢 블랙홀 반지름 14 · ☀️ 태양 12(즉사) · 🌍 지구 10(튕김) · 🔴 화성 8 · ⚪ 수성 6 · 🟠 목성 16(끌어당김) · 5분 종료 시 <b>블랙홀 5초 연출</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#2F9EDB">세계 4</span><span class="map-name">🦈 바다 속</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">스쿠버 다이버 분위기 · 공기방울 · 해초 · 해저 바위</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>작살 + 숫자 총 지급 · 상어 AI — 작살 12방 처치 → 데미지 +1.0 · 물리면 체력 20% 감소</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">상어에게 물리면 체력 20% 감소 (5번 물리면 사망)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">바닥 보석 — 주우면 체력 50% 회복!</span></div><div class="map-x">🔢 상어 2마리 · 🔱 작살 <b>12방</b> 처치 → <b>데미지 +1</b> · 물리면 <b>체력 -20%</b> (5번이면 사망) · 보석 6개 → <b>체력 +50%</b> · 상어 체력 12</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#E4572E">세계 5</span><span class="map-name">🌋 화산 섬</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">붉은 하늘 · 검은 현무암 섬들 + 좁은 돌다리 + 아래 용암 바다</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>1분마다 화산 폭발 → 불덩이 낙하 (1.5초 전 빨간 경고 원 · 맞으면 체력 30% 감소) · 황금 얼음 크리스탈 = 체력 40% 회복 + 5초 이동속도 1.5배</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">용암 바다에 빠지면 즉사 · 불덩이 맞으면 체력 30% 감소</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">황금 얼음 크리스탈 — 체력 40% 회복 + 5초 속도 1.5배</span></div><div class="map-x">🔢 <b>60초마다 화산 폭발</b> → 불덩이 8개 · <b>1.5초 전 빨간 경고 원</b> → 맞으면 <b>체력 -30%</b> · 황금 얼음 크리스탈 3개 → <b>체력 +40% + 5초 이동속도 ×1.5</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#56B7E8">세계 6</span><span class="map-name">❄️ 얼음 빙하</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">오로라 하늘 · 눈밭과 하늘빛 빙하 발판 + 아래 얼음 바다</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>발판 미끄러움 + 밟으면 3초 뒤 금 가며 부서짐(5초 뒤 복구!) · 30초마다 눈보라 10초 → 황금 눈결정</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">얼음 바다에 빠지면 즉사 · 부서진 발판 아래로 추락</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">황금 눈결정 — 나사 +10개 + 체력 30% 회복!</span></div><div class="map-x">🔢 발판 12개 · 미끄러움(마찰 0.08) · 밟으면 <b>3초 뒤 금 가며 부서짐</b> → <b>5초 뒤 복구</b> · <b>30초마다 눈보라 10초</b> → 황금 눈결정(나사 <b>+10</b> · 체력 <b>+30%</b>)</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#F2B33D">세계 7</span><span class="map-name">🏆 리그</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">경기장 조명 · 경기장 1~4 (1·2 예선 대전 · 3 결승전 · 4 시상대)</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>1대1 토너먼트: 예선 승자끼리 결승전 → 리그 우승! 체력 이월 · 홀수면 3인 난전 · 우승 보너스 나사 +30개</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">예선에서 깎인 체력이 결승전에도 그대로 이어짐 (구급상자·풀피 회복권으로 회복!)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">리그 우승 보너스 나사 +30개 · 경기마다 처치 보상</span></div><div class="map-x">🔢 경기장 4개 (1·2 예선 → 3 결승전 → 4 시상대) · 1대1 토너먼트 · <b>체력 이월</b> · 홀수 인원이면 <b>3인 난전</b> · 도전자 봇 체력 10 · 봇 총 데미지 10(2.5초마다) · <b>우승 보너스 나사 +30개</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#C96A3D">세계 8</span><span class="map-name">🍯 Falling down</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">노을빛 하늘 · 벌집 모양 육각 발판 12조각이 떠 있는 허공</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>15초마다 랜덤 1조각이 1.5초 전 빨간색으로 변하고 추락! 마지막 1조각까지 11번 추락</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">추락하는 조각 위에 있거나 맵 밖으로 떨어지면 즉사 (낙하 구출권·더블 점프로 대비!)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">마지막 1조각까지 살아남기 · 봇 타겟 처치</span></div><div class="map-x">🔢 벌집 육각 발판 <b>12조각</b> · <b>15초마다</b> 랜덤 1조각 추락(<b>1.5초 전 빨간색 경고</b>) → 마지막 1조각까지 <b>11번</b> 추락 · 추락/허공 <b>즉사</b> · 로벅스로 <b>🪂 낙하 구출권 · 🦘 더블 점프</b> 대비!</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#5BC236">세계 9</span><span class="map-name">🟩 기본 평지</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">맑은 한낮 하늘 · 밝은 잔디색 180×180 평지 + 은은한 격자</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>없음 — 장애물·함정·즉사 구역·특수 기믹 0! 순수 숫자 총 실력전</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">없음 (가장자리 보이지 않는 투명 벽으로 떨어짐 방지)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">넓고 완전히 평탄한 전장에서 자유롭게 사격</span></div><div class="map-x">🔢 바닥 <b>180 × 180</b> (두께 4 · 밝은 잔디) · 격자 줄무늬 20칸 간격 · 낮은 테두리 4 + <b>보이지 않는 투명 벽</b> 높이 30 (떨어짐 방지) · <b>장애물·함정·기믹 0</b></div></div></section>
 <section id="gun"><h2>🔫 숫자 총 진화 &amp; 환생표</h2><p class="sub">처치할 때마다 총의 숫자가 커지고 외형(색·빛)도 진화해요. 환생하면 숫자는 1로 돌아가지만 처치당 상승량이 영구히 커져서 더 빨리 강해져요!</p><h3>✨ 총 외형 진화 (7단계)</h3><div class="tab"><div class="tr head c-ev"><span>총 숫자 (데미지)</span><span class="c">외형</span><span>이름</span></div><div class="tr c-ev"><span>1 ~ 1.5</span><span class="c"><span class="sw" style="background:#9698A8"></span></span><span>회색 기본 총</span></div><div class="tr c-ev"><span>2 ~ 4.5</span><span class="c"><span class="sw" style="background:#CD7F32"></span></span><span>구리 총</span></div><div class="tr c-ev"><span>5 ~ 9.5</span><span class="c"><span class="sw" style="background:#CDD7E8"></span></span><span>은빛 총</span></div><div class="tr c-ev"><span>10 ~ 24.5</span><span class="c"><span class="sw" style="background:#FFCD3C"></span></span><span>황금 총</span></div><div class="tr c-ev"><span>25 ~ 49.5</span><span class="c"><span class="sw" style="background:#3CD28C"></span></span><span>에메랄드 총 ✨</span></div><div class="tr c-ev"><span>50 ~ 99.5</span><span class="c"><span class="sw" style="background:#FF5AC8"></span></span><span>무지개 총 ✨</span></div><div class="tr c-ev"><span>100 이상</span><span class="c"><span class="sw" style="background:#FFFFFF"></span></span><span>★ 환생 총 ★ ✨</span></div></div><h3>🌀 환생 — 데미지 100 도달 시</h3><div class="tab"><div class="tr head c-ev"><span>환생 횟수</span><span class="c">처치당 상승</span><span>비고</span></div><div class="tr c-ev"><span>0환생</span><span class="c">+0.5</span><span>기본 (0환생)</span></div><div class="tr c-ev"><span>1환생</span><span class="c">+1</span><span>1환생</span></div><div class="tr c-ev"><span>2환생</span><span class="c">+1.5</span><span>2환생</span></div><div class="tr c-ev"><span>3환생+</span><span class="c">+2</span><span>3환생 이상 (캡)</span></div></div><p class="sub" style="margin-top:6px">환생하면 → 데미지 <b>1</b>로 초기화 · 환생 횟수 +1 · 처치당 상승량이 위 표대로 영구히 증가! 아드님 노트 원본은 <b>「킬당 데미지 상승 +2씩」</b>이었어요 → 추천 밸런스는 <b>0환생 +0.5부터 시작해 3환생에서 +2 캡</b>. 원본 숫자(2)도 상수 <code>G.KILL_UPGRADE_USER_NOTE</code> 에 그대로 기록해 두었으니, <code>G.KILL_UPGRADE_BY_REBIRTH</code> 표만 고치면 바로 바꿀 수 있어요.</p><h3>🎯 총 스탯 · 줌 · 자동 발사</h3><div class="tab"><div class="tr head c-med"><span>항목</span><span class="r">값</span></div><div class="tr c-med"><span>기본 발사 간격</span><span class="r">0.35초</span></div><div class="tr c-med"><span>기본 사거리</span><span class="r">120</span></div><div class="tr c-med"><span>자동 에임 각도</span><span class="r">좌우 ±25°</span></div><div class="tr c-med"><span>🔍 줌 ON</span><span class="r">각도 ±12° · 사거리 ×1.6</span></div><div class="tr c-med"><span>🎯 에임 보조 패스</span><span class="r">각도 ×1.8 · 사거리 ×1.3</span></div><div class="tr c-med"><span>🎯 에임 보조 + 줌</span><span class="r">줌 확대 ×3</span></div><div class="tr c-med"><span>자동 발사</span><span class="r">ON / OFF 토글 (기본 ON) — OFF일 땐 💥 발사 버튼</span></div><div class="tr c-med"><span>조준선</span><span class="r">화면 가운데 노란 십자 조준선</span></div></div><div class="okbox"><p class="ot">🗡️ 처치 보상 한눈에</p><ul><li>일반 처치: 데미지 <b>+0.5</b> (0환생 기준) · 나사 <b>+5</b> · 처치 수 +1</li><li>🦈 상어(바다 속)를 🔱 작살 <b>12방</b>으로 처치: 데미지 <b>+1</b> (일반의 2배!)</li><li>처치한 봇은 <b>3초</b> 뒤 다시 등장 (봇 체력 6)</li></ul></div></section>
-<section id="medkit"><h2>🧰 구급상자 &amp; 밸런스 조정 이유</h2><div class="tab"><div class="tr head c-med"><span>구급상자 (v1.0)</span><span class="r">값</span></div><div class="tr c-med"><span>🔩 나사 가격</span><span class="r">120개</span></div><div class="tr c-med"><span>💰 로벅스 가격</span><span class="r">99 로벅스</span></div><div class="tr c-med"><span>⏱️ 쿨타임</span><span class="r">180초 (3분)</span></div><div class="tr c-med"><span>⏱️ 쿨타임 반감 패스</span><span class="r">90초 (1분)</span></div><div class="tr c-med"><span>❤️ 회복량</span><span class="r">체력 100% 풀 회복</span></div></div><h3>❓ 왜 원본 숫자를 바꿨나요?</h3><p class="sub">아드님 노트에는 <b>나사 999개 / 800 로벅스</b>로 적혀 있었어요. "부자연스러우면 바꿔 달라"고 해서 처치당 나사(5개)와 다른 상품 가격을 기준으로 <b>추천 밸런스</b>로 조정했어요.</p><div class="tab"><div class="tr head c-cmp"><span>항목</span><span>원본</span><span>추천 v1.0</span><span>이유</span></div><div class="tr c-cmp"><span>나사</span><span class="c">999</span><span class="c">120</span><span class="mini" style="font-size:10.6px">처치당 +5개 → 999나사는 약 <b>199처치</b>가 필요해 5분 라운드에선 너무 오래 걸려요. <b>120나사 = 24처치</b>면 한 판에 한두 번 쓸 수 있는 현실적인 가격!</span></div><div class="tr c-cmp"><span>로벅스</span><span class="c">800</span><span class="c">99</span><span class="mini" style="font-size:10.6px">다른 상품(패스 199~399 · 나사 팩 50~400)과 비교하면 800 로벅스는 너무 비싸요. <b>99 로벅스</b>는 「구급상자 즉시 구매」 상품(99 로벅스)과 같은 가격으로 부담이 적어요!</span></div><div class="tr c-cmp"><span>쿨타임</span><span class="c">3분</span><span class="c">180초</span><span class="mini" style="font-size:10.6px">원본 그대로 유지!</span></div><div class="tr c-cmp"><span>회복</span><span class="c">풀 회복</span><span class="c">100%</span><span class="mini" style="font-size:10.6px">원본 그대로 유지!</span></div></div><div class="hbox"><p class="ht">🔧 숫자 바꾸고 싶으면 여기만!</p><p class="hb"><code>G.MEDKIT_SCREW_COST</code> = 120 · <code>G.MEDKIT_ROBUX_COST</code> = 99 · <code>G.MEDKIT_COOLDOWN</code> = 180<br>원본 숫자도 <code>G.MEDKIT_USER_NOTE_SCREWS</code> = 999 · <code>G.MEDKIT_USER_NOTE_ROBUX</code> = 800 로 남겨 두었어요.</p></div></section>
+<section id="medkit"><h2>🧰 구급상자 &amp; 밸런스 조정 이유</h2><div class="tab"><div class="tr head c-med"><span>구급상자 (v1.2)</span><span class="r">값</span></div><div class="tr c-med"><span>🔩 나사 가격</span><span class="r">120개</span></div><div class="tr c-med"><span>💰 로벅스 가격</span><span class="r">99 로벅스</span></div><div class="tr c-med"><span>⏱️ 쿨타임</span><span class="r">180초 (3분)</span></div><div class="tr c-med"><span>⏱️ 쿨타임 반감 패스</span><span class="r">90초 (1분)</span></div><div class="tr c-med"><span>❤️ 회복량</span><span class="r">체력 100% 풀 회복</span></div></div><h3>❓ 왜 원본 숫자를 바꿨나요?</h3><p class="sub">아드님 노트에는 <b>나사 999개 / 800 로벅스</b>로 적혀 있었어요. "부자연스러우면 바꿔 달라"고 해서 처치당 나사(5개)와 다른 상품 가격을 기준으로 <b>추천 밸런스</b>로 조정했어요.</p><div class="tab"><div class="tr head c-cmp"><span>항목</span><span>원본</span><span>추천 v1.2</span><span>이유</span></div><div class="tr c-cmp"><span>나사</span><span class="c">999</span><span class="c">120</span><span class="mini" style="font-size:10.6px">처치당 +5개 → 999나사는 약 <b>199처치</b>가 필요해 5분 라운드에선 너무 오래 걸려요. <b>120나사 = 24처치</b>면 한 판에 한두 번 쓸 수 있는 현실적인 가격!</span></div><div class="tr c-cmp"><span>로벅스</span><span class="c">800</span><span class="c">99</span><span class="mini" style="font-size:10.6px">다른 상품(패스 199~399 · 나사 팩 50~400)과 비교하면 800 로벅스는 너무 비싸요. <b>99 로벅스</b>는 「구급상자 즉시 구매」 상품(99 로벅스)과 같은 가격으로 부담이 적어요!</span></div><div class="tr c-cmp"><span>쿨타임</span><span class="c">3분</span><span class="c">180초</span><span class="mini" style="font-size:10.6px">원본 그대로 유지!</span></div><div class="tr c-cmp"><span>회복</span><span class="c">풀 회복</span><span class="c">100%</span><span class="mini" style="font-size:10.6px">원본 그대로 유지!</span></div></div><div class="hbox"><p class="ht">🔧 숫자 바꾸고 싶으면 여기만!</p><p class="hb"><code>G.MEDKIT_SCREW_COST</code> = 120 · <code>G.MEDKIT_ROBUX_COST</code> = 99 · <code>G.MEDKIT_COOLDOWN</code> = 180<br>원본 숫자도 <code>G.MEDKIT_USER_NOTE_SCREWS</code> = 999 · <code>G.MEDKIT_USER_NOTE_ROBUX</code> = 800 로 남겨 두었어요.</p></div></section>
 <section id="shop"><h2>🛒 상점 업그레이드 (나사)</h2><p class="sub">처치로 모은 나사로 사는 상점! 오른쪽 <b>🛒 상점</b> 버튼을 누르면 바로 살 수 있어요.</p><div class="tab"><div class="tr head c-up"><span>업그레이드</span><span class="r">첫 비용</span><span class="r">단계마다</span><span class="c">최대</span><span>효과</span></div><div class="tr c-up"><span>❤️ 체력 업그레이드<span class="mini">비용 20 · 35 · 50 · 65 …</span></span><span class="r">20🔩</span><span class="r">+15🔩</span><span class="c">10단계</span><span>최대 체력 +20 → 300</span></div><div class="tr c-up"><span>⚡ 연사 강화<span class="mini">비용 30 · 50 · 70 · 90 …</span></span><span class="r">30🔩</span><span class="r">+20🔩</span><span class="c">7단계</span><span>발사 간격 -0.03초 → 0.14초</span></div><div class="tr c-up"><span>🔫 무기 강화<span class="mini">비용 40 · 65 · 90 · 115 …</span></span><span class="r">40🔩</span><span class="r">+25🔩</span><span class="c">10단계</span><span>데미지 +0.25 → +2.5</span></div><div class="tr c-up"><span>🧰 구급상자<span class="mini">또는 로벅스 99</span></span><span class="r">120🔩</span><span class="r">고정</span><span class="c">쿨타임 180초</span><span>체력 100% 풀 회복</span></div></div><p class="sub" style="margin-top:8px">최고 단계 합계: 체력 <b>875🔩</b> (100 → 300) · 연사 <b>630🔩</b> (0.35 → 0.14초) · 무기 <b>1525🔩</b> (+2.5 데미지). 최고 단계에서는 버튼이 <b>MAX</b>로 바뀌어요.</p></section>
-<section id="robux"><h2>💰 로벅스 상품표 — 패스 4 + 상품 6</h2><p class="sub">아드님이 많이 벌 수 있게 <b>풍성하게</b> 설계했어요! 모든 가격·이름은 스크립트의 <code>G.PRODUCTS</code> 표 한 곳에서 관리하고, 이 페이지 표와 자동으로 대조해요.</p><h3>🎟️ 패스 4종 (한 번 사면 영구!)</h3><div class="tab"><div class="tr head c-pass"><span>패스</span><span class="r">가격</span><span>혜택</span></div><div class="tr c-pass"><span>🔩 영구 나사 2배</span><span class="r">299 R$</span><span>처치 나사 5개 → 10개 (영구 · 2배)</span></div><div class="tr c-pass"><span>🧰 영구 구급상자 쿨타임 반감</span><span class="r">399 R$</span><span>구급상자 쿨타임 180초 → 90초 (영구)</span></div><div class="tr c-pass"><span>👑 VIP 황금 숫자 총 스킨 + 채팅 칭호</span><span class="r">249 R$</span><span>황금 숫자 총 스킨 + 채팅 칭호 [VIP]</span></div><div class="tr c-pass"><span>🎯 자동 에임 보조 + 줌 확대</span><span class="r">199 R$</span><span>에임 각도 ×1.8 · 사거리 ×1.3 · 줌 확대 ×3.0</span></div></div><h3>🔁 개발자 상품 6종 (반복 구매)</h3><div class="tab"><div class="tr head c-pass"><span>상품</span><span class="r">가격</span><span>내용</span></div><div class="tr c-pass"><span>🔩 나사 팩 소</span><span class="r">50 R$</span><span>나사 100개</span></div><div class="tr c-pass"><span>🔩 나사 팩 중</span><span class="r">150 R$</span><span>나사 350개</span></div><div class="tr c-pass"><span>🔩 나사 팩 대</span><span class="r">400 R$</span><span>나사 1,000개</span></div><div class="tr c-pass"><span>🧰 구급상자 즉시 구매</span><span class="r">99 R$</span><span>쿨타임 무시 · 즉시 체력 100% 회복</span></div><div class="tr c-pass"><span>🔫 숫자 총 +1.0 부스트</span><span class="r">75 R$</span><span>숫자 총 데미지 +1.0</span></div><div class="tr c-pass"><span>🗺️ 강제 맵 선택권</span><span class="r">49 R$</span><span>다음 맵 투표에서 내가 고른 맵으로 확정</span></div></div><h3>💖 기부함 · 🎁 친구 선물</h3><div class="tab"><div class="tr head c-pass"><span>메뉴</span><span class="r">가격</span><span>내용</span></div><div class="tr c-pass"><span>💖 기부함</span><span class="r">50~1,000 R$</span><span>제작자(아드님)에게 응원 보내기 — 금액 버튼 50 · 100 · 500 · 1000 (테스트 모드 · 실제 결제 없음)</span></div><div class="tr c-pass"><span>🎁 친구 선물</span><span class="r">테스트</span><span>친구에게 나사 100개 선물 (테스트 모드에서는 나에게 +100나사)</span></div></div><div class="hbox"><p class="ht">🧪 Studio 안전 테스트 모드 — 정직하게 알려요!</p><p class="hb">· 모든 상품의 <b>Product ID / Pass ID 는 %d 자리표시</b>이고 <code>G.TEST_MODE = true</code> 예요.<br>· 스크립트는 <b>실제 결제(MarketplaceService.PromptProductPurchase / PromptGamePassPurchase)를 절대 호출하지 않아요</b> — Studio 에서 버튼을 누르면 <b>무료로 바로 적용</b>돼요.<br>· 나중에 진짜 판매를 붙이려면: Roblox <b>Creator Dashboard</b> 에서 패스·상품을 만들고 ID를 받은 뒤 <code>G.PRODUCTS</code> 의 <code>id = 0</code> 을 실제 ID로 바꾸고, 결제 호출 코드를 따로 연결해야 해요 (v1.1 로드맵).</p></div></section>
-<section id="checklist"><h2>✅ Studio 실행 체크리스트</h2><ol class="chk"><li><span class="n">01</span><span>Roblox Studio → <b>새 Baseplate 경험</b> 만들기 (템플릿: Baseplate).</span></li><li><span class="n">02</span><span>Explorer 에서 <b>ServerScriptService</b> → + → <b>Script</b> 추가 → 기본 코드를 모두 지워요.</span></li><li><span class="n">03</span><span>아래 <b>복사</b> 버튼을 누르고, 스튜디오 코드 창에서 <span class="kbd">Ctrl+V</span> (Mac 은 <span class="kbd">⌘+V</span>) 로 붙여넣어요.</span></li><li><span class="n">04</span><span><b>▶ Play</b> (F5) → Output 에 <b>🚀 [숫자라이벌] v1.0 스크립트 시작!</b> → <b>✅ 1/5 로비 완료</b> → … → <b>✅ 5/5 …</b> → <b>🎮 숫자 라이벌 v1.0 준비 완료!</b> 가 보이고 빨간 오류가 없어야 해요.</span></li><li><span class="n">05</span><span>로비 안전 바닥에서 <b>15초</b> 뒤 첫 <b>맵 투표</b> → 맵을 누르면 라운드 시작! 혼자서도 <b>봇</b>이 자동으로 등장해요.</span></li><li><span class="n">06</span><span>오른쪽 <b>🛠 개발자</b> 버튼 → <b>▶ 라운드 시작 · 🗺 다음 맵으로 이동 · ⏭ 투표 스킵 · 🌀 강제 환생 · 🔩 나사 +100</b> 으로 6개 맵을 빠르게 확인!</span></li><li><span class="n">07</span><span>세계 4 <b>바다 속</b>에서는 <b>🔱 작살</b> 버튼으로 작살 ↔ 숫자 총을 바꿔요 (작살 12방 → 상어 처치 · 데미지 +1.0).</span></li><li><span class="n">08</span><span>오른쪽 <b>💰 로벅스 상점</b>은 <b>🧪 Studio 테스트 모드</b> — 버튼을 누르면 실제 결제 없이 무료로 적용돼요.</span></li><li><span class="n">09</span><span>기본 Baseplate·SpawnLocation 은 로비·6개 맵이 다 만들어진 뒤 스크립트가 자동으로 정리해요 (<b>Terrain 은 유지</b>). 그냥 ▶ Play 하면 끝!</span></li></ol><div class="okbox"><p class="ot">이렇게 되면 성공!</p><ul><li>Output 에 <b>🚀 [숫자라이벌] v1.0 스크립트 시작!</b> → <b>✅ 1/5 …</b> → <b>🎮 숫자 라이벌 v1.0 준비 완료!</b> 로그가 차례대로 찍혀요.</li><li>로비 안전 바닥(노란 스폰 발판) 위에 캐릭터가 <b>안전하게 서 있고</b>, 오른쪽에 버튼 기둥 · 위쪽에 상태바 · 왼쪽 아래에 체력 바가 보여요.</li><li><b>15초</b> 뒤 <b>🗳️ 맵 투표</b> 패널이 뜨고, 맵을 누르면 라운드가 시작돼요.</li><li>라운드에서 숫자 총이 <b>자동 발사</b>되어 봇을 잡고, 총 라벨 숫자가 <b>1 → 1.5 → 2 …</b> 로 커져요.</li></ul></div><div class="hbox"><p class="ht">⚠️ 정직하게: 아직 검증하지 않은 것</p><p class="hb">이 페이지의 스크립트는 <b>Python Luau 파서 + mock Roblox 실행 테스트(오류 0건)</b>까지 통과했지만, <b>Roblox Studio ▶ Play 실제 런타임(물리·카메라·모바일 터치)은 아직 직접 켜서 확인하지 않았어요.</b> 처음 ▶ Play 할 때 Output 로그와 화면을 한 번 확인해 주세요!</p></div></section>
-<section id="code"><h2>📋 루아 코드 — 통째로 복사해서 붙여넣기</h2><p class="sub">ServerScriptService 에 <b>Script 1개</b>를 만들고 아래 <b>복사</b> 버튼 → 코드 창에 붙여넣으면 끝! 맨 위 <code>local G = {}</code> 하나로 모든 상수를 모아 <b>Luau 최상위 local 200개 제한</b>을 피했어요.</p><div class="codemeta"><span class="chip">📄 number_rivals.lua</span><span class="chip">3,432줄</span><span class="chip">약 147 KB</span><span class="chip">ServerScriptService ▸ Script</span></div><div class="codebox"><div class="codebar"><span class="file"><span class="dot" aria-hidden="true"></span>ServerScriptService ▸ 숫자 라이벌 v1.0</span><button type="button" class="copy-btn" aria-label="숫자 라이벌 v1.0 루아 코드 복사">복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════════════════
---  🔫 숫자 라이벌 (Number Rivals) v1.0 — Roblox Studio 단일 서버 스크립트
+<section id="robux"><h2>💰 로벅스 상품표 — 패스 6 + 상품 10</h2><p class="sub">아드님이 많이 벌 수 있게 <b>풍성하게</b> 설계했어요! 모든 가격·이름은 스크립트의 <code>G.PRODUCTS</code> 표 한 곳에서 관리하고, 이 페이지 표와 자동으로 대조해요.</p><h3>🎟️ 패스 6종 (한 번 사면 영구!)</h3><div class="tab"><div class="tr head c-pass"><span>패스</span><span class="r">가격</span><span>혜택</span></div><div class="tr c-pass"><span>🔩 영구 나사 2배</span><span class="r">299 R$</span><span>처치 나사 5개 → 10개 (영구 · 2배)</span></div><div class="tr c-pass"><span>🧰 영구 구급상자 쿨타임 반감</span><span class="r">399 R$</span><span>구급상자 쿨타임 180초 → 90초 (영구)</span></div><div class="tr c-pass"><span>👑 VIP 황금 숫자 총 스킨 + 채팅 칭호</span><span class="r">249 R$</span><span>황금 숫자 총 스킨 + 채팅 칭호 [VIP]</span></div><div class="tr c-pass"><span>🎯 자동 에임 보조 + 줌 확대</span><span class="r">199 R$</span><span>에임 각도 ×1.8 · 사거리 ×1.3 · 줌 확대 ×3.0</span></div><div class="tr c-pass"><span>🌈 네온 레인보우 숫자 총 스킨</span><span class="r">179 R$</span><span>무지개 네온 빔 + 총 발광 (영구)</span></div><div class="tr c-pass"><span>👑 VIP 우승 오라 &amp; 세리머니</span><span class="r">299 R$</span><span>발밑 금빛 오라 + 리그 우승 세리머니 (영구)</span></div></div><h3>🔁 개발자 상품 10종 (반복 구매)</h3><div class="tab"><div class="tr head c-pass"><span>상품</span><span class="r">가격</span><span>내용</span></div><div class="tr c-pass"><span>🔩 나사 팩 소</span><span class="r">50 R$</span><span>나사 100개</span></div><div class="tr c-pass"><span>🔩 나사 팩 중</span><span class="r">150 R$</span><span>나사 350개</span></div><div class="tr c-pass"><span>🔩 나사 팩 대</span><span class="r">400 R$</span><span>나사 1,000개</span></div><div class="tr c-pass"><span>🧰 구급상자 즉시 구매</span><span class="r">99 R$</span><span>쿨타임 무시 · 즉시 체력 100% 회복</span></div><div class="tr c-pass"><span>🔫 숫자 총 +1.0 부스트</span><span class="r">75 R$</span><span>숫자 총 데미지 +1.0</span></div><div class="tr c-pass"><span>🗺️ 강제 맵 선택권</span><span class="r">49 R$</span><span>다음 맵 투표에서 내가 고른 맵으로 확정</span></div><div class="tr c-pass"><span>🪂 Falling down 낙하 구출권</span><span class="r">39 R$</span><span>Falling down에서 허공으로 떨어질 때 1회 안전 구출</span></div><div class="tr c-pass"><span>🦘 Falling down 더블 점프</span><span class="r">59 R$</span><span>다음 Falling down 판에서 공중 점프 1회 가능</span></div><div class="tr c-pass"><span>💚 리그 풀피 회복권</span><span class="r">49 R$</span><span>다음 리그 결승전을 체력 100%로 시작 (체력 이월 대비)</span></div><div class="tr c-pass"><span>⚡ 서버 전체 2배 나사 (10분)</span><span class="r">129 R$</span><span>서버 전원 처치 나사 ×2 · 10분 동안</span></div></div><h3>💖 기부함 · 🎁 친구 선물</h3><div class="tab"><div class="tr head c-pass"><span>메뉴</span><span class="r">가격</span><span>내용</span></div><div class="tr c-pass"><span>💖 기부함</span><span class="r">50~1,000 R$</span><span>제작자(아드님)에게 응원 보내기 — 금액 버튼 50 · 100 · 500 · 1000 (테스트 모드 · 실제 결제 없음)</span></div><div class="tr c-pass"><span>🎁 친구 선물</span><span class="r">테스트</span><span>친구에게 나사 100개 선물 (테스트 모드에서는 나에게 +100나사)</span></div></div><div class="hbox"><p class="ht">🧪 Studio 안전 테스트 모드 — 정직하게 알려요!</p><p class="hb">· 모든 상품의 <b>Product ID / Pass ID 는 %d 자리표시</b>이고 <code>G.TEST_MODE = true</code> 예요.<br>· 스크립트는 <b>실제 결제(MarketplaceService.PromptProductPurchase / PromptGamePassPurchase)를 절대 호출하지 않아요</b> — Studio 에서 버튼을 누르면 <b>무료로 바로 적용</b>돼요.<br>· 나중에 진짜 판매를 붙이려면: Roblox <b>Creator Dashboard</b> 에서 패스·상품을 만들고 ID를 받은 뒤 <code>G.PRODUCTS</code> 의 <code>id = 0</code> 을 실제 ID로 바꾸고, 결제 호출 코드를 따로 연결해야 해요 (다음 단계 로드맵).</p></div></section>
+<section id="checklist"><h2>✅ Studio 실행 체크리스트</h2><ol class="chk"><li><span class="n">01</span><span>Roblox Studio → <b>새 Baseplate 경험</b> 만들기 (템플릿: Baseplate).</span></li><li><span class="n">02</span><span>Explorer 에서 <b>ServerScriptService</b> → + → <b>Script</b> 추가 → 기본 코드를 모두 지워요.</span></li><li><span class="n">03</span><span>아래 <b>복사</b> 버튼을 누르고, 스튜디오 코드 창에서 <span class="kbd">Ctrl+V</span> (Mac 은 <span class="kbd">⌘+V</span>) 로 붙여넣어요.</span></li><li><span class="n">04</span><span><b>▶ Play</b> (F5) → Output 에 <b>🚀 [숫자라이벌] v1.2 스크립트 시작!</b> → <b>✅ 1/6 로비 완료</b> → … → <b>✅ 6/6 …</b> → <b>🎮 숫자 라이벌 v1.2 준비 완료!</b> 가 보이고 빨간 오류가 없어야 해요.</span></li><li><span class="n">05</span><span>로비 안전 바닥에서 <b>15초</b> 뒤 첫 <b>맵 투표</b> → 맵을 누르면 라운드 시작! 혼자서도 <b>봇</b>이 자동으로 등장해요.</span></li><li><span class="n">06</span><span>오른쪽 <b>🛠 개발자</b> 버튼 → <b>▶ 라운드 시작 · 🗺 다음 맵으로 이동 · ⏭ 투표 스킵 · 🌀 강제 환생 · 🔩 나사 +100</b> 으로 9개 맵을 빠르게 확인!</span></li><li><span class="n">07</span><span>세계 4 <b>바다 속</b>에서는 <b>🔱 작살</b> 버튼으로 작살 ↔ 숫자 총을 바꿔요 (작살 12방 → 상어 처치 · 데미지 +1.0).</span></li><li><span class="n">08</span><span>세계 7 <b>리그</b>는 경기장 1·2 예선 → 3 결승전 → 4 시상대! 혼자면 봇 3마리와 토너먼트를 치러요 (체력 이월 · 홀수 인원은 3인 난전).</span></li><li><span class="n">09</span><span>세계 8 <b>Falling down</b>은 <b>15초마다</b> 빨간색으로 변한 발판이 추락! <b>마지막 1조각</b>까지 살아남는 서바이벌이에요.</span></li><li><span class="n">10</span><span>오른쪽 <b>💰 로벅스 상점</b>은 <b>🧪 Studio 테스트 모드</b> — 버튼을 누르면 실제 결제 없이 무료로 적용돼요.</span></li><li><span class="n">11</span><span>기본 Baseplate·SpawnLocation 은 로비·9개 맵이 다 만들어진 뒤 스크립트가 자동으로 정리해요 (<b>Terrain 은 유지</b>). 그냥 ▶ Play 하면 끝!</span></li></ol><div class="okbox"><p class="ot">이렇게 되면 성공!</p><ul><li>Output 에 <b>🚀 [숫자라이벌] v1.2 스크립트 시작!</b> → <b>✅ 1/6 …</b> → <b>🎮 숫자 라이벌 v1.2 준비 완료!</b> 로그가 차례대로 찍혀요.</li><li>로비 안전 바닥(노란 스폰 발판) 위에 캐릭터가 <b>안전하게 서 있고</b>, 오른쪽에 버튼 기둥 · 위쪽에 상태바 · 왼쪽 아래에 체력 바가 보여요.</li><li><b>15초</b> 뒤 <b>🗳️ 맵 투표</b> 패널이 뜨고, 맵을 누르면 라운드가 시작돼요.</li><li>라운드에서 숫자 총이 <b>자동 발사</b>되어 봇을 잡고, 총 라벨 숫자가 <b>1 → 1.5 → 2 …</b> 로 커져요.</li></ul></div><div class="hbox"><p class="ht">⚠️ 정직하게: 아직 검증하지 않은 것</p><p class="hb">이 페이지의 스크립트는 <b>Python Luau 파서 + mock Roblox 실행 테스트(오류 0건)</b>까지 통과했지만, <b>Roblox Studio ▶ Play 실제 런타임(물리·카메라·모바일 터치)은 아직 직접 켜서 확인하지 않았어요.</b> 처음 ▶ Play 할 때 Output 로그와 화면을 한 번 확인해 주세요!</p></div></section>
+<section id="code"><h2>📋 루아 코드 — 통째로 복사해서 붙여넣기</h2><p class="sub">ServerScriptService 에 <b>Script 1개</b>를 만들고 아래 <b>복사</b> 버튼 → 코드 창에 붙여넣으면 끝! 맨 위 <code>local G = {}</code> 하나로 모든 상수를 모아 <b>Luau 최상위 local 200개 제한</b>을 피했어요.</p><div class="codemeta"><span class="chip">📄 number_rivals.lua</span><span class="chip">4,160줄</span><span class="chip">약 180 KB</span><span class="chip">ServerScriptService ▸ Script</span></div><div class="codebox"><div class="codebar"><span class="file"><span class="dot" aria-hidden="true"></span>ServerScriptService ▸ 숫자 라이벌 v1.2</span><button type="button" class="copy-btn" aria-label="숫자 라이벌 v1.2 루아 코드 복사">복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════════════════
+--  🔫 숫자 라이벌 (Number Rivals) v1.2 — Roblox Studio 단일 서버 스크립트
 --  초등 4학년 아드님이 직접 기획한 로블록스 게임!
 --  사용법: ServerScriptService 에 Script 1개를 만들고 이 코드를 통째로 붙여넣어요!
 --
@@ -216,30 +216,30 @@
 --  │   (0환생 +0.5 → 1환생 +1.0 → 2환생 +1.5 → 3환생+ +2.0)                 │
 --  │ · 처치당 나사 +5개 → 체력 업그레이드 · 연사 강화 · 무기 강화           │
 --  │ · 구급상자: 나사 120개 또는 로벅스 99 (쿨타임 3분 · 체력 100% 회복)     │
---  │ · 세계 1 석촌 호수 · 2 귤나무 · 3 블랙홀 우주 · 4 바다 속 · 5 화산 섬 ·   │
---  │   6 얼음 빙하 — 6개 맵 모두 실제 지형 + 기믹 구현!                       │
---  │ · 로벅스: 패스 4종 + 상품 6종 + 기부함/친구 선물 — 모두 ID = 0 자리표시,  │
+--  │ · 세계 1~6 + 7 리그(1:1 토너먼트) · 8 Falling down(12조각 추락) ·        │
+--  │   9 기본 평지 — 9개 맵 모두 실제 지형 + 기믹 구현!                       │
+--  │ · 로벅스: 패스 6종 + 상품 10종 + 기부함/친구 선물 — 모두 ID = 0 자리표시,  │
 --  │   Studio 안전 테스트 모드(실제 결제 호출 절대 없음!)                    │
 --  └───────────────────────────────────────────────────────────────────────┘
 --
 --  🛡️ Luau 안전 규칙 (별똥별 게임에서 배운 것 그대로!)
 --   · 맨 위의 local 은 `local G = {}` 단 1개! (Luau 최상위 local 200개 제한 회피)
---   · 기본 Baseplate·SpawnLocation 정리는 로비·6개 맵이 100% 만들어진 뒤에만!
+--   · 기본 Baseplate·SpawnLocation 정리는 로비·9개 맵이 100% 만들어진 뒤에만!
 --     (Terrain 은 절대 지우지 않아요)
 --   · 각 단계는 pcall 로 격리하고 Output 에 단계별 로그를 찍어요
 --   · Y &lt; -25 로 떨어지면 안전한 스폰으로 복귀 (위험 맵은 빠지면 즉사 기믹!)
 --   · 실제 MarketplaceService 결제 호출 없음 — Studio 안전 테스트 모드
 -- ═══════════════════════════════════════════════════════════════════════════
-print("🚀 [숫자라이벌] v1.0 스크립트 시작!")
+print("🚀 [숫자라이벌] v1.2 스크립트 시작!")
 local G = {}
 
 -- ═══════════════════════════════════════════════════════════════════════════
 --  ① 기본 정보 · 시간표
 -- ═══════════════════════════════════════════════════════════════════════════
-G.VERSION = "v1.0"
+G.VERSION = "v1.2"
 G.GAME_NAME = "숫자 라이벌"
 G.ENGLISH_NAME = "Number Rivals"
-G.VERSION_READY_LOG = "🎮 숫자 라이벌 v1.0 준비 완료!"
+G.VERSION_READY_LOG = "🎮 숫자 라이벌 v1.2 준비 완료!"
 G.TEST_MODE = true                 -- 🧪 Studio 안전 테스트 모드 (로벅스 상품은 무료 시뮬레이션)
 G.ROBUX_ID_PLACEHOLDER = 0         -- 모든 Product / Pass ID 는 0 자리표시
 G.TICK_STEP = 0.1                  -- 메인 루프 간격 (초)
@@ -427,7 +427,34 @@ G.GLACIER_CRYSTAL_PICKUP_RANGE = 5
 G.GLACIER_SLIP_FRICTION = 0.08     -- 미끄러움 (얼음 마찰력)
 
 -- ═══════════════════════════════════════════════════════════════════════════
---  ⑪ 세계 6개 맵 데이터 (HTML 가이드와 자동 대조!)
+--  ⑩-2 세계 7 리그 · 8 Falling down · 9 기본 평지
+-- ═══════════════════════════════════════════════════════════════════════════
+G.LEAGUE_WIN_SCREWS = 30           -- 🏆 리그 우승 보너스 나사 +30개
+G.LEAGUE_BOT_HP = 10               -- 리그 상대 봇 체력
+G.LEAGUE_BOT_DAMAGE = 10           -- 리그 봇 총 데미지
+G.LEAGUE_BOT_SHOOT_INTERVAL = 2.5  -- 리그 봇 발사 간격 (초)
+G.LEAGUE_BOT_RANGE = 70            -- 리그 봇 사거리
+G.LEAGUE_ARENA_HALF = 24           -- 경기장 한 변의 절반
+G.LEAGUE_ARENA_OFFSETS = { { -90, -90 }, { 90, -90 }, { -90, 90 }, { 90, 90 } }   -- 경기장 1·2 예선 · 3 결승 · 4 시상대
+G.LEAGUE_SLOT_OFFSETS = { { -10, 4, 0 }, { 10, 4, 0 }, { 0, 4, 10 } }             -- 경기장 안 자리 (최대 3인 난전)
+G.LEAGUE_SPECTATE_OFFSET = { 0, 4, 14 }                                           -- 4번 시상대 관전 자리
+G.FALLING_TILES = 12               -- 🍯 벌집 발판 12조각
+G.FALLING_DROP_INTERVAL = 15       -- 15초마다 1조각 추락 (15~20초 추천 · 이 상수만 바꾸면 됨!)
+G.FALLING_WARN_SECONDS = 1.5       -- 추락 1.5초 전 빨간색 경고
+G.FALLING_HEX_SIZE = 10            -- 육각 발판 외접원 반지름
+G.FALLING_TILE_DIAMETER = 17       -- 발판 원통 지름 (간격 17.32에 맞춘 근사 육각)
+G.FALLING_TILE_THICKNESS = 2
+G.FALLING_HEX_SPOTS = { { 0, 0 }, { 1, 0 }, { 1, -1 }, { 0, -1 }, { -1, 0 }, { -1, 1 }, { 0, 1 }, { 2, 0 }, { 2, -1 }, { 2, -2 }, { 1, -2 }, { -1, -1 } }
+G.FLAT_SIZE = 180                  -- 🟩 기본 평지 한 변 180×180
+G.FLAT_THICKNESS = 4               -- 바닥 두께
+G.FLAT_GRID_STEP = 20              -- 바닥 격자 줄무늬 간격
+G.FLAT_WALL_HEIGHT = 30            -- 가장자리 보이지 않는 투명 벽 높이
+G.DOUBLE_JUMP_POWER = 55           -- 🦘 Falling down 더블 점프 세기
+G.SCREW_BOOST_SECONDS = 600        -- ⚡ 서버 전체 2배 나사 부스트 10분
+G.SCREW_BOOST_MULT = 2
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑪ 세계 9개 맵 데이터 (HTML 가이드와 자동 대조!)
 --     center = 맵 중심 좌표 · spawns = 스폰 오프셋 {x, y, z} · botSpots = 봇 자리
 -- ═══════════════════════════════════════════════════════════════════════════
 G.MAPS = {
@@ -491,6 +518,36 @@ G.MAPS = {
 		spawns = { { -9, 4, 36 }, { 0, 4, 36 }, { 9, 4, 36 }, { -5, 4, 42 }, { 5, 4, 42 } },
 		botSpots = { { -10, 2.5, 14 }, { 10, 2.5, 14 }, { -30, 2.5, -6 }, { 30, 2.5, -26 }, { 10, 2.5, -26 } },
 	},
+	{
+		key = "league", world = 7, name = "리그", short = "리그", emoji = "🏆", color = "#F2B33D",
+		sky = "경기장 조명 · 경기장 1~4 (1·2 예선 대전 · 3 결승전 · 4 시상대)",
+		gimmick = "1대1 토너먼트: 예선 승자끼리 결승전 → 리그 우승! 체력 이월 · 홀수면 3인 난전 · 우승 보너스 나사 +30개",
+		hazard = "예선에서 깎인 체력이 결승전에도 그대로 이어짐 (구급상자·풀피 회복권으로 회복!)",
+		reward = "리그 우승 보너스 나사 +30개 · 경기마다 처치 보상",
+		center = Vector3.new(-600, 0, 600), hazardDeath = false,
+		spawns = { { -100, 4, -100 }, { -80, 4, -80 }, { 80, 4, -100 }, { 100, 4, -80 }, { -100, 4, 80 }, { -80, 4, 100 }, { 80, 4, 100 }, { 100, 4, 80 } },
+		botSpots = { { -100, 2.5, -80 }, { 80, 2.5, -100 }, { -100, 2.5, 100 }, { 100, 2.5, 80 }, { -80, 2.5, 80 } },
+	},
+	{
+		key = "falling", world = 8, name = "Falling down", short = "Falling down", emoji = "🍯", color = "#C96A3D",
+		sky = "노을빛 하늘 · 벌집 모양 육각 발판 12조각이 떠 있는 허공",
+		gimmick = "15초마다 랜덤 1조각이 1.5초 전 빨간색으로 변하고 추락! 마지막 1조각까지 11번 추락",
+		hazard = "추락하는 조각 위에 있거나 맵 밖으로 떨어지면 즉사 (낙하 구출권·더블 점프로 대비!)",
+		reward = "마지막 1조각까지 살아남기 · 봇 타겟 처치",
+		center = Vector3.new(600, 0, -600), hazardDeath = true,
+		spawns = { { 0, 4, 0 }, { 17, 4, 0 }, { -17, 4, 0 }, { 8.5, 4, 15 }, { -8.5, 4, 15 }, { 8.5, 4, -15 }, { -8.5, 4, -15 }, { 0, 4, -30 } },
+		botSpots = { { 0, 2.5, 0 }, { 17, 2.5, 0 }, { -17, 2.5, 0 }, { 8.5, 2.5, 15 }, { -8.5, 2.5, -15 } },
+	},
+	{
+		key = "flat", world = 9, name = "기본 평지", short = "기본평지", emoji = "🟩", color = "#5BC236",
+		sky = "맑은 한낮 하늘 · 밝은 잔디색 180×180 평지 + 은은한 격자",
+		gimmick = "없음 — 장애물·함정·즉사 구역·특수 기믹 0! 순수 숫자 총 실력전",
+		hazard = "없음 (가장자리 보이지 않는 투명 벽으로 떨어짐 방지)",
+		reward = "넓고 완전히 평탄한 전장에서 자유롭게 사격",
+		center = Vector3.new(0, 0, -1200), hazardDeath = false,
+		spawns = { { -60, 5, -60 }, { 60, 5, -60 }, { -60, 5, 60 }, { 60, 5, 60 }, { 0, 5, -70 }, { 0, 5, 70 }, { -70, 5, 0 }, { 70, 5, 0 } },
+		botSpots = { { 0, 3.5, 0 }, { 40, 3.5, 40 }, { -40, 3.5, 40 }, { 40, 3.5, -40 }, { -40, 3.5, -40 } },
+	},
 }
 
 -- 귤나무 7그루 위치 (맵 중심 기준 오프셋)
@@ -534,10 +591,22 @@ G.PRODUCTS = {
 		desc = "숫자 총 데미지 +1.0" },
 	{ key = "prod_force_map", kind = "product", icon = "🗺️", name = "강제 맵 선택권", price = 49, id = 0, grant = 0,
 		desc = "다음 맵 투표에서 내가 고른 맵으로 확정" },
+	{ key = "pass_neon_gun", kind = "pass", icon = "🌈", name = "네온 레인보우 숫자 총 스킨", price = 179, id = 0, grant = 0,
+		desc = "무지개 네온 빔 + 총 발광 (영구)" },
+	{ key = "pass_vip_aura", kind = "pass", icon = "👑", name = "VIP 우승 오라 &amp; 세리머니", price = 299, id = 0, grant = 0,
+		desc = "발밑 금빛 오라 + 리그 우승 세리머니 (영구)" },
+	{ key = "prod_falling_rescue", kind = "product", icon = "🪂", name = "Falling down 낙하 구출권", price = 39, id = 0, grant = 1,
+		desc = "Falling down에서 허공으로 떨어질 때 1회 안전 구출" },
+	{ key = "prod_falling_doublejump", kind = "product", icon = "🦘", name = "Falling down 더블 점프", price = 59, id = 0, grant = 1,
+		desc = "다음 Falling down 판에서 공중 점프 1회 가능" },
+	{ key = "prod_league_fullheal", kind = "product", icon = "💚", name = "리그 풀피 회복권", price = 49, id = 0, grant = 0,
+		desc = "다음 리그 결승전을 체력 100%로 시작 (체력 이월 대비)" },
+	{ key = "prod_server_screw2x", kind = "product", icon = "⚡", name = "서버 전체 2배 나사 (10분)", price = 129, id = 0, grant = 0,
+		desc = "서버 전원 처치 나사 ×2 · 10분 동안" },
 }
 G.DONATION_TIERS = { 50, 100, 500, 1000 }   -- 기부함 금액 버튼 (로벅스 · 테스트 모드)
 G.GIFT_SCREW_AMOUNT = 100                   -- 친구 선물: 나사 100개 (테스트 모드에서는 나에게 지급)
-G.PRODUCT_KINDS = { pass = 4, product = 6 }
+G.PRODUCT_KINDS = { pass = 6, product = 10 }
 
 -- ═══════════════════════════════════════════════════════════════════════════
 --  ⑬ 서비스 · 폴더 · 상태
@@ -550,7 +619,7 @@ G.TweenService = game:GetService("TweenService")
 
 G.phase = "lobby"            -- "lobby" | "vote" | "round" | "rest"
 G.phaseEndsAt = 0
-G.roundMap = 1               -- 현재(또는 다음) 맵 번호 1~6
+G.roundMap = 1               -- 현재(또는 다음) 맵 번호 1~9
 G.roundStartAt = 0
 G.lobbyCountdownStarted = false
 G.slotCounter = 0
@@ -585,6 +654,11 @@ G.lobbyFolder = nil
 G.fxFolder = nil
 G.botFolder = nil
 G.lobbySpawn = nil
+G.league = nil               -- 🏆 세계 7 리그 상태
+G.fallingTiles = {}          -- 🍯 세계 8 Falling down 발판 목록
+G.fallingNextDropAt = 0
+G.auraModels = {}            -- 👑 VIP 오라 모델
+G.screwBoostUntil = 0        -- ⚡ 서버 전체 2배 나사 부스트 종료 시각
 
 -- ═══════════════════════════════════════════════════════════════════════════
 --  ⑭ 공통 도우미
@@ -756,6 +830,11 @@ function G.newStats(slot)
 		earthBounceReadyAt = 0,
 		forceMapNext = false,         -- 🗺️ 강제 맵 선택권
 		rebirthNotified = false,
+		leagueOut = false,            -- 🏆 리그 탈락 (관전석)
+		leagueFullHeal = false,       -- 💚 리그 풀피 회복권
+		fallingRescues = 0,           -- 🪂 Falling down 낙하 구출권
+		doubleJump = false,           -- 🦘 Falling down 더블 점프 (이번 판)
+		doubleJumpUsed = false,
 	}
 end
 
@@ -924,14 +1003,17 @@ function G.buildHud(player)
 	hh.btnRobuxClose = G.uiButton(robux, "닫기", "✖", UDim2.new(1, -38, 0, 4), UDim2.new(0, 30, 0, 26), Color3.fromRGB(200, 70, 70), 14, function() G.closePanels(player) end)
 	for i = 1, #G.PRODUCTS do
 		local prod = G.PRODUCTS[i]
-		local by = 34 + (i - 1) * 38
+		local col = math.floor((i - 1) / 8)
+		local row = (i - 1) % 8
+		local by = 34 + row * 38
 		local bg = Color3.fromRGB(52, 110, 160)
 		if prod.kind == "pass" then bg = Color3.fromRGB(150, 100, 30) end
-		hh.robuxBtns[prod.key] = G.uiButton(robux, "상품_" .. prod.key, "", UDim2.new(0, 10, 0, by), UDim2.new(1, -20, 0, 34), bg, 12, function() G.buyProduct(player, prod.key) end)
+		hh.robuxBtns[prod.key] = G.uiButton(robux, "상품_" .. prod.key, "", UDim2.new(0, 8 + col * 154, 0, by), UDim2.new(0, 150, 0, 34), bg, 11, function() G.buyProduct(player, prod.key) end)
 	end
-	hh.btnDonate = G.uiButton(robux, "기부함", "💖 기부함 — 응원 보내기 (테스트 모드)", UDim2.new(0, 10, 0, 34 + 10 * 38 + 4), UDim2.new(1, -20, 0, 32), Color3.fromRGB(170, 60, 120), 12, function() G.doDonation(player) end)
-	hh.btnGift = G.uiButton(robux, "친구선물", "🎁 친구 선물 — 나사 100개 (테스트 모드)", UDim2.new(0, 10, 0, 34 + 10 * 38 + 40), UDim2.new(1, -20, 0, 32), Color3.fromRGB(90, 140, 80), 12, function() G.doGift(player) end)
-	G.uiLabel(robux, "안내", "🧪 Studio 안전 테스트 모드: 실제 결제 없이 무료로 적용돼요! (Product/Pass ID = 0 자리표시)", UDim2.new(0, 10, 0, 34 + 10 * 38 + 78), UDim2.new(1, -20, 0, 36), 11, Color3.fromRGB(200, 200, 230))
+	local robuxRows = math.ceil(#G.PRODUCTS / 2)
+	hh.btnDonate = G.uiButton(robux, "기부함", "💖 기부함 — 응원 보내기 (테스트 모드)", UDim2.new(0, 10, 0, 34 + robuxRows * 38 + 4), UDim2.new(1, -20, 0, 32), Color3.fromRGB(170, 60, 120), 12, function() G.doDonation(player) end)
+	hh.btnGift = G.uiButton(robux, "친구선물", "🎁 친구 선물 — 나사 100개 (테스트 모드)", UDim2.new(0, 10, 0, 34 + robuxRows * 38 + 40), UDim2.new(1, -20, 0, 32), Color3.fromRGB(90, 140, 80), 12, function() G.doGift(player) end)
+	G.uiLabel(robux, "안내", "🧪 Studio 안전 테스트 모드: 실제 결제 없이 무료로 적용돼요! (Product/Pass ID = 0 자리표시)", UDim2.new(0, 10, 0, 34 + robuxRows * 38 + 78), UDim2.new(1, -20, 0, 36), 11, Color3.fromRGB(200, 200, 230))
 
 	-- ── 🗳️ 맵 투표 패널 ──
 	local vote = G.uiFrame(gui, "투표패널", UDim2.new(0.5, -155, 0.5, -185), UDim2.new(0, 310, 0, 370), Color3.fromRGB(43, 37, 71), 0.05)
@@ -1184,6 +1266,14 @@ function G.onPlayerDied(player, reason)
 	local st = G.stats[player]
 	if not st then return end
 	st.deaths = st.deaths + 1
+	if G.league and G.roundMap == 7 then
+		local e, m = G.leagueFindEntry(player)
+		if e and m and m.active then
+			st.leagueOut = true
+			G.message(player, "💀 리그 탈락! 경기장 4에서 다음 경기를 관전해요 (체력은 다음 판에 회복)")
+			return
+		end
+	end
 	G.message(player, "💀 " .. tostring(reason or "쓰러졌어요") .. " — 잠시 뒤 안전한 스폰에서 다시 시작!")
 end
 
@@ -1205,10 +1295,14 @@ end
 
 function G.screwsPerKill(player)
 	local st = G.stats[player]
+	local n = G.SCREWS_PER_KILL
 	if st and st.passes and st.passes.pass_screw2x then
-		return G.SCREWS_PER_KILL * G.SCREW_DOUBLE_MULT
+		n = n * G.SCREW_DOUBLE_MULT
 	end
-	return G.SCREWS_PER_KILL
+	if time() &lt; (G.screwBoostUntil or 0) then
+		n = n * G.SCREW_BOOST_MULT
+	end
+	return n
 end
 
 function G.addScrews(player, n)
@@ -1401,8 +1495,10 @@ end
 function G.applyPassEffect(player, key)
 	local st = G.stats[player]
 	if not st then return end
-	if key == "pass_vip_golden_gun" then
+	if key == "pass_vip_golden_gun" or key == "pass_neon_gun" then
 		G.updateGunModel(player)
+	elseif key == "pass_vip_aura" then
+		G.updateAura(player)
 	elseif key == "pass_aim_assist" then
 		-- 사거리·각도는 gunRange / gunHalfAngle 이 패스 보유 여부를 매번 확인해요
 	elseif key == "pass_medkit_half" then
@@ -1424,6 +1520,16 @@ function G.grantProduct(player, prod)
 		G.addDamage(player, prod.grant)
 	elseif prod.key == "prod_force_map" then
 		st.forceMapNext = true
+	elseif prod.key == "prod_falling_rescue" then
+		st.fallingRescues = (st.fallingRescues or 0) + 1
+	elseif prod.key == "prod_falling_doublejump" then
+		st.doubleJump = true
+		st.doubleJumpUsed = false
+	elseif prod.key == "prod_league_fullheal" then
+		st.leagueFullHeal = true
+	elseif prod.key == "prod_server_screw2x" then
+		G.screwBoostUntil = time() + G.SCREW_BOOST_SECONDS
+		G.announce("⚡ 서버 전체 2배 나사 부스트 ON! " .. tostring(G.SCREW_BOOST_SECONDS) .. "초 동안 처치 나사 ×" .. tostring(G.SCREW_BOOST_MULT) .. "!")
 	end
 end
 
@@ -1587,8 +1693,37 @@ end
 function G.gunBeamColor(player)
 	local st = G.stats[player]
 	if st and st.passes and st.passes.pass_vip_golden_gun then return G.VIP_GOLD_COLOR end
+	if st and st.passes and st.passes.pass_neon_gun then
+		local t = time() * 3
+		return Color3.fromRGB(math.floor(127 + 120 * math.sin(t)), math.floor(127 + 120 * math.sin(t + 2.1)), math.floor(127 + 120 * math.sin(t + 4.2)))
+	end
 	if st then return G.gunTierFor(st.damage).color end
 	return Color3.fromRGB(255, 255, 255)
+end
+
+function G.updateAura(player)
+	local st = G.stats[player]
+	local ch = G.getCharacter(player)
+	local old = G.auraModels[player]
+	local want = st ~= nil and st.passes ~= nil and st.passes.pass_vip_aura == true
+	if not want or not ch then
+		if old then old:Destroy() end
+		G.auraModels[player] = nil
+		return
+	end
+	if old and old.Parent == ch then return end
+	if old then old:Destroy() end
+	local ring = G.makeFlat(ch, "VIP오라", 8, Vector3.new(0, 0, 0), Color3.fromRGB(255, 210, 60), Enum.Material.Neon, 0.45)
+	ring.CanCollide = false
+	G.auraModels[player] = ring
+end
+
+function G.positionAura(player)
+	local ring = G.auraModels[player]
+	if not ring then return end
+	local root = G.getRoot(player)
+	if not root then return end
+	ring.Position = root.Position - Vector3.new(0, 2.7, 0)
 end
 
 function G.buildGunModel(player)
@@ -1629,12 +1764,13 @@ function G.updateGunModel(player)
 	if not st or not gun then return end
 	local tier = G.gunTierFor(st.damage)
 	local vip = st.passes ~= nil and st.passes.pass_vip_golden_gun == true
+	local neon = st.passes ~= nil and st.passes.pass_neon_gun == true
 	local color = tier.color
 	if vip then color = G.VIP_GOLD_COLOR end
 	if gun.body then gun.body.Color = color end
 	if gun.barrel then gun.barrel.Color = color end
 	if gun.grip then gun.grip.Color = color end
-	local glow = tier.glow or vip
+	local glow = tier.glow or vip or neon
 	if gun.light then
 		gun.light.Enabled = glow
 		gun.light.Color = color
@@ -1703,7 +1839,7 @@ function G.findGunTarget(player, origin, dir, range, cosHalf)
 	local bestDist = range + 1
 	for i = 1, #G.bots do
 		local bot = G.bots[i]
-		if bot.alive and bot.map == G.roundMap then
+		if bot.alive and bot.map == G.roundMap and G.leagueBotAllowed(player, bot) then
 			local v = bot.pos - origin
 			local dist = v.Magnitude
 			if dist &gt; 0.5 and dist &lt;= range then
@@ -1734,7 +1870,7 @@ function G.findGunTarget(player, origin, dir, range, cosHalf)
 	local list = G.playersInGame()
 	for i = 1, #list do
 		local p2 = list[i]
-		if p2 ~= player then
+		if p2 ~= player and G.leagueSameMatch(player, p2) then
 			local root = G.getRoot(p2)
 			local hum = G.getHumanoid(p2)
 			if root and hum and hum.Health &gt; 0 then
@@ -1963,6 +2099,8 @@ function G.killBot(killer, bot)
 	if not bot.alive then return end
 	bot.alive = false
 	bot.respawnAt = time() + G.BOT_RESPAWN_SECONDS
+	if bot.league then bot.respawnAt = math.huge end
+	if bot.map == 8 and not G.fallingTileAt(bot.home) then bot.respawnAt = math.huge end
 	if bot.body then bot.body.Transparency = 1 end
 	if bot.head then bot.head.Transparency = 1 end
 	if bot.label then bot.label.Text = "💨" end
@@ -2010,6 +2148,7 @@ function G.spawnBotsForMap(mapIndex)
 	local m = G.MAPS[mapIndex]
 	local count = G.BOT_COUNT
 	if mapIndex == 4 then count = G.SEA_DUMMY_BOTS end
+	if mapIndex == 7 then count = 0 end   -- 🏆 리그 봇은 setupLeague 가 경기장마다 따로 소환
 	local spots = m.botSpots
 	for i = 1, count do
 		local sp = spots[((i - 1) % #spots) + 1]
@@ -3065,7 +3204,548 @@ function G.tickGlacier(now)
 end
 
 -- ═══════════════════════════════════════════════════════════════════════════
---  ㉝ 분위기(조명) — 로비 + 세계 1~6
+--  ㉜-2 세계 7 — 리그 (1대1 토너먼트 · 체력 이월 · 홀수 3인 난전 · 우승 +30 나사)
+--       경기장 1·2 예선 → 경기장 3 결승전 → 경기장 4 우승 세리머니
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.buildMapLeague()
+	local m = G.MAPS[7]
+	local c = m.center
+	local folder = Instance.new("Folder")
+	folder.Name = "NR_세계7_리그"
+	folder.Parent = G.mapFolder
+	local half = G.LEAGUE_ARENA_HALF
+	local colors = { Color3.fromRGB(90, 110, 200), Color3.fromRGB(150, 90, 190), Color3.fromRGB(220, 170, 60), Color3.fromRGB(240, 200, 70) }
+	for i = 1, #G.LEAGUE_ARENA_OFFSETS do
+		local ao = G.LEAGUE_ARENA_OFFSETS[i]
+		local ax = c.X + ao[1]
+		local az = c.Z + ao[2]
+		G.makePart(folder, "경기장바닥" .. i, Vector3.new(half * 2, 2, half * 2), Vector3.new(ax, c.Y, az), colors[i], Enum.Material.SmoothPlastic)
+		G.makePart(folder, "경기장테두리X+" .. i, Vector3.new(1, 1.2, half * 2), Vector3.new(ax + half, c.Y + 1.4, az), Color3.fromRGB(250, 250, 255))
+		G.makePart(folder, "경기장테두리X-" .. i, Vector3.new(1, 1.2, half * 2), Vector3.new(ax - half, c.Y + 1.4, az), Color3.fromRGB(250, 250, 255))
+		G.makePart(folder, "경기장테두리Z+" .. i, Vector3.new(half * 2, 1.2, 1), Vector3.new(ax, c.Y + 1.4, az + half), Color3.fromRGB(250, 250, 255))
+		G.makePart(folder, "경기장테두리Z-" .. i, Vector3.new(half * 2, 1.2, 1), Vector3.new(ax, c.Y + 1.4, az - half), Color3.fromRGB(250, 250, 255))
+		local sign = G.makePart(folder, "경기장간판" .. i, Vector3.new(12, 3, 0.6), Vector3.new(ax, c.Y + 7, az - half + 1), Color3.fromRGB(40, 36, 70))
+		local title = "경기장 " .. tostring(i) .. " · 예선 1대1"
+		if i == 3 then title = "경기장 3 · 🔥 결승전" end
+		if i == 4 then title = "경기장 4 · 🏆 우승 세리머니" end
+		G.makeBillboard(sign, title, 240, 44, 0, Color3.fromRGB(255, 240, 150), 20)
+		if i == 4 then
+			G.makePart(folder, "리그트로피대", Vector3.new(5, 6, 5), Vector3.new(ax, c.Y + 4, az), Color3.fromRGB(120, 95, 50))
+			G.makeBall(folder, "리그트로피", 5, Vector3.new(ax, c.Y + 8.5, az), Color3.fromRGB(255, 215, 70), Enum.Material.Neon, 0.05)
+		end
+	end
+	G.makePart(folder, "리그중앙탑", Vector3.new(6, 24, 6), Vector3.new(c.X, c.Y + 12, c.Z), Color3.fromRGB(60, 50, 110))
+	G.makeBall(folder, "리그중앙별", 6, Vector3.new(c.X, c.Y + 26, c.Z), Color3.fromRGB(255, 220, 100), Enum.Material.Neon, 0.1)
+end
+
+function G.leagueSlotPoint(arenaIdx, slotIdx)
+	local c = G.MAPS[7].center
+	local ao = G.LEAGUE_ARENA_OFFSETS[arenaIdx] or G.LEAGUE_ARENA_OFFSETS[1]
+	local so = G.LEAGUE_SLOT_OFFSETS[slotIdx] or G.LEAGUE_SLOT_OFFSETS[1]
+	return Vector3.new(c.X + ao[1] + so[1], c.Y + so[2], c.Z + ao[2] + so[3])
+end
+
+function G.leagueSpectatePoint()
+	local c = G.MAPS[7].center
+	local ao = G.LEAGUE_ARENA_OFFSETS[4]
+	local so = G.LEAGUE_SPECTATE_OFFSET
+	return Vector3.new(c.X + ao[1] + so[1], c.Y + so[2], c.Z + ao[2] + so[3])
+end
+
+function G.leagueSpawnPos(player)
+	if not G.league then return nil end
+	local e, m = G.leagueFindEntry(player)
+	if e and m and m.active then
+		for j = 1, #m.entries do
+			if m.entries[j] == e then return G.leagueSlotPoint(m.arena, j) end
+		end
+	end
+	return G.leagueSpectatePoint()
+end
+
+function G.leagueEntryAlive(e)
+	if not e then return false end
+	if e.kind == "player" then
+		local st = G.stats[e.player]
+		local hum = G.getHumanoid(e.player)
+		return st ~= nil and not st.leagueOut and hum ~= nil and hum.Health &gt; 0
+	elseif e.kind == "bot" then
+		return e.bot ~= nil and e.bot.alive
+	end
+	return false
+end
+
+function G.leagueEntryName(e)
+	if e.kind == "player" then return e.player.Name end
+	return "🤖 도전자 봇"
+end
+
+function G.leagueEntryHp(e)
+	if e.kind == "player" then
+		local hum = G.getHumanoid(e.player)
+		if not hum then return 0 end
+		return hum.Health
+	end
+	if e.bot then return e.bot.hp or 0 end
+	return 0
+end
+
+function G.leagueFindEntry(player)
+	local L = G.league
+	if not L then return nil, nil end
+	local fm = L.finalMatch
+	if fm then
+		for j = 1, #fm.entries do
+			local e = fm.entries[j]
+			if e.kind == "player" and e.player == player then return e, fm end
+		end
+	end
+	for i = 1, #L.matches do
+		local m = L.matches[i]
+		for j = 1, #m.entries do
+			local e = m.entries[j]
+			if e.kind == "player" and e.player == player then return e, m end
+		end
+	end
+	return nil, nil
+end
+
+function G.leagueSameMatch(a, b)
+	local L = G.league
+	if not L or not L.active then return true end
+	local _, ma = G.leagueFindEntry(a)
+	local _, mb = G.leagueFindEntry(b)
+	if not ma or ma ~= mb or not ma.active then return false end
+	return true
+end
+
+function G.leagueBotAllowed(player, bot)
+	local L = G.league
+	if not L or not L.active then return true end
+	local _, ma = G.leagueFindEntry(player)
+	if not ma or not ma.active then return false end
+	for j = 1, #ma.entries do
+		if ma.entries[j].kind == "bot" and ma.entries[j].bot == bot then return true end
+	end
+	return false
+end
+
+function G.spawnLeagueBot(arenaIdx, slotIdx)
+	local p = G.leagueSlotPoint(arenaIdx, slotIdx)
+	local home = Vector3.new(p.X, p.Y - 1.5, p.Z)
+	local bot = G.spawnBot(7, home)
+	bot.league = true
+	bot.maxHp = G.LEAGUE_BOT_HP
+	bot.hp = G.LEAGUE_BOT_HP
+	bot.nextShotAt = time() + 1.5
+	bot.respawnAt = math.huge
+	if bot.body then bot.body.Color = Color3.fromRGB(255, 130, 120) end
+	if bot.head then bot.head.Color = Color3.fromRGB(255, 200, 160) end
+	G.updateBotLabel(bot)
+	return bot
+end
+
+function G.setupLeague(now)
+	G.league = { active = true, stage = "first", matches = {}, finalMatch = nil, champion = nil, startedAt = now }
+	local L = G.league
+	local players = G.playersInGame()
+	for i = 1, #players do
+		local st = G.stats[players[i]]
+		if st then st.leagueOut = false end
+	end
+	local n = #players
+	if n == 0 then L.active = false; return end
+	local function pe(p) return { kind = "player", player = p } end
+	local m1 = { arena = 1, entries = {}, active = true }
+	local m2 = { arena = 2, entries = {}, active = true }
+	if n == 1 then
+		m1.entries = { pe(players[1]), { kind = "bot", bot = G.spawnLeagueBot(1, 2) } }
+		m2.entries = { { kind = "bot", bot = G.spawnLeagueBot(2, 1) }, { kind = "bot", bot = G.spawnLeagueBot(2, 2) } }
+		L.matches = { m1, m2 }
+	elseif n == 2 then
+		m1.entries = { pe(players[1]), { kind = "bot", bot = G.spawnLeagueBot(1, 2) } }
+		m2.entries = { pe(players[2]), { kind = "bot", bot = G.spawnLeagueBot(2, 2) } }
+		L.matches = { m1, m2 }
+	elseif n == 3 then
+		-- 홀수 인원 규칙: 3명을 한 경기에 → 3인 난전! 승자가 결승전으로
+		m1.entries = { pe(players[1]), pe(players[2]), pe(players[3]) }
+		L.matches = { m1 }
+	elseif n == 4 then
+		m1.entries = { pe(players[1]), pe(players[2]) }
+		m2.entries = { pe(players[3]), pe(players[4]) }
+		L.matches = { m1, m2 }
+	else
+		m1.entries = { pe(players[1]), pe(players[2]) }
+		m2.entries = { pe(players[3]), pe(players[4]), pe(players[5]) }
+		L.matches = { m1, m2 }
+		for i = 6, n do
+			G.teleportChar(players[i], G.leagueSpectatePoint())
+			G.message(players[i], "👀 리그 관전석 (경기장 4)에서 지켜봐요!")
+		end
+	end
+	for mi = 1, #L.matches do
+		local m = L.matches[mi]
+		for j = 1, #m.entries do
+			local e = m.entries[j]
+			if e.kind == "player" then G.teleportChar(e.player, G.leagueSlotPoint(m.arena, j)) end
+		end
+	end
+	local desc = "🏆 리그 시작! "
+	if #L.matches == 1 then desc = desc .. "홀수 인원 → 경기장 1에서 3인 난전!" else desc = desc .. "경기장 1·2에서 예선 1대1!" end
+	G.announce(desc .. " 승자끼리 경기장 3 결승전 → 우승 보너스 나사 +" .. tostring(G.LEAGUE_WIN_SCREWS) .. "개!")
+end
+
+function G.startLeagueFinal(now)
+	local L = G.league
+	if not L then return end
+	local winners = {}
+	for mi = 1, #L.matches do
+		local w = L.matches[mi].winner
+		if w then winners[#winners + 1] = w end
+	end
+	if #winners == 0 then L.stage = "done"; L.active = false; return end
+	local fm = { arena = 3, entries = {}, active = true }
+	if #winners == 1 then
+		fm.entries = { winners[1], { kind = "bot", bot = G.spawnLeagueBot(3, 2) } }
+	else
+		fm.entries = { winners[1], winners[2] }
+	end
+	L.finalMatch = fm
+	L.stage = "final"
+	for j = 1, #fm.entries do
+		local e = fm.entries[j]
+		local sp = G.leagueSlotPoint(3, j)
+		if e.kind == "player" then
+			local st = G.stats[e.player]
+			-- ♥ 체력 이월: 깎인 체력 그대로 결승전! (풀피 회복권을 쓰면 여기서 100% 회복)
+			if st and st.leagueFullHeal then
+				st.leagueFullHeal = false
+				G.applyMaxHp(e.player, true)
+				G.message(e.player, "💚 리그 풀피 회복권 사용! 결승전을 100% 체력으로 시작해요!")
+			elseif st then
+				local hum = G.getHumanoid(e.player)
+				if hum then G.message(e.player, "♥ 체력 이월! 예선에서 남은 체력 " .. tostring(math.ceil(hum.Health)) .. " 그대로 결승전 시작!") end
+			end
+			G.teleportChar(e.player, sp)
+		else
+			local home = Vector3.new(sp.X, G.MAPS[7].center.Y + 2.5, sp.Z)
+			e.bot.home = home
+			e.bot.pos = home
+			if e.bot.body then e.bot.body.Position = home end
+			if e.bot.head then e.bot.head.Position = home + Vector3.new(0, G.BOT_Y_OFFSET, 0) end
+		end
+	end
+	G.announce("🔥 결승전 시작! 경기장 3 — " .. G.leagueEntryName(fm.entries[1]) .. " vs " .. G.leagueEntryName(fm.entries[2]) .. " (체력 이월!)")
+end
+
+function G.finishLeague(now)
+	local L = G.league
+	if not L then return end
+	local fm = L.finalMatch
+	local champ = fm and fm.winner
+	L.champion = champ
+	L.stage = "done"
+	L.active = false
+	if not champ then G.announce("🏆 리그 종료!"); return end
+	local name = G.leagueEntryName(champ)
+	if champ.kind == "player" then
+		local p = champ.player
+		local st = G.stats[p]
+		if st then
+			G.addScrews(p, G.LEAGUE_WIN_SCREWS)
+			G.updateLeaderstats(p)
+			G.updateHud(p)
+		end
+		G.teleportChar(p, G.leagueSlotPoint(4, 3))
+		G.announce("🏆🏆 리그 우승: " .. name .. "! 보너스 나사 +" .. tostring(G.LEAGUE_WIN_SCREWS) .. "개 지급! 🎉")
+		local c = G.MAPS[7].center
+		local ao = G.LEAGUE_ARENA_OFFSETS[4]
+		for k = 1, 8 do
+			local fxk = G.makeBall(G.fxFolder, "우승불꽃", 2.5, Vector3.new(c.X + ao[1] + math.cos(k) * 10, c.Y + 9 + (k % 3) * 3, c.Z + ao[2] + math.sin(k) * 10), Color3.fromRGB(255, 215, 60), Enum.Material.Neon, 0.1)
+			fxk.CanCollide = false
+			G.addFx(fxk, 4)
+		end
+		if st and st.passes and st.passes.pass_vip_aura then G.announce("👑 VIP 우승 세리머니 오라 발동!") end
+	else
+		G.announce("🏆 리그 우승: " .. name .. "! 다음엔 꼭 이겨요!")
+	end
+end
+
+function G.leagueResolve(now)
+	local L = G.league
+	if not L or not L.active then return end
+	local function checkMatch(m)
+		if not m or not m.active then return end
+		local alive = {}
+		for j = 1, #m.entries do
+			if G.leagueEntryAlive(m.entries[j]) then alive[#alive + 1] = m.entries[j] end
+		end
+		if #alive &lt;= #m.entries - 1 then
+			local winner = alive[1]
+			if not winner then
+				winner = m.entries[1]
+				local bestHp = -1
+				for j = 1, #m.entries do
+					local hp = G.leagueEntryHp(m.entries[j])
+					if hp &gt; bestHp then bestHp = hp; winner = m.entries[j] end
+				end
+			end
+			m.winner = winner
+			m.active = false
+			G.announce("🏆 경기장 " .. tostring(m.arena) .. " 승자: " .. G.leagueEntryName(winner) .. "!")
+		end
+	end
+	local function botShoot(m, e)
+		local bot = e.bot
+		if not bot or not bot.alive then return end
+		if now &lt; (bot.nextShotAt or 0) then return end
+		local targets = {}
+		for j = 1, #m.entries do
+			local t = m.entries[j]
+			if t ~= e and G.leagueEntryAlive(t) then targets[#targets + 1] = t end
+		end
+		if #targets == 0 then return end
+		local t = targets[math.random(1, #targets)]
+		local tp = nil
+		if t.kind == "player" then
+			local root = G.getRoot(t.player)
+			if root then tp = root.Position end
+		elseif t.bot then tp = t.bot.pos end
+		if not tp then return end
+		if (tp - bot.pos).Magnitude &gt; G.LEAGUE_BOT_RANGE then return end
+		bot.nextShotAt = now + G.LEAGUE_BOT_SHOOT_INTERVAL
+		G.spawnBeam(bot.pos + Vector3.new(0, 1, 0), tp, Color3.fromRGB(255, 120, 110))
+		if t.kind == "player" then
+			G.damagePlayer(t.player, G.LEAGUE_BOT_DAMAGE, "gun", nil)
+			G.message(t.player, "🤖 도전자 봇이 쐈어요! 체력 -" .. tostring(G.LEAGUE_BOT_DAMAGE))
+		else
+			G.damageBot(nil, t.bot, G.LEAGUE_BOT_DAMAGE)
+		end
+	end
+	if L.stage == "first" then
+		for mi = 1, #L.matches do
+			local m = L.matches[mi]
+			if m.active then
+				for j = 1, #m.entries do
+					if m.entries[j].kind == "bot" then botShoot(m, m.entries[j]) end
+				end
+			end
+			checkMatch(m)
+		end
+		local pending = false
+		for mi = 1, #L.matches do if L.matches[mi].active then pending = true end end
+		if not pending then pcall(G.startLeagueFinal, now) end
+	elseif L.stage == "final" then
+		local m = L.finalMatch
+		if m and m.active then
+			for j = 1, #m.entries do
+				if m.entries[j].kind == "bot" then botShoot(m, m.entries[j]) end
+			end
+			checkMatch(m)
+		end
+		if m and not m.active then pcall(G.finishLeague, now) end
+	end
+end
+
+function G.tickLeague(now)
+	if not G.league then return end
+	pcall(G.leagueResolve, now)
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉜-3 세계 8 — Falling down (벌집 육각 발판 12조각 · 15초마다 1조각 추락 · 1.5초 빨간 경고)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.buildMapFalling()
+	local m = G.MAPS[8]
+	local c = m.center
+	local folder = Instance.new("Folder")
+	folder.Name = "NR_세계8_Fallingdown"
+	folder.Parent = G.mapFolder
+	G.fallingTiles = {}
+	local s = G.FALLING_HEX_SIZE
+	local cols = { Color3.fromRGB(255, 170, 60), Color3.fromRGB(255, 205, 90), Color3.fromRGB(240, 130, 50), Color3.fromRGB(255, 190, 70) }
+	for i = 1, #G.FALLING_HEX_SPOTS do
+		local q = G.FALLING_HEX_SPOTS[i][1]
+		local r = G.FALLING_HEX_SPOTS[i][2]
+		local px = c.X + s * math.sqrt(3) * (q + r / 2)
+		local pz = c.Z + s * 1.5 * r
+		local pos = Vector3.new(px, c.Y, pz)
+		local col = cols[(i - 1) % #cols + 1]
+		local part = G.makePart(folder, "육각발판" .. i, Vector3.new(G.FALLING_TILE_THICKNESS, G.FALLING_TILE_DIAMETER, G.FALLING_TILE_DIAMETER), pos, col, Enum.Material.SmoothPlastic)
+		part.CFrame = CFrame.new(pos) * CFrame.Angles(0, 0, math.rad(90))
+		G.fallingTiles[i] = { part = part, pos = pos, index = i, alive = true, state = "safe", baseColor = col, warnAt = 0, fallAt = 0 }
+	end
+	local deco = G.makePart(folder, "낙하중앙지지대", Vector3.new(3, 40, 3), Vector3.new(c.X, c.Y - 22, c.Z), Color3.fromRGB(90, 60, 120), Enum.Material.Neon, 0.7)
+	deco.CanCollide = false
+end
+
+function G.fallingTileAt(pos)
+	for i = 1, #G.fallingTiles do
+		local t = G.fallingTiles[i]
+		if t.alive then
+			local dx = pos.X - t.pos.X
+			local dz = pos.Z - t.pos.Z
+			if dx * dx + dz * dz &lt; G.FALLING_HEX_SIZE * G.FALLING_HEX_SIZE then return t end
+		end
+	end
+	return nil
+end
+
+function G.fallingAliveCount()
+	local n = 0
+	for i = 1, #G.fallingTiles do if G.fallingTiles[i].alive then n = n + 1 end end
+	return n
+end
+
+function G.warnFallingTile(now)
+	local alive = {}
+	for i = 1, #G.fallingTiles do
+		local t = G.fallingTiles[i]
+		if t.alive and t.state == "safe" then alive[#alive + 1] = t end
+	end
+	if #alive &lt;= 1 then return nil end   -- 마지막 1조각은 추락 금지!
+	local t = alive[math.random(1, #alive)]
+	t.state = "warn"
+	t.warnAt = now
+	if t.part then
+		t.part.Color = Color3.fromRGB(255, 60, 60)
+		t.part.Material = Enum.Material.Neon
+	end
+	G.announce("⚠️ " .. tostring(G.FALLING_WARN_SECONDS) .. "초 뒤 발판 " .. tostring(t.index) .. "번이 추락해요! 빨간 조각에서 피하세요!")
+	return t
+end
+
+function G.dropFallingTile(t, now)
+	t.alive = false
+	t.state = "gone"
+	if t.part then
+		t.part.CanCollide = false
+		t.part.Transparency = 1
+	end
+	for i = 1, #G.bots do
+		local bot = G.bots[i]
+		if bot.alive and bot.map == 8 then
+			local dx = bot.home.X - t.pos.X
+			local dz = bot.home.Z - t.pos.Z
+			if dx * dx + dz * dz &lt; G.FALLING_HEX_SIZE * G.FALLING_HEX_SIZE then
+				G.killBot(nil, bot)
+				bot.respawnAt = math.huge
+			end
+		end
+	end
+	G.announce("💥 발판 " .. tostring(t.index) .. "번 추락! 남은 조각 " .. tostring(G.fallingAliveCount()) .. "/" .. tostring(G.FALLING_TILES))
+end
+
+function G.tickFalling(now)
+	if not G.fallingNextDropAt or G.fallingNextDropAt &lt;= 0 then G.fallingNextDropAt = now + G.FALLING_DROP_INTERVAL end
+	local pendingWarn = false
+	for i = 1, #G.fallingTiles do
+		if G.fallingTiles[i].state == "warn" then pendingWarn = true end
+	end
+	if not pendingWarn and G.fallingAliveCount() &gt; 1 and now &gt;= G.fallingNextDropAt - G.FALLING_WARN_SECONDS then
+		G.warnFallingTile(now)
+	end
+	for i = 1, #G.fallingTiles do
+		local t = G.fallingTiles[i]
+		if t.state == "warn" and now &gt;= G.fallingNextDropAt then
+			G.dropFallingTile(t, now)
+			G.fallingNextDropAt = now + G.FALLING_DROP_INTERVAL
+		end
+	end
+end
+
+function G.rescueFromFall(player)
+	local st = G.stats[player]
+	if not st or (st.fallingRescues or 0) &lt;= 0 then return false end
+	local c = G.MAPS[8].center
+	local root = G.getRoot(player)
+	local best = nil
+	local bestD = math.huge
+	for i = 1, #G.fallingTiles do
+		local t = G.fallingTiles[i]
+		if t.alive then
+			local d = 0
+			if root then d = (root.Position - t.pos).Magnitude end
+			if d &lt; bestD then bestD = d; best = t end
+		end
+	end
+	local pos = Vector3.new(c.X, c.Y + 4, c.Z)
+	if best then pos = Vector3.new(best.pos.X, c.Y + 4, best.pos.Z) end
+	st.fallingRescues = st.fallingRescues - 1
+	G.teleportChar(player, pos)
+	G.message(player, "🪂 낙하 구출권 사용! 남은 구출권 " .. tostring(st.fallingRescues) .. "장 — 안전한 조각으로 돌아왔어요!")
+	G.updateHud(player)
+	return true
+end
+
+function G.tickDoubleJump(player, now)
+	local st = G.stats[player]
+	if not st or not st.doubleJump then return end
+	local hum = G.getHumanoid(player)
+	local root = G.getRoot(player)
+	if not hum or not root or hum.Health &lt;= 0 then return end
+	local ok, state = pcall(function() return hum:GetState() end)
+	if not ok then return end
+	local ok2, landed = pcall(function() return state == Enum.HumanoidStateType.Landed or state == Enum.HumanoidStateType.Running or state == Enum.HumanoidStateType.RunningNoPhysics end)
+	if not ok2 then return end
+	if landed then st.doubleJumpUsed = false; return end
+	if st.doubleJumpUsed then return end
+	local ok3, jumping = pcall(function() return hum.Jump end)
+	if ok3 and jumping and state == Enum.HumanoidStateType.Freefall then
+		st.doubleJumpUsed = true
+		local v = root.AssemblyLinearVelocity
+		root.AssemblyLinearVelocity = Vector3.new(v.X, G.DOUBLE_JUMP_POWER, v.Z)
+		G.message(player, "🦘 더블 점프!")
+	end
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉜-4 세계 9 — 기본 평지 (아무것도 없는 180×180 완전 평탄 전투장 · 투명 벽)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.buildMapFlat()
+	local m = G.MAPS[9]
+	local c = m.center
+	local folder = Instance.new("Folder")
+	folder.Name = "NR_세계9_기본평지"
+	folder.Parent = G.mapFolder
+	local size = G.FLAT_SIZE
+	local th = G.FLAT_THICKNESS
+	local half = size / 2
+	G.makePart(folder, "평지바닥", Vector3.new(size, th, size), Vector3.new(c.X, c.Y, c.Z), Color3.fromRGB(122, 208, 92), Enum.Material.Grass)
+	local step = G.FLAT_GRID_STEP
+	local n = math.floor(size / step)
+	for i = 1, n - 1 do
+		local off = -half + i * step
+		local gx = G.makePart(folder, "평지격자선", Vector3.new(size, 0.08, 0.5), Vector3.new(c.X, c.Y + th / 2 + 0.05, c.Z + off), Color3.fromRGB(190, 240, 170), Enum.Material.SmoothPlastic, 0.35)
+		gx.CanCollide = false
+		local gz = G.makePart(folder, "평지격자선", Vector3.new(0.5, 0.08, size), Vector3.new(c.X + off, c.Y + th / 2 + 0.05, c.Z), Color3.fromRGB(190, 240, 170), Enum.Material.SmoothPlastic, 0.35)
+		gz.CanCollide = false
+	end
+	local edgeY = c.Y + th / 2 + 0.4
+	G.makePart(folder, "평지테두리X+", Vector3.new(1, 0.8, size), Vector3.new(c.X + half, edgeY, c.Z), Color3.fromRGB(230, 245, 220))
+	G.makePart(folder, "평지테두리X-", Vector3.new(1, 0.8, size), Vector3.new(c.X - half, edgeY, c.Z), Color3.fromRGB(230, 245, 220))
+	G.makePart(folder, "평지테두리Z+", Vector3.new(size, 0.8, 1), Vector3.new(c.X, edgeY, c.Z + half), Color3.fromRGB(230, 245, 220))
+	G.makePart(folder, "평지테두리Z-", Vector3.new(size, 0.8, 1), Vector3.new(c.X, edgeY, c.Z - half), Color3.fromRGB(230, 245, 220))
+	local wh = G.FLAT_WALL_HEIGHT
+	for side = 1, 4 do
+		local wx = c.X
+		local wz = c.Z
+		local ws = Vector3.new(2, wh, size + 4)
+		if side == 1 then wx = c.X + half + 1 end
+		if side == 2 then wx = c.X - half - 1 end
+		if side == 3 then wz = c.Z + half + 1; ws = Vector3.new(size + 4, wh, 2) end
+		if side == 4 then wz = c.Z - half - 1; ws = Vector3.new(size + 4, wh, 2) end
+		local wall = G.makePart(folder, "평지투명벽" .. side, ws, Vector3.new(wx, c.Y + wh / 2, wz), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, 1)
+		wall.CanCollide = true
+	end
+end
+
+function G.tickFlat(now)
+	-- 기본 평지: 기믹 없음 (순수 숫자 총 실력전)
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉝ 분위기(조명) — 로비 + 세계 1~9
 -- ═══════════════════════════════════════════════════════════════════════════
 G.ATMOSPHERES = {
 	-- [1] 로비 대기실
@@ -3082,6 +3762,12 @@ G.ATMOSPHERES = {
 	{ clock = 18, brightness = 2, ambient = Color3.fromRGB(120, 60, 45), outdoor = Color3.fromRGB(140, 70, 50), fog = Color3.fromRGB(90, 30, 20), fogStart = 40, fogEnd = 500, density = 0.45, atmo = Color3.fromRGB(90, 30, 20), haze = 0.6 },
 	-- [7] 세계 6 얼음 빙하 (오로라 밤)
 	{ clock = 0.5, brightness = 1.8, ambient = Color3.fromRGB(70, 90, 130), outdoor = Color3.fromRGB(80, 100, 140), fog = Color3.fromRGB(150, 190, 230), fogStart = 40, fogEnd = 600, density = 0.3, atmo = Color3.fromRGB(120, 180, 230), haze = 0.3 },
+	-- [8] 세계 7 리그 (경기장 조명)
+	{ clock = 12, brightness = 2.8, ambient = Color3.fromRGB(160, 160, 175), outdoor = Color3.fromRGB(185, 185, 200), fog = Color3.fromRGB(190, 210, 255), fogStart = 200, fogEnd = 3000, density = 0.2, atmo = Color3.fromRGB(200, 220, 255), haze = 0 },
+	-- [9] 세계 8 Falling down (노을)
+	{ clock = 18.2, brightness = 2.2, ambient = Color3.fromRGB(150, 95, 70), outdoor = Color3.fromRGB(190, 120, 90), fog = Color3.fromRGB(200, 110, 70), fogStart = 60, fogEnd = 900, density = 0.3, atmo = Color3.fromRGB(220, 130, 80), haze = 0.3 },
+	-- [10] 세계 9 기본 평지 (맑은 한낮)
+	{ clock = 13, brightness = 3.2, ambient = Color3.fromRGB(170, 175, 165), outdoor = Color3.fromRGB(190, 195, 180), fog = Color3.fromRGB(200, 235, 255), fogStart = 300, fogEnd = 3000, density = 0.2, atmo = Color3.fromRGB(205, 235, 255), haze = 0 },
 }
 
 function G.applyAtmosphere(index)
@@ -3122,6 +3808,10 @@ end
 function G.spawnPosFor(player)
 	local st = G.stats[player]
 	if G.phase == "round" and st then
+		if G.roundMap == 7 and G.league then
+			local lp = G.leagueSpawnPos(player)
+			if lp then return lp end
+		end
 		return G.mapSpawnPoint(G.roundMap, st.slot)
 	end
 	return G.SPAWN_SAFE_POS
@@ -3193,6 +3883,9 @@ function G.onPlayerRemoving(player)
 	G.hud[player] = nil
 	G.leaderstats[player] = nil
 	G.mapVotes[player] = nil
+	local aura = G.auraModels[player]
+	if aura then aura:Destroy() end
+	G.auraModels[player] = nil
 end
 
 -- ═══════════════════════════════════════════════════════════════════════════
@@ -3217,6 +3910,7 @@ end
 
 function G.prepareMapRound(mapIndex, now)
 	G.clearRoundEntities()
+	if mapIndex ~= 7 then G.league = nil end
 	G.orchardNextWaveAt = 0
 	G.volcanoNextEruptAt = 0
 	G.glacierNextBlizzardAt = 0
@@ -3246,6 +3940,15 @@ function G.prepareMapRound(mapIndex, now)
 		for i = 1, #G.glacierPlatforms do
 			G.restoreGlacierPlatform(G.glacierPlatforms[i])
 		end
+	elseif mapIndex == 8 then
+		G.fallingNextDropAt = now + G.FALLING_DROP_INTERVAL
+		for i = 1, #G.fallingTiles do
+			local t = G.fallingTiles[i]
+			t.alive = true; t.state = "safe"; t.warnAt = 0; t.fallAt = 0
+			if t.part then
+				t.part.CanCollide = true; t.part.Transparency = 0; t.part.Color = t.baseColor; t.part.Material = Enum.Material.SmoothPlastic
+			end
+		end
 	end
 end
 
@@ -3271,12 +3974,15 @@ function G.startRound(mapIndex)
 			st.speedBoostUntil = 0
 			st.lastGunAt = 0
 			st.lastHarpoonAt = 0
+			st.leagueOut = false
+			st.doubleJumpUsed = false
 			G.applyMaxHp(p, true)
 			G.teleportChar(p, G.mapSpawnPoint(mapIndex, st.slot))
 			G.applySpeed(p)
 			G.updateHud(p)
 		end
 	end
+	if mapIndex == 7 then pcall(G.setupLeague, now) end
 	G.refreshPanelsAll()
 	G.announce("🎮 세계 " .. tostring(m.world) .. " — " .. m.emoji .. " " .. m.name .. " 라운드 시작! " .. G.formatTime(G.ROUND_SECONDS) .. " 동안 사냥!")
 	G.updateRankingBoard()
@@ -3288,6 +3994,7 @@ function G.endRound()
 	G.clearBots()
 	G.resetBlackHoleVisuals()
 	G.glacierBlizzard = false
+	G.league = nil
 	G.applyAtmosphere(1)
 	local players = G.playersInGame()
 	for i = 1, #players do
@@ -3297,6 +4004,9 @@ function G.endRound()
 			st.weapon = "gun"
 			st.speedBoostUntil = 0
 			st.hazardInvulnUntil = 0
+			st.leagueOut = false
+			st.doubleJump = false
+			st.doubleJumpUsed = false
 			G.applyMaxHp(p, true)
 			G.teleportChar(p, G.SPAWN_SAFE_POS)
 			G.applySpeed(p)
@@ -3388,7 +4098,7 @@ function G.finishVote()
 end
 
 -- ═══════════════════════════════════════════════════════════════════════════
---  ㊱ 개발자 테스트 버튼 (혼자서도 6개 맵을 바로 확인!)
+--  ㊱ 개발자 테스트 버튼 (혼자서도 9개 맵을 바로 확인!)
 -- ═══════════════════════════════════════════════════════════════════════════
 function G.devStartRound()
 	G.startRound(G.roundMap)
@@ -3430,12 +4140,17 @@ function G.tickPlayerHazards(now)
 	local players = G.playersInGame()
 	for i = 1, #players do
 		local p = players[i]
+		local st = G.stats[p]
 		local root = G.getRoot(p)
 		local hum = G.getHumanoid(p)
 		if root and hum then
 			if m.hazardDeath then
 				if root.Position.Y &lt; m.center.Y + G.HAZARD_DEATH_OFFSET and hum.Health &gt; 0 then
-					G.killPlayer(p, "맵 아래로 떨어져서")
+					if G.roundMap == 8 and st and (st.fallingRescues or 0) &gt; 0 and G.rescueFromFall(p) then
+						-- 🪂 낙하 구출권으로 1회 안전 구출
+					else
+						G.killPlayer(p, (G.roundMap == 8) and "허공으로 떨어져서" or "맵 아래로 떨어져서")
+					end
 				end
 			elseif root.Position.Y &lt; G.FALL_LIMIT_Y then
 				G.teleportChar(p, G.spawnPosFor(p))
@@ -3458,6 +4173,12 @@ function G.tickRound(now)
 		pcall(G.tickVolcano, now)
 	elseif G.roundMap == 6 then
 		pcall(G.tickGlacier, now)
+	elseif G.roundMap == 7 then
+		pcall(G.tickLeague, now)
+	elseif G.roundMap == 8 then
+		pcall(G.tickFalling, now)
+	elseif G.roundMap == 9 then
+		pcall(G.tickFlat, now)
 	end
 	pcall(G.tickSharks, now)
 	pcall(G.tickProjectiles, now)
@@ -3489,7 +4210,9 @@ function G.tickPlayers(now)
 				end
 				G.positionGun(p)
 				G.positionHarpoon(p)
+				if G.roundMap == 8 then pcall(G.tickDoubleJump, p, now) end
 			end
+			if G.auraModels[p] then pcall(G.positionAura, p) end
 			if G.phase == "round" and hum and hum.Health &gt; 0 and st.autoFire then
 				if st.weapon == "harpoon" then
 					pcall(G.tryHarpoonShot, p, now)
@@ -3567,7 +4290,7 @@ function G.cleanupDefaultWorld()
 			end
 		end
 	end
-	print("🧹 기본 Baseplate·SpawnLocation 정리 완료: " .. tostring(removed) .. "개 제거 (Terrain · 우리 로비 · 6개 맵은 그대로!)")
+	print("🧹 기본 Baseplate·SpawnLocation 정리 완료: " .. tostring(removed) .. "개 제거 (Terrain · 우리 로비 · 9개 맵은 그대로!)")
 end
 
 function G.setRespawnTime()
@@ -3610,31 +4333,36 @@ function G.init()
 	G.botFolder.Parent = G.Workspace
 
 	local ok1 = G.safe("로비", G.buildLobby)
-	if ok1 then print("✅ 1/5 로비 완료 — 안전 바닥 · 스폰 · 랭킹판 · 상점 · 환생 제단 · 기부함") end
+	if ok1 then print("✅ 1/6 로비 완료 — 안전 바닥 · 스폰 · 랭킹판 · 상점 · 환생 제단 · 기부함") end
 
 	local okLake = G.safe("세계1", G.buildMapLake)
 	local okOrchard = G.safe("세계2", G.buildMapOrchard)
-	if okLake and okOrchard then print("✅ 2/5 세계 1~2 완료 — 🌸 석촌 호수 · 🍊 귤나무") end
+	if okLake and okOrchard then print("✅ 2/6 세계 1~2 완료 — 🌸 석촌 호수 · 🍊 귤나무") end
 
 	local okSpace = G.safe("세계3", G.buildMapSpace)
 	local okSea = G.safe("세계4", G.buildMapSea)
-	if okSpace and okSea then print("✅ 3/5 세계 3~4 완료 — 🪐 블랙홀 우주 · 🦈 바다 속") end
+	if okSpace and okSea then print("✅ 3/6 세계 3~4 완료 — 🪐 블랙홀 우주 · 🦈 바다 속") end
 
 	local okVolcano = G.safe("세계5", G.buildMapVolcano)
 	local okGlacier = G.safe("세계6", G.buildMapGlacier)
-	if okVolcano and okGlacier then print("✅ 4/5 세계 5~6 완료 — 🌋 화산 섬 · ❄️ 얼음 빙하") end
+	if okVolcano and okGlacier then print("✅ 4/6 세계 5~6 완료 — 🌋 화산 섬 · ❄️ 얼음 빙하") end
 
-	local ok5 = G.safe("시작", G.startRuntime)
-	if ok5 then print("✅ 5/5 기본 Baseplate·SpawnLocation 정리 + 플레이어 연결 + 메인 루프 완료") end
+	local okLeague = G.safe("세계7", G.buildMapLeague)
+	local okFalling = G.safe("세계8", G.buildMapFalling)
+	local okFlat = G.safe("세계9", G.buildMapFlat)
+	if okLeague and okFalling and okFlat then print("✅ 5/6 세계 7~9 완료 — 🏆 리그 · 🍯 Falling down · 🟩 기본 평지") end
+
+	local ok6 = G.safe("시작", G.startRuntime)
+	if ok6 then print("✅ 6/6 기본 Baseplate·SpawnLocation 정리 + 플레이어 연결 + 메인 루프 완료") end
 
 	print(G.VERSION_READY_LOG)
-	if not (ok1 and okLake and okOrchard and okSpace and okSea and okVolcano and okGlacier and ok5) then
+	if not (ok1 and okLake and okOrchard and okSpace and okSea and okVolcano and okGlacier and okLeague and okFalling and okFlat and ok6) then
 		warn("[숫자라이벌 에러] 일부 단계에서 오류가 났어요 — Output 의 빨간 글씨를 확인하세요!")
 	end
 end
 
 G.init()</code></pre></div></section>
-<footer><b>POLPOL · 숫자 라이벌 (Number Rivals) v1.0</b><br>아드님의 아이디어로 만든 로블록스 게임 설계도 · 2026.12.27<br><a href="./hub.html">← 대표 허브로 돌아가기</a></footer>
+<footer><b>POLPOL · 숫자 라이벌 (Number Rivals) v1.2</b><br>아드님의 아이디어로 만든 로블록스 게임 설계도 · 2026.12.28<br><a href="./hub.html">← 대표 허브로 돌아가기</a></footer>
 </main>
 <script>
 (function () {
