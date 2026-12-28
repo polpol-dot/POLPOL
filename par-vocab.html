@@ -603,6 +603,17 @@
   /* ───────────── pronunciation: envelope + scoring + recorder ───────────── */
   var ENV_BUCKETS = 48;
   var ENV_NEUTRAL = 0.6;
+  // ── 발음 점수 완화 튜닝 (2026-12-28): 초4가 신나게 열심히 따라 말할 수 있도록
+  //    강세·억양(음량 곡선)·말의 길이 허용 폭을 넓히고 점수 곡선을 부드럽게 했다.
+  //    무음·말 안 함·너무 짧은 소리는 그대로 낮게 처리한다(가짜 점수 방지). ──
+  var SCORE_FLOOR = 0.04;          // 소리가 조금이라도 들리면 주는 최소 점수(4%)
+  var SCORE_POW = 0.92;            // 부드러운 점수 곡선(1보다 작을수록 중간 점수가 올라감)
+  var DUR_TOL_LOG = 1.4;           // |ln(내 말 길이 / 원어민 길이)| 허용 폭 (약 4배 ~ 1/4배)
+  var ENV_SMOOTH_R = 2;            // 48칸 곡선을 5칸 이동평균으로 부드럽게
+  var ENV_SHIFT_B = 4;             // 곡선을 좌우로 4칸까지 밀어 보고 가장 잘 맞는 위치로 비교
+  var ENV_SLOPE = 1.1;             // 곡선 차이 → 유사도 (관대하게)
+  var SHORT_RATIO = 0.45;          // 원어민 길이의 45% 미만이면 '너무 짧음'으로 낮게
+  var SILENT_FB = '소리가 잘 안 들렸어요. 조금 더 크게 말해 볼까요?';
   var NATIVE_ENV = {};
   var nativeLoading = {};
 
@@ -771,11 +782,47 @@
       default: return '음성인식 실패';
     }
   }
+  function smoothEnv(env) {
+    var out = new Float32Array(ENV_BUCKETS);
+    for (var i = 0; i < ENV_BUCKETS; i++) {
+      var s = 0, c = 0;
+      for (var d = -ENV_SMOOTH_R; d <= ENV_SMOOTH_R; d++) {
+        var j = i + d;
+        if (j < 0) j = 0; else if (j >= ENV_BUCKETS) j = ENV_BUCKETS - 1;
+        s += env[j]; c++;
+      }
+      out[i] = s / c;
+    }
+    return out;
+  }
+  // 내 발음 곡선과 원어민 곡선을 부드럽게 만든 뒤, 좌우로 살짝 밀어 보며 가장 잘 맞는 위치의 차이를 잰다.
+  function envelopeSimilarity(recEnv, natEnv) {
+    var a = smoothEnv(recEnv), b = smoothEnv(natEnv);
+    var best = 1e9;
+    for (var sh = -ENV_SHIFT_B; sh <= ENV_SHIFT_B; sh++) {
+      var mad = 0, n = 0;
+      for (var i = 0; i < ENV_BUCKETS; i++) {
+        var j = i + sh;
+        if (j < 0 || j >= ENV_BUCKETS) continue;
+        mad += Math.abs(a[i] - b[j]); n++;
+      }
+      if (n) { mad /= n; if (mad < best) best = mad; }
+    }
+    if (best > 1e8) best = 0;
+    return Math.max(0, Math.min(1, 1 - best * ENV_SLOPE));
+  }
+  // 부드러운 점수 곡선: 0은 0, 중간은 조금 올려 주고, 아주 잘하면 100까지.
+  function friendlyScore(raw) {
+    raw = Math.max(0, Math.min(1, raw));
+    var v = SCORE_FLOOR + (1 - SCORE_FLOOR) * Math.pow(raw, SCORE_POW);
+    return Math.round(100 * Math.max(0, Math.min(1, v)));
+  }
   function scoreClass(score) { return score >= 90 ? 'hi' : score >= 70 ? 'mid' : 'low'; }
   function pronFeedback(score) {
     if (score >= 90) return '완벽해요! 원어민처럼 들려요!';
-    if (score >= 70) return '좋아요! 강세 부분에 힘줘 보세요';
-    return '0.75×로 한 번 더 듣고 따라 해 보세요';
+    if (score >= 75) return '아주 좋아요! 조금만 더 힘주면 완벽!';
+    if (score >= 55) return '잘하고 있어요! 조금만 더 크게 말해 봐요';
+    return '괜찮아요! 0.75×로 천천히 다시 해 봐요';
   }
   function starsHtml(score) {
     var n = score >= 90 ? 3 : score >= 70 ? 2 : score >= 50 ? 1 : 0;
@@ -800,7 +847,7 @@
 
   var PRON = {
     num: 0, status: 'idle', session: 0,
-    blobUrl: '', blob: null, recStarted: 0, recElapsed: 0,
+    blobUrl: '', blob: null, recStarted: 0, recElapsed: 0, recDur: 0,
     recorder: null, stream: null, chunks: [], mime: '',
     autoStopId: null, watchdogId: null, stopWatchId: null, recogDelayId: null,
     recog: null,
@@ -851,7 +898,7 @@
     stopStream();
     if (PRON.blobUrl) { try { URL.revokeObjectURL(PRON.blobUrl); } catch (e) {} }
     PRON.blobUrl = ''; PRON.blob = null; PRON.chunks = [];
-    PRON.recEnv = null; PRON.result = null; PRON.transcript = ''; PRON.confidence = null;
+    PRON.recEnv = null; PRON.recDur = 0; PRON.result = null; PRON.transcript = ''; PRON.confidence = null;
     PRON.recogErr = ''; PRON.recogSettled = false; PRON.msg = ''; PRON.warn = false;
     PRON.status = 'idle'; PRON.num = 0; PRON.recElapsed = 0; PRON.recStarted = 0;
   }
@@ -1038,7 +1085,7 @@
     stopAudio();   // 원어민 발음·▶ 내 발음 재생 중이면 먼저 멈춰 마이크가 쓸 오디오 세션을 비운다
     clearPronTimers(); abortRecog(); disposeRecorder(); stopStream();
     if (PRON.blobUrl) { try { URL.revokeObjectURL(PRON.blobUrl); } catch (e) {} }
-    PRON.blobUrl = ''; PRON.blob = null; PRON.result = null; PRON.recEnv = null;
+    PRON.blobUrl = ''; PRON.blob = null; PRON.result = null; PRON.recEnv = null; PRON.recDur = 0;
     PRON.transcript = ''; PRON.confidence = null; PRON.recogErr = ''; PRON.recogSettled = false;
     PRON.msg = ''; PRON.warn = false; PRON.chunks = [];
     PRON.session++;
@@ -1130,7 +1177,7 @@
     PRON.blob = blob;
     PRON.status = 'scoring';
     refreshPron();
-    var envPromise = analyzeBlob(blob).then(function (env) { if (session === PRON.session) PRON.recEnv = (env && env.env) ? env.env : null; });
+    var envPromise = analyzeBlob(blob).then(function (env) { if (session === PRON.session) { PRON.recEnv = (env && env.env) ? env.env : null; PRON.recDur = (env && env.dur) ? env.dur : 0; } });
     var recogPromise = waitForRecog(session, 2500);
     Promise.all([envPromise, recogPromise]).then(function () {
       if (session === PRON.session) finalizePron(session);
@@ -1146,33 +1193,44 @@
     if (!it) { PRON.status = 'idle'; return; }
     var native = NATIVE_ENV[wordUrl(it)] || null;
     var recEnv = PRON.recEnv;
-    var durSim = ENV_NEUTRAL, energySim = ENV_NEUTRAL;
-    if (native && native.dur && PRON.recElapsed > 100) {
-      var rd = PRON.recElapsed / 1000;
-      durSim = 1 - Math.min(1, Math.abs(rd - native.dur) / Math.max(native.dur, 0.6));
-      durSim = Math.max(0, Math.min(1, durSim));
+    var hasRec = !!(recEnv && recEnv.length === ENV_BUCKETS);
+    var cmp = !!(hasRec && native && native.env && native.env.length === ENV_BUCKETS);
+    // 말의 길이: 버튼을 누른 시간(recElapsed)이 아니라 앞뒤 무음을 잘라 낸 '실제 말한 길이'(recDur)와 비교.
+    var rd = (PRON.recDur && PRON.recDur > 0.05) ? PRON.recDur : (PRON.recElapsed / 1000);
+    var durSim = ENV_NEUTRAL, energySim = ENV_NEUTRAL, durRatio = 0;
+    if (native && native.dur && rd > 0.05) {
+      durRatio = rd / native.dur;
+      var lr = Math.abs(Math.log(Math.max(0.05, durRatio)));
+      durSim = Math.max(0, Math.min(1, 1 - lr / DUR_TOL_LOG));
     }
-    if (native && native.env && recEnv && recEnv.length === ENV_BUCKETS) {
-      var mad = 0;
-      for (var i = 0; i < ENV_BUCKETS; i++) mad += Math.abs(recEnv[i] - native.env[i]);
-      mad /= ENV_BUCKETS;
-      energySim = Math.max(0, Math.min(1, 1 - mad));
-    }
+    if (cmp) energySim = envelopeSimilarity(recEnv, native.env);
     var said = (PRON.transcript || '').trim();
     var res;
     if (said) {
       var textSim = textSimilarity(it.word, said);
       var conf = (PRON.confidence != null) ? PRON.confidence : 0.8;
-      var rhythm = 0.34 * conf + 0.33 * durSim + 0.33 * energySim;
-      var score = Math.round(100 * Math.max(0, Math.min(1, 0.70 * textSim + 0.30 * rhythm)));
+      // 음성을 분석하지 못했어도(디코딩 실패 등) 말소리를 인식했으면 리듬은 너그러운 중립값으로
+      var dUse = cmp ? durSim : 0.75;
+      var eUse = cmp ? energySim : 0.70;
+      var rhythm = 0.34 * conf + 0.33 * dUse + 0.33 * eUse;
+      var rawScore = 0.70 * textSim + 0.30 * rhythm;
+      var score = friendlyScore(rawScore);
       res = { score: score, kind: 'voice', textSim: textSim, rhythm: rhythm, conf: conf, durSim: durSim, energySim: energySim, transcript: said, recogErr: '', feedback: pronFeedback(score) };
     } else {
-      var rhythm2 = 0.5 * durSim + 0.5 * energySim;
-      var score2 = Math.round(100 * Math.max(0, Math.min(1, rhythm2)));
-      res = { score: score2, kind: 'rhythm', textSim: 0, rhythm: rhythm2, conf: null, durSim: durSim, energySim: energySim, transcript: '', recogErr: PRON.recogErr || '', feedback: pronFeedback(score2) };
+      var silent = !hasRec;   // 말소리가 아예 없거나 너무 작아 곡선을 못 만들었을 때
+      var rhythm2 = 0, score2 = 0;
+      if (!silent) {
+        rhythm2 = 0.45 * durSim + 0.55 * energySim;
+        score2 = friendlyScore(rhythm2);
+        // 너무 짧게 말한 경우(원어민 길이의 45% 미만)는 아무리 비슷해도 낮게 — 가짜 고득점 방지
+        if (native && native.dur && durRatio > 0 && durRatio < SHORT_RATIO) {
+          score2 = Math.min(score2, Math.round(100 * durRatio * 0.75));
+        }
+      }
+      res = { score: score2, kind: 'rhythm', textSim: 0, rhythm: rhythm2, conf: null, durSim: durSim, energySim: energySim, transcript: '', recogErr: PRON.recogErr || '', feedback: silent ? SILENT_FB : pronFeedback(score2) };
     }
     res.at = Date.now();
-    res.newBest = recordBestPron(it.num, res.score, res.kind) && res.score >= 50;
+    res.newBest = (res.score > 0) && recordBestPron(it.num, res.score, res.kind) && res.score >= 50;
     PRON.result = res;
     PRON.status = 'done';
     refreshPron();
