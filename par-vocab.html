@@ -614,6 +614,7 @@
   var ENV_SLOPE = 1.1;             // 곡선 차이 → 유사도 (관대하게)
   var SHORT_RATIO = 0.45;          // 원어민 길이의 45% 미만이면 '너무 짧음'으로 낮게
   var SILENT_FB = '소리가 잘 안 들렸어요. 조금 더 크게 말해 볼까요?';
+  var SHORT_FB = '조금만 더 길게 이어서 말해 볼까요?';
   var NATIVE_ENV = {};
   var nativeLoading = {};
 
@@ -1218,16 +1219,18 @@
       res = { score: score, kind: 'voice', textSim: textSim, rhythm: rhythm, conf: conf, durSim: durSim, energySim: energySim, transcript: said, recogErr: '', feedback: pronFeedback(score) };
     } else {
       var silent = !hasRec;   // 말소리가 아예 없거나 너무 작아 곡선을 못 만들었을 때
+      var tooShort = false;
       var rhythm2 = 0, score2 = 0;
       if (!silent) {
         rhythm2 = 0.45 * durSim + 0.55 * energySim;
         score2 = friendlyScore(rhythm2);
         // 너무 짧게 말한 경우(원어민 길이의 45% 미만)는 아무리 비슷해도 낮게 — 가짜 고득점 방지
         if (native && native.dur && durRatio > 0 && durRatio < SHORT_RATIO) {
+          tooShort = true;
           score2 = Math.min(score2, Math.round(100 * durRatio * 0.75));
         }
       }
-      res = { score: score2, kind: 'rhythm', textSim: 0, rhythm: rhythm2, conf: null, durSim: durSim, energySim: energySim, transcript: '', recogErr: PRON.recogErr || '', feedback: silent ? SILENT_FB : pronFeedback(score2) };
+      res = { score: score2, kind: 'rhythm', textSim: 0, rhythm: rhythm2, conf: null, durSim: durSim, energySim: energySim, transcript: '', recogErr: PRON.recogErr || '', feedback: silent ? SILENT_FB : (tooShort ? SHORT_FB : pronFeedback(score2)) };
     }
     res.at = Date.now();
     res.newBest = (res.score > 0) && recordBestPron(it.num, res.score, res.kind) && res.score >= 50;
