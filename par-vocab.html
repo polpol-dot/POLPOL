@@ -570,26 +570,60 @@
   var ENV_NEUTRAL = 0.6;
   var NATIVE_ENV = {};
   var nativeLoading = {};
-  var decodeCtx = null;
 
-  function getDecodeCtx() {
-    if (decodeCtx) return decodeCtx;
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    try { decodeCtx = new AC(); } catch (e) { decodeCtx = null; }
-    return decodeCtx;
-  }
+  // iPhone/iPad 은 모든 브라우저(Safari·WKWebView)가 WebKit이다.
+  // iOS 27 WebKit 버그 326069: 한 탭에서 SpeechRecognition 세션이 한 번 끝나면 오디오 캡처 유닛이
+  // 반쯤 멈춘 채 남아, 그 뒤의 모든 캡처(SpeechRecognition 뿐 아니라 getUserMedia/MediaRecorder까지)
+  // 가 무음이 된다. → 1회차 녹음 뒤 2회차부터 녹음이 안 되던 원인.
+  // 그래서 iOS 에서는 녹음 중 SpeechRecognition 을 아예 켜지 않는다.
+  // (녹음은 말의 길이·강세·음량 = 엔벨로프 리듬으로 채점. 데스크톱/안드로이드는 기존처럼
+  //  음성인식 텍스트 + 리듬 하이브리드 점수.)
+  var IS_IOS = (function () {
+    try {
+      var ua = navigator.userAgent || '';
+      if (/iPad|iPhone|iPod/.test(ua)) return true;
+      if (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1) return true;
+    } catch (e) {}
+    return false;
+  })();
+  // Safari/iOS MediaRecorder 는 timeslice 를 주어야 녹음 조각이 확실히 전달된다(빈 Blob·끊김 방지)
+  var REC_TIMESLICE = 1000;
+
+  // 디코딩은 OfflineAudioContext 로: 기기의 오디오 세션(마이크/스피커)을 건드리지 않아
+  // iOS 에서 녹음 세션과 충돌하거나, 마이크 사용 후 샘플레이트가 바뀌어 decodeAudioData 가
+  // 깨지는 문제를 피한다. OfflineAudioContext 가 없을 때만 잠깐 만든 AudioContext 를 닫아 가며 쓴다.
   function decodeArrayBuffer(ab) {
     return new Promise(function (resolve, reject) {
-      var ctx = getDecodeCtx();
-      if (!ctx || !ab) { reject(new Error('no-audio-context')); return; }
+      if (!ab) { reject(new Error('no-audio-data')); return; }
       var settled = false;
       function ok(buf) { if (!settled) { settled = true; resolve(buf); } }
       function no(err) { if (!settled) { settled = true; reject(err || new Error('decode-failed')); } }
+      var backup = null;
+      try { backup = (ab.slice && ab.slice(0)) || null; } catch (e0) { backup = null; }
+      var Off = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (Off) {
+        try {
+          var off = new Off(1, 1, 44100);
+          if (off && typeof off.decodeAudioData === 'function') {
+            var po = off.decodeAudioData(ab, ok, no);
+            if (po && po.then) po.then(ok, no);
+            return;
+          }
+        } catch (e1) {}
+      }
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { no(new Error('no-audio-context')); return; }
       try {
-        var pr = ctx.decodeAudioData(ab, ok, no);
-        if (pr && pr.then) pr.then(ok, no);
-      } catch (e) { no(e); }
+        var ctx = new AC();
+        var closed = false;
+        function closeCtx() {
+          if (closed) return; closed = true;
+          try { if (ctx.state !== 'closed' && ctx.close) { var cp = ctx.close(); if (cp && cp.catch) cp.catch(function () {}); } } catch (e2) {}
+        }
+        var data = backup || ab;
+        var p = ctx.decodeAudioData(data, function (buf) { closeCtx(); ok(buf); }, function (err) { closeCtx(); no(err); });
+        if (p && p.then) p.then(function (buf) { closeCtx(); ok(buf); }, function (err) { closeCtx(); no(err); });
+      } catch (e3) { no(e3); }
     });
   }
   // 48-bucket RMS envelope (0..1) after trimming silence from both ends
@@ -698,6 +732,7 @@
       case 'network': return '음성인식 서버 연결 안 됨';
       case 'unsupported': case 'start-failed': return '이 브라우저는 음성인식 미지원';
       case 'aborted': return '음성인식 중단됨';
+      case 'ios-skip': return '아이폰은 리듬으로 채점';
       default: return '음성인식 실패';
     }
   }
@@ -732,24 +767,40 @@
     num: 0, status: 'idle', session: 0,
     blobUrl: '', blob: null, recStarted: 0, recElapsed: 0,
     recorder: null, stream: null, chunks: [], mime: '',
-    autoStopId: null, recog: null,
+    autoStopId: null, watchdogId: null, stopWatchId: null, recogDelayId: null,
+    recog: null,
     transcript: '', confidence: null, recogErr: '', recogSettled: false,
     result: null, recEnv: null, msg: '', warn: false
   };
 
   function clearPronTimers() {
     if (PRON.autoStopId) { clearTimeout(PRON.autoStopId); PRON.autoStopId = null; }
+    if (PRON.watchdogId) { clearTimeout(PRON.watchdogId); PRON.watchdogId = null; }
+    if (PRON.stopWatchId) { clearTimeout(PRON.stopWatchId); PRON.stopWatchId = null; }
+    if (PRON.recogDelayId) { clearTimeout(PRON.recogDelayId); PRON.recogDelayId = null; }
   }
   function stopStream() {
-    if (PRON.stream) {
-      try { PRON.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
-      PRON.stream = null;
+    var st = PRON.stream;
+    PRON.stream = null;
+    if (st) { try { st.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
+  }
+  function disposeRecorder() {
+    var mr = PRON.recorder;
+    PRON.recorder = null;
+    if (mr) {
+      try { mr.ondataavailable = null; mr.onstop = null; mr.onerror = null; } catch (e) {}
+      try { if (mr.state !== 'inactive') mr.stop(); } catch (e) {}
     }
   }
+  // SpeechRecognition 정리: 같은 인스턴스를 다시 start() 하거나, 이전 세션이 끝나기 전에 새 start() 를
+  // 부르면 'recognition has already started' / 'aborted' 가 난다. 핸들러를 떼고 abort 만 걸어 둔다.
   function abortRecog() {
-    if (PRON.recog) {
-      try { PRON.recog.onresult = null; PRON.recog.onerror = null; PRON.recog.onend = null; PRON.recog.abort(); } catch (e) {}
-      PRON.recog = null;
+    var rec = PRON.recog;
+    PRON.recog = null;
+    if (rec) {
+      try { rec.live = false; } catch (e) {}
+      try { if (rec.inst) { rec.inst.onresult = null; rec.inst.onerror = null; rec.inst.onend = null; } } catch (e) {}
+      try { if (rec.started) rec.inst.abort(); } catch (e) {}
     }
   }
   function abortPron() {
@@ -774,17 +825,46 @@
     abortPron();
     PRON.num = it.num;
   }
+  // 어떤 단계에서 실패해도 'idle' 로 즉시 되돌려 다음 탭에서 바로 다시 녹음할 수 있게 한다.
+  function pronFail(session, msg) {
+    if (session !== PRON.session) return;
+    clearPronTimers();
+    abortRecog();
+    disposeRecorder();
+    stopStream();
+    PRON.chunks = [];
+    PRON.status = 'idle';
+    PRON.msg = msg || '녹음하지 못했어요. 다시 시도해 주세요.';
+    PRON.warn = true;
+    refreshPron();
+  }
 
   function startRecognition(it, session) {
-    PRON.transcript = ''; PRON.confidence = null; PRON.recogErr = ''; PRON.recogSettled = false; PRON.recog = null;
+    PRON.transcript = ''; PRON.confidence = null; PRON.recogErr = ''; PRON.recogSettled = false;
+    if (IS_IOS) { PRON.recogErr = 'ios-skip'; PRON.recogSettled = true; return; }
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { PRON.recogErr = 'unsupported'; PRON.recogSettled = true; return; }
-    try {
-      var r = new SR();
-      r.lang = state.settings.accent === 'uk' ? 'en-GB' : 'en-US';
-      r.continuous = false; r.interimResults = false; r.maxAlternatives = 1;
-      r.onresult = function (ev) {
-        if (session !== PRON.session) return;
+    var t0 = Date.now(), tries = 0;
+    function attempt() {
+      PRON.recogDelayId = null;
+      if (session !== PRON.session) return;
+      var prev = PRON.recog;
+      if (prev && prev.live && Date.now() - t0 < 700) {
+        // 직전 인식 세션이 아직 끝나는 중 → 끝날 때까지 기다렸다가 새 세션 시작
+        PRON.recogDelayId = setTimeout(attempt, 70);
+        return;
+      }
+      if (prev) abortRecog();
+      if (session !== PRON.session) return;
+      var r;
+      try {
+        r = new SR();
+        r.lang = state.settings.accent === 'uk' ? 'en-GB' : 'en-US';
+        r.continuous = false; r.interimResults = false; r.maxAlternatives = 1;
+      } catch (e) { PRON.recogErr = 'start-failed'; PRON.recogSettled = true; return; }
+      var rec = { inst: r, started: false, live: true };
+      rec.onresult = function (ev) {
+        if (session !== PRON.session || rec !== PRON.recog) return;
         try {
           var res = ev && ev.results && ev.results[0];
           var alt = res && res[0];
@@ -795,17 +875,124 @@
         } catch (e) {}
         PRON.recogSettled = true;
       };
-      r.onerror = function (ev) {
+      rec.onerror = function (ev) {
+        rec.live = false;
         if (session !== PRON.session) return;
         PRON.recogErr = (ev && ev.error) || 'error';
         PRON.recogSettled = true;
       };
-      r.onend = function () { if (session === PRON.session) PRON.recogSettled = true; };
-      PRON.recog = r;
-      r.start();
-    } catch (e) {
-      PRON.recogErr = 'start-failed'; PRON.recogSettled = true; PRON.recog = null;
+      rec.onend = function () {
+        rec.live = false;
+        if (session === PRON.session) PRON.recogSettled = true;
+      };
+      r.onresult = rec.onresult; r.onerror = rec.onerror; r.onend = rec.onend;
+      PRON.recog = rec;
+      try {
+        r.start();
+        rec.started = true;
+      } catch (e2) {
+        try { r.onresult = null; r.onerror = null; r.onend = null; } catch (e3) {}
+        PRON.recog = null;
+        tries++;
+        if (tries <= 2 && Date.now() - t0 < 900) { PRON.recogDelayId = setTimeout(attempt, 160); }
+        else { PRON.recogErr = 'start-failed'; PRON.recogSettled = true; }
+      }
     }
+    attempt();
+  }
+
+  function delayMs(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+  function streamIsLive(stream) {
+    try {
+      var ts = stream.getAudioTracks ? stream.getAudioTracks() : stream.getTracks();
+      if (!ts || !ts.length) return false;
+      for (var i = 0; i < ts.length; i++) if (ts[i].readyState !== 'ended') return true;
+      return false;
+    } catch (e) { return true; }
+  }
+  // 매 녹음마다 '새' 스트림을 받는다(이미 끝난 트랙은 절대 재사용하지 않음).
+  // iOS 는 직전 캡처가 완전히 풀리기 전에 다시 부르면 NotReadableError 를 내거나 끝난 트랙을
+  // 돌려주는 일이 있어 두 번까지 잠깐 쉬었다 재시도한다.
+  function acquireStream(session, attemptNo) {
+    return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      if (session !== PRON.session) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return null; }
+      if (!streamIsLive(stream) && attemptNo < 2) {
+        try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+        return delayMs(350).then(function () { return (session === PRON.session) ? acquireStream(session, attemptNo + 1) : null; });
+      }
+      return stream;
+    }, function (err) {
+      var nm = err && err.name;
+      var retryable = (nm === 'NotReadableError' || nm === 'TrackStartError' || nm === 'AbortError');
+      if (retryable && attemptNo < 2 && session === PRON.session) {
+        return delayMs(450).then(function () { return (session === PRON.session) ? acquireStream(session, attemptNo + 1) : null; });
+      }
+      throw err;
+    });
+  }
+
+  function beginRecorder(it, session, stream) {
+    if (PRON.watchdogId) { clearTimeout(PRON.watchdogId); PRON.watchdogId = null; }
+    PRON.stream = stream;
+    var mr = null, mime = '';
+    var types = ['audio/mp4', 'audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/webm'];
+    for (var i = 0; i < types.length; i++) {
+      try { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])) { mime = types[i]; break; } } catch (e) {}
+    }
+    try { mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+    catch (e1) { try { mr = new MediaRecorder(stream); mime = ''; } catch (e2) { mr = null; } }
+    if (!mr) { pronFail(session, '이 기기에서는 녹음 형식을 지원하지 않아요.'); return; }
+    PRON.recorder = mr;
+    PRON.mime = mr.mimeType || mime || 'audio/webm';
+    PRON.chunks = [];
+    mr.ondataavailable = function (ev) {
+      if (session === PRON.session && ev && ev.data && ev.data.size > 0) PRON.chunks.push(ev.data);
+    };
+    mr.onstop = function () {
+      if (session !== PRON.session) return;
+      if (PRON.status === 'recording') {   // 전화 수신 등으로 레코더가 먼저 멈춘 경우도 정상 채점으로 이어 준다
+        clearPronTimers();
+        PRON.recElapsed = PRON.recStarted ? (Date.now() - PRON.recStarted) : 0;
+        PRON.status = 'scoring';
+      }
+      onRecorderStop(session);
+    };
+    mr.onerror = function (ev) {
+      if (session !== PRON.session) return;
+      var en = ev && ev.error && ev.error.name;
+      PRON.msg = (en === 'NotAllowedError')
+        ? '마이크 권한이 필요해요. 사파리 주소창의 aA → 웹사이트 설정에서 마이크를 허용해 주세요.'
+        : '녹음 중 문제가 생겼어요. 다시 시도해 주세요.';
+      PRON.warn = true;
+      if (PRON.status === 'recording') {
+        clearPronTimers();
+        PRON.recElapsed = PRON.recStarted ? (Date.now() - PRON.recStarted) : 0;
+        PRON.status = 'scoring';
+        onRecorderStop(session);
+      } else refreshPron();
+    };
+    try {
+      try { mr.start(REC_TIMESLICE); } catch (e4) { mr.start(); }
+    } catch (e3) {
+      pronFail(session, '녹음을 시작하지 못했어요. 다시 시도해 주세요.');
+      return;
+    }
+    PRON.status = 'recording';
+    PRON.recStarted = Date.now();
+    PRON.recElapsed = 0;
+    PRON.autoStopId = setTimeout(function () {
+      if (PRON.session === session && PRON.status === 'recording') stopRecording();
+    }, 6000);
+    if (IS_IOS) {
+      PRON.recogErr = 'ios-skip'; PRON.recogSettled = true;
+    } else {
+      // MediaRecorder 가 마이크를 먼저 잡은 뒤에 음성인식을 시작 (동시에 켜면 오디오 세션이 충돌)
+      PRON.recogDelayId = setTimeout(function () {
+        PRON.recogDelayId = null;
+        if (session === PRON.session && PRON.status === 'recording') startRecognition(it, session);
+      }, 140);
+    }
+    refreshPron();
   }
 
   function startRecording(num) {
@@ -813,7 +1000,8 @@
     if (PRON.num !== it.num) { abortPron(); PRON.num = it.num; }
     if (PRON.status === 'recording') { stopRecording(); return; }
     if (PRON.status === 'starting' || PRON.status === 'scoring') return;
-    clearPronTimers(); abortRecog();
+    stopAudio();   // 원어민 발음·▶ 내 발음 재생 중이면 먼저 멈춰 마이크가 쓸 오디오 세션을 비운다
+    clearPronTimers(); abortRecog(); disposeRecorder(); stopStream();
     if (PRON.blobUrl) { try { URL.revokeObjectURL(PRON.blobUrl); } catch (e) {} }
     PRON.blobUrl = ''; PRON.blob = null; PRON.result = null; PRON.recEnv = null;
     PRON.transcript = ''; PRON.confidence = null; PRON.recogErr = ''; PRON.recogSettled = false;
@@ -825,7 +1013,7 @@
       PRON.status = 'idle';
       PRON.msg = (window.isSecureContext === false)
         ? '녹음은 https 주소에서만 돼요. 사파리 주소(https)로 열어 주세요.'
-        : '이 브라우저는 마이크 녹음을 지원하지 않아요. 아이폰 사파리(https)에서 열어 주세요.';
+        : '이 브라우저는 마이크 녹음을 지원하지 않아요. 아이폰 사파리(https)로 열어 주세요.';
       PRON.warn = true;
       refreshPron();
       return;
@@ -833,61 +1021,45 @@
     PRON.status = 'starting'; PRON.warn = false; PRON.msg = '';
     refreshPron();
     ensureNativeEnv(it).then(function () { drawAllEnvelopes(); });
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      if (session !== PRON.session) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return; }
-      PRON.stream = stream;
-      var mr = null, mime = '';
-      var types = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'];
-      for (var i = 0; i < types.length; i++) {
-        try { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])) { mime = types[i]; break; } } catch (e) {}
+    // getUserMedia 가 응답 없이 멈춰 버려도 'starting' 에 갇히지 않게 (다음 탭이 막히는 것 방지)
+    PRON.watchdogId = setTimeout(function () {
+      if (session === PRON.session && PRON.status === 'starting') {
+        pronFail(session, '마이크를 준비하지 못했어요. 다시 한 번 눌러 주세요.');
       }
-      try { mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
-      catch (e1) { try { mr = new MediaRecorder(stream); mime = ''; } catch (e2) { mr = null; } }
-      if (!mr) {
-        stopStream();
-        PRON.status = 'idle'; PRON.msg = '이 기기에서는 녹음 형식을 지원하지 않아요.'; PRON.warn = true; refreshPron();
-        return;
-      }
-      PRON.recorder = mr;
-      PRON.mime = mr.mimeType || mime || 'audio/webm';
-      mr.ondataavailable = function (ev) { if (ev && ev.data && ev.data.size) PRON.chunks.push(ev.data); };
-      mr.onstop = function () { if (session === PRON.session) onRecorderStop(session); };
-      mr.onerror = function () { if (session === PRON.session) { PRON.msg = '녹음 중 문제가 생겼어요. 다시 시도해 주세요.'; PRON.warn = true; } };
-      startRecognition(it, session);
-      try { mr.start(); }
-      catch (e3) {
-        stopStream(); PRON.recorder = null;
-        PRON.status = 'idle'; PRON.msg = '녹음을 시작하지 못했어요. 다시 시도해 주세요.'; PRON.warn = true; refreshPron(); return;
-      }
-      PRON.status = 'recording';
-      PRON.recStarted = Date.now();
-      PRON.recElapsed = 0;
-      PRON.autoStopId = setTimeout(function () {
-        if (PRON.session === session && PRON.status === 'recording') stopRecording();
-      }, 6000);
-      refreshPron();
+    }, 9000);
+    acquireStream(session, 0).then(function (stream) {
+      if (session !== PRON.session || !stream) return;
+      beginRecorder(it, session, stream);
     }).catch(function (err) {
       if (session !== PRON.session) return;
-      PRON.status = 'idle';
-      var nm = err && err.name;
-      if (nm === 'NotAllowedError' || nm === 'PermissionDeniedError' || nm === 'SecurityError') PRON.msg = '마이크 권한이 필요해요. 사파리 주소창의 aA → 웹사이트 설정에서 마이크를 허용해 주세요.';
-      else if (nm === 'NotFoundError' || nm === 'DevicesNotFoundError') PRON.msg = '마이크를 찾지 못했어요. 기기 마이크나 이어폰 마이크를 확인해 주세요.';
-      else if (nm === 'NotReadableError' || nm === 'TrackStartError') PRON.msg = '다른 앱이 마이크를 쓰고 있어요. 잠시 뒤 다시 시도해 주세요.';
-      else PRON.msg = '마이크를 켤 수 없어요. 브라우저 권한 설정을 확인해 주세요.';
-      PRON.warn = true;
-      refreshPron();
+      var nm = err && err.name, msg;
+      if (nm === 'NotAllowedError' || nm === 'PermissionDeniedError' || nm === 'SecurityError') msg = '마이크 권한이 필요해요. 사파리 주소창의 aA → 웹사이트 설정에서 마이크를 허용해 주세요.';
+      else if (nm === 'NotFoundError' || nm === 'DevicesNotFoundError') msg = '마이크를 찾지 못했어요. 기기 마이크나 이어폰 마이크를 확인해 주세요.';
+      else if (nm === 'NotReadableError' || nm === 'TrackStartError') msg = '다른 앱이 마이크를 쓰고 있어요. 잠시 뒤 다시 시도해 주세요.';
+      else msg = '마이크를 켤 수 없어요. 브라우저 권한 설정을 확인해 주세요.';
+      pronFail(session, msg);
     });
   }
 
   function stopRecording() {
     if (PRON.status !== 'recording') return;
+    var recogPending = !!PRON.recogDelayId;   // 음성인식 시작 대기(140ms) 중에 멈춘 경우
     clearPronTimers();
     PRON.status = 'scoring';
     PRON.recElapsed = Date.now() - PRON.recStarted;
-    try { if (PRON.recog) PRON.recog.stop(); } catch (e) {}
+    if (recogPending) PRON.recogSettled = true;
+    try { if (PRON.recog && PRON.recog.started) PRON.recog.inst.stop(); } catch (e) {}
+    var stopped = false;
     try {
-      if (PRON.recorder && PRON.recorder.state !== 'inactive') PRON.recorder.stop();
-    } catch (e) { onRecorderStop(PRON.session); }
+      if (PRON.recorder && PRON.recorder.state !== 'inactive') { PRON.recorder.stop(); stopped = true; }
+    } catch (e) { onRecorderStop(PRON.session); return; }
+    // onstop 이 끝내 오지 않는 경우(iOS 등)에도 '점수 계산 중…' 에 영원히 갇히지 않도록 안전장치
+    var session = PRON.session;
+    PRON.stopWatchId = setTimeout(function () {
+      PRON.stopWatchId = null;
+      if (session !== PRON.session || PRON.status !== 'scoring') return;
+      onRecorderStop(session);
+    }, stopped ? 1500 : 0);
     refreshPron();
   }
   function waitForRecog(session, maxMs) {
@@ -903,11 +1075,13 @@
   }
   function onRecorderStop(session) {
     if (session !== PRON.session) return;
+    if (PRON.status !== 'scoring') return;
     clearPronTimers();
+    disposeRecorder();
     stopStream();
-    PRON.recorder = null;
     var blob = null;
     try { blob = new Blob(PRON.chunks, { type: PRON.mime || 'audio/webm' }); } catch (e) {}
+    PRON.chunks = [];
     if (PRON.blobUrl) { try { URL.revokeObjectURL(PRON.blobUrl); } catch (e) {} }
     PRON.blobUrl = '';
     if (blob && blob.size) { try { PRON.blobUrl = URL.createObjectURL(blob); } catch (e) {} }
@@ -1011,6 +1185,8 @@
       h += '<div class="pr-said">';
       if (result.kind === 'voice') {
         h += '내가 말한 것: <b>“' + esc(result.transcript) + '”</b>' + (result.conf != null ? ' <span style="color:var(--mute)">· 인식 신뢰도 ' + Math.round(result.conf * 100) + '%</span>' : '');
+      } else if (result.recogErr === 'ios-skip') {
+        h += '<span class="pr-kind">리듬·강세 참고 점수</span> 아이폰은 말소리 인식 대신 말의 길이·강세·음량(리듬)으로 비교해요';
       } else {
         h += '<span class="pr-kind">인식 텍스트 없음</span> 리듬 참고 점수' + (result.recogErr ? ' <span style="color:var(--mute)">(' + esc(recogErrLabel(result.recogErr)) + ')</span>' : '');
       }
@@ -1028,7 +1204,7 @@
       else h += '<div class="env-hint">녹음하면 내 발음 선이 겹쳐 그려져요!</div>';
       h += '</div>';
     }
-    h += '<div class="pr-note">참고 점수예요 — 기기 음성 인식과 말의 리듬으로 계산해요.</div>';
+    h += '<div class="pr-note">' + (IS_IOS ? '참고 점수예요 — 말의 길이·강세·음량(리듬)을 원어민 발음과 비교해 계산해요.' : '참고 점수예요 — 기기 음성 인식과 말의 리듬으로 계산해요.') + '</div>';
     return h;
   }
   function pronBoxHtml(it, withGraph) {
