@@ -1,0 +1,3678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF7E7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="버그 타워 설계도">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' rx='3' fill='%23FFF4DC'/%3E%3Cpath fill='%232B2547' d='M4 4h8v2H4zM3 6h2v2H3zM11 6h2v2h-2zM2 9h2v2H2zM12 9h2v2h-2zM3 11h2v2H3zM11 11h2v2h-2z'/%3E%3Cpath fill='%232FA866' d='M4 6h8v2H4zM4 8h8v2H4zM5 10h6v2H5zM6 12h4v2H6z'/%3E%3Cpath fill='%23FFD23F' d='M5 8h2v2H5zM9 8h2v2H9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<title>버그 타워 — 게임 설계도 v1.0 · POLPOL</title>
+<meta name="description" content="초4 아드님이 직접 그린 로블록스 게임 「버그 타워 (Bug Tower)」 v1.0 설계도 — 10층 타워 · 30가지 버그 룰렛(20초) · 로비 버그 X 안전 구역 · 꼭대기 무료 보상 3종(버그 OFF/ON 장치 · 무지개 카펫 · 레이저 총) · 스피드런 1~3등 동상(아이템 사용 X 순수 클리어) · 로벅스 패스 6 + 상품 5(30 R$ 복귀 포함 · ID 0 자리표시 · Studio 안전 테스트 모드) · 코인 상점 5종 · 플레이타임 보상 3단계(1분 100코인 · 5분 200코인+바나나 · 20분 폭탄) · 원클릭 루아 코드 복사">
+<style>
+  @font-face{font-family:'Galmuri11';font-style:normal;font-weight:400;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2') format('woff2');}
+  @font-face{font-family:'Galmuri11';font-style:normal;font-weight:700;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2') format('woff2');}
+
+  :root{
+    --bg:#FFF7E7; --dot:#F2DFC0; --panel:#FFFDF7; --card:#FFFFFF;
+    --ink:#2B2547; --muted:#5E5A7C; --faint:#8E8AA8; --line:#E7DCC8; --border:#2B2547;
+    --accent:#2FA866; --accent2:#7C5CFF; --gold:#FFD23F;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; color:var(--ink); font-family:'Galmuri11','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    font-size:13px; line-height:1.62; word-break:keep-all; overflow-wrap:break-word;
+    background-color:var(--bg);
+    background-image:radial-gradient(var(--dot) 1.2px, transparent 1.3px);
+    background-size:12px 12px;
+    padding-bottom:36px; -webkit-tap-highlight-color:transparent;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:520px; margin:0 auto; padding:calc(14px + env(safe-area-inset-top)) 14px 0;}
+
+  .top-row{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .back{display:inline-flex; align-items:center; gap:4px; padding:6px 10px; background:#fff; border:2px solid var(--border);
+    border-radius:9px; box-shadow:0 3px 0 var(--border); font-weight:700; font-size:12px; line-height:1.2; white-space:nowrap;}
+  .today{display:inline-flex; align-items:center; padding:5px 9px; background:#fff; border:2px solid var(--border);
+    border-radius:9px; box-shadow:0 3px 0 var(--border); font-family:'Press Start 2P',monospace; font-size:8.5px; white-space:nowrap;}
+
+  .hero-main{display:flex; align-items:center; gap:6px; margin-top:10px;}
+  .hero-copy{flex:1 1 auto; min-width:0;}
+  .brand{display:inline-block; font-family:'Press Start 2P','Galmuri11',monospace; font-size:7.5px; letter-spacing:.03em;
+    color:var(--accent); line-height:1.5;}
+  h1{margin:4px 0 4px; font-size:27px; font-weight:700; line-height:1.2; letter-spacing:-.02em;
+    text-shadow:2px 2px 0 rgba(43,37,71,.16);}
+  .lead{margin:0; font-size:12px; color:var(--muted); line-height:1.6;}
+  .version-chip{display:inline-block; margin-top:8px; padding:5px 9px; background:var(--accent); color:#fff;
+    border:2px solid var(--border); border-radius:9px; box-shadow:0 3px 0 var(--border);
+    font-weight:700; font-size:11.5px; line-height:1.5;}
+  .emblem{flex:0 0 78px; width:78px; height:78px; display:grid; place-items:center; background:#fff;
+    border:2px solid var(--border); border-radius:16px; box-shadow:0 4px 0 var(--border);}
+  .emblem svg{width:58px; height:58px; display:block;}
+  .date-line{margin:8px 0 0; font-size:11.5px; font-weight:700; color:var(--muted);}
+
+  .note{margin:12px 0 0; padding:10px 12px; background:#FFF3D6; border:2px solid var(--border);
+    border-radius:12px; box-shadow:0 3px 0 var(--border); font-size:11.8px; line-height:1.7;}
+  .note b{color:#8A3B12;}
+
+  .toc{display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0;}
+  .toc a{padding:5px 8px; font-size:11px; font-weight:700; background:#fff; border:2px solid var(--border);
+    border-radius:8px; box-shadow:0 2px 0 var(--border); line-height:1.3;}
+
+  section{margin:16px 0 0; padding:12px 12px 14px; background:var(--panel); border:2.5px solid var(--border);
+    border-radius:15px; box-shadow:0 4px 0 var(--border);}
+  h2{margin:0 0 8px; font-size:17px; font-weight:700; line-height:1.35; display:flex; align-items:center; gap:6px;}
+  h3{margin:14px 0 6px; font-size:13.5px; font-weight:700; line-height:1.4;}
+  .sub{margin:0 0 8px; font-size:11.6px; color:var(--muted); line-height:1.6;}
+
+  .rgrid{display:flex; flex-direction:column; gap:7px;}
+  .rc{display:flex; gap:8px; align-items:flex-start; padding:9px 10px; background:#fff; border:2px solid var(--border);
+    border-radius:12px; box-shadow:0 3px 0 var(--border);}
+  .rc .ic{flex:0 0 30px; width:30px; height:30px; display:grid; place-items:center; background:var(--accent); color:#fff;
+    border:2px solid var(--border); border-radius:8px; font-size:15px; line-height:1;}
+  .rc .rt{margin:0 0 1px; font-size:12.6px; font-weight:700; line-height:1.4;}
+  .rc .rb{margin:0; font-size:11.6px; color:var(--muted); line-height:1.62;}
+  .rc .rb b{color:var(--ink);}
+  .rc[data-c="1"] .ic{background:#A05ADC;}
+  .rc[data-c="2"] .ic{background:#E68232;}
+  .rc[data-c="3"] .ic{background:#3CA0E6;}
+  .rc[data-c="4"] .ic{background:#F0BE28;}
+  .rc[data-c="5"] .ic{background:#7C5CFF;}
+  .rc[data-c="6"] .ic{background:#E63946;}
+
+  .floor-card{margin:0 0 8px; padding:9px 10px 10px; background:#fff; border:2px solid var(--border);
+    border-radius:13px; box-shadow:0 3px 0 var(--border);}
+  .floor-card:last-child{margin-bottom:0;}
+  .floor-head{display:flex; align-items:center; gap:6px; margin:0 0 4px; flex-wrap:wrap;}
+  .floor-num{flex:0 0 auto; padding:3px 7px; color:#fff; border:2px solid var(--border); border-radius:8px;
+    font-weight:700; font-size:11.5px; line-height:1.2; text-shadow:1px 1px 0 rgba(0,0,0,.25);}
+  .floor-name{font-size:14px; font-weight:700; line-height:1.3;}
+  .cp-badge{display:inline-block; padding:2px 6px; background:#FFF0C2; border:1.5px solid var(--border);
+    border-radius:7px; font-size:10px; font-weight:700; line-height:1.4;}
+  .floor-desc{margin:0; font-size:11.5px; line-height:1.65; color:var(--muted);}
+  .floor-desc b{color:var(--ink);}
+
+  .tab{border:2px solid var(--border); border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 3px 0 var(--border);}
+  .tr{display:grid; gap:4px; align-items:center; padding:7px 8px; border-bottom:2px dashed var(--line);
+    font-size:11.3px; line-height:1.45; font-weight:700;}
+  .tr:last-child{border-bottom:0;}
+  .tr.head{background:#F3F0E6; font-size:10px; color:var(--muted); border-bottom:2px solid var(--border);}
+  .tr .r{text-align:right;}
+  .tr .c{text-align:center;}
+  .c-pass{grid-template-columns:minmax(0,1.35fr) 58px minmax(0,1.3fr);}
+  .c-coin{grid-template-columns:minmax(0,1.2fr) 52px minmax(0,1.3fr);}
+  .c-pt{grid-template-columns:54px minmax(0,1.35fr) minmax(0,0.95fr);}
+  .flow{display:flex; flex-direction:column; gap:6px; margin:6px 0 0;}
+  .fi{display:flex; gap:8px; align-items:flex-start; padding:8px 10px; background:#fff; border:2px solid var(--border);
+    border-radius:12px; box-shadow:0 3px 0 var(--border);}
+  .fi .fn{flex:0 0 30px; width:30px; height:30px; display:grid; place-items:center; background:var(--ink); color:var(--gold);
+    border:2px solid var(--border); border-radius:8px; font-family:'Press Start 2P',monospace; font-size:9px;}
+  .fi .ft{margin:0; font-size:12.3px; font-weight:700; line-height:1.45;}
+  .fi .fb{margin:0; font-size:11.4px; color:var(--muted); line-height:1.6;}
+  .fi .fb b{color:var(--ink);}
+  .tr.warn{background:#FFF6DC;}
+  .sw{display:inline-block; width:11px; height:11px; border-radius:3px; border:1.5px solid var(--border);
+    vertical-align:-1px; margin-right:3px;}
+  .mini{display:block; font-size:9.6px; font-weight:400; color:var(--muted); line-height:1.4;}
+
+  .hbox{margin:10px 0 0; padding:10px 12px; background:#FFF0F6; border:2.5px solid #D9538A; border-radius:13px; box-shadow:0 3px 0 #D9538A;}
+  .hbox .ht{margin:0 0 4px; font-size:12.5px; font-weight:700; color:#A3164F; line-height:1.5;}
+  .hbox .hb{margin:0; font-size:11.4px; line-height:1.68; color:#5A2440;}
+  .hbox .hb b{color:#A3164F;}
+  .okbox{margin:10px 0 0; padding:9px 11px; background:#EAF7EE; border:2.5px solid #2FA866; border-radius:13px; box-shadow:0 3px 0 #2FA866;}
+  .okbox .ot{margin:0 0 3px; font-size:12.3px; font-weight:700; color:#17633A;}
+  .okbox ul{margin:0; padding-left:16px; font-size:11.4px; line-height:1.65; color:#23543A;}
+  .okbox p{margin:0 0 3px; font-size:11.4px; line-height:1.65; color:#23543A;}
+
+  .chk{list-style:none; padding:0; margin:8px 0 0; display:flex; flex-direction:column; gap:7px;}
+  .chk li{display:flex; gap:8px; align-items:flex-start; padding:8px 10px; background:#fff; border:2px solid var(--border);
+    border-radius:11px; box-shadow:0 2px 0 var(--border); font-size:11.7px; line-height:1.62;}
+  .chk .n{flex:0 0 22px; width:22px; height:22px; display:grid; place-items:center; background:var(--gold); color:var(--ink);
+    border:2px solid var(--border); border-radius:7px; font-family:'Press Start 2P',monospace; font-size:8px; line-height:1;}
+  .chk b{color:var(--ink);}
+  .kbd{display:inline-block; padding:1px 5px; font-size:10.4px; font-weight:700; color:#fff; background:#2E2850;
+    border-radius:5px; border:1.5px solid var(--border); line-height:1.4;}
+
+  .codebox{border:2.5px solid var(--border); border-radius:13px; overflow:hidden; background:#1E1B33; box-shadow:0 4px 0 var(--border);}
+  .codebar{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 9px; background:#2B2547; color:#fff;}
+  .codebar .file{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .codebar .dot{flex:0 0 10px; width:10px; height:10px; border-radius:50%; background:#7CF29A; border:1.5px solid #17351F; display:inline-block;}
+  .copy-btn{flex:0 0 auto; padding:6px 12px; font-family:'Galmuri11',sans-serif; font-weight:700; font-size:12px; color:#2B2547;
+    background:var(--gold); border:2px solid #2B2547; border-radius:8px; box-shadow:0 2px 0 #2B2547; cursor:pointer;}
+  .copy-btn.ok{background:#7CF29A;}
+  pre.code{margin:0; max-height:360px; overflow:auto; padding:10px; font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:10.2px; line-height:1.55; color:#E8E4FF; white-space:pre; tab-size:2;}
+  .codemeta{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0;}
+  .chip{display:inline-block; padding:3px 7px; font-size:10.6px; font-weight:700; background:#fff; border:2px solid var(--border);
+    border-radius:7px; box-shadow:0 2px 0 var(--border);}
+
+  footer{margin:16px 0 0; text-align:center; font-size:10.6px; color:var(--faint); line-height:1.7;}
+  footer b{color:var(--muted);}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="top-row">
+      <a class="back" href="./hub.html">← 대표 허브로</a>
+      <span class="today" id="todayChip">2026.12.28 MON</span>
+    </div>
+    <div class="hero-main">
+      <div class="hero-copy">
+        <span class="brand">BUG TOWER · GAME DESIGN</span>
+        <h1>🐛 버그 타워</h1>
+        <p class="lead">초등 4학년 아드님이 손으로 그린 기획서 그대로!<br>버그 룰렛 30가지가 펑펑 터지는 10층 타워에 올라가요!</p>
+        <span class="version-chip">v1.0 — 10층 타워 · 30가지 버그 룰렛(20초) · 꼭대기 무료 보상 3종 · 로벅스 패스 6 + 상품 5 · 🧪 Studio 안전 테스트 모드</span>
+      </div>
+      <div class="emblem" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">
+          <path fill="#2B2547" d="M8 4h8v2H8zM6 6h2v2H6zM16 6h2v2h-2zM4 9h2v2H4zM18 9h2v2h-2zM4 13h2v2H4zM18 13h2v2h-2zM5 16h2v2H5zM17 16h2v2h-2z"/>
+          <path fill="#2FA866" d="M8 6h8v2H8zM6 8h12v2H6zM6 10h12v2H6zM6 12h12v2H6zM7 14h10v2H7zM8 16h8v2H8zM9 18h6v2H9z"/>
+          <path fill="#FFD23F" d="M7 10h3v3H7zM14 10h3v3h-3z"/>
+          <path fill="#2B2547" d="M8 11h1v1H8zM15 11h1v1h-1z"/>
+          <path fill="#FF6B8A" d="M10 14h4v1h-4z"/>
+          <path fill="#FFD23F" d="M3 4h2v2H3zM19 4h2v2h-2z"/>
+        </svg>
+      </div>
+    </div>
+    <p class="date-line">v1.0 · 2026.12.28 · ServerScriptService 스크립트 1개로 완성!</p>
+  </header>
+
+<p class="note"><b>「버그 타워 (Bug Tower) v1.0」</b> — 아드님이 직접 그린 기획서(IMG_8110 + design-notes)의 규칙을 하나도 빠뜨리지 않고 <b>Roblox Studio 서버 스크립트 1개</b>로 만들었어요. 바닥 로비는 <b>🛡️ 버그 X 안전 구역</b> + 로벅스 상점 · 코인 상점 · 1~3등 동상, <b>10층 타워</b>에 오르는 동안 <b>30가지 버그 룰렛</b>이 <b>20초</b>씩 랜덤으로 발동! 꼭대기에서 <b>🐞 버그 OFF/ON 장치 · 🌈 무지개 카펫 · 🔫 레이저 총</b>을 무료로 받고, <b>아이템 사용 X 순수 클리어</b>만 스피드런 1~3등 동상에 기록돼요. 로벅스 <b>패스 6종 + 상품 5종</b>(전부 <b>ID 0 자리표시 · Studio 안전 테스트 모드</b>), 코인 상점 5종, 플레이타임 보상 3단계까지 전부 들어 있어요!</p>
+<nav class="toc" aria-label="목차"><a href="#rules">핵심 규칙</a><a href="#tower">10층 타워</a><a href="#bugs">30가지 버그</a><a href="#top">꼭대기 보상</a><a href="#run">스피드런 순위</a><a href="#robux">로벅스 상점</a><a href="#coin">코인 상점</a><a href="#playtime">플레이타임 보상</a><a href="#howto">Studio 실행</a><a href="#code">루아 코드 복사</a></nav>
+<section id="rules"><h2>📜 핵심 규칙 요약</h2><div class="rgrid"><div class="rc" data-c="1"><span class="ic">🏰</span><div><p class="rt">10층 타워 (제모타 난이도)</p><p class="rb">"잼민이는 못 깨는 타워" — 웃기고 쫄깃한 중하~중급! 1층 입문 징검다리 → 2층 무빙 블록 → 3층 색깔 길 찾기 → 4층 젤리 점프대 → <b>5층 중간 체크포인트 🏁 + 레이저 회피</b> → 6층 회전 막대 → 7층 좁은 외나무다리 → 8층 계단+사라지는 발판 → 9층 스피드 코일 추천 질주 → 10층 마지막 점프 + <b>🏆 꼭대기 승리 구역</b>!</p></div></div><div class="rc" data-c="2"><span class="ic">🎲</span><div><p class="rt">버그 룰렛 30가지 · 20초</p><p class="rb">타워에 오르는 동안 <b>30가지 버그</b> 중 랜덤 1개가 <b>20초</b> 지속! 버그가 끝나면 <b>3초</b> 쉬었다가 다시 룰렛이 돌아가요. 화면 맨 위 배너에 <b>버그 이름 · 아이콘 · 남은 초</b>가 표시돼요.</p></div></div><div class="rc" data-c="3"><span class="ic">🛡️</span><div><p class="rt">로비 = 버그 X 안전 구역</p><p class="rb">바닥(로비)에 있을 때는 <b>버그 효과가 전혀 적용되지 않아요.</b> 로비로 내려오면 진행 중인 버그도 즉시 사라져요. 로비에는 로벅스 상점 · 코인 상점 · 1~3등 동상이 있어요.</p></div></div><div class="rc" data-c="4"><span class="ic">🏆</span><div><p class="rt">꼭대기(완주) 무료 보상 3종</p><p class="rb"><b>🐞 버그 OFF/ON 장치</b>(내 버그 끄기/켜기 토글) · <b>🌈 무지개 카펫</b>(타고 날기!) · <b>🔫 레이저 총</b>(올라오는 다른 사람에게 쏘면 <b>제일 바닥 로비로 보내기</b> · 재피격 보호 <b>2초</b>)를 꼭대기 승리 구역의 무료 발판에서 받아요!</p></div></div><div class="rc" data-c="5"><span class="ic">⏱️</span><div><p class="rt">스피드런 순위권 (1~3등 동상)</p><p class="rb">타워 시작(1층 입구) → 꼭대기 도착 시간을 측정! <b>아이템 사용 X (순수 클리어)</b>일 때만 기록돼요. 코일·카펫·슬랩·함정·바나나·폭탄·스킵·복귀·리롤·면역 등 아이템을 쓰면 그 판은 <b>usedItem = true</b>로 기록 제외! 로비 앞에 <b>1~3등 동상</b>과 안내판에 이름·기록 시간이 표시돼요.</p></div></div><div class="rc" data-c="6"><span class="ic">💰</span><div><p class="rt">로벅스 상점 (패스 6 + 상품 5)</p><p class="rb">패스: ⚡ 스피드 코일 149 · 🦘 점프 코일 149 · 🌀 퓨전 코일 249 · 🌈 무지개 카펫 349 · 👋 트롤 슬랩 299 · <b>👑 관리자 어드민 1,499 R$</b>(비밀 🔥 화염의 슬랩 포함!). 상품: <b>🛟 떨어졌을 때 다시 복귀 30 R$</b> 포함 5종. 전부 <b>ID = 0 자리표시 · Studio 안전 테스트 모드(무료 적용)</b>!</p></div></div><div class="rc" data-c="7"><span class="ic">🪙</span><div><p class="rt">코인 상점 (바닥 로비)</p><p class="rb">게임을 하며 모은 코인으로 구매! ⚡ 스피드 코일 300 · 🦘 점프 코일 300 · 🌀 퓨전 코일 700 · ⚠️ 함정 150 · 👋 약한 슬랩 200 코인. 사면 <b>바로 발동</b>해요!</p></div></div><div class="rc" data-c="8"><span class="ic">🎁</span><div><p class="rt">플레이타임 보상 3단계</p><p class="rb"><b>1분</b> → 🪙 100 코인 · <b>5분</b> → 🪙 200 코인 + <b>🍌 바나나 껍질</b>(쿨타임 1분, 밟으면 미끄러져 넘어짐!) · <b>20분</b> → <b>💣 폭탄</b>(다른 사람에게 터치로 패스 가능! 시간 초과 시 폭발 사망 · 쿨타임 3분). 자동 지급 + HUD에 남은 시간 표시!</p></div></div><div class="rc" data-c="9"><span class="ic">🎮</span><div><p class="rt">조작 방법 3가지 (서버 스크립트 1개라서!)</p><p class="rb">① <b>핫바 도구(Tool)</b> — 아이템을 받으면 핫바에 생겨요. 숫자키/탭으로 장착 → 클릭/탭으로 사용. ② <b>상점 발판(ProximityPrompt)</b> — 로비 발판에 가까이 가서 <span class="kbd">E</span>/버튼으로 구매·적용. ③ <b>채팅 명령</b> — <code>!도움</code> 을 치면 모든 명령어를 알려 줘요.</p></div></div><div class="rc" data-c="10"><span class="ic">🧪</span><div><p class="rt">Studio 안전 테스트 모드</p><p class="rb">모든 패스·상품은 <b>id = 0 자리표시</b> + <code>G.TEST_MODE = true</code> — <b>실제 결제(MarketplaceService) 호출은 절대 없어요!</b> Studio에서 발판을 누르면 무료로 바로 적용돼요.</p></div></div></div></section>
+<section id="tower"><h2>🏰 10층 타워 — 한 층씩</h2><p class="sub">모든 층이 실제 발판으로 만들어져 있어요. 층마다 높이 <b>24칸</b>씩 올라가고, 발판 총 <b>83개</b> · 체크포인트 <b>3곳</b>(1층 · 5층 🏁 · 꼭대기)! 3층에는 가짜 발판 1개, 8층에는 1초 뒤 사라지는 발판 4개 + 투명 발판 2개가 섞여 있어요.</p><div class="floor-card"><div class="floor-head"><span class="floor-num" style="background:#7ED9A0">1층</span><span class="floor-name">🪨 입문 징검다리</span><span class="cp-badge">🏁 체크포인트</span></div><p class="floor-desc">몸 풀기! 점프하며 징검다리 발판 8개를 차례로 건너요. 여기서 스피드런 타이머가 시작돼요!</p></div><div class="floor-card"><div class="floor-head"><span class="floor-num" style="background:#7CC4FF">2층</span><span class="floor-name">🚚 무빙 블록</span></div><p class="floor-desc">좌우·위아래로 움직이는 무빙 블록 3개 + 넓은 발판. 발판이 움직일 때 같이 태워줘요!</p></div><div class="floor-card"><div class="floor-head"><span class="floor-num" style="background:#C49BFF">3층</span><span class="floor-name">🎨 색깔 길 찾기 (가짜 1개 섞임)</span></div><p class="floor-desc">색깔 발판 8개 중 1개는 색이 살짝 다른 가짜 발판! 밟으면 뚫려요. 잘 보고 고르세요!</p></div><div class="floor-card"><div class="floor-head"><span class="floor-num" style="background:#FF9FCB">4층</span><span class="floor-name">🍮 통통 젤리 점프대</span></div><p class="floor-desc">젤리 발판 3개가 위로 통통 튕겨줘요! 높은 착지 발판으로 점프해서 올라가요.</p></div><div class="floor-card"><div class="floor-head"><span class="floor-num" style="background:#FFD166">5층</span><span class="floor-name">🏁 중간 체크포인트 + 레이저 회피</span><span class="cp-badge">🏁 체크포인트</span></div><p class="floor-desc">🏁 중간 체크포인트! 여기서 떨어지면 5층 입구로 돌아와요. 좌우로 쓸고 다니는 빨간 레이저 2개를 피해요!</p></div><div class="floor-card"><div class="floor-head"><span class="floor-num" style="background:#FF9F6B">6층</span><span class="floor-name">🌀 회전 막대 건너기</span></div><p class="floor-desc">큰 발판 위에서 빙글빙글 도는 막대를 뛰어넘어요! 맞으면 멀리 날아가요.</p></div><div class="floor-card"><div class="floor-head"><span class="floor-num" style="background:#9ADBD0">7층</span><span class="floor-name">🌉 좁은 외나무다리</span></div><p class="floor-desc">폭 1.8칸의 아주 좁은 외나무다리! 양쪽에 안전 턱이 있어요. 떨어지면 5층 체크포인트로.</p></div><div class="floor-card"><div class="floor-head"><span class="floor-num" style="background:#B7C4FF">8층</span><span class="floor-name">🪜 계단 + 사라지는 발판</span></div><p class="floor-desc">계단처럼 올라가는데 밟고 1초 뒤 사라지는 발판 4개 + 투명 발판 2개가 섞여 있어요!</p></div><div class="floor-card"><div class="floor-head"><span class="floor-num" style="background:#FFE066">9층</span><span class="floor-name">⚡ 스피드 코일 추천 질주 구간</span></div><p class="floor-desc">발판 사이가 넓어요! 스피드 코일을 쓰면 훨씬 쉽게 건너갈 수 있어요 (투명 발판 1개 포함).</p></div><div class="floor-card"><div class="floor-head"><span class="floor-num" style="background:#FF7E7E">10층</span><span class="floor-name">🏆 마지막 점프 + 꼭대기 승리 구역</span><span class="cp-badge">🏁 체크포인트</span></div><p class="floor-desc">마지막 점프를 넘으면 🏆 꼭대기 승리 구역! 🌈 무지개 카펫 · 🔫 레이저 총 · 🐞 버그 OFF/ON 장치를 무료로 받아요!</p></div><div class="okbox"><p class="ot">🗺️ 타워 한눈에</p><ul><li>층 높이: 1층 발판 Y=4 → 꼭대기 Y=244 (층마다 +24)</li><li>체크포인트: 1 · 5 · 10층 — 떨어지면 마지막 체크포인트로 복귀!</li><li>추락 판정: 발바닥 Y &lt; -18 또는 아래층으로 떨어져 착지하면 체크포인트로</li><li>바닥 로비: 🛡️ 버그 X 안전 구역 · 상점 발판 16개 · 1~3등 동상 3개</li></ul></div></section>
+<section id="bugs"><h2>🎲 30가지 버그 룰렛 — 20초 지속</h2><p class="sub">타워에 오르는 동안 <b>30가지 버그</b> 중 랜덤 1개가 <b>20초</b> 지속돼요. 지속 시간은 <code>G.BUG_DURATION</code> 하나만 바꾸면 전체 조정! 멀미가 나면 채팅 <code>!화면효과</code> 로 뒤집힘·글리치·반전 표시를 끌 수 있어요.</p><div class="codemeta"><span class="chip">⏳ 지속 20초</span><span class="chip">🎲 총 30가지</span><span class="chip">😈 조작·시야 8</span><span class="chip">🧱 맵·발판 8</span><span class="chip">🧍 캐릭터·물리 8</span><span class="chip">🌟 황금 꿀버그 6</span></div><h3>😈 조작·시야 (8종)</h3><div class="rgrid"><div class="rc" data-c="1"><span class="ic">🙃</span><div><p class="rt">#1 화면 상하 뒤집히기 <span class="mini">flip_screen</span></p><p class="rb">화면이 위아래 거꾸로! (서버 대안: 내 HUD가 180° 뒤집히고 점프력 ×1.3 · 화면효과 OFF 가능)</p></div></div><div class="rc" data-c="1"><span class="ic">📺</span><div><p class="rt">#2 화면 반쪽 글리치 <span class="mini">glitch_screen</span></p><p class="rb">화면 반쪽이 ERROR 노이즈로 깨져요! (HUD 글리치 · 화면효과 OFF 가능)</p></div></div><div class="rc" data-c="1"><span class="ic">🔄</span><div><p class="rt">#3 앞↔뒤 조작 반전 <span class="mini">reverse_frontback</span></p><p class="rb">앞으로 가면 뒤로! 이동속도를 음수로 만들어 진짜 뒷걸음으로 걸어요</p></div></div><div class="rc" data-c="1"><span class="ic">↔️</span><div><p class="rt">#4 좌↔우 조작 반전 <span class="mini">reverse_leftright</span></p><p class="rb">좌우가 반대로! (서버 대안: 좌우로 미는 돌풍이 불어요 + HUD 좌우반전 표시)</p></div></div><div class="rc" data-c="1"><span class="ic">⬆️</span><div><p class="rt">#5 점프 반전 <span class="mini">jump_reverse</span></p><p class="rb">가만히 있어도 0.45초마다 자동으로 폴짝폴짝 점프!</p></div></div><div class="rc" data-c="1"><span class="ic">🐢</span><div><p class="rt">#6 거북이 속도 <span class="mini">turtle_speed</span></p><p class="rb">이동 속도가 절반! (×0.5)</p></div></div><div class="rc" data-c="1"><span class="ic">🧊</span><div><p class="rt">#7 얼음 발바닥 <span class="mini">ice_feet</span></p><p class="rb">모든 타워 발판이 미끄러워요! (마찰 0.05)</p></div></div><div class="rc" data-c="1"><span class="ic">🌫️</span><div><p class="rt">#8 안개 자욱 <span class="mini">fog</span></p><p class="rb">앞이 뿌옇게! 가까이만 보여요 (FogEnd 40)</p></div></div></div><h3>🧱 맵·발판 (8종)</h3><div class="rgrid"><div class="rc" data-c="2"><span class="ic">🕳️</span><div><p class="rt">#9 지나온 땅 사라지기 <span class="mini">vanish_ground</span></p><p class="rb">밟고 1초 뒤 발판이 사라져요! 4초 뒤 다시 나타남</p></div></div><div class="rc" data-c="2"><span class="ic">✨</span><div><p class="rt">#10 랜덤 발판 깜빡이기 <span class="mini">blink_platforms</span></p><p class="rb">무작위 발판이 0.6초마다 투명↔보임 반복!</p></div></div><div class="rc" data-c="2"><span class="ic">⏱️</span><div><p class="rt">#11 30초 스피드런 <span class="mini">speedrun_30</span></p><p class="rb">30초 안에 다음 층에 못 가면 지금 층 길이 6초 동안 사라져요!</p></div></div><div class="rc" data-c="2"><span class="ic">🍮</span><div><p class="rt">#12 젤리 발판 <span class="mini">jelly_platforms</span></p><p class="rb">모든 발판이 젤리! 밟으면 높이 통통 튀어요!</p></div></div><div class="rc" data-c="2"><span class="ic">🚀</span><div><p class="rt">#13 무빙 발판 폭주 <span class="mini">moving_2x</span></p><p class="rb">무빙 발판 속도가 2배로 빨라져요!</p></div></div><div class="rc" data-c="2"><span class="ic">🟥</span><div><p class="rt">#14 가짜 발판 1개 섞임 <span class="mini">fake_platform</span></p><p class="rb">색이 살짝 다른 가짜 발판을 밟으면 뚫려요! (2.5초)</p></div></div><div class="rc" data-c="2"><span class="ic">🍔</span><div><p class="rt">#15 발판 1.5배 뚱뚱해짐 <span class="mini">fat_platforms</span></p><p class="rb">모든 발판이 1.5배 뚱뚱해져요! (꿀+웃김 · 더 쉬워짐)</p></div></div><div class="rc" data-c="2"><span class="ic">🌈</span><div><p class="rt">#16 발판 무지개 변신 <span class="mini">rainbow_platforms</span></p><p class="rb">발판 색이 무지개로 번쩍번쩍! (색만 변해요)</p></div></div></div><h3>🧍 캐릭터·물리 (8종)</h3><div class="rgrid"><div class="rc" data-c="3"><span class="ic">🎈</span><div><p class="rt">#17 대두 캐릭터 <span class="mini">big_head</span></p><p class="rb">머리가 3배 커져요!</p></div></div><div class="rc" data-c="3"><span class="ic">🐜</span><div><p class="rt">#18 미니 캐릭터 <span class="mini">mini_char</span></p><p class="rb">몸이 절반으로 작아져요! 틈 피하기 좋음</p></div></div><div class="rc" data-c="3"><span class="ic">🦖</span><div><p class="rt">#19 거인 캐릭터 <span class="mini">giant_char</span></p><p class="rb">몸이 1.7배 커져요!</p></div></div><div class="rc" data-c="3"><span class="ic">🌙</span><div><p class="rt">#20 달 중력 <span class="mini">moon_gravity</span></p><p class="rb">둥둥 천천히 떨어져요! (중력 90)</p></div></div><div class="rc" data-c="3"><span class="ic">🪨</span><div><p class="rt">#21 무거운 중력 <span class="mini">heavy_gravity</span></p><p class="rb">점프가 살짝 낮아져요! (점프력 ×0.7)</p></div></div><div class="rc" data-c="3"><span class="ic">💫</span><div><p class="rt">#22 몸이 빙글빙글 <span class="mini">spin_body</span></p><p class="rb">캐릭터가 계속 빙글빙글 돕니다!</p></div></div><div class="rc" data-c="3"><span class="ic">🌸</span><div><p class="rt">#23 발밑 핑크 꽃가루 폭발 <span class="mini">pink_pollen</span></p><p class="rb">핑크 꽃가루가 펑펑! 살짝 미끄러워요</p></div></div><div class="rc" data-c="3"><span class="ic">⏪</span><div><p class="rt">#24 갑자기 뒤로 1번 텔레포트 <span class="mini">teleport_back</span></p><p class="rb">3초 전 위치로 갑자기 순간이동!</p></div></div></div><h3>🌟 황금 꿀버그 (6종)</h3><div class="rgrid"><div class="rc" data-c="4"><span class="ic">🌟</span><div><p class="rt">#25 무료 무지개 카펫 등장! <span class="mini">gold_carpet</span></p><p class="rb">15초 동안 무지개 카펫 체험! 하늘로 둥둥 떠올라요</p></div></div><div class="rc" data-c="4"><span class="ic">💨</span><div><p class="rt">#26 무료 스피드 코일! <span class="mini">gold_speed</span></p><p class="rb">15초 동안 이동 속도 ×1.6!</p></div></div><div class="rc" data-c="4"><span class="ic">🦘</span><div><p class="rt">#27 무료 점프 코일! <span class="mini">gold_jump</span></p><p class="rb">15초 동안 점프력 ×1.5!</p></div></div><div class="rc" data-c="4"><span class="ic">👁️</span><div><p class="rt">#28 투명 발판 황금색으로 보임! <span class="mini">gold_vision</span></p><p class="rb">숨은 투명 발판이 반짝이는 황금색으로 보여요! (치트키)</p></div></div><div class="rc" data-c="4"><span class="ic">🪂</span><div><p class="rt">#29 떨어져도 1번 자동 구조! <span class="mini">gold_rescue</span></p><p class="rb">한 번 떨어져도 체크포인트가 아니라 방금 전 안전 위치로 구조!</p></div></div><div class="rc" data-c="4"><span class="ic">🪙</span><div><p class="rt">#30 보너스 코인 ×2 + 황금 폭죽 <span class="mini">gold_coins</span></p><p class="rb">20초 동안 얻는 코인이 2배! 황금 폭죽이 펑펑!</p></div></div></div><div class="hbox"><p class="ht">🖥️ 서버 단독 스크립트라서 — 카메라·조작 반전은 이렇게 처리했어요 (정직 표기)</p><p class="hb">· <b>#1 화면 상하 뒤집히기</b> → 카메라는 서버에서 못 돌리니 <b>내 HUD 4개 패널을 180° 뒤집는 대안</b> + 점프력 ×1.3 (화면효과 OFF면 원래대로)<br>· <b>#2 화면 반쪽 글리치</b> → HUD 오른쪽 반쪽에 <b>빨간 ERROR 글리치 패널</b>이 깜빡여요<br>· <b>#3 앞↔뒤 조작 반전</b> → <b>WalkSpeed를 음수로!</b> 진짜 뒷걸음으로 걸어요<br>· <b>#4 좌↔우 조작 반전</b> → 좌우로 미는 <b>돌풍</b> 가속 + HUD 반전 표시<br>· 나머지 26가지는 전부 실제 파트·속성·물리·파티클로 동작해요!</p></div><div class="okbox"><p class="ot">🌟 황금 꿀버그 &amp; 스피드런 규칙</p><ul><li>황금 꿀버그(25~30번)는 <b>룰렛이 준 행운 효과</b>라서 아이템 사용(usedItem)으로 치지 않아요 → 스피드런 기록 유지!</li><li>내가 직접 쓰는 아이템(코일·카펫 ON·슬랩·함정·바나나·폭탄·복귀·리롤·면역·스킵)은 <b>usedItem = true</b> → 그 판 기록 제외!</li></ul></div></section>
+<section id="top"><h2>🏆 꼭대기(완주) 보상 3종 — 무료!</h2><p class="sub">10층 마지막 점프를 넘어 <b>꼭대기 승리 구역(Y=244)</b>에 도착하면 보너스 <b>🪙 +100 코인</b>과 아래 <b>무료 보상 발판 3종</b>을 받을 수 있어요. 발판에 가까이 가서 <span class="kbd">E</span>/버튼!</p><div class="rgrid"><div class="rc" data-c="5"><span class="ic">🐞</span><div><p class="rt">🐞 버그 OFF/ON 장치 (본인 토글)</p><p class="rb">핫바에서 누르면 <b>내 버그를 끄거나 켤 수 있어요.</b> 끄면(OFF) 타워에서도 버그 룰렛이 멈춰요. 채팅 <code>!버그</code> 로도 토글!</p></div></div><div class="rc" data-c="5"><span class="ic">🌈</span><div><p class="rt">🌈 무지개 카펫 (타고 날기!)</p><p class="rb">핫바에서 켜면 발밑에 무지개 카펫이 깔리고 <b>하늘로 둥둥 떠올라요</b> (초당 +14 상승). 끄려면 다시 누르면 돼요.</p></div></div><div class="rc" data-c="6"><span class="ic">🔫</span><div><p class="rt">🔫 레이저 총 (제일 바닥으로!)</p><p class="rb">핫바에서 누르면 <b>사거리 50칸</b> 안의 다른 사람에게 레이저 발사! 맞은 사람은 <b>제일 바닥(로비)으로 보내지고</b>, <b>재피격 보호 2초</b>가 붙어요. 쿨타임 1초.</p></div></div><div class="rc" data-c="5"><span class="ic">↩️</span><div><p class="rt">↩️ 로비로 돌아가기</p><p class="rb">꼭대기에서 로비로 돌아가 새 스피드런을 시작할 수 있어요!</p></div></div></div></section>
+<section id="run"><h2>⏱️ 스피드런 순위권 (1~3등 동상)</h2><p class="sub">빨리 깬 사람 <b>1~3등</b>은 로비 앞 <b>동상(이름표 + 기록 시간)</b>과 스피드런 안내판에 영광의 이름이 남아요!</p><div class="flow"><div class="fi"><span class="fn">01</span><div><p class="ft">🏁 타이머 시작</p><p class="fb">로비에서 <b>1층 입구 발판</b>에 올라서면 스피드런 시작! <b>usedItem = false</b>로 초기화돼요.</p></div></div><div class="fi"><span class="fn">02</span><div><p class="ft">🏢 층을 오를 때마다</p><p class="fb">새 층 첫 도달 <b>🪙 +12 코인</b> · 5층 입구에서 <b>중간 체크포인트 🏁</b> 저장.</p></div></div><div class="fi"><span class="fn">03</span><div><p class="ft">🧰 아이템 사용 체크</p><p class="fb">코일·카펫 ON·슬랩·함정·바나나·폭탄·복귀·리롤·면역·스킵을 쓰면 <b>usedItem = true</b> → 이번 판 기록 제외! (황금 꿀버그는 제외 아님)</p></div></div><div class="fi"><span class="fn">04</span><div><p class="ft">🏆 꼭대기 도착</p><p class="fb">완주 시간 기록! <b>usedItem == false</b>일 때만 <b>1~3등</b>에 등재 + 동상 갱신 + 서버 전체 신기록 알림!</p></div></div></div><div class="okbox"><p class="ot">🥇 1~3등 동상</p><ul><li>로비 남쪽에 <b>🥇 1등 · 🥈 2등 · 🥉 3등 동상</b> 3개 — 이름표에 <b>이름 + 기록 시간</b> 표시!</li><li>기록은 <b>3개까지만</b> — 4명째부터는 3등 기록보다 빨라야 들어와요. (기록은 서버가 켜져 있는 동안 유지)</li><li>동상과 별개로 로비 입구 안내판에도 1~3등 명단을 실시간 표시해요.</li></ul></div></section>
+<section id="robux"><h2>💰 로벅스 상점 — 패스 6 + 상품 5</h2><p class="sub">모든 가격은 스크립트의 <code>G.PASSES</code> · <code>G.PRODUCTS</code> 표 한 곳에서 관리해요. 이 페이지 표는 Lua 상수와 자동 대조된답니다. 로비 로벅스 상점 발판 11개를 눌러서 테스트 구매(무료)!</p><h3>🎟️ 패스 6종 (한 번 사면 영구!)</h3><div class="tab"><div class="tr head c-pass"><span>패스</span><span class="r">가격</span><span>혜택</span></div><div class="tr c-pass"><span>⚡ 스피드 코일<span class="mini">pass_speed_coil · id=0</span></span><span class="r">149 R$</span><span>영구 스피드 코일 — 핫바에서 켜고 끄기! 이동 속도 ×1.6</span></div><div class="tr c-pass"><span>🦘 점프 코일<span class="mini">pass_jump_coil · id=0</span></span><span class="r">149 R$</span><span>영구 점프 코일 — 핫바에서 켜고 끄기! 점프력 ×1.5</span></div><div class="tr c-pass"><span>🌀 퓨전 코일<span class="mini">pass_fusion_coil · id=0</span></span><span class="r">249 R$</span><span>스피드+점프를 동시에! 핫바에서 한 번에 켜고 끄기</span></div><div class="tr c-pass"><span>🌈 무지개 카펫<span class="mini">pass_rainbow_carpet · id=0</span></span><span class="r">349 R$</span><span>타고 날기! 핫바에서 켜면 무지개 카펫을 타고 하늘로 둥둥 떠올라요</span></div><div class="tr c-pass"><span>👋 트롤 슬랩 / 무지개 슬랩<span class="mini">pass_troll_slab · id=0</span></span><span class="r">299 R$</span><span>사람 날리기! 누르면 10칸 안의 다른 사람을 하늘로 날려요 (쿨타임 3초)</span></div><div class="tr c-pass"><span>👑 관리자 어드민<span class="mini">pass_admin · id=0</span></span><span class="r">1,499 R$</span><span>하늘 낙뢰·운석·버그 무적 ON/OFF·코인/아이템 소환·벽치기·모든 트롤 아이템 + 비밀 🔥 화염의 슬랩(스치면 즉사!)</span></div></div><h3>🔁 로벅스 상품 5종 (반복 구매)</h3><div class="tab"><div class="tr head c-pass"><span>상품</span><span class="r">가격</span><span>내용</span></div><div class="tr c-pass"><span>🛟 떨어졌을 때 다시 복귀<span class="mini">prod_fall_rescue · id=0</span></span><span class="r">30 R$</span><span>떨어지기 직전 마지막 안전 위치/체크포인트로 즉시 복귀!</span></div><div class="tr c-pass"><span>🎲 버그 리롤<span class="mini">prod_bug_reroll · id=0</span></span><span class="r">25 R$</span><span>지금 버그를 지우고 룰렛을 한 번 더 돌려요!</span></div><div class="tr c-pass"><span>🛡️ 10초 버그 면역<span class="mini">prod_bug_immune · id=0</span></span><span class="r">39 R$</span><span>10초 동안 버그 룰렛이 멈춰요! (지금 버그도 사라짐)</span></div><div class="tr c-pass"><span>⏭️ 다음 층 스킵<span class="mini">prod_floor_skip · id=0</span></span><span class="r">49 R$</span><span>바로 다음 층 입구로 이동! (스피드런 기록에서는 제외)</span></div><div class="tr c-pass"><span>🌟 서버 전체 황금 꿀버그<span class="mini">prod_server_golden · id=0</span></span><span class="r">79 R$</span><span>서버의 모든 플레이어에게 20초 황금 꿀버그를 선물!</span></div></div><div class="hbox"><p class="ht">👑 관리자 어드민 패스 — 추천가 1,499 R$</p><p class="hb">아드님이 <i>"몇 로벅스가 좋을까요?"</i> 라고 물어서 <b>1,499 R$</b>을 추천값으로 정했어요. 가격은 상수 <code>G.ADMIN_PASS_PRICE</code> 하나로 바꿀 수 있어요!<br>혜택: 하늘 낙뢰(<code>!번개</code>) · 운석(<code>!운석</code>) · 버그 무적 ON/OFF(<code>!무적</code>) · 코인/아이템 소환(<code>!소환</code>) · 벽치기(<code>!벽치기</code>) · 모든 트롤 아이템 획득 + <b>비밀 아이템 🔥 화염의 슬랩</b> (진빨간색 + 불꽃 아우라 파티클/PointLight — <b>스치기만 해도 날아가고 즉사!</b>)</p></div><div class="hbox"><p class="ht">🧪 Studio 안전 테스트 모드 — 정직하게 알려요!</p><p class="hb">· 모든 패스·상품의 <b>id 는 0 자리표시</b>이고 <code>G.TEST_MODE = true</code> 예요.<br>· 스크립트는 <b>실제 결제(MarketplaceService.Prompt*Purchase)를 절대 호출하지 않아요</b> — Studio 에서 상점 발판을 누르면 <b>무료로 바로 적용</b>돼요.<br>· 나중에 진짜 판매를 붙이려면: Roblox <b>Creator Dashboard</b> 에서 패스·상품을 만들고 ID를 받은 뒤 <code>G.PASSES</code> · <code>G.PRODUCTS</code> 의 <code>id = 0</code> 을 실제 ID로 바꾸고, 결제 호출 코드를 따로 연결해야 해요 (다음 단계 로드맵).</p></div></section>
+<section id="coin"><h2>🪙 코인 상점 — 바닥 로비에서 코인으로 구매</h2><p class="sub">로비의 코인 상점 발판 5개 중 하나에 가까이 가서 <span class="kbd">E</span>/버튼을 누르면 코인이 차감되고 <b>바로 발동</b>해요! (로비에서도, 타워에서도 사용 가능 — 코인 부족하면 안내 메시지)</p><div class="tab"><div class="tr head c-coin"><span>코인 상품</span><span class="r">코인</span><span>효과</span></div><div class="tr c-coin"><span>⚡ 스피드 코일<span class="mini">coin_speed_coil</span></span><span class="r">300 코인</span><span>15초 동안 이동 속도 ×1.6</span></div><div class="tr c-coin"><span>🦘 점프 코일<span class="mini">coin_jump_coil</span></span><span class="r">300 코인</span><span>15초 동안 점프력 ×1.5</span></div><div class="tr c-coin"><span>🌀 퓨전 코일<span class="mini">coin_fusion_coil</span></span><span class="r">700 코인</span><span>15초 동안 스피드+점프 동시에!</span></div><div class="tr c-coin"><span>⚠️ 함정<span class="mini">coin_trap</span></span><span class="r">150 코인</span><span>발밑에 설치 — 밟은 사람 1.5초 스턴!</span></div><div class="tr c-coin"><span>👋 약한 슬랩 (일반 슬랩)<span class="mini">coin_slab</span></span><span class="r">200 코인</span><span>가까운 다른 사람을 가볍게 밀치기!</span></div></div><div class="okbox"><p class="ot">💡 코인 모으는 법</p><ul><li>새 층에 처음 도달할 때마다 <b>🪙 +12 코인</b></li><li>꼭대기 완주 보너스 <b>🪙 +100 코인</b></li><li>플레이타임 보상 1분 <b>+100</b> · 5분 <b>+200</b> · 황금 꿀버그 #30 <b>보너스 코인 ×2</b>!</li></ul></div></section>
+<section id="playtime"><h2>🎁 플레이타임 보상 — 오래 놀수록 보상!</h2><p class="sub">게임을 오래 할수록 자동으로 지급돼요! HUD 오른쪽 위 <b>보상바</b>에 다음 보상까지 남은 시간이 보여요. 모든 보상은 <b>Tool(핫바 도구)</b>로 주어져 숫자키/탭 → 클릭으로 사용!</p><div class="tab"><div class="tr head c-pt"><span>시간</span><span>보상</span><span>쿨타임·규칙</span></div><div class="tr c-pt"><span>1분</span><span>🪙 1분 보상: 🪙 100 코인</span><span>자동 지급</span></div><div class="tr c-pt"><span>5분</span><span>🍌 5분 보상: 🪙 200 코인 + 🍌 바나나 껍질 (쿨타임 1분)</span><span>🍌 쿨타임 60초(1분) · 사용 &amp; 수거 · 밟으면 미끄러져 넘어짐</span></div><div class="tr c-pt"><span>20분</span><span>💣 20분 보상: 💣 폭탄 (쿨타임 3분 = 180초)</span><span>💣 터치로 다른 사람에게 패스! 10초 뒤 폭발 사망 · 쿨타임 180초(3분)</span></div></div><div class="okbox"><p class="ot">🍌 바나나 껍질 · 💣 폭탄 자세히</p><ul><li><b>🍌 바나나 껍질</b>: 바닥에 놓기 → 다시 가까이서 누르면 <b>주워담기(수거)</b>. 다른 사람이 밟으면 <b>1.5초 스턴</b> + 미끄러져 날아가요! 쿨타임 <b>60초</b>.</li><li><b>💣 폭탄</b>: 누르면 내 위에 폭탄 등장(퓨즈 <b>10초</b>). 다른 사람을 <b>터치하면 패스</b>! 퓨즈가 다 되면 터져서 <b>체크포인트로 사망</b>. 쿨타임 <b>180초(3분)</b>.</li></ul></div></section>
+<section id="howto"><h2>✅ Studio 실행 체크리스트</h2><ol class="chk"><li><span class="n">01</span><span>Roblox Studio → <b>새 Baseplate 경험</b> 만들기 (템플릿: Baseplate).</span></li><li><span class="n">02</span><span>Explorer 에서 <b>ServerScriptService</b> → + → <b>Script</b> 추가 → 기본 코드를 모두 지워요.</span></li><li><span class="n">03</span><span>아래 <b>복사</b> 버튼을 누르고, 스튜디오 코드 창에서 <span class="kbd">Ctrl+V</span> (Mac 은 <span class="kbd">⌘+V</span>) 로 붙여넣어요.</span></li><li><span class="n">04</span><span><b>▶ Play</b> (F5) → Output 에 <b>🚀 [버그타워] v1.0 스크립트 시작!</b> → <b>✅ 1/5 로비 완료</b> → … → <b>✅ 5/5 기본 Baseplate 정리 완료</b> → <b>🎮 버그 타워 v1.0 준비 완료!</b> 가 보이고 빨간 오류가 없어야 해요.</span></li><li><span class="n">05</span><span>로비(🛡️ 버그 X 안전 구역)에서 <b>상점 발판 16개</b>(로벅스 패스 6 · 상품 5 · 코인 5)에 가까이 가서 <span class="kbd">E</span>/버튼으로 구매해요. (Studio 테스트 모드 = 무료!)</span></li><li><span class="n">06</span><span>로비 북쪽 <b>계단 4칸 → 1층 입문 징검다리</b>로 올라가면 <b>🏁 스피드런 시작</b>! 타워에 오르는 순간부터 <b>🎲 버그 룰렛 30종</b>이 <b>20초</b>씩 발동해요.</span></li><li><span class="n">07</span><span>아이템은 <b>핫바 도구(Tool)</b>를 숫자키/탭으로 장착 → 클릭/탭! 또는 채팅 명령: <code>!도움 !화면효과 !버그 !카펫 !레이저 !슬랩 !바나나 !폭탄 !복귀 !리롤 !면역 !스킵 !황금</code> (관리자: <code>!번개 !운석 !무적 !소환 !벽치기 !화염슬랩</code>).</span></li><li><span class="n">08</span><span>5층 입구는 <b>🏁 중간 체크포인트</b>! 바닥 로비 남쪽에 <b>1~3등 동상</b>과 스피드런 안내판이 있어요.</span></li><li><span class="n">09</span><span>꼭대기(Y=244) 승리 구역의 무료 발판 3개에서 <b>🌈 무지개 카펫 · 🔫 레이저 총 · 🐞 버그 OFF/ON 장치</b>를 받아요. <b>↩️ 로비로 돌아가기</b> 발판으로 내려와 다시 도전!</span></li><li><span class="n">10</span><span>기본 Baseplate·SpawnLocation 은 로비·타워·꼭대기가 다 만들어진 뒤 스크립트가 자동으로 정리해요 (<b>Terrain 은 유지</b>). 그냥 ▶ Play 하면 끝!</span></li></ol><h3>💬 채팅 명령어 전체</h3><div class="tab"><div class="tr head c-pass"><span>명령어</span><span class="r">종류</span><span>기능</span></div><div class="tr c-pass"><span>!도움</span><span class="r">기본</span><span>도움말을 Output과 토스트로 보여 줘요</span></div><div class="tr c-pass"><span>!화면효과</span><span class="r">기본</span><span>화면 뒤집힘 · 글리치 · 좌우반전 표시 OFF/ON (멀미 방지)</span></div><div class="tr c-pass"><span>!버그</span><span class="r">꼭대기 보상</span><span>🐞 버그 OFF/ON 장치 토글</span></div><div class="tr c-pass"><span>!카펫</span><span class="r">꼭대기 보상</span><span>🌈 무지개 카펫 비행 ON/OFF</span></div><div class="tr c-pass"><span>!레이저</span><span class="r">꼭대기 보상</span><span>🔫 레이저 총 발사 (맞은 사람 로비로 · 보호 2초)</span></div><div class="tr c-pass"><span>!슬랩</span><span class="r">패스</span><span>👋 트롤 슬랩으로 가까운 사람 날리기 (쿨 3초)</span></div><div class="tr c-pass"><span>!바나나</span><span class="r">5분 보상</span><span>🍌 바나나 껍질 놓기/주워담기 (쿨 60초)</span></div><div class="tr c-pass"><span>!폭탄</span><span class="r">20분 보상</span><span>💣 폭탄 소환 (터치 패스 · 10초 뒤 폭발 · 쿨 180초)</span></div><div class="tr c-pass"><span>!복귀</span><span class="r">상품 30 R$</span><span>🛟 떨어지기 직전 안전 위치/체크포인트로 복귀</span></div><div class="tr c-pass"><span>!리롤</span><span class="r">상품 25 R$</span><span>🎲 지금 버그 지우고 룰렛 다시 돌리기</span></div><div class="tr c-pass"><span>!면역</span><span class="r">상품 39 R$</span><span>🛡️ 10초 버그 면역</span></div><div class="tr c-pass"><span>!스킵</span><span class="r">상품 49 R$</span><span>⏭️ 다음 층 입구로 이동 (기록 제외)</span></div><div class="tr c-pass"><span>!황금</span><span class="r">상품 79 R$</span><span>🌟 서버 전체 황금 꿀버그 20초</span></div><div class="tr c-pass"><span>!번개 !운석 !무적 !소환 !벽치기 !화염슬랩</span><span class="r">관리자</span><span>👑 관리자 어드민 패스 전용!</span></div></div><div class="okbox"><p class="ot">이렇게 되면 성공!</p><ul><li>Output 에 <b>🚀 [버그타워] v1.0 스크립트 시작!</b> → <b>✅ 1/5 …</b> → <b>🎮 버그 타워 v1.0 준비 완료!</b> 로그가 차례대로 찍혀요.</li><li>로비 안전 바닥(노란 스폰) 위에 캐릭터가 <b>안전하게 서 있고</b>, 화면 맨 위에 <b>🛡️ 안전 구역 — 버그 X</b> 배너가 보여요.</li><li>타워에 오르면 맨 위 배너가 <b>🎲 버그 룰렛! [버그 이름] — 20초!</b> 로 바뀌어요.</li><li>로비 상점 발판에 가까이 가면 <b>E / 버튼</b> 프롬프트가 떠요.</li></ul></div><div class="hbox"><p class="ht">⚠️ 정직하게: 아직 검증하지 않은 것</p><p class="hb">이 페이지의 스크립트는 <b>Python Luau 파서 + mock Roblox 실행 테스트(오류 0건)</b>까지 통과했지만, <b>Roblox Studio ▶ Play 실제 런타임(물리·카메라·모바일 터치·발판 이동·스폰)은 아직 직접 켜서 확인하지 않았어요.</b> 처음 ▶ Play 할 때 Output 로그와 화면을 한 번 확인해 주세요!</p></div></section>
+<section id="code"><h2>📋 루아 코드 — 통째로 복사해서 붙여넣기</h2><p class="sub">ServerScriptService 에 <b>Script 1개</b>를 만들고 아래 <b>복사</b> 버튼 → 코드 창에 붙여넣으면 끝! 맨 위 <code>local G = {}</code> 하나로 모든 상수를 모아 <b>Luau 최상위 local 200개 제한</b>을 피했어요. 글자 수 <b>119,354자</b> (Roblox Studio 하드 한도 200,000자 아래 · 안전 한도 185,000자 이하)!</p><div class="codemeta"><span class="chip">📄 bug_tower.lua</span><span class="chip">3,415줄</span><span class="chip">약 139 KB</span><span class="chip">119,354자</span><span class="chip">ServerScriptService ▸ Script</span></div><div class="codebox"><div class="codebar"><span class="file"><span class="dot" aria-hidden="true"></span>ServerScriptService ▸ 버그 타워 v1.0</span><button type="button" class="copy-btn" aria-label="버그 타워 v1.0 루아 코드 복사">복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════════════════
+--  🐛 3. 버그 타워 (Bug Tower) v1.0 — Roblox Studio 단일 서버 스크립트
+--  초등 4학년 아드님이 직접 손으로 그린 기획서(IMG_8110 + design-notes.md)를
+--  그대로 게임으로 만든 것이다. ServerScriptService ▸ Script 1개에 통째로 붙여넣고 ▶ Play!
+-- ───────────────────────────────────────────────────────────────────────────
+--  [게임 규칙 한눈에]
+--   · 10층 타워 (제모타 = "잼민이는 못 깨는 타워" · 웃기고 쫄깃한 중하~중급)
+--       1층 입문 징검다리 → 2층 무빙 블록 → 3층 색깔 길 찾기(가짜 1개) →
+--       4층 통통 젤리 점프대 → 5층 중간 체크포인트 🏁 + 레이저 회피 →
+--       6층 회전 막대 → 7층 좁은 외나무다리 → 8층 계단+사라지는 발판 →
+--       9층 스피드 코일 추천 질주 → 10층 마지막 점프 + 🏆 꼭대기 승리 구역
+--   · 바닥(로비) = 🛡️ 버그 X 안전 구역 + 로벅스 상점 + 코인 상점 + 1~3등 동상
+--   · 타워에 오르는 동안 🎲 버그 룰렛: 30가지 버그 중 랜덤 1개가 20초 지속
+--       (20초 지속 = G.BUG_DURATION 하나만 바꾸면 전체 조정!)
+--   · 꼭대기 보상: 🐞 버그 OFF/ON 장치 · 🌈 무지개 카펫 · 🔫 레이저 총
+--   · 스피드런 순위: 타워 시작 → 꼭대기 시간. 아이템 사용 X(순수 클리어)만 1~3등 동상!
+--   · 로벅스 상점: 패스 6종(관리자 어드민 1,499 R$ + 비밀 🔥 화염의 슬랩 포함)
+--                  + 상품 5종(🛟 떨어졌을 때 다시 복귀 30 R$ 포함)
+--                  → 전부 id = 0 자리표시 + G.TEST_MODE = true (Studio 안전 테스트 모드)
+--                  → 실제 결제(MarketplaceService) 호출은 코드에 전혀 없다!
+--   · 코인 상점: 스피드 코일 · 점프 코일 · 퓨전 코일 · 함정 · 약한 슬랩
+--   · 플레이타임 보상: 1분 100코인 / 5분 200코인 + 🍌 바나나 껍질(쿨 1분) /
+--                       20분 💣 폭탄(쿨 3분)
+-- ───────────────────────────────────────────────────────────────────────────
+--  [조작 방법 — 단일 서버 스크립트라서 아주 중요!]
+--   Roblox 서버 스크립트 1개만으로는 클라이언트 클릭(GuiButton.Activated)을
+--   받을 수 없어서, 아래 3가지 서버 이벤트로 조작한다.
+--     ① 핫바 도구(Tool) — 아이템을 받으면 핫바에 생긴다. 숫자키/탭으로 장착 →
+--        클릭/탭(Activated → 서버 이벤트!)으로 사용. (코일·카펫·슬랩·레이저·장치·바나나·폭탄)
+--     ② 3D 상점 발판(ProximityPrompt) — 로비 발판에 가까이 가서 E/버튼 →
+--        그 발판의 패스·상품·코인 상품을 바로 구매/적용. 꼭대기 보상 발판도 같음.
+--     ③ 채팅 명령 — 아래 !명령어 (Player.Chatted → 서버 이벤트!)
+--        !도움  !화면효과  !버그  !카펫  !레이저  !슬랩  !바나나  !폭탄
+--        !복귀  !리롤  !면역  !스킵  !황금  (관리자: !번개 !운석 !무적 !소환 !벽치기 !화염슬랩)
+--   HUD(화면 맨 위 버그 배너·상태바·토스트)는 서버가 만드는 읽기 전용 표시판이다.
+-- ───────────────────────────────────────────────────────────────────────────
+--  [서버 단독 스크립트에서 카메라·조작 반전은 이렇게 처리 (정직 표기)]
+--   #1 화면 상하 뒤집히기 → 카메라를 서버에서 못 돌리므로 HUD 4개 패널을
+--        Rotation 180° 로 뒤집는 대안(화면효과 OFF 시 원래대로) + 점프력 ×1.3
+--   #2 화면 반쪽 글리치 → HUD 오른쪽 반쪽에 빨간 ERROR 글리치 패널(화면효과 OFF 가능)
+--   #3 앞↔뒤 조작 반전 → Humanoid.WalkSpeed 를 음수로! (진짜 뒷걸음으로 걸어요)
+--   #4 좌↔우 조작 반전 → 좌우로 미는 '돌풍' 가속 + HUD 좌우반전 표시(화면효과 OFF 가능)
+--   나머지 26가지는 전부 실제 파트·속성·물리·효과로 동작한다.
+-- ───────────────────────────────────────────────────────────────────────────
+--  [안전]
+--   · 최상위 local 은 `local G = {}` 딱 1개 → Luau 최상위 local 200개 한도 안전
+--   · 모든 상수·함수는 G 테이블에 모아서 함수 스코프 local 150개 미만 유지
+--   · 모든 위험한 호출은 G.safe(라벨, 함수) pcall 로 감싸고 warn("[버그타워 에러] …") 로그
+-- ═══════════════════════════════════════════════════════════════════════════
+
+print("🚀 [버그타워] v1.0 스크립트 시작!")
+
+local G = {}
+
+-- ── ① 기본 정보 ─────────────────────────────────────────────────────────────
+G.VERSION = "v1.0"
+G.GAME_NAME = "버그 타워"
+G.ENGLISH_NAME = "Bug Tower"
+G.VERSION_READY_LOG = "🎮 버그 타워 v1.0 준비 완료!"
+G.TEST_MODE = true
+G.ROBUX_ID_PLACEHOLDER = 0
+
+-- ── ② 서비스 ────────────────────────────────────────────────────────────────
+G.Workspace = game:GetService("Workspace")
+G.Players = game:GetService("Players")
+G.Lighting = game:GetService("Lighting")
+G.ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+-- ── ③ 버그 룰렛 ─────────────────────────────────────────────────────────────
+G.BUG_DURATION = 20                 -- ★ 모든 버그 지속 시간(초) — 여기만 바꾸면 전체 조정!
+G.BUG_COOLDOWN = 3                  -- 버그 끝난 뒤 다음 룰렛까지 쉬는 시간(초)
+G.BUG_TOTAL = 30                    -- 버그 총 개수
+G.BUG_IMMUNITY_SECONDS = 10         -- 🛡️ 10초 버그 면역 상품
+G.BUG_IMMUNITY_PRODUCT_SECONDS = 10
+G.BUG_BLINK_INTERVAL = 0.6          -- #10 발판 깜빡임 주기
+G.BUG_BLINK_CHANCE = 0.35           -- #10 한 번에 깜빡일 발판 비율
+G.BUG9_VANISH_DELAY = 1.0           -- #9 밟고 1초 뒤 사라짐
+G.BUG9_VANISH_HIDE = 4.0            -- #9 4초 동안 사라졌다가 다시 나타남
+G.BUG11_SPEEDRUN_SECONDS = 30       -- #11 30초 스피드런 제한
+G.BUG11_HIDE_SECONDS = 6            -- #11 못 가면 길이 사라지는 시간
+G.BUG_FAKE_DROP_SECONDS = 2.5       -- #14 가짜 발판이 뚫려 있는 시간
+G.BUG14_FAKE_COLOR = Color3.fromRGB(255, 150, 90)   -- 가짜 발판 색(살짝 다름!)
+G.FAT_PLATFORM_MULT = 1.5           -- #15 발판 1.5배 뚱뚱
+G.RAINBOW_INTERVAL = 0.15           -- #16 무지개 색 번쩍 주기
+G.BIGHEAD_MULT = 3                  -- #17 대두 3배
+G.MINI_SCALE = 0.5                  -- #18 미니 0.5배
+G.GIANT_SCALE = 1.7                 -- #19 거인 1.7배
+G.TELEPORT_BACK_SECONDS = 3         -- #24 3초 전 위치로
+G.TELEPORT_BACK_DELAY = 0.4         -- #24 발동 뒤 살짝 뒤에 순간이동
+G.SIDE_GUST_FORCE = 26              -- #4 좌우 돌풍 세기
+G.SIDE_GUST_INTERVAL = 0.3          -- #4 돌풍 주기
+G.AUTOJUMP_INTERVAL = 0.45          -- #5 자동 점프 주기
+G.SPIN_STEP_DEG = 45                -- #22 빙글빙글 회전 각도(틱마다)
+G.ICE_FRICTION = 0.05               -- #7 얼음 마찰
+G.POLLEN_FRICTION = 0.35            -- #23 꽃가루 살짝 미끄러움
+G.FOG_START = 0                     -- #8 안개 시작
+G.FOG_END = 40                      -- #8 안개 끝(가까이만 보임)
+G.FOG_COLOR = Color3.fromRGB(205, 205, 215)
+
+-- ── ④ 타워 크기·물리 ────────────────────────────────────────────────────────
+G.TOWER_BASE_Y = 4                  -- 1층 발판 윗면 높이
+G.FLOOR_COUNT = 10                  -- 10층 타워
+G.FLOOR_HEIGHT = 24                 -- 층마다 높이 차이
+G.TOWER_Z = -100                    -- 타워 중심 Z (로비 북쪽 = -Z)
+G.TOP_Y = 244                       -- 꼭대기 승리 구역 윗면 높이 (4 + 10×24)
+G.ROOT_HEIGHT = 3.0                 -- HumanoidRootPart 중심이 발바닥보다 위인 높이
+G.LOBBY_SIZE = 120
+G.LOBBY_Z = -6
+G.LOBBY_TOP_Y = 0
+G.FALL_LIMIT_Y = -18                -- 발바닥이 이 아래로 가면 떨어짐!
+G.SPAWN_POS = Vector3.new(0, 3.5, 12)
+G.LOBBY_SPAWN_POS = Vector3.new(0, 3.5, 12)
+G.SPEED_BASE = 16
+G.JUMP_BASE = 50
+G.GRAVITY_DEFAULT = 196.2
+G.LOW_GRAVITY = 90                  -- #20 달 중력
+G.HEAVY_JUMP_MULT = 0.7             -- #21 무거운 중력(점프 낮아짐)
+G.TURTLE_MULT = 0.5                 -- #6 거북이 속도
+G.FLIP_JUMP_MULT = 1.3              -- #1 HUD 뒤집힘 대안(점프력 ↑)
+G.TICK_SECONDS = 0.2                -- 메인 루프 간격(초)
+G.HISTORY_STEP = 0.5                -- 3초 전 위치 기록 간격
+G.HISTORY_KEEP_SECONDS = 6          -- 위치 기록 보관 시간
+G.CHECKPOINT_FLOORS = { 1, 5, 10 }  -- 체크포인트 층 (1층 입구 · 5층 중간 🏁 · 꼭대기)
+G.COIN_NEW_FLOOR = 12               -- 새 층에 처음 도달할 때 코인
+G.COIN_FINISH = 100                 -- 꼭대기 완주 보너스 코인
+G.COIN_PICKUP = 50                  -- 관리자 소환 코인 하나
+G.STATUE_COUNT = 3                  -- 1~3등 동상
+G.RECORD_LIMIT = 3                  -- 스피드런 기록 1~3등
+G.FALL_RESCUE_WINDOW = 15           -- 🛟 복귀 상품 쓸 수 있는 시간
+G.VANISH_STEP_DELAY = 1.0           -- 8층 사라지는 발판: 밟고 1초 뒤
+G.VANISH_RETURN = 3.0               -- 8층 사라지는 발판: 3초 뒤 복구
+G.FLOOR3_FAKE_MIN = 3               -- 3층 가짜 발판 후보 시작 번호
+G.FLOOR3_FAKE_MAX = 7               -- 3층 가짜 발판 후보 끝 번호
+G.MOVING_CARRY_TOL = 2.5            -- 무빙 발판이 사람을 태우는 판정
+G.SPINNER_SPEED = 3.0               -- 6층 회전 막대 속도 (라디안/초 = 약 172°/초)
+G.SPINNER_KNOCK = 78                -- 회전 막대에 맞으면 날아가는 힘
+G.SPINNER_UP = 38
+G.SPINNER_COOLDOWN = 0.8
+G.LASER_TOUCH_COOLDOWN = 1.2        -- 5층 레이저에 연속으로 맞지 않게
+G.JELLY_VELOCITY = 82               -- 젤리 발판 튕김 속도(위로)
+G.JELLY_COOLDOWN = 0.35
+
+-- ── ⑤ 꼭대기 보상 · 레이저 총 ───────────────────────────────────────────────
+G.LASER_RANGE = 50                  -- 레이저 총 사거리
+G.LASER_COOLDOWN = 1.0              -- 레이저 총 쿨타임
+G.LASER_IMMUNITY = 2.0              -- 재피격 보호 2초
+G.CARPET_SIZE = Vector3.new(5, 0.4, 4)
+G.CARPET_LIFT = 14                  -- 카펫 타고 올라가는 속도(위로)
+
+-- ── ⑥ 아이템 · 슬랩 · 함정 · 바나나 · 폭탄 ──────────────────────────────────
+G.SPEED_COIL_MULT = 1.6
+G.JUMP_COIL_MULT = 1.5
+G.COIL_SECONDS = 15
+G.GOLD_COIL_SECONDS = 15            -- 황금 꿀버그 무료 코일 15초
+G.GOLD_CARPET_SECONDS = 15          -- 황금 꿀버그 무료 카펫 15초
+G.SLAB_RANGE = 10                   -- 슬랩이 닿는 거리
+G.SLAB_COOLDOWN = 2.0
+G.SLAB_KNOCK = 60
+G.SLAB_UP = 30
+G.TROLL_SLAB_RANGE = 10
+G.TROLL_SLAB_COOLDOWN = 3.0
+G.TROLL_SLAB_KNOCK = 120
+G.TROLL_SLAB_UP = 60
+G.WEAK_SLAB_RANGE = 8
+G.FLAME_SLAB_RANGE = 8              -- 🔥 화염의 슬랩: 스치기만 해도!
+G.FLAME_SLAB_KNOCK = 140
+G.FLAME_SLAB_UP = 80
+G.FLAME_SLAB_IMMUNITY = 2.0
+G.TRAP_COST = 150
+G.TRAP_STUN = 1.5
+G.TRAP_LIFETIME = 30
+G.TRAP_MAX_PER_PLAYER = 2
+G.TRAP_SIZE = 5
+G.TRAP_SAFE_TIME = 1.0
+G.BANANA_COOLDOWN = 60              -- 🍌 쿨타임 1분
+G.BANANA_STUN = 1.5
+G.BANANA_LIFETIME = 30
+G.BANANA_COLLECT_RANGE = 8
+G.BOMB_FUSE = 10                    -- 💣 시간 초과 폭발까지
+G.BOMB_COOLDOWN = 180               -- 💣 쿨타임 3분(180초)
+G.BOMB_TRANSFER_RANGE = 5
+G.BOMB_TRANSFER_IMMUNITY = 0.6
+G.ADMIN_LIGHTNING_HEIGHT = 22
+G.ADMIN_METEOR_FALL = 2.0
+G.ADMIN_WALLPUSH_RANGE = 20
+G.ADMIN_WALLPUSH_KNOCK = 160
+G.ADMIN_WALLPUSH_UP = 70
+G.ADMIN_SUMMON_COINS = 6
+G.ADMIN_SUMMON_RADIUS = 8
+
+-- ── ⑦ 로벅스 가격 상수 (여기만 바꾸면 상점·페이지 표가 같이 바뀜!) ──────────
+G.PRICE_SPEED_COIL = 149
+G.PRICE_JUMP_COIL = 149
+G.PRICE_FUSION_COIL = 249
+G.PRICE_RAINBOW_CARPET = 349
+G.PRICE_TROLL_SLAB = 299
+G.ADMIN_PASS_PRICE = 1499           -- 👑 관리자 어드민 추천가 1,499 R$ (아드님: "몇 로벅스가 좋을까요?")
+G.ADMIN_PASS_PRICE_NOTE = "추천가 1,499 R$ — G.ADMIN_PASS_PRICE 만 바꾸면 가격이 바뀌어요"
+G.PRICE_FALL_RESCUE = 30
+G.PRICE_BUG_REROLL = 25
+G.PRICE_BUG_IMMUNE = 39
+G.PRICE_FLOOR_SKIP = 49
+G.PRICE_SERVER_GOLDEN = 79
+G.COIN_COST_SPEED_COIL = 300
+G.COIN_COST_JUMP_COIL = 300
+G.COIN_COST_FUSION_COIL = 700
+G.COIN_COST_TRAP = 150
+G.COIN_COST_WEAK_SLAB = 200
+
+-- ── ⑧ 로벅스 상품 표 (패스 6 + 상품 5 · 전부 id = 0 자리표시 · 실제 결제 없음) ─
+G.PRODUCT_KIND_PASS = "pass"
+G.PRODUCT_KIND_DEV = "product"
+
+G.PASSES = {
+	{ id = 0, key = "pass_speed_coil", icon = "⚡", name = "스피드 코일", price = G.PRICE_SPEED_COIL, tool = "speed",
+	  desc = "영구 스피드 코일 — 핫바에서 켜고 끄기! 이동 속도 ×1.6" },
+	{ id = 0, key = "pass_jump_coil", icon = "🦘", name = "점프 코일", price = G.PRICE_JUMP_COIL, tool = "jump",
+	  desc = "영구 점프 코일 — 핫바에서 켜고 끄기! 점프력 ×1.5" },
+	{ id = 0, key = "pass_fusion_coil", icon = "🌀", name = "퓨전 코일", price = G.PRICE_FUSION_COIL, tool = "fusion",
+	  desc = "스피드+점프를 동시에! 핫바에서 한 번에 켜고 끄기" },
+	{ id = 0, key = "pass_rainbow_carpet", icon = "🌈", name = "무지개 카펫", price = G.PRICE_RAINBOW_CARPET, tool = "carpet",
+	  desc = "타고 날기! 핫바에서 켜면 무지개 카펫을 타고 하늘로 둥둥 떠올라요" },
+	{ id = 0, key = "pass_troll_slab", icon = "👋", name = "트롤 슬랩 / 무지개 슬랩", price = G.PRICE_TROLL_SLAB, tool = "troll_slab",
+	  desc = "사람 날리기! 누르면 10칸 안의 다른 사람을 하늘로 날려요 (쿨타임 3초)" },
+	{ id = 0, key = "pass_admin", icon = "👑", name = "관리자 어드민", price = G.ADMIN_PASS_PRICE, tool = "flame_slab",
+	  desc = "하늘 낙뢰·운석·버그 무적 ON/OFF·코인/아이템 소환·벽치기·모든 트롤 아이템 + 비밀 🔥 화염의 슬랩(스치면 즉사!)" },
+}
+
+G.PRODUCTS = {
+	{ id = 0, key = "prod_fall_rescue", icon = "🛟", name = "떨어졌을 때 다시 복귀", price = G.PRICE_FALL_RESCUE,
+	  desc = "떨어지기 직전 마지막 안전 위치/체크포인트로 즉시 복귀!" },
+	{ id = 0, key = "prod_bug_reroll", icon = "🎲", name = "버그 리롤", price = G.PRICE_BUG_REROLL,
+	  desc = "지금 버그를 지우고 룰렛을 한 번 더 돌려요!" },
+	{ id = 0, key = "prod_bug_immune", icon = "🛡️", name = "10초 버그 면역", price = G.PRICE_BUG_IMMUNE,
+	  desc = "10초 동안 버그 룰렛이 멈춰요! (지금 버그도 사라짐)" },
+	{ id = 0, key = "prod_floor_skip", icon = "⏭️", name = "다음 층 스킵", price = G.PRICE_FLOOR_SKIP,
+	  desc = "바로 다음 층 입구로 이동! (스피드런 기록에서는 제외)" },
+	{ id = 0, key = "prod_server_golden", icon = "🌟", name = "서버 전체 황금 꿀버그", price = G.PRICE_SERVER_GOLDEN,
+	  desc = "서버의 모든 플레이어에게 20초 황금 꿀버그를 선물!" },
+}
+
+-- ── ⑨ 코인 상점 (바닥 로비에서 코인으로 구매 · 사면 바로 발동!) ─────────────
+G.COIN_SHOP = {
+	{ key = "coin_speed_coil", icon = "⚡", name = "스피드 코일", cost = G.COIN_COST_SPEED_COIL,
+	  effect = "15초 동안 이동 속도 ×1.6" },
+	{ key = "coin_jump_coil", icon = "🦘", name = "점프 코일", cost = G.COIN_COST_JUMP_COIL,
+	  effect = "15초 동안 점프력 ×1.5" },
+	{ key = "coin_fusion_coil", icon = "🌀", name = "퓨전 코일", cost = G.COIN_COST_FUSION_COIL,
+	  effect = "15초 동안 스피드+점프 동시에!" },
+	{ key = "coin_trap", icon = "⚠️", name = "함정", cost = G.COIN_COST_TRAP,
+	  effect = "발밑에 설치 — 밟은 사람 1.5초 스턴!" },
+	{ key = "coin_slab", icon = "👋", name = "약한 슬랩 (일반 슬랩)", cost = G.COIN_COST_WEAK_SLAB,
+	  effect = "가까운 다른 사람을 가볍게 밀치기!" },
+}
+
+-- ── ⑩ 플레이타임 보상 3단계 ─────────────────────────────────────────────────
+G.PLAYTIME_REWARDS = {
+	{ stage = 1, seconds = 60, coins = 100, item = "", icon = "🪙",
+	  text = "1분 보상: 🪙 100 코인" },
+	{ stage = 2, seconds = 300, coins = 200, item = "banana", icon = "🍌",
+	  text = "5분 보상: 🪙 200 코인 + 🍌 바나나 껍질 (쿨타임 1분)" },
+	{ stage = 3, seconds = 1200, coins = 0, item = "bomb", icon = "💣",
+	  text = "20분 보상: 💣 폭탄 (쿨타임 3분 = 180초)" },
+}
+
+-- ── ⑪ 30가지 버그 룰렛 전체 목록 (조작·시야 8 · 맵·발판 8 · 캐릭터·물리 8 · 황금 꿀버그 6) ─
+G.BUG_CATS = { "조작·시야", "맵·발판", "캐릭터·물리", "황금 꿀버그" }
+G.BUG_CAT_ICONS = { ["조작·시야"] = "😈", ["맵·발판"] = "🧱", ["캐릭터·물리"] = "🧍", ["황금 꿀버그"] = "🌟" }
+
+G.BUGS = {
+	-- 😈 조작 · 시야 버그 (8종)
+	{ id = 1, key = "flip_screen", icon = "🙃", cat = "조작·시야", name = "화면 상하 뒤집히기",
+	  desc = "화면이 위아래 거꾸로! (서버 대안: 내 HUD가 180° 뒤집히고 점프력 ×1.3 · 화면효과 OFF 가능)" },
+	{ id = 2, key = "glitch_screen", icon = "📺", cat = "조작·시야", name = "화면 반쪽 글리치",
+	  desc = "화면 반쪽이 ERROR 노이즈로 깨져요! (HUD 글리치 · 화면효과 OFF 가능)" },
+	{ id = 3, key = "reverse_frontback", icon = "🔄", cat = "조작·시야", name = "앞↔뒤 조작 반전",
+	  desc = "앞으로 가면 뒤로! 이동속도를 음수로 만들어 진짜 뒷걸음으로 걸어요" },
+	{ id = 4, key = "reverse_leftright", icon = "↔️", cat = "조작·시야", name = "좌↔우 조작 반전",
+	  desc = "좌우가 반대로! (서버 대안: 좌우로 미는 돌풍이 불어요 + HUD 좌우반전 표시)" },
+	{ id = 5, key = "jump_reverse", icon = "⬆️", cat = "조작·시야", name = "점프 반전",
+	  desc = "가만히 있어도 0.45초마다 자동으로 폴짝폴짝 점프!" },
+	{ id = 6, key = "turtle_speed", icon = "🐢", cat = "조작·시야", name = "거북이 속도",
+	  desc = "이동 속도가 절반! (×0.5)" },
+	{ id = 7, key = "ice_feet", icon = "🧊", cat = "조작·시야", name = "얼음 발바닥",
+	  desc = "모든 타워 발판이 미끄러워요! (마찰 0.05)" },
+	{ id = 8, key = "fog", icon = "🌫️", cat = "조작·시야", name = "안개 자욱",
+	  desc = "앞이 뿌옇게! 가까이만 보여요 (FogEnd 40)" },
+	-- 🧱 맵 · 발판 버그 (8종)
+	{ id = 9, key = "vanish_ground", icon = "🕳️", cat = "맵·발판", name = "지나온 땅 사라지기",
+	  desc = "밟고 1초 뒤 발판이 사라져요! 4초 뒤 다시 나타남" },
+	{ id = 10, key = "blink_platforms", icon = "✨", cat = "맵·발판", name = "랜덤 발판 깜빡이기",
+	  desc = "무작위 발판이 0.6초마다 투명↔보임 반복!" },
+	{ id = 11, key = "speedrun_30", icon = "⏱️", cat = "맵·발판", name = "30초 스피드런",
+	  desc = "30초 안에 다음 층에 못 가면 지금 층 길이 6초 동안 사라져요!" },
+	{ id = 12, key = "jelly_platforms", icon = "🍮", cat = "맵·발판", name = "젤리 발판",
+	  desc = "모든 발판이 젤리! 밟으면 높이 통통 튀어요!" },
+	{ id = 13, key = "moving_2x", icon = "🚀", cat = "맵·발판", name = "무빙 발판 폭주",
+	  desc = "무빙 발판 속도가 2배로 빨라져요!" },
+	{ id = 14, key = "fake_platform", icon = "🟥", cat = "맵·발판", name = "가짜 발판 1개 섞임",
+	  desc = "색이 살짝 다른 가짜 발판을 밟으면 뚫려요! (2.5초)" },
+	{ id = 15, key = "fat_platforms", icon = "🍔", cat = "맵·발판", name = "발판 1.5배 뚱뚱해짐",
+	  desc = "모든 발판이 1.5배 뚱뚱해져요! (꿀+웃김 · 더 쉬워짐)" },
+	{ id = 16, key = "rainbow_platforms", icon = "🌈", cat = "맵·발판", name = "발판 무지개 변신",
+	  desc = "발판 색이 무지개로 번쩍번쩍! (색만 변해요)" },
+	-- 🧍 캐릭터 · 물리 버그 (8종)
+	{ id = 17, key = "big_head", icon = "🎈", cat = "캐릭터·물리", name = "대두 캐릭터",
+	  desc = "머리가 3배 커져요!" },
+	{ id = 18, key = "mini_char", icon = "🐜", cat = "캐릭터·물리", name = "미니 캐릭터",
+	  desc = "몸이 절반으로 작아져요! 틈 피하기 좋음" },
+	{ id = 19, key = "giant_char", icon = "🦖", cat = "캐릭터·물리", name = "거인 캐릭터",
+	  desc = "몸이 1.7배 커져요!" },
+	{ id = 20, key = "moon_gravity", icon = "🌙", cat = "캐릭터·물리", name = "달 중력",
+	  desc = "둥둥 천천히 떨어져요! (중력 90)" },
+	{ id = 21, key = "heavy_gravity", icon = "🪨", cat = "캐릭터·물리", name = "무거운 중력",
+	  desc = "점프가 살짝 낮아져요! (점프력 ×0.7)" },
+	{ id = 22, key = "spin_body", icon = "💫", cat = "캐릭터·물리", name = "몸이 빙글빙글",
+	  desc = "캐릭터가 계속 빙글빙글 돕니다!" },
+	{ id = 23, key = "pink_pollen", icon = "🌸", cat = "캐릭터·물리", name = "발밑 핑크 꽃가루 폭발",
+	  desc = "핑크 꽃가루가 펑펑! 살짝 미끄러워요" },
+	{ id = 24, key = "teleport_back", icon = "⏪", cat = "캐릭터·물리", name = "갑자기 뒤로 1번 텔레포트",
+	  desc = "3초 전 위치로 갑자기 순간이동!" },
+	-- 🌟 황금 꿀버그 (6종 — 대박!)
+	{ id = 25, key = "gold_carpet", icon = "🌟", cat = "황금 꿀버그", name = "무료 무지개 카펫 등장!",
+	  desc = "15초 동안 무지개 카펫 체험! 하늘로 둥둥 떠올라요" },
+	{ id = 26, key = "gold_speed", icon = "💨", cat = "황금 꿀버그", name = "무료 스피드 코일!",
+	  desc = "15초 동안 이동 속도 ×1.6!" },
+	{ id = 27, key = "gold_jump", icon = "🦘", cat = "황금 꿀버그", name = "무료 점프 코일!",
+	  desc = "15초 동안 점프력 ×1.5!" },
+	{ id = 28, key = "gold_vision", icon = "👁️", cat = "황금 꿀버그", name = "투명 발판 황금색으로 보임!",
+	  desc = "숨은 투명 발판이 반짝이는 황금색으로 보여요! (치트키)" },
+	{ id = 29, key = "gold_rescue", icon = "🪂", cat = "황금 꿀버그", name = "떨어져도 1번 자동 구조!",
+	  desc = "한 번 떨어져도 체크포인트가 아니라 방금 전 안전 위치로 구조!" },
+	{ id = 30, key = "gold_coins", icon = "🪙", cat = "황금 꿀버그", name = "보너스 코인 ×2 + 황금 폭죽",
+	  desc = "20초 동안 얻는 코인이 2배! 황금 폭죽이 펑펑!" },
+}
+
+-- ── ⑫ 10층 타워 구성 (아드님 기획서 그대로) ─────────────────────────────────
+G.FLOORS = {
+	{ floor = 1, icon = "🪨", name = "입문 징검다리", checkpoint = true,
+	  desc = "몸 풀기! 점프하며 징검다리 발판 8개를 차례로 건너요. 여기서 스피드런 타이머가 시작돼요!" },
+	{ floor = 2, icon = "🚚", name = "무빙 블록", checkpoint = false,
+	  desc = "좌우·위아래로 움직이는 무빙 블록 3개 + 넓은 발판. 발판이 움직일 때 같이 태워줘요!" },
+	{ floor = 3, icon = "🎨", name = "색깔 길 찾기 (가짜 1개 섞임)", checkpoint = false,
+	  desc = "색깔 발판 8개 중 1개는 색이 살짝 다른 가짜 발판! 밟으면 뚫려요. 잘 보고 고르세요!" },
+	{ floor = 4, icon = "🍮", name = "통통 젤리 점프대", checkpoint = false,
+	  desc = "젤리 발판 3개가 위로 통통 튕겨줘요! 높은 착지 발판으로 점프해서 올라가요." },
+	{ floor = 5, icon = "🏁", name = "중간 체크포인트 + 레이저 회피", checkpoint = true,
+	  desc = "🏁 중간 체크포인트! 여기서 떨어지면 5층 입구로 돌아와요. 좌우로 쓸고 다니는 빨간 레이저 2개를 피해요!" },
+	{ floor = 6, icon = "🌀", name = "회전 막대 건너기", checkpoint = false,
+	  desc = "큰 발판 위에서 빙글빙글 도는 막대를 뛰어넘어요! 맞으면 멀리 날아가요." },
+	{ floor = 7, icon = "🌉", name = "좁은 외나무다리", checkpoint = false,
+	  desc = "폭 1.8칸의 아주 좁은 외나무다리! 양쪽에 안전 턱이 있어요. 떨어지면 5층 체크포인트로." },
+	{ floor = 8, icon = "🪜", name = "계단 + 사라지는 발판", checkpoint = false,
+	  desc = "계단처럼 올라가는데 밟고 1초 뒤 사라지는 발판 4개 + 투명 발판 2개가 섞여 있어요!" },
+	{ floor = 9, icon = "⚡", name = "스피드 코일 추천 질주 구간", checkpoint = false,
+	  desc = "발판 사이가 넓어요! 스피드 코일을 쓰면 훨씬 쉽게 건너갈 수 있어요 (투명 발판 1개 포함)." },
+	{ floor = 10, icon = "🏆", name = "마지막 점프 + 꼭대기 승리 구역", checkpoint = true,
+	  desc = "마지막 점프를 넘으면 🏆 꼭대기 승리 구역! 🌈 무지개 카펫 · 🔫 레이저 총 · 🐞 버그 OFF/ON 장치를 무료로 받아요!" },
+}
+
+-- ── ⑬ 색깔 팔레트 ───────────────────────────────────────────────────────────
+G.FLOOR_COLORS = {
+	Color3.fromRGB(126, 217, 160),   -- 1층 민트
+	Color3.fromRGB(124, 196, 255),   -- 2층 하늘
+	Color3.fromRGB(196, 155, 255),   -- 3층 보라
+	Color3.fromRGB(255, 159, 203),   -- 4층 핑크
+	Color3.fromRGB(255, 209, 102),   -- 5층 노랑
+	Color3.fromRGB(255, 159, 107),   -- 6층 주황
+	Color3.fromRGB(154, 219, 208),   -- 7층 청록
+	Color3.fromRGB(183, 196, 255),   -- 8층 라벤더
+	Color3.fromRGB(255, 224, 102),   -- 9층 골드
+	Color3.fromRGB(255, 126, 126),   -- 10층 코랄
+}
+G.GOLD_COLOR = Color3.fromRGB(255, 205, 40)
+G.RAINBOW = {
+	Color3.fromRGB(255, 80, 80), Color3.fromRGB(255, 150, 60), Color3.fromRGB(255, 230, 70),
+	Color3.fromRGB(90, 220, 110), Color3.fromRGB(70, 180, 255), Color3.fromRGB(150, 110, 255),
+	Color3.fromRGB(255, 110, 220),
+}
+G.MEDALS = { "🥇", "🥈", "🥉" }
+G.BODY_PART_NAMES = {
+	["Head"] = true, ["Torso"] = true, ["UpperTorso"] = true, ["LowerTorso"] = true,
+	["Left Arm"] = true, ["Right Arm"] = true, ["Left Leg"] = true, ["Right Leg"] = true,
+	["LeftUpperArm"] = true, ["LeftLowerArm"] = true, ["LeftHand"] = true,
+	["RightUpperArm"] = true, ["RightLowerArm"] = true, ["RightHand"] = true,
+	["LeftUpperLeg"] = true, ["LeftLowerLeg"] = true, ["LeftFoot"] = true,
+	["RightUpperLeg"] = true, ["RightLowerLeg"] = true, ["RightFoot"] = true,
+}
+
+-- ── ⑭ 채팅 명령 도움말 ──────────────────────────────────────────────────────
+G.CHAT_HELP_LINES = {
+	"🐛 버그 타워 도움말 — 채팅 명령어",
+	"· !화면효과 — 화면 뒤집힘·글리치·돌풍 표시 OFF/ON (멀미 방지)",
+	"· !버그 — 🐞 버그 OFF/ON 장치 (꼭대기에서 획득)",
+	"· !카펫 — 🌈 무지개 카펫 비행 ON/OFF · !레이저 — 🔫 레이저 총 발사",
+	"· !슬랩 — 👋 트롤 슬랩 · !바나나 — 🍌 바나나 껍질 · !폭탄 — 💣 폭탄",
+	"· !복귀 — 🛟 떨어졌을 때 복귀 (30 R$) · !리롤 — 🎲 버그 리롤 (25 R$)",
+	"· !면역 — 🛡️ 10초 버그 면역 (39 R$) · !스킵 — ⏭️ 다음 층 스킵 (49 R$) · !황금 — 🌟 서버 전체 황금 꿀버그 (79 R$)",
+	"· 상점은 로비의 상점 발판을 가까이 가서 E(또는 버튼)로 구매해요! (Studio 테스트 모드 = 무료)",
+	"· 관리자 명령: !번개 !운석 !무적 !소환 !벽치기 !화염슬랩",
+}
+
+G.ORIG_FOG = { start = 0, endAt = 1000, color = Color3.fromRGB(205, 205, 215) }
+G.stats = {}
+G.platforms = {}
+G.floorPlatforms = {}
+G.movingPlatforms = {}
+G.traps = {}
+G.fxList = {}
+G.records = {}
+G.modes = {}
+G.shopPads = {}
+G.statues = {}
+G.pickups = {}
+
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ① 공용 도우미 (시간 · 안전 실행 · 파트 · 이름표 · ProximityPrompt)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.getNow()
+	return time()
+end
+
+function G.safe(label, fn, ...)
+	local ok, err = pcall(fn, ...)
+	if not ok then
+		warn("[버그타워 에러] " .. tostring(label) .. ": " .. tostring(err))
+	end
+	return ok, err
+end
+
+function G.formatClock(sec)
+	sec = math.max(0, math.floor(sec or 0))
+	return string.format("%d:%02d", math.floor(sec / 60), sec % 60)
+end
+
+function G.formatRunTime(sec)
+	sec = math.max(0, sec or 0)
+	local m = math.floor(sec / 60)
+	local s = sec - m * 60
+	return string.format("%02d:%05.2f", m, s)
+end
+
+function G.formatNumber(v)
+	local s = tostring(math.floor(v + 0.5))
+	local out = s
+	while true do
+		local n
+		out, n = string.gsub(out, "^(-?%d+)(%d%d%d)", "%1,%2")
+		if n == 0 then break end
+	end
+	return out
+end
+
+function G.colorEq(a, b)
+	if a == nil or b == nil then return a == b end
+	return a.R == b.R and a.G == b.G and a.B == b.B
+end
+
+function G.getVel(root)
+	local v = root.AssemblyLinearVelocity
+	if v == nil then return Vector3.new(0, 0, 0) end
+	return v
+end
+
+function G.setVel(root, v)
+	root.AssemblyLinearVelocity = v
+end
+
+function G.getCharacter(player)
+	return player.Character
+end
+
+function G.getRoot(player)
+	local ch = player.Character
+	if not ch then return nil end
+	return ch:FindFirstChild("HumanoidRootPart")
+end
+
+function G.getHumanoid(player)
+	local ch = player.Character
+	if not ch then return nil end
+	return ch:FindFirstChildOfClass("Humanoid")
+end
+
+function G.getHead(player)
+	local ch = player.Character
+	if not ch then return nil end
+	return ch:FindFirstChild("Head")
+end
+
+function G.playerFromPart(part)
+	if not part then return nil end
+	local node = part
+	local guard = 0
+	while node ~= nil and guard &lt; 12 do
+		for _, st in pairs(G.stats) do
+			if st.char ~= nil and st.char == node then
+				return st.player
+			end
+		end
+		node = node.Parent
+		guard = guard + 1
+	end
+	return nil
+end
+
+function G.playersList()
+	local out = {}
+	for _, pl in ipairs(G.Players:GetPlayers()) do
+		local st = G.stats[pl]
+		if st then out[#out + 1] = pl end
+	end
+	return out
+end
+
+function G.makePart(parent, name, size, pos, color, material, transparency)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.Position = pos
+	p.Anchored = true
+	p.CanCollide = true
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.Color = color or Color3.fromRGB(200, 200, 200)
+	p.Transparency = transparency or 0
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
+function G.makeBall(parent, name, diameter, pos, color, material, transparency)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Shape = Enum.PartType.Ball
+	p.Size = Vector3.new(diameter, diameter, diameter)
+	p.Position = pos
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanTouch = false
+	p.Material = material or Enum.Material.Neon
+	p.Color = color or Color3.fromRGB(255, 220, 80)
+	p.Transparency = transparency or 0
+	p.Parent = parent
+	return p
+end
+
+function G.makeBillboard(parentPart, name, text, width, height, offsetY, textColor, textSize)
+	local bb = Instance.new("BillboardGui")
+	bb.Name = name or "이름표"
+	bb.Size = UDim2.new(0, width or 180, 0, height or 48)
+	bb.StudsOffset = Vector3.new(0, offsetY or 4, 0)
+	bb.AlwaysOnTop = false
+	bb.MaxDistance = 300
+	bb.Parent = parentPart
+	local tl = Instance.new("TextLabel")
+	tl.Name = "Text"
+	tl.Size = UDim2.new(1, 0, 1, 0)
+	tl.BackgroundTransparency = 1
+	tl.Text = text
+	tl.TextSize = textSize or 18
+	tl.TextColor3 = textColor or Color3.fromRGB(255, 255, 255)
+	tl.TextStrokeTransparency = 0.2
+	tl.TextStrokeColor3 = Color3.fromRGB(24, 20, 44)
+	tl.Font = Enum.Font.GothamBold
+	tl.TextScaled = false
+	tl.TextWrapped = true
+	tl.Parent = bb
+	return bb, tl
+end
+
+function G.makePrompt(parentPart, actionText, objectText, holdDuration, maxDist)
+	local pr = Instance.new("ProximityPrompt")
+	pr.Name = "BT프롬프트"
+	pr.ActionText = actionText or "사용"
+	pr.ObjectText = objectText or ""
+	pr.HoldDuration = holdDuration or 0
+	pr.MaxActivationDistance = maxDist or 11
+	pr.RequiresLineOfSight = false
+	pr.KeyboardKeyCode = Enum.KeyCode.E
+	pr.Style = Enum.ProximityPromptStyle.Default
+	pr.Parent = parentPart
+	return pr
+end
+
+function G.addFx(part, seconds, name)
+	G.fxList[#G.fxList + 1] = { part = part, untilAt = G.getNow() + (seconds or 0.4), name = name or "" }
+end
+
+function G.tickFx(now)
+	for i = #G.fxList, 1, -1 do
+		local fx = G.fxList[i]
+		if now &gt;= fx.untilAt then
+			if fx.part then
+				fx.part:Destroy()
+			end
+			table.remove(G.fxList, i)
+		end
+	end
+end
+
+function G.makeFolder(name)
+	local f = Instance.new("Folder")
+	f.Name = name
+	f.Parent = G.Workspace
+	return f
+end
+
+function G.nearestOtherPlayer(player, maxDist, requireTower)
+	local root = G.getRoot(player)
+	if not root then return nil, 0 end
+	local myPos = root.Position
+	local best, bestD = nil, maxDist
+	for _, other in ipairs(G.playersList()) do
+		if other ~= player then
+			local ost = G.stats[other]
+			local oroot = G.getRoot(other)
+			if ost and oroot and (not requireTower or (ost.floor or 0) &gt;= 1) then
+				local d = (oroot.Position - myPos).Magnitude
+				if d &lt;= bestD then
+					bestD = d
+					best = other
+				end
+			end
+		end
+	end
+	return best, bestD
+end
+
+function G.dist2D(a, b)
+	local dx = a.X - b.X
+	local dz = a.Z - b.Z
+	return math.sqrt(dx * dx + dz * dz)
+end
+
+function G.dirUnit2D(from, to)
+	local dx = to.X - from.X
+	local dz = to.Z - from.Z
+	local m = math.sqrt(dx * dx + dz * dz)
+	if m &lt; 0.01 then
+		return Vector3.new(1, 0, 0)
+	end
+	return Vector3.new(dx / m, 0, dz / m)
+end
+
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ② 타워 좌표 계산 · 플레이어 상태 · 리더보드 · 도구(핫바)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.floorPoint(floor, t, x, up)
+	local dir = 1
+	if floor % 2 == 0 then dir = -1 end
+	local z = G.TOWER_Z + dir * (16 - 32 * t)
+	local y = G.TOWER_BASE_Y + (floor - 1) * G.FLOOR_HEIGHT + up
+	return Vector3.new(x or 0, y, z)
+end
+
+function G.floorFromY(feetY)
+	if feetY &lt; G.TOWER_BASE_Y - 0.6 then return 0 end
+	local f = math.floor((feetY - G.TOWER_BASE_Y) / G.FLOOR_HEIGHT) + 1
+	if f &lt; 1 then f = 1 end
+	if f &gt; G.FLOOR_COUNT then f = G.FLOOR_COUNT end
+	return f
+end
+
+function G.checkpointPos(floor)
+	if floor &gt;= 10 then
+		return Vector3.new(0, G.TOP_Y + G.ROOT_HEIGHT, G.TOWER_Z + 16)
+	end
+	if floor &gt;= 5 then
+		return Vector3.new(0, G.TOWER_BASE_Y + 4 * G.FLOOR_HEIGHT + G.ROOT_HEIGHT, G.TOWER_Z + 16)
+	end
+	return Vector3.new(0, G.TOWER_BASE_Y + G.ROOT_HEIGHT, G.TOWER_Z + 16)
+end
+
+function G.floorEntryPos(floor)
+	if floor &gt;= 10 then
+		return G.checkpointPos(10)
+	end
+	local p = G.floorPoint(floor, 0, 0, 0)
+	return Vector3.new(p.X, p.Y + G.ROOT_HEIGHT, p.Z)
+end
+
+function G.onTopPad(pos)
+	return math.abs(pos.X) &lt;= 15 and pos.Z &gt;= -100 and pos.Z &lt;= -72
+end
+
+function G.newStats(player)
+	local now = G.getNow()
+	return {
+		player = player,
+		userId = player.UserId,
+		coins = 0,
+		floor = 0,
+		bestFloor = 0,
+		checkpointFloor = 1,
+		checkpointPos = G.checkpointPos(1),
+		lastSafePos = G.LOBBY_SPAWN_POS,
+		lastFallSafePos = nil,
+		fallRescueUntil = 0,
+		history = {},
+		historyNextAt = 0,
+		fallCount = 0,
+		-- 스피드런
+		runActive = false,
+		runStart = 0,
+		usedItem = false,
+		finishTime = nil,
+		finishCount = 0,
+		-- 버그
+		bug = nil,
+		bugNextAt = 0,
+		lastBugId = 0,
+		bugOff = false,
+		immuneUntil = 0,
+		adminImmune = false,
+		screenFxOff = false,
+		-- 버그별 임시 상태
+		hudFlip = false,
+		hudGlitch = false,
+		glitchNextAt = 0,
+		reverseWalk = false,
+		sideGust = false,
+		sideGustNext = 0,
+		autoJump = false,
+		autoJumpNext = 0,
+		turtle = false,
+		heavy = false,
+		spinning = false,
+		pollen = false,
+		coinDouble = false,
+		heavyActive = false,
+		tpBackAt = nil,
+		autoRescue = false,
+		speedrunDeadline = nil,
+		speedrunFloor = 0,
+		speedrunDone = false,
+		fakePlat = nil,
+		jellyReadyAt = 0,
+		laserTouchImmune = 0,
+		spinnerImmune = 0,
+		stunUntil = 0,
+		ignoreDropUntil = 0,
+		-- 아이템
+		pass = {},
+		admin = false,
+		hasCarpet = false,
+		carpetOn = false,
+		carpetPart = nil,
+		hasLaser = false,
+		hasBugDevice = false,
+		hasFlameSlab = false,
+		flameSlabOn = false,
+		hasBanana = false,
+		hasBomb = false,
+		speedCoilUntil = 0,
+		jumpCoilUntil = 0,
+		fusionCoilUntil = 0,
+		tempSpeedUntil = 0,
+		tempJumpUntil = 0,
+		tempCarpetUntil = 0,
+		passSpeedOn = false,
+		passJumpOn = false,
+		passFusionOn = false,
+		lastLaserAt = 0,
+		laserImmuneUntil = 0,
+		lastSlabAt = 0,
+		lastTrollSlabAt = 0,
+		lastBananaAt = 0,
+		lastBombAt = 0,
+		lastTrapAt = 0,
+		banana = nil,
+		bomb = nil,
+		-- 플레이타임 보상
+		joinAt = now,
+		rewardClaimed = { false, false, false },
+		-- 캐릭터 크기
+		charScaleMode = nil,
+		bodySizes = nil,
+		headSize0 = nil,
+		hipHeight0 = nil,
+		-- 도구 / HUD
+		tools = {},
+		hud = nil,
+		char = nil,
+		toast = "",
+		toastUntil = 0,
+		lastWalkSpeed = nil,
+		lastJumpPower = nil,
+		lastHudAt = 0,
+	}
+end
+
+function G.message(player, text)
+	local st = G.stats[player]
+	if not st then return end
+	st.toast = tostring(text)
+	st.toastUntil = G.getNow() + 2.8
+end
+
+function G.announce(text)
+	print("[버그타워 알림] " .. tostring(text))
+	for _, pl in ipairs(G.playersList()) do
+		G.message(pl, text)
+	end
+end
+
+function G.setupLeaderstats(player)
+	local old = player:FindFirstChild("leaderstats")
+	if old then old:Destroy() end
+	local ls = Instance.new("Folder")
+	ls.Name = "leaderstats"
+	ls.Parent = player
+	local coins = Instance.new("IntValue")
+	coins.Name = "코인"
+	coins.Value = 0
+	coins.Parent = ls
+	local floor = Instance.new("IntValue")
+	floor.Name = "층"
+	floor.Value = 0
+	floor.Parent = ls
+	local st = G.stats[player]
+	if st then
+		st.lsCoins = coins
+		st.lsFloor = floor
+	end
+end
+
+function G.updateLeaderstats(player)
+	local st = G.stats[player]
+	if not st then return end
+	if st.lsCoins then st.lsCoins.Value = st.coins end
+	if st.lsFloor then st.lsFloor.Value = st.floor end
+end
+
+function G.addCoins(player, base, now)
+	local st = G.stats[player]
+	if not st then return 0 end
+	now = now or G.getNow()
+	local mult = 1
+	if st.coinDouble then mult = 2 end
+	local total = base * mult
+	st.coins = st.coins + total
+	G.updateLeaderstats(player)
+	return total
+end
+
+function G.markUsed(player)
+	local st = G.stats[player]
+	if not st then return end
+	if st.runActive and st.finishTime == nil then
+		st.usedItem = true
+	end
+end
+
+-- ── 핫바 도구(Tool) — Tool.Activated 는 서버에서도 동작하는 이벤트! ────────
+function G.getBackpack(player)
+	local bp = player:FindFirstChildOfClass("Backpack")
+	if not bp then
+		bp = Instance.new("Backpack")
+		bp.Name = "Backpack"
+		bp.Parent = player
+	end
+	return bp
+end
+
+function G.giveTool(player, id, text)
+	local st = G.stats[player]
+	if not st then return nil end
+	local bp = G.getBackpack(player)
+	local tool = G.findToolById(player, id)
+	if not tool then
+		tool = Instance.new("Tool")
+		tool.RequiresHandle = false
+		tool.CanBeDropped = false
+		tool:SetAttribute("BT도구", id)
+		tool.Parent = bp
+		tool.Activated:Connect(function()
+			G.safe("도구 " .. id, G.useTool, player, id)
+		end)
+	end
+	st.tools[id] = tool
+	-- 핫바에 보이는 이름은 Tool.Name 이므로 아이콘+이름으로 바꿔 줘요 (내부 id 는 attribute 에 보관)
+	tool.Name = text
+	tool.ToolTip = text
+	tool:SetAttribute("BT도구", id)
+	return tool
+end
+
+function G.findToolById(player, id)
+	local bp = player:FindFirstChildOfClass("Backpack")
+	if not bp then return nil end
+	for _, c in ipairs(bp:GetChildren()) do
+		if c:IsA("Tool") and c:GetAttribute("BT도구") == id then
+			return c
+		end
+	end
+	return nil
+end
+
+function G.useTool(player, id)
+	local st = G.stats[player]
+	if not st then return end
+	if id == "speed" then
+		if not st.pass.pass_speed_coil then G.message(player, "⚡ 스피드 코일 패스가 없어요!"); return end
+		st.passSpeedOn = not st.passSpeedOn
+		G.markUsed(player)
+		G.message(player, st.passSpeedOn and "⚡ 스피드 코일 ON! (이동 속도 ×1.6)" or "⚡ 스피드 코일 OFF")
+	elseif id == "jump" then
+		if not st.pass.pass_jump_coil then G.message(player, "🦘 점프 코일 패스가 없어요!"); return end
+		st.passJumpOn = not st.passJumpOn
+		G.markUsed(player)
+		G.message(player, st.passJumpOn and "🦘 점프 코일 ON! (점프력 ×1.5)" or "🦘 점프 코일 OFF")
+	elseif id == "fusion" then
+		if not st.pass.pass_fusion_coil then G.message(player, "🌀 퓨전 코일 패스가 없어요!"); return end
+		st.passFusionOn = not st.passFusionOn
+		G.markUsed(player)
+		G.message(player, st.passFusionOn and "🌀 퓨전 코일 ON! (스피드+점프 동시에)" or "🌀 퓨전 코일 OFF")
+	elseif id == "carpet" then
+		G.toggleCarpet(player)
+	elseif id == "troll_slab" then
+		G.swingSlab(player, "troll")
+	elseif id == "flame_slab" then
+		if not st.hasFlameSlab then G.message(player, "🔥 화염의 슬랩은 관리자 어드민 전용이에요!"); return end
+		st.flameSlabOn = not st.flameSlabOn
+		G.message(player, st.flameSlabOn and "🔥 화염의 슬랩 ON! 스치기만 해도 날아가고 즉사!" or "🔥 화염의 슬랩 OFF")
+	elseif id == "laser" then
+		G.fireLaserGun(player)
+	elseif id == "bugdevice" then
+		G.toggleBugDevice(player)
+	elseif id == "banana" then
+		G.useBanana(player)
+	elseif id == "bomb" then
+		G.useBomb(player)
+	end
+end
+
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ③ 월드 만들기 — 로비 · 상점 · 동상 · 10층 타워 · 꼭대기 승리 구역
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.registerPlatform(part, floor, kind)
+	local pos = part.Position
+	local sz = part.Size
+	local idx = #G.platforms + 1
+	local p = {
+		part = part, floor = floor, kind = kind, index = idx,
+		size0 = sz, color0 = part.Color, trans0 = part.Transparency, material0 = part.Material, collide0 = part.CanCollide,
+		curX = pos.X, curY = pos.Y, curZ = pos.Z, topY = pos.Y + sz.Y * 0.5,
+		halfW = sz.X * 0.5, halfD = sz.Z * 0.5,
+		fake = false, fakeAlways = false, fakeColor = G.BUG14_FAKE_COLOR,
+		blinkHidden = false, hideUntil = nil, vanishAt = nil, vanishBug = false, frMode = nil,
+		curTrans = part.Transparency, curColor = part.Color, curCollide = part.CanCollide,
+		curSizeX = sz.X, curSizeZ = sz.Z, curMat = part.Material,
+	}
+	part:SetAttribute("Floor", floor)
+	part:SetAttribute("Kind", kind)
+	part:SetAttribute("Index", idx)
+	G.platforms[idx] = p
+	if floor &gt;= 1 and floor &lt;= G.FLOOR_COUNT then
+		G.floorPlatforms[floor][#G.floorPlatforms[floor] + 1] = p
+	end
+	return p
+end
+
+function G.addTowerPlatform(floor, key, t, x, up, w, d, kind, color, extra)
+	kind = kind or "static"
+	local pos = G.floorPoint(floor, t, x, up - 0.5)
+	local size = Vector3.new(w, 1, d)
+	local trans = 0
+	if kind == "ghost" then trans = 0.85 end
+	if kind == "laser" then trans = 0.15 end
+	local part = G.makePart(G.towerFolder, string.format("BT_%d층_%s", floor, key), size, pos, color or G.FLOOR_COLORS[floor], Enum.Material.SmoothPlastic, trans)
+	if kind == "laser" then
+		part.CanCollide = false
+		part.CanTouch = true
+		part.Material = Enum.Material.Neon
+		part.Color = Color3.fromRGB(255, 70, 70)
+	elseif kind == "spinner" then
+		part.CanCollide = false
+		part.CanTouch = true
+		part.Material = Enum.Material.Neon
+		part.Color = Color3.fromRGB(255, 130, 40)
+	elseif kind == "ghost" then
+		part.CanCollide = true
+		part.Material = Enum.Material.SmoothPlastic
+	end
+	local p = G.registerPlatform(part, floor, kind)
+	if extra and extra.moving then
+		p.mv = { axis = extra.axis or "x", amp = extra.amp or 6, speed = extra.speed or 1.5, bx = pos.X, by = pos.Y, bz = pos.Z }
+		p.prevX = pos.X
+		p.prevY = pos.Y
+		p.prevZ = pos.Z
+		G.movingPlatforms[#G.movingPlatforms + 1] = p
+	end
+	if extra and extra.spin then
+		p.spinCenter = pos
+		p.spinAngle = 0
+		p.spinSpeed = extra.spinSpeed or G.SPINNER_SPEED
+		p.noBugFx = true
+	end
+	if kind == "laser" then
+		part.Touched:Connect(function(hit)
+			local pl = G.playerFromPart(hit)
+			if pl then
+				G.safe("레이저", G.hitLaser, pl)
+			end
+		end)
+	end
+	if kind == "spinner" then
+		part.Touched:Connect(function(hit)
+			local pl = G.playerFromPart(hit)
+			if pl then
+				G.safe("회전막대", G.hitSpinner, pl, p)
+			end
+		end)
+	end
+	return p
+end
+
+-- ── 로비 (바닥 · 버그 X 안전 구역 · 입구 계단) ─────────────────────────────
+function G.buildLobby()
+	G.lobbyFolder = G.makeFolder("BT_로비")
+	local floor = G.makePart(G.lobbyFolder, "BT_로비바닥", Vector3.new(G.LOBBY_SIZE, 2, G.LOBBY_SIZE),
+		Vector3.new(0, G.LOBBY_TOP_Y - 1, G.LOBBY_Z), Color3.fromRGB(245, 240, 225), Enum.Material.SmoothPlastic, 0)
+	floor.TopSurface = Enum.SurfaceType.Smooth
+	-- 체크무늬 카펫 (귀여운 포인트)
+	G.makePart(G.lobbyFolder, "BT_로비카펫1", Vector3.new(26, 0.1, 26), Vector3.new(0, 0.05, 12), Color3.fromRGB(255, 225, 235), Enum.Material.SmoothPlastic, 0.1)
+	G.makePart(G.lobbyFolder, "BT_로비카펫2", Vector3.new(12, 0.12, 12), Vector3.new(0, 0.08, 12), Color3.fromRGB(255, 250, 210), Enum.Material.SmoothPlastic, 0.05)
+	-- 로비 테두리 벽 (북쪽은 타워 입구 계단이 지나가도록 가운데를 비워 둠)
+	local half = G.LOBBY_SIZE / 2
+	G.makePart(G.lobbyFolder, "BT_로비벽_왼쪽", Vector3.new(2, 10, G.LOBBY_SIZE), Vector3.new(-half + 1, 5, G.LOBBY_Z), Color3.fromRGB(255, 205, 220))
+	G.makePart(G.lobbyFolder, "BT_로비벽_오른쪽", Vector3.new(2, 10, G.LOBBY_SIZE), Vector3.new(half - 1, 5, G.LOBBY_Z), Color3.fromRGB(255, 205, 220))
+	G.makePart(G.lobbyFolder, "BT_로비벽_남쪽", Vector3.new(G.LOBBY_SIZE, 10, 2), Vector3.new(0, 5, G.LOBBY_Z + half - 1), Color3.fromRGB(255, 205, 220))
+	G.makePart(G.lobbyFolder, "BT_로비벽_북쪽L", Vector3.new(55, 10, 2), Vector3.new(-32.5, 5, G.LOBBY_Z - half + 1), Color3.fromRGB(255, 205, 220))
+	G.makePart(G.lobbyFolder, "BT_로비벽_북쪽R", Vector3.new(55, 10, 2), Vector3.new(32.5, 5, G.LOBBY_Z - half + 1), Color3.fromRGB(255, 205, 220))
+	-- 스폰
+	local sp = Instance.new("SpawnLocation")
+	sp.Name = "BT_스폰"
+	sp.Size = Vector3.new(8, 1, 8)
+	sp.Position = Vector3.new(0, 0.5, 12)
+	sp.Anchored = true
+	sp.Neutral = true
+	sp.Duration = 0
+	sp.Color = Color3.fromRGB(255, 240, 150)
+	sp.Material = Enum.Material.SmoothPlastic
+	sp.Parent = G.lobbyFolder
+	G.lobbySpawn = sp
+	-- 버그 X 안전 구역 표지
+	local safePost = G.makePart(G.lobbyFolder, "BT_안전표지기둥", Vector3.new(0.5, 7, 0.5), Vector3.new(0, 3.5, 2), Color3.fromRGB(70, 60, 120))
+	safePost.CanCollide = false
+	G.makeBillboard(safePost, "BT안전표지", "🛡️ 버그 X 안전 구역\n로비에서는 버그가 절대 발동하지 않아요!", 300, 54, 4.2, Color3.fromRGB(80, 220, 130), 18)
+	-- 타워 입구 표지
+	local entPost = G.makePart(G.lobbyFolder, "BT_입구표지기둥", Vector3.new(0.5, 8, 0.5), Vector3.new(7, 4, -62), Color3.fromRGB(70, 60, 120))
+	entPost.CanCollide = false
+	G.makeBillboard(entPost, "BT입구표지", "⬆️ 타워 입구\n1층 입문 징검다리 (여기서 스피드런 시작!)", 280, 54, 4.6, Color3.fromRGB(255, 240, 150), 17)
+	-- 입구 계단 4칸: 로비(z=-66, y=0) → 1층 입구(z=-84, y=4)
+	for i = 1, 4 do
+		local z = -68 - (i - 1) * 4.5
+		G.makePart(G.lobbyFolder, "BT_입구계단" .. i, Vector3.new(8, 1, 4.5), Vector3.new(0, i - 0.5, z), Color3.fromRGB(255, 228, 170), Enum.Material.SmoothPlastic, 0)
+	end
+	print("✅ 1/5 로비 완료")
+end
+
+-- ── 상점 발판 하나 만들기 ────────────────────────────────────────────────────
+function G.buildShopPad(key, kind, icon, name, priceText, desc, pos, color, actionText, objectText)
+	local pad = G.makePart(G.shopFolder, "BT상점_" .. key, Vector3.new(7, 0.6, 7), pos, color, Enum.Material.SmoothPlastic, 0)
+	local bbText = string.format("%s %s\n%s\n%s", icon, name, priceText, desc)
+	G.makeBillboard(pad, "BT상점이름표", bbText, 200, 88, 5.0, Color3.fromRGB(255, 255, 255), 14)
+	local prompt = G.makePrompt(pad, actionText, objectText, 0, 11)
+	prompt.Triggered:Connect(function(pl)
+		G.safe("상점발판 " .. key, G.onShopPad, pl, kind, key)
+	end)
+	G.shopPads[#G.shopPads + 1] = { part = pad, kind = kind, key = key, prompt = prompt }
+	return pad
+end
+
+function G.buildShop()
+	G.shopFolder = G.makeFolder("BT_상점")
+	-- 🎟️ 로벅스 패스 6종 (z = -34)
+	for i, ps in ipairs(G.PASSES) do
+		local x = -27.5 + (i - 1) * 11
+		local col = Color3.fromRGB(255, 215, 100)
+		if i == 6 then col = Color3.fromRGB(255, 150, 90) end
+		G.buildShopPad(ps.key, "pass", ps.icon, ps.name, G.formatNumber(ps.price) .. " R$", ps.desc,
+			Vector3.new(x, 0.3, -34), col, "테스트 구매 (무료)", ps.icon .. " " .. ps.name .. " · " .. G.formatNumber(ps.price) .. " R$")
+	end
+	-- 🔁 로벅스 상품 5종 (z = -46)
+	for i, pd in ipairs(G.PRODUCTS) do
+		local x = -22 + (i - 1) * 11
+		G.buildShopPad(pd.key, "product", pd.icon, pd.name, G.formatNumber(pd.price) .. " R$", pd.desc,
+			Vector3.new(x, 0.3, -46), Color3.fromRGB(120, 210, 230), "테스트 적용 (무료)", pd.icon .. " " .. pd.name .. " · " .. G.formatNumber(pd.price) .. " R$")
+	end
+	-- 🪙 코인 상점 5종 (z = 34)
+	for i, cs in ipairs(G.COIN_SHOP) do
+		local x = -22 + (i - 1) * 11
+		G.buildShopPad(cs.key, "coin", cs.icon, cs.name, cs.cost .. " 코인", cs.effect,
+			Vector3.new(x, 0.3, 34), Color3.fromRGB(150, 230, 160), "코인으로 구매", cs.icon .. " " .. cs.name .. " · " .. cs.cost .. " 코인")
+	end
+	-- 구역 간판
+	local s1 = G.makePart(G.shopFolder, "BT간판_로벅스", Vector3.new(0.5, 9, 0.5), Vector3.new(0, 4.5, -22), Color3.fromRGB(70, 60, 120))
+	s1.CanCollide = false
+	G.makeBillboard(s1, "BT간판글", "🎟️ 로벅스 상점 (패스 6 + 상품 5)\n🧪 Studio 안전 테스트 모드 — 무료 적용! 실제 결제 없음", 420, 56, 4.5, Color3.fromRGB(255, 230, 120), 17)
+	local s2 = G.makePart(G.shopFolder, "BT간판_상품", Vector3.new(0.5, 9, 0.5), Vector3.new(0, 4.5, -55), Color3.fromRGB(70, 60, 120))
+	s2.CanCollide = false
+	G.makeBillboard(s2, "BT간판글", "🔁 로벅스 상품 (반복 구매)\n🛟 복귀 30 · 🎲 리롤 25 · 🛡️ 면역 39 · ⏭️ 스킵 49 · 🌟 황금 79 R$", 420, 56, 4.5, Color3.fromRGB(150, 230, 255), 17)
+	local s3 = G.makePart(G.shopFolder, "BT간판_코인", Vector3.new(0.5, 9, 0.5), Vector3.new(0, 4.5, 44), Color3.fromRGB(70, 60, 120))
+	s3.CanCollide = false
+	G.makeBillboard(s3, "BT간판글", "🪙 코인 상점 — 코인으로 사면 바로 발동!\n⚡ 스피드 코일 300 · 🦘 점프 코일 300 · 🌀 퓨전 코일 700 · ⚠️ 함정 150 · 👋 약한 슬랩 200", 420, 56, 4.5, Color3.fromRGB(160, 255, 180), 17)
+	print("✅ 상점 발판 " .. #G.shopPads .. "개 완료")
+end
+
+-- ── 1~3등 스피드런 동상 ──────────────────────────────────────────────────────
+function G.buildStatues()
+	G.statuesFolder = G.makeFolder("BT_동상")
+	local colors = { Color3.fromRGB(255, 215, 0), Color3.fromRGB(205, 205, 215), Color3.fromRGB(205, 130, 60) }
+	for i = 1, G.STATUE_COUNT do
+		local x = -30 + (i - 1) * 30
+		local z = 46
+		G.makePart(G.statuesFolder, "BT동상받침" .. i, Vector3.new(7, 1.6, 7), Vector3.new(x, 0.8, z), Color3.fromRGB(120, 110, 160), Enum.Material.SmoothPlastic, 0)
+		local body = G.makePart(G.statuesFolder, "BT동상몸통" .. i, Vector3.new(3.4, 5, 2.4), Vector3.new(x, 4.1, z), colors[i], Enum.Material.Neon, 0)
+		local head = G.makePart(G.statuesFolder, "BT동상머리" .. i, Vector3.new(2.4, 2.4, 2.4), Vector3.new(x, 7.8, z), colors[i], Enum.Material.Neon, 0)
+		local _, label = G.makeBillboard(head, "BT동상이름표", G.MEDALS[i] .. " " .. i .. "등 동상\n기록 없음", 190, 62, 3.4, Color3.fromRGB(255, 255, 255), 16)
+		G.statues[i] = { rank = i, label = label, body = body, head = head }
+	end
+	-- 타워 앞 스피드런 안내판
+	local board = G.makePart(G.statuesFolder, "BT스피드런안내판", Vector3.new(0.5, 8, 0.5), Vector3.new(-8, 4, 30), Color3.fromRGB(70, 60, 120))
+	board.CanCollide = false
+	local _, bl = G.makeBillboard(board, "BT스피드런안내글", "🏆 스피드런 순위권 (1~3등)\n타워 시작 → 꼭대기! 아이템 사용 X 순수 클리어만 기록!", 360, 56, 4.4, Color3.fromRGB(255, 235, 150), 16)
+	G.recordBoardLabel = bl
+	G.updateStatues()
+	print("✅ 2/5 상점·동상 완료 (" .. G.STATUE_COUNT .. "개 동상)")
+end
+
+-- ── 10층 타워 — 한 층씩 만들기 ───────────────────────────────────────────────
+function G.buildFloor(floor)
+	local color = G.FLOOR_COLORS[floor]
+	local entryPos = G.floorPoint(floor, 0, 0, 0)
+	local entryPart = G.makePart(G.towerFolder, string.format("BT_%d층_entry", floor), Vector3.new(12, 1, 8),
+		entryPos - Vector3.new(0, 0.5, 0), Color3.fromRGB(255, 245, 200), Enum.Material.SmoothPlastic, 0)
+	local ep = G.registerPlatform(entryPart, floor, "entry")
+	ep.isEntry = true
+	-- 층 간판
+	local signPost = G.makePart(G.towerFolder, string.format("BT_%d층_간판", floor), Vector3.new(0.5, 6, 0.5),
+		entryPos + Vector3.new(6, 2, 0), Color3.fromRGB(70, 60, 120))
+	signPost.CanCollide = false
+	local fd = G.FLOORS[floor]
+	local signText = string.format("%s %d층 · %s%s", fd.icon, floor, fd.name, fd.checkpoint and "\n🏁 체크포인트!" or "")
+	G.makeBillboard(signPost, string.format("BT_%d층_이름표", floor), signText, 250, 58, 4.0, Color3.fromRGB(255, 255, 255), 16)
+
+	if floor == 1 then
+		for i = 1, 6 do
+			local t = 0.11 + (i - 1) * 0.10
+			local x = 3.5
+			if i % 2 == 1 then x = -3.5 end
+			G.addTowerPlatform(1, "징검" .. i, t, x, 3 + (i - 1) * 2.5, 5, 5, "static", color)
+		end
+		G.addTowerPlatform(1, "징검7", 0.72, 0, 18, 6, 6, "static", color)
+		G.addTowerPlatform(1, "징검8", 0.82, 0, 20.5, 6, 6, "static", color)
+	elseif floor == 2 then
+		G.addTowerPlatform(2, "블록1", 0.13, 0, 2.5, 6, 6, "static", color)
+		G.addTowerPlatform(2, "무빙1", 0.27, 0, 5, 6, 6, "moving", color, { moving = true, axis = "x", amp = 6, speed = 1.4 })
+		G.addTowerPlatform(2, "블록2", 0.40, 0, 8, 6, 6, "static", color)
+		G.addTowerPlatform(2, "무빙2", 0.53, 0, 10.5, 6, 6, "moving", color, { moving = true, axis = "y", amp = 3, speed = 1.6 })
+		G.addTowerPlatform(2, "블록3", 0.66, 0, 13.5, 6, 6, "static", color)
+		G.addTowerPlatform(2, "무빙3", 0.77, 0, 16.5, 6, 6, "moving", color, { moving = true, axis = "x", amp = 7, speed = 2.0 })
+		G.addTowerPlatform(2, "블록4", 0.85, 0, 21.5, 6, 6, "static", color)
+	elseif floor == 3 then
+		local padColors = { Color3.fromRGB(255, 130, 130), Color3.fromRGB(110, 175, 255), Color3.fromRGB(130, 225, 150) }
+		local colorPads = {}
+		for i = 1, 8 do
+			local t = 0.12 + (i - 1) * 0.10
+			local x = 4
+			if i % 2 == 1 then x = -4 end
+			local c = padColors[((i - 1) % 3) + 1]
+			local p = G.addTowerPlatform(3, "색길" .. i, t, x, 3 + (i - 1) * 2.5, 5, 5, "color", c)
+			p.padColor = c
+			colorPads[i] = p
+		end
+		local fakeIdx = math.random(G.FLOOR3_FAKE_MIN, G.FLOOR3_FAKE_MAX)
+		local fp = colorPads[fakeIdx]
+		if fp then
+			fp.fakeAlways = true
+			local c = fp.padColor
+			fp.fakeColor = Color3.fromRGB(math.clamp(math.floor(c.R * 255) + 20, 0, 255), math.clamp(math.floor(c.G * 255) + 5, 0, 255), math.clamp(math.floor(c.B * 255) - 25, 0, 255))
+		end
+		G.floor3FakeIndex = fakeIdx
+	elseif floor == 4 then
+		local jc = Color3.fromRGB(255, 160, 205)
+		G.addTowerPlatform(4, "젤리1", 0.16, 0, 2, 6, 6, "jelly", jc)
+		G.addTowerPlatform(4, "착지1", 0.30, 4, 9.5, 6, 6, "static", color)
+		G.addTowerPlatform(4, "젤리2", 0.44, -4, 11, 6, 6, "jelly", jc)
+		G.addTowerPlatform(4, "착지2", 0.58, 0, 17, 6, 6, "static", color)
+		G.addTowerPlatform(4, "젤리3", 0.72, 4, 18, 6, 6, "jelly", jc)
+		G.addTowerPlatform(4, "착지3", 0.85, 0, 20.5, 6, 6, "static", color)
+	elseif floor == 5 then
+		G.addTowerPlatform(5, "발판1", 0.16, 0, 2.5, 7, 6, "static", color)
+		G.addTowerPlatform(5, "발판2", 0.32, -5, 5.5, 7, 6, "static", color)
+		G.addTowerPlatform(5, "발판3", 0.48, 5, 8.5, 7, 6, "static", color)
+		G.addTowerPlatform(5, "발판4", 0.64, -5, 11.5, 7, 6, "static", color)
+		G.addTowerPlatform(5, "발판5", 0.78, 5, 16, 7, 6, "static", color)
+		G.addTowerPlatform(5, "발판6", 0.87, 0, 19.5, 6, 6, "static", color)
+		-- 빨간 레이저 2개 (좌우로 쓸고 다님 · 닿으면 5층 체크포인트로!)
+		G.addTowerPlatform(5, "레이저1", 0.24, 0, 6.3, 24, 0.5, "laser", nil, { moving = true, axis = "z", amp = 2.5, speed = 2.2 })
+		G.addTowerPlatform(5, "레이저2", 0.56, 0, 10.8, 24, 0.5, "laser", nil, { moving = true, axis = "z", amp = 2.5, speed = 2.0 })
+	elseif floor == 6 then
+		G.addTowerPlatform(6, "발판1", 0.16, 0, 2.5, 8, 8, "static", color)
+		G.addTowerPlatform(6, "회전발판", 0.31, 0, 5.5, 14, 14, "spinbase", color)
+		G.addTowerPlatform(6, "회전막대", 0.31, 0, 6.5, 18, 1.2, "spinner", nil, { spin = true, spinSpeed = G.SPINNER_SPEED })
+		G.addTowerPlatform(6, "발판2", 0.46, -4, 11, 6, 6, "static", color)
+		G.addTowerPlatform(6, "발판3", 0.60, 4, 14, 6, 6, "static", color)
+		G.addTowerPlatform(6, "발판4", 0.74, -3, 17, 6, 6, "static", color)
+		G.addTowerPlatform(6, "발판5", 0.86, 0, 20.5, 6, 6, "static", color)
+	elseif floor == 7 then
+		G.addTowerPlatform(7, "안전턱1", 0.14, 0, 2.5, 7, 7, "static", color)
+		G.addTowerPlatform(7, "외나무다리", 0.40, 0, 4.0, 1.8, 17, "static", Color3.fromRGB(222, 184, 135))
+		G.addTowerPlatform(7, "안전턱2", 0.70, 0, 4.0, 7, 7, "static", color)
+		G.addTowerPlatform(7, "발판1", 0.76, -3, 7.5, 5, 5, "static", color)
+		G.addTowerPlatform(7, "발판2", 0.82, 3, 11.5, 5, 5, "static", color)
+		G.addTowerPlatform(7, "발판3", 0.88, -3, 15.5, 5, 5, "static", color)
+		G.addTowerPlatform(7, "발판4", 0.93, 0, 20.5, 5, 5, "static", color)
+	elseif floor == 8 then
+		G.addTowerPlatform(8, "사라짐1", 0.12, 0, 2.5, 6, 6, "vanish", color)
+		G.addTowerPlatform(8, "사라짐2", 0.22, -3, 5.5, 6, 6, "vanish", color)
+		G.addTowerPlatform(8, "계단1", 0.32, 3, 8.5, 6, 6, "static", color)
+		G.addTowerPlatform(8, "투명1", 0.43, -3, 11, 6, 6, "ghost", color)
+		G.addTowerPlatform(8, "사라짐3", 0.54, 3, 13.5, 6, 6, "vanish", color)
+		G.addTowerPlatform(8, "계단2", 0.65, -3, 16, 6, 6, "static", color)
+		G.addTowerPlatform(8, "투명2", 0.75, 3, 18.5, 6, 6, "ghost", color)
+		G.addTowerPlatform(8, "사라짐4", 0.86, 0, 20.5, 6, 6, "vanish", color)
+	elseif floor == 9 then
+		G.addTowerPlatform(9, "발판1", 0.10, 0, 2, 6, 6, "static", color)
+		G.addTowerPlatform(9, "질주1", 0.26, -4, 4.5, 5, 5, "static", color)
+		G.addTowerPlatform(9, "질주2", 0.42, 4, 7, 5, 5, "static", color)
+		G.addTowerPlatform(9, "질주3", 0.58, -4, 9.5, 5, 5, "static", color)
+		G.addTowerPlatform(9, "질주4", 0.70, 4, 12, 5, 5, "static", color)
+		G.addTowerPlatform(9, "투명1", 0.80, 0, 16, 6, 6, "ghost", color)
+		G.addTowerPlatform(9, "발판2", 0.90, 0, 20.5, 6, 6, "static", color)
+	elseif floor == 10 then
+		G.addTowerPlatform(10, "발판1", 0.13, 0, 3, 6, 6, "static", color)
+		G.addTowerPlatform(10, "발판2", 0.27, -4, 6, 6, 6, "static", color)
+		G.addTowerPlatform(10, "발판3", 0.41, 4, 9, 6, 6, "static", color)
+		G.addTowerPlatform(10, "투명1", 0.54, 0, 12, 6, 6, "ghost", color)
+		G.addTowerPlatform(10, "발판4", 0.66, -4, 15, 6, 6, "static", color)
+		G.addTowerPlatform(10, "발판5", 0.79, 4, 18, 6, 6, "static", color)
+		G.addTowerPlatform(10, "마지막점프", 0.90, 0, 20.5, 6, 6, "static", color)
+	end
+	return true
+end
+
+-- ── 🏆 꼭대기 승리 구역 + 무료 보상 발판 3종 + 로비 복귀 발판 ────────────────
+function G.buildTop()
+	G.topFolder = G.makeFolder("BT_꼭대기")
+	local pad = G.makePart(G.topFolder, "BT_꼭대기바닥", Vector3.new(30, 1, 28), Vector3.new(0, G.TOP_Y - 0.5, -86), Color3.fromRGB(255, 215, 90), Enum.Material.SmoothPlastic, 0)
+	pad.TopSurface = Enum.SurfaceType.Smooth
+	G.makePart(G.topFolder, "BT_꼭대기테두리1", Vector3.new(30, 0.4, 1), Vector3.new(0, G.TOP_Y + 0.4, -73), Color3.fromRGB(255, 120, 180))
+	G.makePart(G.topFolder, "BT_꼭대기테두리2", Vector3.new(30, 0.4, 1), Vector3.new(0, G.TOP_Y + 0.4, -99), Color3.fromRGB(255, 120, 180))
+	-- 트로피 기둥
+	G.makePart(G.topFolder, "BT트로피기둥", Vector3.new(4, 4, 4), Vector3.new(0, G.TOP_Y + 2, -95), Color3.fromRGB(255, 200, 60), Enum.Material.Neon, 0)
+	local trophyBall = G.makeBall(G.topFolder, "BT트로피공", 3.2, Vector3.new(0, G.TOP_Y + 5.6, -95), Color3.fromRGB(255, 225, 90))
+	G.makeBillboard(trophyBall, "BT꼭대기간판", "🏆 꼭대기 승리 구역!\n무료 보상 3종을 받아 가세요 →", 340, 64, 3.6, Color3.fromRGB(255, 240, 140), 18)
+	-- 무료 보상 발판 3종 + 로비 복귀 발판
+	local defs = {
+		{ kind = "top_carpet", key = "top_carpet", x = -9, z = -79, color = Color3.fromRGB(255, 150, 220),
+		  label = "🌈 무지개 카펫\n무료! (타고 날기)", action = "무지개 카펫 받기 (무료!)", icon = "🌈", name = "무지개 카펫" },
+		{ kind = "top_laser", key = "top_laser", x = 0, z = -79, color = Color3.fromRGB(255, 110, 110),
+		  label = "🔫 레이저 총\n무료! (맞으면 로비로)", action = "레이저 총 받기 (무료!)", icon = "🔫", name = "레이저 총" },
+		{ kind = "top_device", key = "top_device", x = 9, z = -79, color = Color3.fromRGB(160, 220, 255),
+		  label = "🐞 버그 OFF/ON 장치\n무료! (버그 끄기)", action = "버그 OFF/ON 장치 받기 (무료!)", icon = "🐞", name = "버그 OFF/ON 장치" },
+		{ kind = "top_lobby", key = "top_lobby", x = 0, z = -91, color = Color3.fromRGB(180, 240, 180),
+		  label = "↩️ 로비로 돌아가기\n(스피드런 다시 도전!)", action = "로비로 돌아가기", icon = "↩️", name = "로비로 돌아가기" },
+	}
+	G.topPads = {}
+	for _, d in ipairs(defs) do
+		local tp = G.makePart(G.topFolder, "BT꼭대기_" .. d.key, Vector3.new(6, 0.6, 6),
+			Vector3.new(d.x, G.TOP_Y + 0.3, d.z), d.color, Enum.Material.SmoothPlastic, 0)
+		G.makeBillboard(tp, "BT꼭대기이름표", d.label, 190, 54, 4.2, Color3.fromRGB(255, 255, 255), 14)
+		local pr = G.makePrompt(tp, d.action, d.icon .. " " .. d.name .. " (무료!)", 0, 11)
+		pr.Triggered:Connect(function(pl)
+			G.safe("꼭대기발판 " .. d.kind, G.onTopPadPrompt, pl, d.kind)
+		end)
+		G.topPads[d.kind] = tp
+	end
+	print("✅ 4/5 꼭대기 승리 구역 완료")
+end
+
+function G.cleanupDefaultWorld()
+	for _, obj in ipairs(G.Workspace:GetChildren()) do
+		if obj:IsA("Terrain") then
+			-- Terrain 은 건드리지 않아요!
+		elseif obj.Name == "Baseplate" then
+			obj:Destroy()
+		elseif obj:IsA("SpawnLocation") and obj ~= G.lobbySpawn then
+			obj:Destroy()
+		end
+	end
+end
+
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ④ 버그 룰렛 30종 — 적용 · 해제 · 전역 모드 · 발판 새로고침
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.findBug(id)
+	for i = 1, #G.BUGS do
+		if G.BUGS[i].id == id then return G.BUGS[i] end
+	end
+	return nil
+end
+
+function G.catColor(cat)
+	if cat == "조작·시야" then return Color3.fromRGB(160, 90, 220) end
+	if cat == "맵·발판" then return Color3.fromRGB(230, 130, 50) end
+	if cat == "캐릭터·물리" then return Color3.fromRGB(60, 160, 230) end
+	return Color3.fromRGB(240, 190, 40)
+end
+
+function G.addEmitter(player, st, name, rgb)
+	local root = G.getRoot(player)
+	if not root then return nil end
+	G.removeEmitter(st, name)
+	local pe = Instance.new("ParticleEmitter")
+	pe.Name = name
+	pe.Rate = 40
+	pe.Lifetime = NumberRange.new(0.6, 1.2)
+	pe.Speed = NumberRange.new(2, 6)
+	pe.SpreadAngle = Vector2.new(45, 45)
+	pe.Color = ColorSequence.new(Color3.fromRGB(rgb[1], rgb[2], rgb[3]))
+	pe.Size = NumberSequence.new(0.7)
+	pe.Parent = root
+	st[name] = pe
+	return pe
+end
+
+function G.removeEmitter(st, name)
+	local pe = st[name]
+	if pe then
+		pe:Destroy()
+		st[name] = nil
+	end
+end
+
+-- ── 캐릭터 크기 (대두 · 미니 · 거인) ────────────────────────────────────────
+function G.restoreCharScale(player)
+	local st = G.stats[player]
+	if not st then return end
+	local ch = st.char
+	if ch then
+		if st.headSize0 then
+			local head = ch:FindFirstChild("Head")
+			if head then head.Size = st.headSize0 end
+		end
+		if st.bodySizes then
+			for name, sz in pairs(st.bodySizes) do
+				local part = ch:FindFirstChild(name)
+				if part then part.Size = sz end
+			end
+		end
+		local hum = G.getHumanoid(player)
+		if hum and st.hipHeight0 then hum.HipHeight = st.hipHeight0 end
+	end
+	st.headSize0 = nil
+	st.bodySizes = nil
+	st.hipHeight0 = nil
+	st.charScaleMode = nil
+end
+
+function G.applyCharScale(player, factor, headOnly)
+	local st = G.stats[player]
+	if not st then return end
+	G.restoreCharScale(player)
+	local ch = st.char
+	if not ch then
+		if headOnly then st.charScaleMode = "bighead" else st.charScaleMode = "body" end
+		return
+	end
+	if headOnly then
+		local head = ch:FindFirstChild("Head")
+		if head then
+			st.headSize0 = head.Size
+			head.Size = Vector3.new(head.Size.X * factor, head.Size.Y * factor, head.Size.Z * factor)
+		end
+		st.charScaleMode = "bighead"
+	else
+		st.bodySizes = {}
+		for _, part in ipairs(ch:GetChildren()) do
+			if part:IsA("BasePart") and G.BODY_PART_NAMES[part.Name] then
+				st.bodySizes[part.Name] = part.Size
+				part.Size = Vector3.new(part.Size.X * factor, part.Size.Y * factor, part.Size.Z * factor)
+			end
+		end
+		local hum = G.getHumanoid(player)
+		if hum then
+			st.hipHeight0 = hum.HipHeight or 2
+			hum.HipHeight = st.hipHeight0 * factor
+		end
+		if factor &lt; 1 then
+			st.charScaleMode = "mini"
+		else
+			st.charScaleMode = "giant"
+		end
+	end
+end
+
+-- ── 전역 버그 모드 (발판 마찰 · 안개 · 중력 · 무빙 속도 …) ──────────────────
+function G.updateGlobalModes(now)
+	local m = { ice = false, pollen = false, fog = false, moon = false, moving2x = false,
+		fat = false, rainbow = false, blink = false, jelly = false, goldVision = false }
+	for _, st in pairs(G.stats) do
+		local b = st.bug
+		if b then
+			local id = b.id
+			if id == 7 then m.ice = true
+			elseif id == 8 then m.fog = true
+			elseif id == 10 then m.blink = true
+			elseif id == 12 then m.jelly = true
+			elseif id == 13 then m.moving2x = true
+			elseif id == 15 then m.fat = true
+			elseif id == 16 then m.rainbow = true
+			elseif id == 20 then m.moon = true
+			elseif id == 23 then m.pollen = true
+			elseif id == 28 then m.goldVision = true
+			end
+		end
+	end
+	G.modes = m
+	-- 안개 (시야)
+	if m.fog ~= G.fogOn then
+		if m.fog then
+			G.Lighting.FogStart = G.FOG_START
+			G.Lighting.FogEnd = G.FOG_END
+			G.Lighting.FogColor = G.FOG_COLOR
+		else
+			G.Lighting.FogStart = G.ORIG_FOG.start
+			G.Lighting.FogEnd = G.ORIG_FOG.endAt
+			G.Lighting.FogColor = G.ORIG_FOG.color
+		end
+		G.fogOn = m.fog
+	end
+	-- 중력 (달 중력)
+	local gTarget = G.ORIG_GRAVITY or G.GRAVITY_DEFAULT
+	if m.moon then gTarget = G.LOW_GRAVITY end
+	if G.Workspace.Gravity ~= gTarget then
+		G.Workspace.Gravity = gTarget
+	end
+end
+
+-- ── 발판 새로고침 (뚱뚱 · 무지개 · 깜빡 · 얼음 · 가짜 · 투명발판 황금 · 숨김) ─
+function G.refreshPlatforms(now)
+	local m = G.modes
+	if not m then return end
+	if m.blink then
+		if now &gt;= (G.nextBlinkAt or 0) then
+			G.nextBlinkAt = now + G.BUG_BLINK_INTERVAL
+			for i = 1, #G.platforms do
+				local p = G.platforms[i]
+				if not p.noBugFx and p.kind ~= "laser" then
+					if math.random() &lt; G.BUG_BLINK_CHANCE then
+						p.blinkHidden = true
+					else
+						p.blinkHidden = false
+					end
+				end
+			end
+		end
+	elseif G.blinkWasOn then
+		for i = 1, #G.platforms do G.platforms[i].blinkHidden = false end
+		G.nextBlinkAt = 0
+	end
+	G.blinkWasOn = m.blink
+	local fat = 1
+	if m.fat then fat = G.FAT_PLATFORM_MULT end
+	local frKey = ""
+	if m.ice then
+		frKey = "ice"
+	elseif m.pollen then
+		frKey = "pollen"
+	end
+	local rainbowIdx = math.floor(now / G.RAINBOW_INTERVAL)
+	for i = 1, #G.platforms do
+		local p = G.platforms[i]
+		if p.kind ~= "spinner" then
+			local part = p.part
+			local hidden = (p.hideUntil ~= nil) and (now &lt; p.hideUntil)
+			local sx = p.size0.X
+			local sz = p.size0.Z
+			if not p.noBugFx and p.kind ~= "laser" then
+				sx = p.size0.X * fat
+				sz = p.size0.Z * fat
+			end
+			if p.curSizeX ~= sx or p.curSizeZ ~= sz then
+				part.Size = Vector3.new(sx, p.size0.Y, sz)
+				p.curSizeX = sx
+				p.curSizeZ = sz
+				p.halfW = sx * 0.5
+				p.halfD = sz * 0.5
+			end
+			local c = p.color0
+			if p.fake or p.fakeAlways then c = p.fakeColor end
+			local tr = p.trans0
+			local mat = p.material0
+			if m.goldVision and p.kind == "ghost" then
+				c = G.GOLD_COLOR
+				tr = 0.05
+				mat = Enum.Material.Neon
+			end
+			if m.rainbow and not p.noBugFx and p.kind ~= "laser" then
+				c = G.RAINBOW[((rainbowIdx + p.index) % #G.RAINBOW) + 1]
+			end
+			if m.blink and p.blinkHidden and not p.noBugFx and p.kind ~= "laser" then
+				tr = 0.9
+			end
+			local collide = p.collide0
+			if hidden then
+				tr = 1
+				collide = false
+			end
+			if not G.colorEq(p.curColor, c) then
+				part.Color = c
+				p.curColor = c
+			end
+			if p.curTrans ~= tr then
+				part.Transparency = tr
+				p.curTrans = tr
+			end
+			if p.curMat ~= mat then
+				part.Material = mat
+				p.curMat = mat
+			end
+			if p.curCollide ~= collide then
+				part.CanCollide = collide
+				p.curCollide = collide
+			end
+			if p.frMode ~= frKey then
+				p.frMode = frKey
+				if frKey == "ice" then
+					part.CustomPhysicalProperties = PhysicalProperties.new(0.7, G.ICE_FRICTION, 0.2, 1, 1)
+				elseif frKey == "pollen" then
+					part.CustomPhysicalProperties = PhysicalProperties.new(0.7, G.POLLEN_FRICTION, 0.2, 1, 1)
+				else
+					part.CustomPhysicalProperties = nil
+				end
+			end
+		end
+	end
+end
+
+-- ── 발밑 발판 찾기 (레이저·회전막대는 제외 · 사라진 발판은 제외) ────────────
+function G.platformUnder(root)
+	local pos = root.Position
+	local feetY = pos.Y - G.ROOT_HEIGHT
+	local now = G.getNow()
+	local best = nil
+	for i = 1, #G.platforms do
+		local p = G.platforms[i]
+		local k = p.kind
+		if k ~= "laser" and k ~= "spinner" and not (p.hideUntil ~= nil and now &lt; p.hideUntil) then
+			if math.abs(feetY - p.topY) &lt;= 1.3 and math.abs(pos.X - p.curX) &lt;= p.halfW + 0.6 and math.abs(pos.Z - p.curZ) &lt;= p.halfD + 0.6 then
+				best = p
+			end
+		end
+	end
+	return best
+end
+
+-- ── 룰렛 돌리기 ──────────────────────────────────────────────────────────────
+function G.spinBug(player, forcedId)
+	local st = G.stats[player]
+	if not st then return nil end
+	if st.bug then G.endBug(player, true) end
+	local id = forcedId
+	if not id then
+		local tries = 0
+		repeat
+			id = math.random(1, G.BUG_TOTAL)
+			tries = tries + 1
+		until (id ~= st.lastBugId) or (tries &gt; 10)
+	end
+	return G.applyBug(player, id)
+end
+
+function G.applyBug(player, bugId)
+	local st = G.stats[player]
+	if not st then return nil end
+	local bug = G.findBug(bugId)
+	if not bug then return nil end
+	if st.bug then G.endBug(player, true) end
+	local now = G.getNow()
+	st.bug = { id = bug.id, key = bug.key, icon = bug.icon, name = bug.name, cat = bug.cat, startedAt = now, endsAt = now + G.BUG_DURATION }
+	st.lastBugId = bug.id
+	G.onBugStart(player, bug.id, now)
+	G.message(player, string.format("🎲 버그 룰렛! %s %s — %d초!", bug.icon, bug.name, G.BUG_DURATION))
+	G.updateGlobalModes(now)
+	G.refreshPlatforms(now)
+	G.updateStats(player, st, now)
+	return st.bug
+end
+
+function G.onBugStart(player, id, now)
+	local st = G.stats[player]
+	if not st then return end
+	if id == 1 then
+		st.hudFlip = true
+	elseif id == 2 then
+		st.hudGlitch = true
+		st.glitchNextAt = 0
+	elseif id == 3 then
+		st.reverseWalk = true
+	elseif id == 4 then
+		st.sideGust = true
+		st.sideGustNext = now
+	elseif id == 5 then
+		st.autoJump = true
+		st.autoJumpNext = now
+	elseif id == 6 then
+		st.turtle = true
+	elseif id == 11 then
+		st.speedrunDeadline = now + G.BUG11_SPEEDRUN_SECONDS
+		st.speedrunFloor = st.floor
+		st.speedrunDone = false
+	elseif id == 14 then
+		local list = G.floorPlatforms[st.floor or 1]
+		local candidates = {}
+		if list then
+			for i = 1, #list do
+				local p = list[i]
+				if p.kind ~= "entry" and p.kind ~= "laser" and p.kind ~= "spinner" then
+					candidates[#candidates + 1] = p
+				end
+			end
+		end
+		if #candidates &gt; 0 then
+			local fp = candidates[math.random(1, #candidates)]
+			fp.fake = true
+			st.fakePlat = fp
+		end
+	elseif id == 17 then
+		G.applyCharScale(player, G.BIGHEAD_MULT, true)
+	elseif id == 18 then
+		G.applyCharScale(player, G.MINI_SCALE, false)
+	elseif id == 19 then
+		G.applyCharScale(player, G.GIANT_SCALE, false)
+	elseif id == 21 then
+		st.heavy = true
+	elseif id == 22 then
+		st.spinning = true
+	elseif id == 23 then
+		st.pollen = true
+		G.addEmitter(player, st, "pollenEmitter", { 255, 120, 190 })
+	elseif id == 24 then
+		st.tpBackAt = now + G.TELEPORT_BACK_DELAY
+	elseif id == 25 then
+		st.tempCarpetUntil = now + G.GOLD_CARPET_SECONDS
+	elseif id == 26 then
+		st.tempSpeedUntil = now + G.GOLD_COIL_SECONDS
+	elseif id == 27 then
+		st.tempJumpUntil = now + G.GOLD_COIL_SECONDS
+	elseif id == 29 then
+		st.autoRescue = true
+	elseif id == 30 then
+		st.coinDouble = true
+		G.addEmitter(player, st, "goldEmitter", { 255, 215, 40 })
+	end
+end
+
+function G.endBug(player, silent)
+	local st = G.stats[player]
+	if not st then return end
+	local bug = st.bug
+	if not bug then return end
+	local id = bug.id
+	local now = G.getNow()
+	-- 버그별 상태 되돌리기
+	if id == 1 then
+		st.hudFlip = false
+	elseif id == 2 then
+		st.hudGlitch = false
+	elseif id == 3 then
+		st.reverseWalk = false
+	elseif id == 4 then
+		st.sideGust = false
+	elseif id == 5 then
+		st.autoJump = false
+	elseif id == 6 then
+		st.turtle = false
+	elseif id == 14 then
+		if st.fakePlat then
+			st.fakePlat.fake = false
+			st.fakePlat = nil
+		end
+	elseif id == 17 or id == 18 or id == 19 then
+		G.restoreCharScale(player)
+	elseif id == 21 then
+		st.heavy = false
+	elseif id == 22 then
+		st.spinning = false
+	elseif id == 23 then
+		st.pollen = false
+		G.removeEmitter(st, "pollenEmitter")
+	elseif id == 24 then
+		st.tpBackAt = nil
+	elseif id == 30 then
+		st.coinDouble = false
+		G.removeEmitter(st, "goldEmitter")
+	end
+	-- (25·26·27 무료 코일/카펫은 시간이 다 되면 자동으로 끝남 · 29 자동 구조는 떨어질 때 1번 소모)
+	st.bug = nil
+	st.bugNextAt = now + G.BUG_COOLDOWN
+	if not silent then
+		G.message(player, "✅ 버그 끝! (" .. bug.name .. ")")
+	end
+	G.updateStats(player, st, now)
+	G.updateGlobalModes(now)
+	G.refreshPlatforms(now)
+end
+
+function G.updateStats(player, st, now)
+	st = st or G.stats[player]
+	if not st then return end
+	now = now or G.getNow()
+	local hum = G.getHumanoid(player)
+	if not hum then return end
+	local sp = G.SPEED_BASE
+	local jp = G.JUMP_BASE
+	if st.turtle then sp = sp * G.TURTLE_MULT end
+	local speedOn = st.passSpeedOn or st.passFusionOn or (now &lt; st.speedCoilUntil) or (now &lt; st.tempSpeedUntil) or (now &lt; st.fusionCoilUntil)
+	if speedOn then sp = sp * G.SPEED_COIL_MULT end
+	local jumpOn = st.passJumpOn or st.passFusionOn or (now &lt; st.jumpCoilUntil) or (now &lt; st.tempJumpUntil) or (now &lt; st.fusionCoilUntil)
+	if jumpOn then jp = jp * G.JUMP_COIL_MULT end
+	if st.heavy then jp = jp * G.HEAVY_JUMP_MULT end
+	if st.hudFlip then jp = jp * G.FLIP_JUMP_MULT end
+	if now &lt; st.stunUntil then
+		sp = 0
+		jp = 0
+	end
+	if st.reverseWalk then sp = -sp end
+	hum.UseJumpPower = true
+	if st.lastWalkSpeed ~= sp then
+		hum.WalkSpeed = sp
+		st.lastWalkSpeed = sp
+	end
+	if st.lastJumpPower ~= jp then
+		hum.JumpPower = jp
+		st.lastJumpPower = jp
+	end
+end
+
+-- ── 5층 레이저 · 6층 회전 막대에 맞았을 때 ───────────────────────────────────
+function G.hitLaser(player)
+	local st = G.stats[player]
+	if not st then return end
+	local now = G.getNow()
+	if now &lt; st.laserTouchImmune then return end
+	st.laserTouchImmune = now + G.LASER_TOUCH_COOLDOWN
+	if st.checkpointFloor &lt; 5 then
+		st.checkpointFloor = 5
+		st.checkpointPos = G.checkpointPos(5)
+	end
+	G.teleportTo(player, G.checkpointPos(5))
+	st.floor = 5
+	G.updateLeaderstats(player)
+	G.message(player, "⚡ 레이저에 맞았다! 🏁 5층 체크포인트로 복귀!")
+end
+
+function G.hitSpinner(player, p)
+	local st = G.stats[player]
+	if not st then return end
+	local now = G.getNow()
+	if now &lt; st.spinnerImmune then return end
+	st.spinnerImmune = now + G.SPINNER_COOLDOWN
+	local root = G.getRoot(player)
+	if not root then return end
+	local center = root.Position
+	if p and p.spinCenter then center = p.spinCenter end
+	local dir = G.dirUnit2D(center, root.Position)
+	G.setVel(root, Vector3.new(dir.X * G.SPINNER_KNOCK, G.SPINNER_UP, dir.Z * G.SPINNER_KNOCK))
+	G.message(player, "🌀 회전 막대에 맞았다! 날아가요!")
+end
+
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑤ 아이템 · 꼭대기 보상 · 슬랩 · 함정 · 바나나 · 폭탄 · 관리자 · 상점
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.teleportTo(player, pos)
+	local root = G.getRoot(player)
+	local st = G.stats[player]
+	if not root then return end
+	root.CFrame = CFrame.new(pos)
+	root.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+	local hum = G.getHumanoid(player)
+	if hum then hum.Health = hum.MaxHealth end
+	if st then st.ignoreDropUntil = G.getNow() + 0.7 end
+end
+
+function G.stunPlayer(target, seconds, msg)
+	local st = G.stats[target]
+	if not st then return end
+	st.stunUntil = G.getNow() + seconds
+	G.updateStats(target, st, G.getNow())
+	if msg then G.message(target, msg) end
+end
+
+function G.sendToLobby(player)
+	local st = G.stats[player]
+	if not st then return end
+	if st.bug then G.endBug(player, true) end
+	st.floor = 0
+	st.runActive = false
+	st.finishTime = nil
+	st.usedItem = false
+	st.bestFloor = 0
+	st.checkpointFloor = 1
+	st.checkpointPos = G.checkpointPos(1)
+	st.carpetOn = false
+	G.teleportTo(player, G.LOBBY_SPAWN_POS)
+	G.updateLeaderstats(player)
+	G.message(player, "🏠 로비로 돌아왔어요! 다시 타워에 오르면 새 스피드런이 시작돼요!")
+end
+
+-- ── 🌈 무지개 카펫 (타고 날기!) ──────────────────────────────────────────────
+function G.toggleCarpet(player)
+	local st = G.stats[player]
+	if not st then return end
+	local now = G.getNow()
+	if not st.hasCarpet then
+		if now &lt; st.tempCarpetUntil then
+			G.message(player, "🌟 무료 카펫 체험 중이에요! (" .. math.ceil(st.tempCarpetUntil - now) .. "초 남음)")
+		else
+			G.message(player, "🌈 무지개 카펫이 없어요! 꼭대기 승리 구역에서 무료로 받거나 로벅스 상점에서 사세요!")
+		end
+		return
+	end
+	st.carpetOn = not st.carpetOn
+	if st.carpetOn then
+		G.markUsed(player)
+		G.message(player, "🌈 무지개 카펫 ON! 하늘로 둥둥 떠올라요! 끄려면 핫바에서 다시 누르세요!")
+	else
+		G.message(player, "🌈 무지개 카펫 OFF")
+	end
+end
+
+function G.tickCarpet(player, st, now, root)
+	if not root then return end
+	local active = (st.hasCarpet and st.carpetOn) or (now &lt; st.tempCarpetUntil)
+	if not st.carpetPart then
+		local parent = G.fxFolder or G.Workspace
+		local part = G.makePart(parent, "BT무지개카펫", G.CARPET_SIZE, root.Position, G.RAINBOW[1], Enum.Material.Neon, 1)
+		part.CanCollide = false
+		part.CanTouch = false
+		part.Anchored = true
+		st.carpetPart = part
+	end
+	local part = st.carpetPart
+	if active then
+		local vel = G.getVel(root)
+		if vel.Y &lt; G.CARPET_LIFT then
+			G.setVel(root, Vector3.new(vel.X, G.CARPET_LIFT, vel.Z))
+		end
+		part.Position = Vector3.new(root.Position.X, root.Position.Y - G.ROOT_HEIGHT - 0.25, root.Position.Z)
+		part.Color = G.RAINBOW[(math.floor(now / 0.12) % #G.RAINBOW) + 1]
+		if part.Transparency ~= 0 then part.Transparency = 0 end
+	else
+		if part.Transparency ~= 1 then part.Transparency = 1 end
+	end
+end
+
+-- ── 🐞 버그 OFF/ON 장치 ─────────────────────────────────────────────────────
+function G.toggleBugDevice(player)
+	local st = G.stats[player]
+	if not st then return end
+	if not st.hasBugDevice then
+		G.message(player, "🐞 버그 OFF/ON 장치는 꼭대기 승리 구역에서 무료로 받을 수 있어요!")
+		return
+	end
+	st.bugOff = not st.bugOff
+	if st.bugOff and st.bug then G.endBug(player, true) end
+	if st.bugOff then
+		G.message(player, "🐞 버그 장치 ON: 버그 OFF! 타워에서도 버그가 발동하지 않아요!")
+	else
+		G.message(player, "🐞 버그 장치 OFF: 다시 버그 룰렛이 돌아가요!")
+	end
+end
+
+-- ── 꼭대기 무료 보상 3종 ────────────────────────────────────────────────────
+function G.grantTopReward(player, kind)
+	local st = G.stats[player]
+	if not st then return end
+	if kind == "top_lobby" then
+		G.sendToLobby(player)
+		return
+	end
+	if kind == "top_carpet" then
+		st.hasCarpet = true
+		G.giveTool(player, "carpet", "🌈 무지개 카펫")
+		G.message(player, "🌈 무지개 카펫 획득! 핫바에서 눌러서 타고 날아요!")
+	elseif kind == "top_laser" then
+		st.hasLaser = true
+		G.giveTool(player, "laser", "🔫 레이저 총")
+		G.message(player, "🔫 레이저 총 획득! 다른 사람에게 쏘면 제일 바닥(로비)으로 보내요! (재피격 보호 2초)")
+	elseif kind == "top_device" then
+		st.hasBugDevice = true
+		G.giveTool(player, "bugdevice", "🐞 버그 OFF/ON 장치")
+		G.message(player, "🐞 버그 OFF/ON 장치 획득! 핫바에서 눌러 버그를 끄거나 켤 수 있어요!")
+	end
+end
+
+function G.onTopPadPrompt(player, kind)
+	if kind == "top_lobby" then
+		G.sendToLobby(player)
+	else
+		G.grantTopReward(player, kind)
+	end
+end
+
+-- ── 🔫 레이저 총 (맞은 사람을 제일 바닥 로비로! 재피격 보호 2초) ─────────────
+function G.fireLaserGun(player)
+	local st = G.stats[player]
+	if not st then return end
+	local now = G.getNow()
+	if not st.hasLaser then
+		G.message(player, "🔫 레이저 총은 꼭대기 승리 구역에서 무료로 받을 수 있어요!")
+		return
+	end
+	if now - (st.lastLaserAt or 0) &lt; G.LASER_COOLDOWN then
+		G.message(player, "🔫 재장전 중... (" .. string.format("%.1f", G.LASER_COOLDOWN - (now - st.lastLaserAt)) .. "초)")
+		return
+	end
+	local target = G.nearestOtherPlayer(player, G.LASER_RANGE, false)
+	if not target then
+		G.message(player, "🔫 사거리(" .. G.LASER_RANGE .. "칸) 안에 아무도 없어요!")
+		return
+	end
+	local tst = G.stats[target]
+	if not tst then return end
+	if now &lt; (tst.laserImmuneUntil or 0) then
+		G.message(player, "🛡️ 상대가 재피격 보호 중이에요! (" .. string.format("%.1f", tst.laserImmuneUntil - now) .. "초)")
+		return
+	end
+	local root = G.getRoot(player)
+	local troot = G.getRoot(target)
+	if not root or not troot then return end
+	st.lastLaserAt = now
+	-- 레이저 빔 연출
+	local from = root.Position
+	local to = troot.Position
+	local mid = (from + to) * 0.5
+	local len = (to - from).Magnitude
+	local beam = G.makePart(G.fxFolder or G.Workspace, "BT레이저빔", Vector3.new(1.2, 1.2, math.max(len, 1)), mid, Color3.fromRGB(255, 60, 90), Enum.Material.Neon, 0.15)
+	beam.CanCollide = false
+	beam.CanTouch = false
+	if len &gt; 0.1 then
+		beam.CFrame = CFrame.lookAt(mid, to)
+	end
+	G.addFx(beam, 0.6)
+	-- 상대를 제일 바닥(로비)으로!
+	tst.checkpointFloor = 1
+	tst.checkpointPos = G.checkpointPos(1)
+	tst.runActive = false
+	tst.finishTime = nil
+	tst.usedItem = false
+	tst.bestFloor = 0
+	tst.floor = 0
+	tst.carpetOn = false
+	if tst.bug then G.endBug(target, true) end
+	tst.laserImmuneUntil = now + G.LASER_IMMUNITY
+	G.teleportTo(target, G.LOBBY_SPAWN_POS)
+	G.updateLeaderstats(target)
+	G.message(target, "🔫 레이저 총에 맞았다!! 제일 바닥(로비)으로 보내졌어요! (2초 재피격 보호)")
+	G.message(player, "🔫 명중! " .. target.Name .. " 님을 제일 바닥으로 보냈어요! (재피격 보호 2초)")
+end
+
+-- ── 👋 슬랩 (약한 슬랩 · 트롤 슬랩 · 화염의 슬랩) ────────────────────────────
+function G.swingSlab(player, mode)
+	local st = G.stats[player]
+	if not st then return end
+	local now = G.getNow()
+	local root = G.getRoot(player)
+	if not root then return end
+	local range, knock, up, cd, cdField, label
+	if mode == "troll" then
+		if not st.pass.pass_troll_slab and not st.admin then
+			G.message(player, "👋 트롤 슬랩 패스가 없어요! 로벅스 상점에서 얻을 수 있어요!")
+			return
+		end
+		range = G.TROLL_SLAB_RANGE
+		knock = G.TROLL_SLAB_KNOCK
+		up = G.TROLL_SLAB_UP
+		cd = G.TROLL_SLAB_COOLDOWN
+		cdField = "lastTrollSlabAt"
+		label = "👋 트롤 슬랩"
+	else
+		range = G.WEAK_SLAB_RANGE
+		knock = G.SLAB_KNOCK
+		up = G.SLAB_UP
+		cd = G.SLAB_COOLDOWN
+		cdField = "lastSlabAt"
+		label = "👋 약한 슬랩"
+	end
+	local last = st[cdField] or 0
+	if now - last &lt; cd then
+		G.message(player, "⏳ " .. label .. " 쿨타임 " .. string.format("%.1f", cd - (now - last)) .. "초 남음!")
+		return
+	end
+	st[cdField] = now
+	G.markUsed(player)
+	local target = G.nearestOtherPlayer(player, range, true)
+	if not target then
+		G.message(player, label .. " 휘둘렀지만 근처(타워)에 맞을 사람이 없어요!")
+		return
+	end
+	local troot = G.getRoot(target)
+	local tst = G.stats[target]
+	if not troot or not tst then return end
+	if now &lt; (tst.laserImmuneUntil or 0) then
+		G.message(player, "🛡️ 상대가 보호 중이에요!")
+		return
+	end
+	local dir = G.dirUnit2D(root.Position, troot.Position)
+	G.setVel(troot, Vector3.new(dir.X * knock, up, dir.Z * knock))
+	local fx = G.makeBall(G.fxFolder or G.Workspace, "BT슬랩별", 2.2, troot.Position + Vector3.new(0, 3, 0), Color3.fromRGB(255, 220, 90), Enum.Material.Neon, 0.2)
+	G.addFx(fx, 0.3)
+	G.message(player, label .. " 명중! " .. target.Name .. " 님을 날렸어요!")
+	G.message(target, label .. " 에 맞았다! 하늘로 날아가요!")
+end
+
+function G.tickFlameAura(player, st, now, root)
+	if not root then return end
+	if not (st.admin and st.hasFlameSlab) then return end
+	if st.flameSlabOn then
+		if not st.flameLight then
+			local pl = Instance.new("PointLight")
+			pl.Name = "BT화염빛"
+			pl.Color = Color3.fromRGB(255, 60, 20)
+			pl.Brightness = 4
+			pl.Range = 10
+			pl.Parent = root
+			st.flameLight = pl
+		end
+		if not st.flameEmitter then
+			st.flameEmitter = G.addEmitter(player, st, "flameEmitter", { 255, 90, 30 })
+		end
+		-- 🔥 스치기만 해도 날아가고 즉사!
+		for _, other in ipairs(G.playersList()) do
+			if other ~= player then
+				local ost = G.stats[other]
+				local oroot = G.getRoot(other)
+				if ost and oroot and (ost.floor or 0) &gt;= 1 and now &gt;= (ost.laserImmuneUntil or 0) then
+					if (oroot.Position - root.Position).Magnitude &lt;= G.FLAME_SLAB_RANGE then
+						ost.laserImmuneUntil = now + G.FLAME_SLAB_IMMUNITY
+						local dir = G.dirUnit2D(root.Position, oroot.Position)
+						G.setVel(oroot, Vector3.new(dir.X * G.FLAME_SLAB_KNOCK, G.FLAME_SLAB_UP, dir.Z * G.FLAME_SLAB_KNOCK))
+						local fx = G.makeBall(G.fxFolder or G.Workspace, "BT화염폭발", 3.2, oroot.Position + Vector3.new(0, 2, 0), Color3.fromRGB(255, 80, 20), Enum.Material.Neon, 0.1)
+						G.addFx(fx, 0.35)
+						G.handleFall(other, "flame")
+						G.message(other, "🔥 화염의 슬랩에 스쳤다!! 날아가고 즉사!")
+						G.message(player, "🔥 화염의 슬랩! " .. other.Name .. " 님을 태웠어요!")
+					end
+				end
+			end
+		end
+	else
+		if st.flameLight then
+			st.flameLight:Destroy()
+			st.flameLight = nil
+		end
+		if st.flameEmitter then
+			G.removeEmitter(st, "flameEmitter")
+		end
+	end
+end
+
+-- ── ⚠️ 함정 (코인 상점 150코인) ─────────────────────────────────────────────
+function G.placeTrap(player)
+	local st = G.stats[player]
+	if not st then return false end
+	local root = G.getRoot(player)
+	if not root then return false end
+	local now = G.getNow()
+	local count = 0
+	for i = 1, #G.traps do
+		local t = G.traps[i]
+		if not t.dead and t.owner == player then count = count + 1 end
+	end
+	if count &gt;= G.TRAP_MAX_PER_PLAYER then
+		G.message(player, "⚠️ 함정은 최대 " .. G.TRAP_MAX_PER_PLAYER .. "개까지 설치할 수 있어요!")
+		return false
+	end
+	if now - (st.lastTrapAt or 0) &lt; 0.8 then
+		G.message(player, "⏳ 함정은 잠깐 기다렸다가 다시 설치하세요!")
+		return false
+	end
+	st.lastTrapAt = now
+	local pos = root.Position - Vector3.new(0, G.ROOT_HEIGHT - 0.05, 0)
+	local part = G.makePart(G.fxFolder or G.Workspace, "BT함정_" .. player.Name, Vector3.new(G.TRAP_SIZE, 0.3, G.TRAP_SIZE), pos, Color3.fromRGB(255, 140, 40), Enum.Material.Neon, 0.1)
+	part.CanCollide = false
+	part.CanTouch = true
+	G.makeBillboard(part, "BT함정표지", "⚠️ 함정!", 100, 26, 2.0, Color3.fromRGB(255, 200, 80), 14)
+	local trap = { part = part, owner = player, placedAt = now, dead = false }
+	part.Touched:Connect(function(hit)
+		G.safe("함정밟기", function()
+			if trap.dead then return end
+			local pl = G.playerFromPart(hit)
+			if not pl or pl == trap.owner then return end
+			local tnow = G.getNow()
+			if tnow &lt; trap.placedAt + G.TRAP_SAFE_TIME then return end
+			trap.dead = true
+			trap.part:Destroy()
+			G.stunPlayer(pl, G.TRAP_STUN, "⚠️ 함정에 걸렸다! " .. G.TRAP_STUN .. "초 스턴!")
+			G.message(trap.owner, "⚠️ 함정에 " .. pl.Name .. " 님이 걸렸어요!")
+		end)
+	end)
+	G.traps[#G.traps + 1] = trap
+	G.message(player, "⚠️ 함정 설치 완료! 밟은 사람은 " .. G.TRAP_STUN .. "초 스턴! (" .. G.TRAP_LIFETIME .. "초 유지 · 최대 " .. G.TRAP_MAX_PER_PLAYER .. "개)")
+	return true
+end
+
+function G.tickTraps(now)
+	for i = #G.traps, 1, -1 do
+		local t = G.traps[i]
+		if t.dead or now &gt; t.placedAt + G.TRAP_LIFETIME then
+			if not t.dead and t.part then t.part:Destroy() end
+			t.dead = true
+			table.remove(G.traps, i)
+		end
+	end
+end
+
+-- ── 🍌 바나나 껍질 (5분 보상 · 쿨타임 1분 · 사용 &amp; 수거) ─────────────────────
+function G.useBanana(player)
+	local st = G.stats[player]
+	if not st then return end
+	if not st.hasBanana then
+		G.message(player, "🍌 바나나 껍질은 5분 플레이타임 보상이에요!")
+		return
+	end
+	local now = G.getNow()
+	local root = G.getRoot(player)
+	-- 내 바나나가 가까이 있으면 주워담기(수거)
+	if st.banana and not st.banana.dead and root then
+		local bpos = st.banana.pos
+		if bpos and G.dist2D(root.Position, bpos) &lt;= G.BANANA_COLLECT_RANGE then
+			st.banana.dead = true
+			if st.banana.part then st.banana.part:Destroy() end
+			st.banana = nil
+			G.message(player, "🍌 바나나 껍질을 주워담았어요! (다시 놓으면 1분 쿨타임)")
+			return
+		end
+	end
+	if st.banana and not st.banana.dead then
+		G.message(player, "🍌 놓아둔 바나나가 아직 있어요! 가까이 가서 다시 눌러 주워담으세요!")
+		return
+	end
+	local last = st.lastBananaAt or 0
+	if now - last &lt; G.BANANA_COOLDOWN then
+		G.message(player, "🍌 바나나 쿨타임 " .. math.ceil(G.BANANA_COOLDOWN - (now - last)) .. "초 남음!")
+		return
+	end
+	if not root then return end
+	st.lastBananaAt = now
+	G.markUsed(player)
+	local pos = root.Position - Vector3.new(0, G.ROOT_HEIGHT - 0.05, 0)
+	local part = G.makePart(G.fxFolder or G.Workspace, "BT바나나_" .. player.Name, Vector3.new(2.6, 0.2, 2.6), pos, Color3.fromRGB(255, 230, 90), Enum.Material.SmoothPlastic, 0)
+	part.CanCollide = false
+	part.CanTouch = true
+	G.makeBillboard(part, "BT바나나표지", "🍌 바나나 껍질", 120, 26, 1.6, Color3.fromRGB(255, 240, 120), 13)
+	local peel = { part = part, owner = player, placedAt = now, safeUntil = now + 1.0, dead = false, pos = pos }
+	part.Touched:Connect(function(hit)
+		G.safe("바나나밟기", function()
+			if peel.dead then return end
+			local pl = G.playerFromPart(hit)
+			if not pl then return end
+			local tnow = G.getNow()
+			if tnow &lt; peel.safeUntil and pl == peel.owner then return end
+			peel.dead = true
+			peel.part:Destroy()
+			local oroot = G.getRoot(pl)
+			if oroot then
+				local rnd = (math.random() - 0.5) * 60
+				G.setVel(oroot, Vector3.new(rnd, 40, rnd))
+			end
+			G.stunPlayer(pl, G.BANANA_STUN, "🍌 바나나에 미끄러졌다! 넘어짐!")
+			if peel.owner ~= pl then
+				G.message(peel.owner, "🍌 바나나에 " .. pl.Name .. " 님이 미끄러졌어요!")
+			end
+			if st.banana == peel then st.banana = nil end
+		end)
+	end)
+	st.banana = peel
+	G.message(player, "🍌 바나나 껍질 설치! 밟으면 미끄러져 넘어져요! (1분 쿨타임 · 다시 눌러 주워담기)")
+end
+
+function G.tickBanana(player, st, now)
+	if st.banana and not st.banana.dead and now &gt; st.banana.placedAt + G.BANANA_LIFETIME then
+		st.banana.dead = true
+		if st.banana.part then st.banana.part:Destroy() end
+		st.banana = nil
+	end
+end
+
+-- ── 💣 폭탄 (20분 보상 · 터치로 패스 · 10초 뒤 폭발 사망 · 쿨타임 3분) ──────
+function G.useBomb(player)
+	local st = G.stats[player]
+	if not st then return end
+	if not st.hasBomb then
+		G.message(player, "💣 폭탄은 20분 플레이타임 보상이에요!")
+		return
+	end
+	if st.bomb then
+		G.message(player, "💣 이미 폭탄을 들고 있어요! 다른 사람에게 터치로 넘겨주세요!")
+		return
+	end
+	local now = G.getNow()
+	local last = st.lastBombAt or 0
+	if now - last &lt; G.BOMB_COOLDOWN then
+		G.message(player, "💣 폭탄 쿨타임 " .. G.formatClock(G.BOMB_COOLDOWN - (now - last)) .. " 남음!")
+		return
+	end
+	local root = G.getRoot(player)
+	local pos = root and root.Position or G.LOBBY_SPAWN_POS
+	st.lastBombAt = now
+	G.markUsed(player)
+	local part = G.makePart(G.fxFolder or G.Workspace, "BT폭탄", Vector3.new(2.6, 2.6, 2.6), pos + Vector3.new(0, 4, 0), Color3.fromRGB(40, 40, 50), Enum.Material.Neon, 0)
+	part.Shape = Enum.PartType.Ball
+	part.CanCollide = false
+	part.CanTouch = false
+	local _, label = G.makeBillboard(part, "BT폭탄표지", "💣 " .. G.BOMB_FUSE .. "초!", 110, 28, 2.4, Color3.fromRGB(255, 90, 90), 15)
+	st.bomb = { holder = player, explodeAt = now + G.BOMB_FUSE, transferImmuneUntil = now + G.BOMB_TRANSFER_IMMUNITY, part = part, label = label }
+	G.message(player, "💣 폭탄 등장!! " .. G.BOMB_FUSE .. "초 안에 다른 사람을 터치해서 넘겨주세요! 터지면 체크포인트로 사망!")
+end
+
+function G.tickBombs(now)
+	for _, pl in ipairs(G.playersList()) do
+		local st = G.stats[pl]
+		local b = st and st.bomb
+		if b then
+			local holder = b.holder
+			local hst = G.stats[holder]
+			local hroot = G.getRoot(holder)
+			if hst and b.part and hroot then
+				b.part.Position = hroot.Position + Vector3.new(0, 4, 0)
+				if b.label then
+					b.label.Text = "💣 " .. math.max(0, math.ceil(b.explodeAt - now)) .. "초!"
+				end
+			end
+			if hst and now &gt;= b.transferImmuneUntil and hroot then
+				local hpos = hroot.Position
+				for _, other in ipairs(G.playersList()) do
+					if other ~= holder then
+						local oroot = G.getRoot(other)
+						local ost = G.stats[other]
+						if ost and oroot and (oroot.Position - hpos).Magnitude &lt;= G.BOMB_TRANSFER_RANGE then
+							hst.bomb = nil
+							ost.bomb = { holder = other, explodeAt = b.explodeAt, transferImmuneUntil = now + G.BOMB_TRANSFER_IMMUNITY, part = b.part, label = b.label }
+							G.message(holder, "💣 폭탄을 " .. other.Name .. " 님에게 넘겼다! 💥")
+							G.message(other, "💣 " .. holder.Name .. " 님에게서 폭탄을 받았다! 다른 사람에게 터치로 넘겨라!!")
+							break
+						end
+					end
+				end
+			end
+			if hst.bomb == b and now &gt;= b.explodeAt then
+				hst.bomb = nil
+				if b.part then b.part:Destroy() end
+				local expPos = hroot and hroot.Position or G.LOBBY_SPAWN_POS
+				local boom = G.makeBall(G.fxFolder or G.Workspace, "BT폭발", 8, expPos + Vector3.new(0, 2, 0), Color3.fromRGB(255, 120, 40), Enum.Material.Neon, 0.2)
+				G.addFx(boom, 0.5)
+				G.handleFall(holder, "bomb")
+				G.message(holder, "💥 펑!! 폭탄이 터졌다! 체크포인트로 사망! (🛟 30 R$ 복귀 상품으로 방금 자리로)")
+			end
+		end
+	end
+end
+
+-- ── 🎁 플레이타임 보상 (1분 100코인 · 5분 200코인+바나나 · 20분 폭탄) ───────
+function G.tickPlaytime(player, st, now)
+	local elapsed = now - st.joinAt
+	for i = 1, #G.PLAYTIME_REWARDS do
+		local rw = G.PLAYTIME_REWARDS[i]
+		if not st.rewardClaimed[i] and elapsed &gt;= rw.seconds then
+			st.rewardClaimed[i] = true
+			local got = 0
+			if rw.coins &gt; 0 then
+				got = G.addCoins(player, rw.coins, now)
+			end
+			if rw.item == "banana" then
+				st.hasBanana = true
+				G.giveTool(player, "banana", "🍌 바나나 껍질")
+			elseif rw.item == "bomb" then
+				st.hasBomb = true
+				G.giveTool(player, "bomb", "💣 폭탄")
+			end
+			G.message(player, "🎁 플레이타임 보상! " .. rw.text .. (got &gt; 0 and (" (+" .. got .. "🪙)") or ""))
+		end
+	end
+end
+
+-- ── 👑 관리자 어드민 명령 ────────────────────────────────────────────────────
+function G.requireAdmin(player)
+	local st = G.stats[player]
+	if not st or not st.admin then
+		G.message(player, "👑 관리자 어드민 패스 전용 명령이에요!")
+		return false
+	end
+	return true
+end
+
+function G.adminLightning(player)
+	if not G.requireAdmin(player) then return end
+	local x = math.random(-14, 14)
+	local z = G.TOWER_Z + math.random(-14, 14)
+	local y = math.random(60, 220)
+	local beam = G.makePart(G.fxFolder or G.Workspace, "BT낙뢰", Vector3.new(1.6, G.ADMIN_LIGHTNING_HEIGHT, 1.6), Vector3.new(x, y, z), Color3.fromRGB(255, 250, 120), Enum.Material.Neon, 0.05)
+	beam.CanCollide = false
+	beam.CanTouch = false
+	local light = Instance.new("PointLight")
+	light.Name = "BT낙뢰빛"
+	light.Color = Color3.fromRGB(255, 255, 180)
+	light.Brightness = 6
+	light.Range = 25
+	light.Parent = beam
+	G.addFx(beam, 0.6)
+	G.announce("⚡ 관리자 " .. player.Name .. " 님이 하늘에서 낙뢰를 소환했다! (타워 쪽 안전 연출)")
+	G.message(player, "⚡ 낙뢰 소환 완료!")
+end
+
+function G.adminMeteor(player)
+	if not G.requireAdmin(player) then return end
+	local x = -22
+	if math.random() &lt; 0.5 then x = 22 end
+	local ball = G.makeBall(G.fxFolder or G.Workspace, "BT운석", 6, Vector3.new(x, G.TOP_Y + 30, G.TOWER_Z), Color3.fromRGB(255, 110, 40), Enum.Material.Neon, 0.05)
+	local light = Instance.new("PointLight")
+	light.Name = "BT운석빛"
+	light.Color = Color3.fromRGB(255, 120, 40)
+	light.Brightness = 6
+	light.Range = 30
+	light.Parent = ball
+	G.addFx(ball, G.ADMIN_METEOR_FALL)
+	G.announce("☄️ 관리자 " .. player.Name .. " 님이 운석을 소환했다! (타워 쪽 안전 연출)")
+	G.message(player, "☄️ 운석 소환 완료!")
+end
+
+function G.adminInvincible(player)
+	if not G.requireAdmin(player) then return end
+	local st = G.stats[player]
+	st.adminImmune = not st.adminImmune
+	if st.adminImmune and st.bug then G.endBug(player, true) end
+	G.message(player, st.adminImmune and "🛡️ 버그 무적 ON! (버그 룰렛 정지)" or "🛡️ 버그 무적 OFF")
+end
+
+function G.adminSummon(player)
+	if not G.requireAdmin(player) then return end
+	local root = G.getRoot(player)
+	local pos = root and root.Position or G.LOBBY_SPAWN_POS
+	local feetY = pos.Y - G.ROOT_HEIGHT
+	for i = 1, G.ADMIN_SUMMON_COINS do
+		local ang = (i / G.ADMIN_SUMMON_COINS) * math.pi * 2
+		local r = G.ADMIN_SUMMON_RADIUS * (0.6 + math.random() * 0.4)
+		local cx = pos.X + math.cos(ang) * r
+		local cz = pos.Z + math.sin(ang) * r
+		local coin = G.makeBall(G.fxFolder or G.Workspace, "BT코인", 2, Vector3.new(cx, feetY + 2.5, cz), Color3.fromRGB(255, 215, 40))
+		coin.CanTouch = true
+		local pickup = { part = coin, dead = false, kind = "coin" }
+		coin.Touched:Connect(function(hit)
+			G.safe("코인줍기", function()
+				if pickup.dead then return end
+				local pl = G.playerFromPart(hit)
+				if not pl then return end
+				pickup.dead = true
+				coin:Destroy()
+				local got = G.addCoins(pl, G.COIN_PICKUP)
+				G.message(pl, "🪙 코인 획득! +" .. got)
+			end)
+		end)
+		G.pickups[#G.pickups + 1] = pickup
+	end
+	local chest = G.makePart(G.fxFolder or G.Workspace, "BT아이템상자", Vector3.new(3, 3, 3), Vector3.new(pos.X, feetY + 2.5, pos.Z), Color3.fromRGB(180, 120, 255), Enum.Material.Neon, 0)
+	chest.CanCollide = false
+	chest.CanTouch = true
+	G.makeBillboard(chest, "BT상자표지", "🎁 아이템 상자!", 130, 28, 2.4, Color3.fromRGB(220, 190, 255), 14)
+	local chestPick = { part = chest, dead = false, kind = "chest" }
+	chest.Touched:Connect(function(hit)
+		G.safe("상자열기", function()
+			if chestPick.dead then return end
+			local pl = G.playerFromPart(hit)
+			if not pl then return end
+			chestPick.dead = true
+			chest:Destroy()
+			G.grantProduct(pl, "prod_item_chest")
+		end)
+	end)
+	G.pickups[#G.pickups + 1] = chestPick
+	G.message(player, "🌟 코인 " .. G.ADMIN_SUMMON_COINS .. "개 + 🎁 아이템 상자 1개를 소환했어요!")
+end
+
+function G.adminWallPush(player)
+	if not G.requireAdmin(player) then return end
+	local root = G.getRoot(player)
+	if not root then return end
+	local count = 0
+	for _, other in ipairs(G.playersList()) do
+		if other ~= player then
+			local oroot = G.getRoot(other)
+			if oroot and (oroot.Position - root.Position).Magnitude &lt;= G.ADMIN_WALLPUSH_RANGE then
+				local dir = G.dirUnit2D(root.Position, oroot.Position)
+				G.setVel(oroot, Vector3.new(dir.X * G.ADMIN_WALLPUSH_KNOCK, G.ADMIN_WALLPUSH_UP, dir.Z * G.ADMIN_WALLPUSH_KNOCK))
+				count = count + 1
+				G.message(other, "💨 관리자 벽치기!! 엄청나게 날아가요!")
+			end
+		end
+	end
+	G.message(player, "💨 벽치기! " .. count .. "명을 날렸어요!")
+end
+
+-- ── 로벅스 패스 · 상품 · 코인 상점 적용 ──────────────────────────────────────
+function G.findPass(key)
+	for i = 1, #G.PASSES do
+		if G.PASSES[i].key == key then return G.PASSES[i] end
+	end
+	return nil
+end
+
+function G.findProduct(key)
+	for i = 1, #G.PRODUCTS do
+		if G.PRODUCTS[i].key == key then return G.PRODUCTS[i] end
+	end
+	return nil
+end
+
+function G.findCoinShop(key)
+	for i = 1, #G.COIN_SHOP do
+		if G.COIN_SHOP[i].key == key then return G.COIN_SHOP[i] end
+	end
+	return nil
+end
+
+function G.grantPass(player, key)
+	local st = G.stats[player]
+	if not st then return end
+	st.pass[key] = true
+	if key == "pass_speed_coil" then
+		G.giveTool(player, "speed", "⚡ 스피드 코일")
+		G.message(player, "🎟️ 스피드 코일 패스 적용! 핫바에서 눌러 켜고 끄세요!")
+	elseif key == "pass_jump_coil" then
+		G.giveTool(player, "jump", "🦘 점프 코일")
+		G.message(player, "🎟️ 점프 코일 패스 적용! 핫바에서 눌러 켜고 끄세요!")
+	elseif key == "pass_fusion_coil" then
+		G.giveTool(player, "fusion", "🌀 퓨전 코일")
+		G.message(player, "🎟️ 퓨전 코일 패스 적용! 핫바에서 눌러 켜고 끄세요!")
+	elseif key == "pass_rainbow_carpet" then
+		st.hasCarpet = true
+		G.giveTool(player, "carpet", "🌈 무지개 카펫")
+		G.message(player, "🌈 무지개 카펫 패스 적용! 핫바에서 눌러 타고 날아요!")
+	elseif key == "pass_troll_slab" then
+		G.giveTool(player, "troll_slab", "👋 트롤 슬랩")
+		G.message(player, "👋 트롤 슬랩 패스 적용! 핫바에서 누르면 10칸 안의 다른 사람을 날려요!")
+	elseif key == "pass_admin" then
+		st.admin = true
+		st.hasFlameSlab = true
+		st.flameSlabOn = true
+		st.hasCarpet = true
+		st.hasLaser = true
+		st.pass.pass_troll_slab = true
+		st.pass.pass_rainbow_carpet = true
+		G.giveTool(player, "flame_slab", "🔥 화염의 슬랩")
+		G.giveTool(player, "troll_slab", "👋 트롤 슬랩")
+		G.giveTool(player, "carpet", "🌈 무지개 카펫")
+		G.giveTool(player, "laser", "🔫 레이저 총")
+		G.message(player, "👑 관리자 어드민 적용! 🔥 화염의 슬랩 + 모든 트롤 아이템 획득! 채팅 !도움 으로 관리자 명령을 확인하세요!")
+	end
+end
+
+function G.grantProduct(player, key)
+	local st = G.stats[player]
+	if not st then return false end
+	local now = G.getNow()
+	if key == "prod_fall_rescue" then
+		if now &lt;= (st.fallRescueUntil or 0) and st.lastFallSafePos then
+			G.teleportTo(player, st.lastFallSafePos)
+			st.fallRescueUntil = 0
+			st.floor = G.floorFromY(st.lastFallSafePos.Y - G.ROOT_HEIGHT)
+			G.markUsed(player)
+			G.message(player, "🛟 방금 떨어지기 직전 안전 위치로 복귀!")
+		else
+			G.teleportTo(player, st.checkpointPos or G.checkpointPos(1))
+			st.floor = st.checkpointFloor or 1
+			G.message(player, "🛟 체크포인트로 복귀!")
+		end
+	elseif key == "prod_bug_reroll" then
+		if (st.floor or 0) &lt; 1 then
+			G.message(player, "🎲 로비에서는 발동할 버그가 없어요! 타워에서 쓰세요!")
+			return false
+		end
+		G.markUsed(player)
+		st.bugNextAt = 0
+		G.spinBug(player)
+		G.message(player, "🎲 버그 리롤! 룰렛을 다시 돌렸어요!")
+	elseif key == "prod_bug_immune" then
+		if st.bug then G.endBug(player, true) end
+		st.immuneUntil = now + G.BUG_IMMUNITY_PRODUCT_SECONDS
+		if st.bugNextAt &lt; st.immuneUntil then st.bugNextAt = st.immuneUntil end
+		G.markUsed(player)
+		G.message(player, "🛡️ 10초 버그 면역! 10초 동안 버그 룰렛이 멈춰요!")
+	elseif key == "prod_floor_skip" then
+		local target = 1
+		if (st.floor or 0) &gt;= 1 then target = math.min(st.floor + 1, 10) end
+		G.markUsed(player)
+		G.teleportTo(player, G.floorEntryPos(target))
+		G.message(player, "⏭️ 다음 층(" .. target .. "층) 입구로 이동! (스피드런 기록 제외)")
+	elseif key == "prod_server_golden" then
+		G.markUsed(player)
+		local goldIds = { 25, 26, 27, 28, 29, 30 }
+		for _, pl in ipairs(G.playersList()) do
+			local pst = G.stats[pl]
+			if pst then
+				G.applyBug(pl, goldIds[math.random(1, #goldIds)])
+			end
+		end
+		G.announce("🌟 관리자 상품: 서버 전체에 황금 꿀버그가 쏟아진다!! 20초!")
+	elseif key == "prod_item_chest" then
+		st.fusionCoilUntil = now + G.COIL_SECONDS
+		G.message(player, "🎁 아이템 상자 획득! 🌀 퓨전 코일 15초 발동!")
+	else
+		return false
+	end
+	G.updateStats(player, st, now)
+	return true
+end
+
+function G.triggerProduct(player, key)
+	local prod = G.findProduct(key)
+	if not prod then return false end
+	if not G.TEST_MODE then
+		G.message(player, "🧪 실제 결제는 아직 연결되지 않았어요. (Studio 안전 테스트 모드 전용)")
+		return false
+	end
+	return G.grantProduct(player, key)
+end
+
+function G.buyPass(player, key)
+	local ps = G.findPass(key)
+	if not ps then return false end
+	if not G.TEST_MODE then
+		G.message(player, "🧪 실제 결제는 아직 연결되지 않았어요. (Studio 안전 테스트 모드 전용)")
+		return false
+	end
+	G.grantPass(player, key)
+	return true
+end
+
+function G.buyCoinItem(player, key)
+	local st = G.stats[player]
+	if not st then return false end
+	local cs = G.findCoinShop(key)
+	if not cs then return false end
+	local now = G.getNow()
+	if st.coins &lt; cs.cost then
+		G.message(player, "🪙 코인이 부족해요! " .. cs.icon .. " " .. cs.name .. " = " .. cs.cost .. "코인 (지금 " .. st.coins .. "코인)")
+		return false
+	end
+	st.coins = st.coins - cs.cost
+	G.updateLeaderstats(player)
+	G.markUsed(player)
+	if key == "coin_speed_coil" then
+		st.speedCoilUntil = now + G.COIL_SECONDS
+		G.message(player, "⚡ 스피드 코일 발동! " .. G.COIL_SECONDS .. "초 동안 이동 속도 ×" .. G.SPEED_COIL_MULT .. "!")
+	elseif key == "coin_jump_coil" then
+		st.jumpCoilUntil = now + G.COIL_SECONDS
+		G.message(player, "🦘 점프 코일 발동! " .. G.COIL_SECONDS .. "초 동안 점프력 ×" .. G.JUMP_COIL_MULT .. "!")
+	elseif key == "coin_fusion_coil" then
+		st.fusionCoilUntil = now + G.COIL_SECONDS
+		G.message(player, "🌀 퓨전 코일 발동! " .. G.COIL_SECONDS .. "초 동안 스피드+점프!")
+	elseif key == "coin_trap" then
+		G.placeTrap(player)
+	elseif key == "coin_slab" then
+		G.swingSlab(player, "weak")
+	end
+	G.updateStats(player, st, now)
+	return true
+end
+
+function G.onShopPad(player, kind, key)
+	if kind == "pass" then
+		G.buyPass(player, key)
+	elseif kind == "product" then
+		G.triggerProduct(player, key)
+	elseif kind == "coin" then
+		G.buyCoinItem(player, key)
+	end
+end
+
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑥ HUD — 화면 맨 위 버그 배너 · 상태바 · 힌트 · 토스트 · 글리치/반전 표시
+--  (서버가 만드는 읽기 전용 표시판 · 조작은 핫바 Tool · 상점 발판 · 채팅!)
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.uiFrame(parent, name, pos, size, bgColor, transparency)
+	local f = Instance.new("Frame")
+	f.Name = name
+	f.Position = pos
+	f.Size = size
+	f.BackgroundColor3 = bgColor or Color3.fromRGB(43, 37, 71)
+	f.BackgroundTransparency = transparency or 0
+	f.BorderSizePixel = 2
+	f.BorderColor3 = Color3.fromRGB(24, 20, 44)
+	f.Parent = parent
+	return f
+end
+
+function G.uiLabel(parent, name, text, pos, size, textSize, textColor, xAlign)
+	local l = Instance.new("TextLabel")
+	l.Name = name
+	l.Position = pos
+	l.Size = size
+	l.BackgroundTransparency = 1
+	l.Text = text
+	l.TextSize = textSize or 14
+	l.TextColor3 = textColor or Color3.fromRGB(255, 255, 255)
+	l.Font = Enum.Font.GothamBold
+	l.TextWrapped = true
+	l.TextXAlignment = xAlign or Enum.TextXAlignment.Center
+	l.Parent = parent
+	return l
+end
+
+function G.getPlayerGui(player)
+	local pg = player:FindFirstChild("PlayerGui")
+	if not pg then
+		local ok, res = pcall(function() return player:WaitForChild("PlayerGui", 2) end)
+		if ok then pg = res end
+	end
+	return pg
+end
+
+function G.buildHud(player)
+	local pg = G.getPlayerGui(player)
+	if not pg then return end
+	local old = pg:FindFirstChild("버그타워HUD")
+	if old then old:Destroy() end
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "버그타워HUD"
+	gui.ResetOnSpawn = false
+	gui.Parent = pg
+	local hh = { rotatables = {}, last = {} }
+
+	-- ── 버그 배너 (맨 위 가운데) ──
+	local banner = G.uiFrame(gui, "버그배너", UDim2.new(0.5, -180, 0, 6), UDim2.new(0, 360, 0, 58), Color3.fromRGB(43, 37, 71), 0.08)
+	hh.banner = banner
+	hh.bannerIcon = G.uiLabel(banner, "배너아이콘", "🎲", UDim2.new(0, 6, 0, 4), UDim2.new(0, 48, 0, 50), 30, Color3.fromRGB(255, 255, 255))
+	hh.bannerName = G.uiLabel(banner, "배너이름", "🎲 버그 룰렛", UDim2.new(0, 56, 0, 3), UDim2.new(1, -62, 0, 28), 16, Color3.fromRGB(255, 255, 255), Enum.TextXAlignment.Left)
+	hh.bannerTime = G.uiLabel(banner, "배너시간", "⏳ 대기", UDim2.new(0, 56, 0, 30), UDim2.new(1, -62, 0, 24), 13, Color3.fromRGB(255, 240, 160), Enum.TextXAlignment.Left)
+	hh.rotatables[#hh.rotatables + 1] = banner
+
+	-- ── 상태바 (왼쪽 위) ──
+	local status = G.uiFrame(gui, "상태바", UDim2.new(0, 8, 0, 68), UDim2.new(0, 196, 0, 56), Color3.fromRGB(30, 26, 55), 0.18)
+	hh.status = status
+	hh.statusLine1 = G.uiLabel(status, "층코인", "🏢 0층  🪙 0", UDim2.new(0, 6, 0, 2), UDim2.new(1, -8, 0, 26), 16, Color3.fromRGB(255, 240, 150), Enum.TextXAlignment.Left)
+	hh.statusLine2 = G.uiLabel(status, "기록", "🏁 타워에 오르면 스피드런 시작!", UDim2.new(0, 6, 0, 28), UDim2.new(1, -8, 0, 26), 11, Color3.fromRGB(220, 220, 255), Enum.TextXAlignment.Left)
+	hh.rotatables[#hh.rotatables + 1] = status
+
+	-- ── 플레이타임 보상 (오른쪽 위) ──
+	local reward = G.uiFrame(gui, "보상바", UDim2.new(1, -152, 0, 68), UDim2.new(0, 144, 0, 56), Color3.fromRGB(30, 26, 55), 0.18)
+	hh.reward = reward
+	hh.rewardText = G.uiLabel(reward, "보상글", "🎁 다음 보상\n0:60 → 🪙 100 코인", UDim2.new(0, 4, 0, 2), UDim2.new(1, -8, 0, 52), 11, Color3.fromRGB(180, 255, 200), Enum.TextXAlignment.Left)
+	hh.rotatables[#hh.rotatables + 1] = reward
+
+	-- ── 하단 힌트 ──
+	local hint = G.uiFrame(gui, "힌트바", UDim2.new(0, 8, 1, -62), UDim2.new(1, -16, 0, 54), Color3.fromRGB(30, 26, 55), 0.25)
+	hh.hint = hint
+	hh.hintText = G.uiLabel(hint, "힌트글", "🎒 핫바 아이템 클릭/숫자키 · 채팅 !도움\n🐞 버그장치: 미획득 · 화면효과: ON", UDim2.new(0, 6, 0, 2), UDim2.new(1, -12, 0, 50), 11, Color3.fromRGB(235, 235, 255), Enum.TextXAlignment.Left)
+	hh.rotatables[#hh.rotatables + 1] = hint
+
+	-- ── 토스트 (가운데) ──
+	local toast = G.uiLabel(gui, "토스트", "", UDim2.new(0.5, -175, 0, 132), UDim2.new(0, 350, 0, 44), 13, Color3.fromRGB(255, 240, 150))
+	toast.BackgroundTransparency = 0.12
+	toast.BackgroundColor3 = Color3.fromRGB(30, 26, 55)
+	toast.Visible = false
+	hh.toast = toast
+	hh.rotatables[#hh.rotatables + 1] = toast
+
+	-- ── 글리치 패널 (버그 #2) ──
+	local glitch = G.uiFrame(gui, "글리치", UDim2.new(0, 195, 0.32, 0), UDim2.new(0, 195, 0, 180), Color3.fromRGB(200, 30, 40), 0.25)
+	glitch.Visible = false
+	hh.glitch = glitch
+	hh.glitchLabel = G.uiLabel(glitch, "글리치글", "⚠ ERROR ⚠", UDim2.new(0, 4, 0.35, 0), UDim2.new(1, -8, 0, 40), 20, Color3.fromRGB(255, 255, 255))
+
+	-- ── 좌우 반전 표시 (버그 #4) ──
+	local gust = G.uiFrame(gui, "반전표시", UDim2.new(0, 0, 0.42, 0), UDim2.new(1, 0, 0, 26), Color3.fromRGB(255, 200, 60), 0.15)
+	gust.Visible = false
+	hh.gust = gust
+	hh.gustLabel = G.uiLabel(gust, "반전글", "↔️ 좌우 반전! 돌풍 주의!", UDim2.new(0, 0, 0, 0), UDim2.new(1, 0, 1, 0), 15, Color3.fromRGB(50, 30, 10))
+
+	G.setHud(player, hh)
+	G.updateHud(player, G.stats[player], G.getNow())
+end
+
+function G.setHud(player, hh)
+	local st = G.stats[player]
+	if st then st.hud = hh end
+end
+
+function G.updateHud(player, st, now)
+	if not st then return end
+	local hh = st.hud
+	if not hh then return end
+	now = now or G.getNow()
+	local inLobby = (st.floor or 0) == 0
+	local icon, name, timeText, bg
+	if st.bug then
+		icon = st.bug.icon
+		name = st.bug.name
+		timeText = string.format("⏳ %d초 남음", math.max(0, math.ceil(st.bug.endsAt - now)))
+		bg = G.catColor(st.bug.cat)
+	elseif inLobby then
+		icon = "🛡️"
+		name = "안전 구역 — 버그 X"
+		timeText = "로비에서는 버그가 발동하지 않아요!"
+		bg = Color3.fromRGB(50, 160, 95)
+	elseif now &lt; (st.immuneUntil or 0) then
+		icon = "🛡️"
+		name = "버그 면역 중!"
+		timeText = string.format("⏳ %d초 남음", math.ceil(st.immuneUntil - now))
+		bg = Color3.fromRGB(50, 130, 210)
+	elseif st.bugOff then
+		icon = "🐞"
+		name = "버그 OFF (장치 ON)"
+		timeText = "버그가 발동하지 않아요!"
+		bg = Color3.fromRGB(40, 160, 160)
+	elseif st.adminImmune then
+		icon = "🛡️"
+		name = "관리자 버그 무적 ON"
+		timeText = "버그 룰렛 정지!"
+		bg = Color3.fromRGB(120, 80, 200)
+	else
+		icon = "🎲"
+		name = "다음 버그 룰렛까지"
+		timeText = string.format("⏳ %d초", math.max(0, math.ceil((st.bugNextAt or 0) - now)))
+		bg = Color3.fromRGB(43, 37, 71)
+	end
+	if hh.bannerIcon.Text ~= icon then hh.bannerIcon.Text = icon end
+	if hh.bannerName.Text ~= name then hh.bannerName.Text = name end
+	if hh.bannerTime.Text ~= timeText then hh.bannerTime.Text = timeText end
+	if not G.colorEq(hh.banner.BackgroundColor3, bg) then hh.banner.BackgroundColor3 = bg end
+
+	local s1 = string.format("🏢 %d층  🪙 %s", st.floor or 0, G.formatNumber(st.coins))
+	local s2
+	if st.runActive and st.finishTime == nil then
+		s2 = string.format("⏱️ %s · %s", G.formatRunTime(now - st.runStart), st.usedItem and "🧰 아이템 사용(기록 제외)" or "✨ 순수 클리어 도전!")
+	elseif st.finishTime ~= nil then
+		s2 = string.format("🏆 완주 %s%s", G.formatRunTime(st.finishTime), st.usedItem and " (기록 제외)" or "")
+	else
+		s2 = "🏁 타워에 오르면 스피드런 시작!"
+	end
+	if hh.statusLine1.Text ~= s1 then hh.statusLine1.Text = s1 end
+	if hh.statusLine2.Text ~= s2 then hh.statusLine2.Text = s2 end
+
+	local elapsed = now - st.joinAt
+	local rwText = "🎁 모든 보상 완료!"
+	for i = 1, #G.PLAYTIME_REWARDS do
+		if not st.rewardClaimed[i] then
+			local rw = G.PLAYTIME_REWARDS[i]
+			rwText = string.format("🎁 다음 보상\n%s → %s", G.formatClock(math.max(0, rw.seconds - elapsed)), rw.text)
+			break
+		end
+	end
+	if hh.rewardText.Text ~= rwText then hh.rewardText.Text = rwText end
+
+	local devText = "미획득"
+	if st.hasBugDevice then
+		devText = st.bugOff and "ON(버그 OFF)" or "OFF(버그 발동)"
+	end
+	local hintText = string.format("🎒 핫바 아이템 클릭/숫자키 · 채팅 !도움\n🐞 버그장치: %s · 화면효과: %s", devText, st.screenFxOff and "OFF" or "ON")
+	if hh.hintText.Text ~= hintText then hh.hintText.Text = hintText end
+
+	if now &lt; (st.toastUntil or 0) and st.toast ~= "" then
+		if hh.toast.Text ~= st.toast then hh.toast.Text = st.toast end
+		if not hh.toast.Visible then hh.toast.Visible = true end
+	elseif hh.toast.Visible then
+		hh.toast.Visible = false
+	end
+
+	-- #1 화면 상하 뒤집히기 → HUD 4개 패널 180° 회전 (화면효과 OFF 시 원래대로)
+	local wantRot = 0
+	if st.hudFlip and not st.screenFxOff then wantRot = 180 end
+	for i = 1, #hh.rotatables do
+		local o = hh.rotatables[i]
+		if o.Rotation ~= wantRot then o.Rotation = wantRot end
+	end
+
+	-- #2 화면 반쪽 글리치 → 오른쪽 반쪽 ERROR 패널
+	if st.hudGlitch and not st.screenFxOff then
+		if now &gt;= (st.glitchNextAt or 0) then
+			st.glitchNextAt = now + 0.12
+			local r = math.random
+			hh.glitch.Position = UDim2.new(0, (r() &lt; 0.5) and 0 or 195, 0.3 + r() * 0.08, 0)
+			hh.glitch.Size = UDim2.new(0, 195, 0, 150 + math.floor(r() * 120))
+			if r() &lt; 0.5 then
+				hh.glitch.BackgroundColor3 = Color3.fromRGB(200, 30, 40)
+				hh.glitchLabel.Text = "⚠ ERROR ⚠"
+			else
+				hh.glitch.BackgroundColor3 = Color3.fromRGB(25, 20, 35)
+				hh.glitchLabel.Text = "ERR0R ▓▒░ 버그!"
+			end
+		end
+		if not hh.glitch.Visible then hh.glitch.Visible = true end
+	elseif hh.glitch.Visible then
+		hh.glitch.Visible = false
+	end
+
+	-- #4 좌우 반전 표시
+	local wantGust = (st.sideGust and not st.screenFxOff) or false
+	if hh.gust.Visible ~= wantGust then hh.gust.Visible = wantGust end
+	if wantGust then
+		local gt = "↔️ 좌우 반전! 돌풍 주의!"
+		if math.floor(now * 4) % 2 == 0 then gt = "↔️ 좌우 반전! 돌풍 주의!!" end
+		if hh.gustLabel.Text ~= gt then hh.gustLabel.Text = gt end
+	end
+end
+
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑦ 게임플레이 — 층 이동 · 체크포인트 · 추락 · 완주 · 스피드런 1~3등 · 발판 상호작용
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.updateStatues()
+	for i = 1, G.STATUE_COUNT do
+		local s = G.statues[i]
+		if s and s.label then
+			local rec = G.records[i]
+			if rec then
+				s.label.Text = G.MEDALS[i] .. " " .. i .. "등 동상\n" .. rec.name .. "\n" .. G.formatRunTime(rec.time)
+			else
+				s.label.Text = G.MEDALS[i] .. " " .. i .. "등 동상\n기록 없음"
+			end
+		end
+	end
+	if G.recordBoardLabel then
+		local lines = { "🏆 스피드런 순위권 (1~3등)" }
+		for i = 1, G.STATUE_COUNT do
+			local rec = G.records[i]
+			if rec then
+				lines[#lines + 1] = G.MEDALS[i] .. " " .. i .. "등 " .. rec.name .. " — " .. G.formatRunTime(rec.time)
+			else
+				lines[#lines + 1] = G.MEDALS[i] .. " " .. i .. "등 — 기록 없음"
+			end
+		end
+		lines[#lines + 1] = "아이템 사용 X · 순수 클리어만 기록!"
+		G.recordBoardLabel.Text = table.concat(lines, "\n")
+	end
+end
+
+function G.submitRecord(player, t)
+	local recs = G.records
+	if #recs &gt;= G.RECORD_LIMIT and t &gt;= recs[#recs].time then
+		G.message(player, string.format("⏱️ 기록 %s — 아쉽게도 3등 안에 못 들어요! (3등: %s)", G.formatRunTime(t), G.formatRunTime(recs[#recs].time)))
+		return false
+	end
+	local pos = #recs + 1
+	for i = 1, #recs do
+		if t &lt; recs[i].time then
+			pos = i
+			break
+		end
+	end
+	table.insert(recs, pos, { name = player.Name, time = t, userId = player.UserId })
+	while #recs &gt; G.RECORD_LIMIT do
+		table.remove(recs)
+	end
+	G.updateStatues()
+	G.message(player, string.format("🏆 스피드런 %d등 등재!! %s (아이템 사용 X 순수 클리어)", pos, G.formatRunTime(t)))
+	G.announce(string.format("🏆 스피드런 신기록! %s 님이 %s 로 %d등 등재!", player.Name, G.formatRunTime(t), pos))
+	return true
+end
+
+function G.reachTop(player, st, now)
+	if st.finishTime ~= nil then return end
+	local t = 0
+	if st.runActive then
+		t = now - st.runStart
+		st.runActive = false
+	end
+	st.finishTime = t
+	st.checkpointFloor = 10
+	st.checkpointPos = G.checkpointPos(10)
+	local got = G.addCoins(player, G.COIN_FINISH, now)
+	G.updateLeaderstats(player)
+	G.message(player, string.format("🏆 꼭대기 도달!! 보너스 🪙 +%d", got))
+	if t &gt; 0 then
+		if st.usedItem then
+			G.message(player, string.format("⏱️ 완주 %s · 🧰 아이템을 써서 스피드런 순위 기록 제외! (다음엔 아이템 없이!)", G.formatRunTime(t)))
+		else
+			G.submitRecord(player, t)
+		end
+	else
+		G.message(player, "🏆 꼭대기 도착! (타워 입구에서 올라오면 스피드런 기록이 남아요)")
+	end
+	st.toast = tostring(st.toast or "") .. "\n🎁 위 발판에서 🌈 무지개 카펫 · 🔫 레이저 총 · 🐞 버그 OFF/ON 장치 무료 획득!"
+	st.toastUntil = now + 3.6
+end
+
+function G.onFloorChange(player, st, newFloor, now)
+	local old = st.floor or 0
+	if newFloor == old then return end
+	st.floor = newFloor
+	G.updateLeaderstats(player)
+	if newFloor == 0 then
+		if st.bug then G.endBug(player, true) end
+		st.runActive = false
+		st.finishTime = nil
+		st.usedItem = false
+		G.message(player, "🛡️ 로비(안전 구역) — 버그 X!")
+		return
+	end
+	if old == 0 and newFloor == 1 then
+		st.runActive = true
+		st.runStart = now
+		st.usedItem = false
+		st.finishTime = nil
+		st.bestFloor = 1
+		st.checkpointFloor = 1
+		st.checkpointPos = G.checkpointPos(1)
+		G.message(player, "🏁 스피드런 시작!! 꼭대기까지 아이템을 안 쓰면 1~3등 동상에 기록돼요!")
+		return
+	end
+	if st.runActive and newFloor &gt; (st.bestFloor or 0) and newFloor &lt; 10 then
+		st.bestFloor = newFloor
+		local got = G.addCoins(player, G.COIN_NEW_FLOOR, now)
+		G.message(player, string.format("🎉 %d층 도달! 🪙 +%d", newFloor, got))
+	end
+	if newFloor == 5 and (st.checkpointFloor or 1) &lt; 5 then
+		st.checkpointFloor = 5
+		st.checkpointPos = G.checkpointPos(5)
+		G.message(player, "🏁 5층 중간 체크포인트 저장! 여기서 떨어지면 5층 입구로 돌아와요!")
+	end
+end
+
+function G.handleFall(player, reason)
+	local st = G.stats[player]
+	if not st then return end
+	local now = G.getNow()
+	local root = G.getRoot(player)
+	if not root then return end
+	-- 🪂 황금 꿀버그 #29: 떨어져도 1번 자동 구조!
+	if st.autoRescue and reason ~= "flame" and reason ~= "laser" then
+		st.autoRescue = false
+		local safePos = st.lastSafePos or G.LOBBY_SPAWN_POS
+		G.teleportTo(player, safePos)
+		st.floor = G.floorFromY(safePos.Y - G.ROOT_HEIGHT)
+		st.ignoreDropUntil = now + 1.0
+		G.message(player, "🪂 황금 꿀버그 자동 구조! 방금 전 안전 위치로 돌아왔어요!")
+		return
+	end
+	st.lastFallSafePos = st.lastSafePos
+	st.fallRescueUntil = now + G.FALL_RESCUE_WINDOW
+	st.fallCount = (st.fallCount or 0) + 1
+	local cpFloor = st.checkpointFloor or 1
+	G.teleportTo(player, st.checkpointPos or G.checkpointPos(1))
+	st.floor = cpFloor
+	st.ignoreDropUntil = now + 1.0
+	if reason == "bomb" then
+		G.message(player, "💥 펑! 체크포인트(" .. cpFloor .. "층)로 돌아왔어요! (🛟 30 R$ 복귀 상품으로 방금 자리로 돌아가기)")
+	elseif reason == "flame" then
+		G.message(player, "🔥 즉사! 체크포인트(" .. cpFloor .. "층)로 돌아왔어요!")
+	else
+		G.message(player, "😱 떨어졌다! 체크포인트(" .. cpFloor .. "층)로 복귀! (🛟 30 R$ 복귀 상품 = 방금 떨어진 자리로)")
+	end
+	G.updateLeaderstats(player)
+end
+
+function G.tickHistory(player, st, now, root)
+	local vel = G.getVel(root)
+	if root.Position.Y &gt; G.FALL_LIMIT_Y - 3 and vel.Y &gt; -15 then
+		if now &gt;= (st.historyNextAt or 0) then
+			st.historyNextAt = now + G.HISTORY_STEP
+			st.history[#st.history + 1] = { t = now, pos = root.Position }
+			st.lastSafePos = root.Position
+			local cut = now - G.HISTORY_KEEP_SECONDS
+			while #st.history &gt; 0 and st.history[1].t &lt; cut do
+				table.remove(st.history, 1)
+			end
+		end
+	end
+end
+
+function G.tickFloorAndFall(player, st, now, root)
+	local feetY = root.Position.Y - G.ROOT_HEIGHT
+	if feetY &lt; G.FALL_LIMIT_Y then
+		G.handleFall(player, "fall")
+		return
+	end
+	local old = st.floor or 0
+	local newFloor = G.floorFromY(feetY)
+	-- 타워에서 아래층으로 착지한 것도 추락으로 처리 (텔레포트 직후 예외)
+	if newFloor &lt; old - 1 and newFloor &gt;= 1 and old &gt;= 2 and now &gt;= (st.ignoreDropUntil or 0) then
+		G.handleFall(player, "fall")
+		return
+	end
+	if newFloor == 0 and old &gt;= 2 and now &gt;= (st.ignoreDropUntil or 0) then
+		G.handleFall(player, "fall")
+		return
+	end
+	if newFloor ~= old then
+		G.onFloorChange(player, st, newFloor, now)
+	end
+	-- 🏆 꼭대기 승리 구역 도착
+	if (st.floor or 0) == G.FLOOR_COUNT and feetY &gt;= G.TOP_Y - 1.2 and G.onTopPad(root.Position) then
+		G.reachTop(player, st, now)
+	end
+end
+
+function G.tickPlatformStanding(player, st, now, root, hum)
+	if (st.floor or 0) &lt; 1 then return end
+	local p = G.platformUnder(root)
+	if not p then return end
+	local kind = p.kind
+	local vel = G.getVel(root)
+	-- 🍮 젤리 (4층 항상 · 버그 #12 면 모든 발판이 젤리!)
+	if kind == "jelly" or (st.bug and st.bug.id == 12) then
+		if now &gt;= (st.jellyReadyAt or 0) then
+			st.jellyReadyAt = now + G.JELLY_COOLDOWN
+			G.setVel(root, Vector3.new(vel.X * 0.6, G.JELLY_VELOCITY, vel.Z * 0.6))
+		end
+	end
+	-- 8층 사라지는 발판
+	if kind == "vanish" then
+		if p.vanishAt == nil and not (p.hideUntil and now &lt; p.hideUntil) then
+			p.vanishAt = now + G.VANISH_STEP_DELAY
+			p.vanishHide = G.VANISH_RETURN
+		end
+	-- 3층 색깔 길 찾기: 진짜 가짜 발판
+	elseif kind == "color" and p.fakeAlways then
+		if not (p.hideUntil and now &lt; p.hideUntil) and not p.vanishAt then
+			p.vanishAt = now + 0.15
+			p.vanishHide = G.BUG_FAKE_DROP_SECONDS
+			G.message(player, "🟥 가짜 발판! 뚫렸어요!!")
+		end
+	end
+	-- #14 가짜 발판 1개 섞임
+	if p.fake then
+		if not (p.hideUntil and now &lt; p.hideUntil) and not p.vanishAt then
+			p.vanishAt = now + 0.1
+			p.vanishHide = G.BUG_FAKE_DROP_SECONDS
+			G.message(player, "🟥 가짜 발판! 뚫렸어요!! (버그 #14)")
+		end
+	end
+	-- #9 지나온 땅 사라지기 (밟고 1초 뒤 삭제!)
+	if st.bug and st.bug.id == 9 then
+		if p.vanishAt == nil and not (p.hideUntil and now &lt; p.hideUntil) then
+			p.vanishAt = now + G.BUG9_VANISH_DELAY
+			p.vanishHide = G.BUG9_VANISH_HIDE
+		end
+	end
+end
+
+function G.tickPlatformTimers(now)
+	for i = 1, #G.platforms do
+		local p = G.platforms[i]
+		if p.vanishAt and now &gt;= p.vanishAt then
+			p.vanishAt = nil
+			local hideDur = p.vanishHide or G.VANISH_RETURN
+			p.vanishHide = nil
+			p.hideUntil = now + hideDur
+		end
+	end
+end
+
+function G.tickMovingPlatforms(now, dt)
+	local mult = 1
+	if G.modes and G.modes.moving2x then mult = 2 end
+	local elapsed = now - (G.time0 or 0)
+	for i = 1, #G.movingPlatforms do
+		local p = G.movingPlatforms[i]
+		local mv = p.mv
+		if mv then
+			local off = math.sin(elapsed * mv.speed * mult) * mv.amp
+			local nx, ny, nz = mv.bx, mv.by, mv.bz
+			if mv.axis == "x" then
+				nx = mv.bx + off
+			elseif mv.axis == "y" then
+				ny = mv.by + off
+			elseif mv.axis == "z" then
+				nz = mv.bz + off
+			end
+			local dx = nx - p.curX
+			local dy = ny - p.curY
+			local dz = nz - p.curZ
+			if dx ~= 0 or dy ~= 0 or dz ~= 0 then
+				if not p.noBugFx and p.kind ~= "laser" then
+					local tolW = p.halfW + 2.0
+					local tolD = p.halfD + 2.0
+					for _, pl in ipairs(G.playersList()) do
+						local st = G.stats[pl]
+						local root = G.getRoot(pl)
+						if st and root and st.floor == p.floor then
+							local pos = root.Position
+							local feetY = pos.Y - G.ROOT_HEIGHT
+							if math.abs(pos.X - p.curX) &lt;= tolW and math.abs(pos.Z - p.curZ) &lt;= tolD and math.abs(feetY - p.topY) &lt;= G.MOVING_CARRY_TOL then
+								root.CFrame = root.CFrame + Vector3.new(dx, dy, dz)
+							end
+						end
+					end
+				end
+				p.curX = nx
+				p.curY = ny
+				p.curZ = nz
+				p.topY = ny + p.size0.Y * 0.5
+				p.part.CFrame = CFrame.new(nx, ny, nz)
+			end
+		end
+	end
+end
+
+function G.tickSpinners(now, dt)
+	for i = 1, #G.platforms do
+		local p = G.platforms[i]
+		if p.kind == "spinner" and p.spinCenter then
+			p.spinAngle = (p.spinAngle or 0) + (p.spinSpeed or G.SPINNER_SPEED) * dt
+			p.part.CFrame = CFrame.new(p.spinCenter) * CFrame.Angles(0, p.spinAngle, 0)
+		end
+	end
+end
+
+function G.tickBugEffects(player, st, now, root, hum)
+	-- #5 점프 반전 → 자동 점프
+	if st.autoJump and now &gt;= (st.autoJumpNext or 0) then
+		st.autoJumpNext = now + G.AUTOJUMP_INTERVAL
+		hum.Jump = true
+	end
+	-- #4 좌우 반전 → 좌우 돌풍
+	if st.sideGust and now &gt;= (st.sideGustNext or 0) then
+		st.sideGustNext = now + G.SIDE_GUST_INTERVAL
+		local right = root.CFrame.RightVector
+		local vel = G.getVel(root)
+		G.setVel(root, Vector3.new(vel.X + right.X * G.SIDE_GUST_FORCE, vel.Y, vel.Z + right.Z * G.SIDE_GUST_FORCE))
+	end
+	-- #22 몸이 빙글빙글
+	if st.spinning then
+		root.CFrame = root.CFrame * CFrame.Angles(0, math.rad(G.SPIN_STEP_DEG), 0)
+	end
+	-- #24 3초 전 위치로 텔레포트
+	if st.tpBackAt and now &gt;= st.tpBackAt then
+		st.tpBackAt = nil
+		local target = nil
+		local wantT = now - G.TELEPORT_BACK_SECONDS
+		for i = 1, #st.history do
+			if st.history[i].t &gt;= wantT then
+				target = st.history[i].pos
+				break
+			end
+		end
+		if not target and #st.history &gt; 0 then target = st.history[1].pos end
+		if target then
+			G.teleportTo(player, target)
+			st.ignoreDropUntil = now + 0.8
+			G.message(player, "⏪ 갑자기 3초 전 위치로 순간이동!!")
+		end
+	end
+	-- #11 30초 스피드런
+	if st.speedrunDeadline and not st.speedrunDone then
+		local sf = st.speedrunFloor or 1
+		if (st.floor or 0) &gt;= sf + 1 then
+			st.speedrunDone = true
+			st.speedrunDeadline = nil
+			G.message(player, "⏱️ 30초 스피드런 성공! 다음 층 도착!")
+		elseif now &gt;= st.speedrunDeadline then
+			st.speedrunDone = true
+			st.speedrunDeadline = nil
+			local list = G.floorPlatforms[sf]
+			if list then
+				for i = 1, #list do
+					local p = list[i]
+					if p.kind ~= "laser" then
+						p.hideUntil = now + G.BUG11_HIDE_SECONDS
+					end
+				end
+			end
+			G.message(player, "⏱️ 30초 초과! 지금 층 길이 사라졌다!! (" .. G.BUG11_HIDE_SECONDS .. "초 뒤 복구)")
+		end
+	end
+	-- 버그 만료
+	if st.bug and now &gt;= st.bug.endsAt then
+		G.endBug(player, false)
+	end
+	-- 새 버그 룰렛 (타워에서만 · 버그 OFF/면역/무적이면 멈춤)
+	if not st.bug and (st.floor or 0) &gt;= 1 and not st.bugOff and not st.adminImmune and now &gt;= (st.bugNextAt or 0) and now &gt;= (st.immuneUntil or 0) then
+		G.spinBug(player)
+	end
+end
+
+function G.tickPlayer(player, now)
+	local st = G.stats[player]
+	if not st then return end
+	local root = G.getRoot(player)
+	local hum = G.getHumanoid(player)
+	if not root or not hum then return end
+	G.tickPlaytime(player, st, now)
+	G.tickFloorAndFall(player, st, now, root)
+	G.tickPlatformStanding(player, st, now, root, hum)
+	G.tickHistory(player, st, now, root)
+	G.tickCarpet(player, st, now, root)
+	G.tickFlameAura(player, st, now, root)
+	G.tickBanana(player, st, now)
+	G.tickBugEffects(player, st, now, root, hum)
+	G.updateStats(player, st, now)
+	G.updateHud(player, st, now)
+end
+
+function G.tick()
+	local now = G.getNow()
+	local dt = G.TICK_SECONDS
+	if G.lastTick then
+		dt = now - G.lastTick
+		if dt &lt; 0 then dt = 0 end
+		if dt &gt; 1 then dt = 1 end
+	end
+	G.lastTick = now
+	G.tickFx(now)
+	G.updateGlobalModes(now)
+	G.tickPlatformTimers(now)
+	G.tickMovingPlatforms(now, dt)
+	G.tickSpinners(now, dt)
+	G.tickTraps(now)
+	G.tickBombs(now)
+	G.refreshPlatforms(now)
+	for _, pl in ipairs(G.playersList()) do
+		G.safe("플레이어틱", G.tickPlayer, pl, now)
+	end
+end
+
+-- ── 채팅 명령 (Player.Chatted → 서버 이벤트!) ──────────────────────────────
+function G.onChatted(player, rawMsg)
+	local st = G.stats[player]
+	if not st then return end
+	local msg = string.lower(tostring(rawMsg or ""))
+	msg = string.gsub(msg, "%s+", "")
+	if string.sub(msg, 1, 1) ~= "!" then return end
+	local cmd = string.sub(msg, 2)
+	if cmd == "도움" or cmd == "help" or cmd == "명령어" then
+		for i = 1, #G.CHAT_HELP_LINES do
+			print(G.CHAT_HELP_LINES[i])
+		end
+		G.message(player, G.CHAT_HELP_LINES[1] .. " — !화면효과 !버그 !카펫 !레이저 !슬랩 !바나나 !폭탄 !복귀 !리롤 !면역 !스킵 !황금")
+	elseif cmd == "화면효과" then
+		st.screenFxOff = not st.screenFxOff
+		G.message(player, st.screenFxOff and "🖥️ 화면효과 OFF! (뒤집힘·글리치·돌풍 표시를 끕니다)" or "🖥️ 화면효과 ON!")
+		G.updateHud(player, st, G.getNow())
+	elseif cmd == "버그" then
+		G.toggleBugDevice(player)
+	elseif cmd == "카펫" then
+		G.toggleCarpet(player)
+	elseif cmd == "레이저" or cmd == "총" then
+		G.fireLaserGun(player)
+	elseif cmd == "슬랩" then
+		G.useTool(player, "troll_slab")
+	elseif cmd == "바나나" then
+		G.useBanana(player)
+	elseif cmd == "폭탄" then
+		G.useBomb(player)
+	elseif cmd == "복귀" then
+		G.triggerProduct(player, "prod_fall_rescue")
+	elseif cmd == "리롤" then
+		G.triggerProduct(player, "prod_bug_reroll")
+	elseif cmd == "면역" then
+		G.triggerProduct(player, "prod_bug_immune")
+	elseif cmd == "스킵" then
+		G.triggerProduct(player, "prod_floor_skip")
+	elseif cmd == "황금" then
+		G.triggerProduct(player, "prod_server_golden")
+	elseif cmd == "번개" then
+		G.adminLightning(player)
+	elseif cmd == "운석" then
+		G.adminMeteor(player)
+	elseif cmd == "무적" then
+		G.adminInvincible(player)
+	elseif cmd == "소환" then
+		G.adminSummon(player)
+	elseif cmd == "벽치기" then
+		G.adminWallPush(player)
+	elseif cmd == "화염슬랩" then
+		if st.hasFlameSlab then
+			G.useTool(player, "flame_slab")
+		else
+			G.message(player, "👑 관리자 어드민 전용이에요!")
+		end
+	elseif cmd == "스피드" then
+		G.useTool(player, "speed")
+	elseif cmd == "점프" then
+		G.useTool(player, "jump")
+	elseif cmd == "퓨전" then
+		G.useTool(player, "fusion")
+	else
+		G.message(player, "❓ 모르는 명령어: !" .. cmd .. " — !도움 이라고 쳐 보세요!")
+	end
+end
+
+-- ── 플레이어 입장 · 캐릭터 · 퇴장 ────────────────────────────────────────────
+function G.onPlayerAdded(player)
+	if G.stats[player] then return end
+	local st = G.newStats(player)
+	G.stats[player] = st
+	G.setupLeaderstats(player)
+	player.Chatted:Connect(function(msg)
+		G.safe("채팅", G.onChatted, player, msg)
+	end)
+	player.CharacterAdded:Connect(function(ch)
+		G.safe("캐릭터", G.onCharacterAdded, player, ch)
+	end)
+	if player.Character then
+		G.onCharacterAdded(player, player.Character)
+	end
+	G.buildHud(player)
+	G.message(player, "🐛 버그 타워 v1.0에 온 걸 환영해요! 로비는 🛡️ 버그 X 안전 구역! 핫바 아이템 + 상점 발판 + 채팅 !도움")
+	G.updateLeaderstats(player)
+end
+
+function G.onCharacterAdded(player, char)
+	local st = G.stats[player]
+	if not st then return end
+	st.char = char
+	G.restoreCharScale(player)
+	local target = G.LOBBY_SPAWN_POS
+	if st.runActive or (st.floor or 0) &gt;= 1 then
+		target = st.checkpointPos or G.checkpointPos(1)
+	end
+	local root = char:FindFirstChild("HumanoidRootPart")
+	if root then
+		G.teleportTo(player, target)
+	else
+		task.delay(0.3, function()
+			if G.stats[player] == st then
+				G.teleportTo(player, target)
+			end
+		end)
+	end
+	G.updateStats(player, st, G.getNow())
+	G.updateHud(player, st, G.getNow())
+end
+
+function G.onPlayerRemoving(player)
+	local st = G.stats[player]
+	if not st then return end
+	if st.bug then G.endBug(player, true) end
+	if st.banana and not st.banana.dead then
+		st.banana.dead = true
+		if st.banana.part then st.banana.part:Destroy() end
+	end
+	if st.bomb then
+		if st.bomb.part then st.bomb.part:Destroy() end
+		st.bomb = nil
+	end
+	if st.carpetPart then
+		st.carpetPart:Destroy()
+		st.carpetPart = nil
+	end
+	G.stats[player] = nil
+	G.updateGlobalModes(G.getNow())
+	G.refreshPlatforms(G.getNow())
+end
+
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑧ 시작 — 메인 루프 · PlayerAdded 연결 · 월드 빌드 순서
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.startMainLoop()
+	task.spawn(function()
+		while true do
+			task.wait(G.TICK_SECONDS)
+			G.safe("틱", G.tick)
+		end
+	end)
+end
+
+function G.startRuntime()
+	G.Players.PlayerAdded:Connect(function(pl)
+		G.safe("입장", G.onPlayerAdded, pl)
+	end)
+	G.Players.PlayerRemoving:Connect(function(pl)
+		G.safe("퇴장", G.onPlayerRemoving, pl)
+	end)
+	for _, pl in ipairs(G.Players:GetPlayers()) do
+		G.safe("기존입장", G.onPlayerAdded, pl)
+	end
+	G.startMainLoop()
+	print(G.VERSION_READY_LOG)
+end
+
+function G.init()
+	G.time0 = G.getNow()
+	G.lastTick = nil
+	-- 원래 조명·중력 값 저장 (버그가 끝나면 되돌리기)
+	G.ORIG_FOG.start = G.Lighting.FogStart or 0
+	G.ORIG_FOG.endAt = G.Lighting.FogEnd or 1000
+	G.ORIG_FOG.color = G.Lighting.FogColor or G.FOG_COLOR
+	G.ORIG_GRAVITY = G.Workspace.Gravity
+	if not G.ORIG_GRAVITY then
+		G.ORIG_GRAVITY = G.GRAVITY_DEFAULT
+		G.Workspace.Gravity = G.ORIG_GRAVITY
+	end
+	G.fxFolder = G.makeFolder("BT_효과")
+	G.towerFolder = G.makeFolder("BT_타워")
+	for i = 1, G.FLOOR_COUNT do
+		G.floorPlatforms[i] = {}
+	end
+	G.safe("로비", G.buildLobby)
+	G.safe("상점", G.buildShop)
+	G.safe("동상", G.buildStatues)
+	for i = 1, G.FLOOR_COUNT do
+		G.safe("타워" .. i .. "층", G.buildFloor, i)
+	end
+	print("✅ 3/5 10층 타워 완료 (" .. #G.platforms .. "개 발판)")
+	G.safe("꼭대기", G.buildTop)
+	G.safe("정리", G.cleanupDefaultWorld)
+	print("✅ 5/5 기본 Baseplate 정리 완료")
+	G.safe("시작", G.startRuntime)
+end
+
+G.init()</code></pre></div></section>
+<footer><b>POLPOL · 버그 타워 (Bug Tower) v1.0</b><br>아드님의 손그림 기획서로 만든 로블록스 게임 설계도 · 2026.12.28<br><a href="./hub.html">← 대표 허브로 돌아가기</a></footer>
+</main>
+<script>
+(function () {
+  'use strict';
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    if (ta.setSelectionRange) { ta.setSelectionRange(0, text.length); }
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        function () { done(true); },
+        function () { done(fallbackCopy(text)); }
+      );
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+  var buttons = document.querySelectorAll('.copy-btn');
+  Array.prototype.forEach.call(buttons, function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest ? btn.closest('.codebox') : null;
+      var code = box ? box.querySelector('pre.code code') : null;
+      if (!code) { return; }
+      copyText(code.textContent, function (ok) {
+        btn.textContent = ok ? '복사됨!' : '길게 눌러 복사';
+        btn.classList.toggle('ok', ok);
+        window.setTimeout(function () {
+          btn.textContent = '복사';
+          btn.classList.remove('ok');
+        }, 1600);
+      });
+    });
+  });
+  try {
+    var now = new Date();
+    var kst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+    var days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    var chip = document.getElementById('todayChip');
+    if (chip) {
+      chip.textContent = kst.getFullYear() + '.' + ('0' + (kst.getMonth() + 1)).slice(-2) + '.' + ('0' + kst.getDate()).slice(-2) + ' ' + days[kst.getDay()];
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
