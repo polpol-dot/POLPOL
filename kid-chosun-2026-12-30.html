@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>으노은호의 어린이 신문 | KIDS ENGLISH NEWSPAPER — December 30, 2026</title>
+<meta name="description" content="으노은호의 어린이 신문 영문판 — Wednesday, December 30, 2026. Grade 4 · AR 4.5–5.5. 단어를 누르면 발음과 뜻이 들려주는 인터랙티브 영문 신문." />
+<meta name="theme-color" content="#122c4a" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif:wght@600;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf8;
+    --ink:#1b232e;
+    --ink-soft:#3d4652;
+    --muted:#7b7568;
+    --crimson:#c8102e;
+    --navy:#122c4a;
+    --rule:#ddd6c6;
+    --rule-strong:#122c4a;
+    --hl:#ffe98a;
+    --hl-under:#c98a06;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif", Georgia, "Times New Roman", "Noto Serif KR", serif;
+    --body: Georgia, "Noto Serif", "Times New Roman", serif;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:#f2ecdf;
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.65;
+  }
+  .page{
+    max-width:1120px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 10px 40px rgba(30,25,10,.10);
+    padding:22px 18px 40px;
+  }
+  @media (min-width:760px){ .page{ padding:34px 44px 56px; } }
+
+  /* ---------- Toolbar (print / translate) ---------- */
+  .toolbar{
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,253,248,.95);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    padding:9px 0; margin:0 0 4px; border-bottom:1px solid var(--rule);
+  }
+  .tool-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--ui); font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:40px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tool-btn.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .tool-btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .tool-btn:active{ transform:scale(.98); }
+  .toolbar .spacer{ margin-left:auto; }
+  .toolbar .tool-note{ font-family:var(--ui); font-size:11px; color:var(--muted); }
+  @media (max-width:520px){ .toolbar .tool-note{ display:none; } }
+
+  /* ---------- Korean translation boxes ---------- */
+  .kr-box{
+    display:none; margin-top:16px;
+    border:1px solid #d7e3d0; border-radius:11px;
+    background:#f7faf3; padding:13px 14px 4px;
+    font-family:"Noto Sans KR", var(--ui);
+  }
+  .kr-box.open{ display:block; }
+  .kr-box h3{
+    margin:0 0 9px; font-size:11.5px; font-weight:900; letter-spacing:.08em;
+    color:#356b43; text-transform:uppercase;
+  }
+  .kr-box p{ margin:0 0 10px; font-size:14.5px; line-height:1.75; color:#28302c; }
+  .kr-box .kr-note{ font-size:11.5px; color:#7d8b7e; line-height:1.55; margin:0 0 10px; }
+
+  @media (min-width:900px){
+    .kr-box{ column-count:1; }
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead{ border-top:5px double var(--crimson); padding-top:10px; }
+  .mast-top{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    font-family:var(--ui); font-size:11px; font-weight:700; letter-spacing:.02em;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .mast-top .date{ letter-spacing:.06em; }
+  .badge-level{
+    background:var(--navy); color:#fff; border-radius:999px;
+    padding:4px 10px; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .brand{ text-align:center; margin:6px 0 8px; }
+  .brand-kr{
+    display:block;
+    font-family:"Noto Serif KR","Noto Serif",var(--serif);
+    font-weight:900; color:var(--crimson);
+    font-size:clamp(27px, 8.2vw, 52px);
+    line-height:1.1; letter-spacing:-.01em;
+  }
+  .brand-en{
+    display:block; margin-top:6px;
+    font-family:var(--ui); font-weight:800; color:var(--navy);
+    font-size:clamp(10px, 2.7vw, 13.5px);
+    letter-spacing:.34em; text-transform:uppercase;
+    padding-left:.34em;
+  }
+  .brand-rule{ height:3px; background:var(--navy); margin-top:10px; }
+  .brand-sub{
+    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    border-bottom:1px solid var(--rule); padding:7px 0 8px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+  }
+  .brand-sub b{ color:var(--navy); }
+
+  /* ---------- How to use / tips ---------- */
+  .tips{
+    display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0;
+    font-family:var(--ui); font-size:12px; line-height:1.5;
+  }
+  .tip{
+    display:flex; align-items:center; gap:6px;
+    background:#f7f2e4; border:1px solid #e7dfc9; border-radius:9px;
+    padding:6px 10px; color:#5c5546;
+  }
+  .tip .dot{ width:8px; height:8px; border-radius:50%; flex:0 0 auto; }
+  .tip .dot.y{ background:var(--hl); box-shadow:0 0 0 1px var(--hl-under) inset; }
+
+  /* ---------- Key words ---------- */
+  .kwbox{
+    margin:18px 0 6px; border:1.5px solid #2b6cb0; border-radius:12px;
+    background:#f1f6fd; padding:12px 12px 14px;
+  }
+  .kwbox h2{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    margin:0 0 10px; font-family:var(--ui);
+    font-size:14px; font-weight:900; letter-spacing:.1em; color:#123c6b; text-transform:uppercase;
+  }
+  .kwbox h2 span{ font-size:11px; font-weight:700; letter-spacing:0; color:#3b5d88; text-transform:none; }
+  .kw-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  @media (min-width:760px){ .kw-grid{ grid-template-columns:repeat(4,1fr); } }
+  .kw-item{
+    text-align:left; cursor:pointer; font-family:var(--ui);
+    background:#fff; border:1px solid #c9dbf0; border-radius:9px;
+    padding:8px 10px; min-height:56px; display:flex; flex-direction:column; gap:3px;
+    transition:transform .08s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .kw-item:active{ transform:scale(.98); }
+  .kw-item:hover{ border-color:#2b6cb0; box-shadow:0 2px 8px rgba(43,108,176,.16); }
+  .kw-item .w{ font-weight:800; color:#17408b; font-size:13.5px; line-height:1.25; }
+  .kw-item .w .pos{ font-weight:600; font-size:10.5px; color:#7a8798; margin-left:4px; font-style:italic; }
+  .kw-item .k{ font-size:12px; color:#3f4652; line-height:1.35; }
+  .kw-item .ear{ float:right; font-size:12px; color:#2b6cb0; }
+
+  /* ---------- Stories ---------- */
+  main{ margin-top:8px; }
+  .story{ border-top:2.5px solid var(--navy); padding-top:12px; margin-top:26px; }
+  .story:first-of-type{ margin-top:20px; }
+  .cat{
+    display:inline-block; font-family:var(--ui); font-size:10px; font-weight:900;
+    letter-spacing:.12em; text-transform:uppercase; color:#fff;
+    padding:4px 9px; border-radius:3px; margin-bottom:8px;
+  }
+  .cat.teal{ background:#0d7d72; }
+  .cat.amber{ background:#a25b06; }
+  .cat.purple{ background:#5b3ea8; }
+  .cat.blue{ background:#1f4fa8; }
+  .headline{
+    font-family:var(--serif); font-weight:900; color:#10161f;
+    font-size:clamp(21px, 5.6vw, 33px); line-height:1.16; margin:0 0 6px;
+    letter-spacing:-.01em;
+  }
+  .byline{
+    font-family:var(--ui); font-size:11px; color:var(--muted); margin:0;
+  }
+  .byline b{ color:#4b5563; }
+
+  /* listen bar */
+  .listen{
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+    background:#f6f2e6; border:1px solid #e4dcc8; border-radius:11px;
+    padding:7px 8px; margin:11px 0 15px;
+    font-family:var(--ui);
+  }
+  .listen .btn{
+    display:inline-flex; align-items:center; gap:5px;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:8px; padding:0 11px; height:38px; min-width:44px;
+    font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .listen .btn.play{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .listen .btn.stop{ background:#fff; }
+  .listen .btn[disabled]{ opacity:.4; pointer-events:none; }
+  .listen .btn.kr{ font-size:12px; padding:0 9px; }
+  .listen .btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .listen .btn:active{ transform:scale(.97); }
+  .speed{ display:inline-flex; border:1px solid #cfc6ae; border-radius:8px; overflow:hidden; background:#fff; }
+  .speed button{
+    border:0; background:transparent; font-family:inherit; font-weight:800; font-size:12px;
+    color:#6b6455; padding:0 9px; height:38px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .speed button + button{ border-left:1px solid #e4dcc8; }
+  .speed button.on{ background:#ffe9a6; color:#5a4300; }
+  .listen .state{ font-size:11.5px; color:#7b7568; margin-left:auto; font-weight:700; }
+  .listen .state.live{ color:#a1470b; }
+  .eq{ display:inline-flex; align-items:flex-end; gap:2px; height:11px; margin-right:2px; }
+  .eq i{ width:2.5px; background:#c8102e; border-radius:1px; height:3px; display:block; }
+  .listen.playing .eq i{ animation:eq .9s ease-in-out infinite; }
+  .listen.playing .eq i:nth-child(2){ animation-delay:.15s; }
+  .listen.playing .eq i:nth-child(3){ animation-delay:.3s; }
+  @keyframes eq{ 0%,100%{ height:3px } 50%{ height:11px } }
+
+  /* layout */
+  .layout{ }
+  .text{ column-gap:24px; }
+  .text p{ margin:0 0 12px; font-size:17px; line-height:1.78; text-align:left; }
+  .text p:last-child{ margin-bottom:0; }
+  .figure{ margin:0 0 12px; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:#fff; }
+  .figure img{ display:block; width:100%; height:auto; }
+  .figure figcaption{
+    font-family:var(--ui); font-size:11.5px; line-height:1.5; color:#5b5548;
+    padding:7px 9px; background:#faf7ef; border-top:1px solid #eee7d7;
+  }
+  .callout{
+    font-family:"Noto Sans KR", var(--ui); font-size:12.5px; line-height:1.6;
+    color:#1f4d38; background:#eaf7f0; border-left:4px solid #0f9d69;
+    border-radius:6px; padding:9px 11px; margin:12px 0 0;
+  }
+  .callout b{ color:#0b5c40; }
+  .callout.idiom{ background:#f5f2ff; border-left-color:#7c5ce0; color:#332a5e; }
+  .callout.idiom b{ color:#4b2fa8; }
+  .callout.idiom .zh{ font-family:var(--serif); font-size:14px; }
+
+  @media (min-width:900px){
+    .layout{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:26px; align-items:start; }
+    .layout .text{ column-count:2; }
+    .layout.single{ grid-template-columns:minmax(0,1fr); }
+    .layout.single .text{ column-count:2; }
+    .layout .side{ }
+  }
+
+  /* highlight words */
+  .kw{
+    background:var(--hl);
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+    border-bottom:2px dashed var(--hl-under);
+    border-radius:3px; padding:0 2px;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .kw:hover, .kw:focus{ background:#ffe259; outline:none; }
+
+  /* sentence highlight while reading */
+  .s{ -webkit-box-decoration-break:clone; box-decoration-break:clone; border-radius:3px; transition:background .18s ease; }
+  .s.speaking{ background:#fff1b8; box-shadow:0 0 0 2px #fff1b8; }
+
+  /* ---------- Think & Talk ---------- */
+  .quiz{
+    margin-top:30px; border:1.5px solid #c8102e; border-radius:12px;
+    background:#fdf3f3; padding:14px 14px 16px;
+  }
+  .quiz h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.1em; color:#8f0b1c; text-transform:uppercase;
+  }
+  .quiz .lead{ font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a5a60; margin:0 0 12px; }
+  .q{ background:#fff; border:1px solid #f0cdd0; border-radius:9px; padding:10px 12px; margin-bottom:9px; }
+  .q p{ margin:0; font-size:16.5px; line-height:1.7; }
+  .q .no{ font-family:var(--ui); font-weight:900; color:#c8102e; margin-right:5px; }
+  .q .hintbtn{
+    margin-top:8px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #e5b6bb; background:#fff7f7; color:#a0122a; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .answer{
+    display:none; margin-top:8px; font-family:"Noto Sans KR", var(--ui);
+    font-size:12.5px; line-height:1.65; color:#3c3a44;
+    background:#fbf7ee; border-left:3px solid #e0c67a; border-radius:5px; padding:8px 10px;
+  }
+  .q .answer.show{ display:block; }
+  .q .answer .en{ font-family:var(--body); font-size:15px; }
+  .q .krq-btn{
+    margin-top:8px; margin-left:6px;
+    font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #b9c9d8; background:#f4f8fc; color:#20456b; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .krq{
+    display:none; margin-top:8px;
+    font-family:"Noto Sans KR", var(--ui); font-size:13px; line-height:1.65; color:#2b3a48;
+    background:#f2f7fb; border-left:3px solid #6f9dc4; border-radius:5px; padding:8px 10px;
+  }
+  .q .krq.open{ display:block; }
+
+  /* ---------- Today's 3-line writing ---------- */
+  .writing{
+    margin-top:26px; border:1.5px dashed #b58a00; border-radius:12px;
+    background:#fffdf0; padding:15px 14px 16px;
+  }
+  .writing h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.08em; color:#7a5300; text-transform:uppercase;
+  }
+  .writing .wlead{ margin:0 0 4px; font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a7a4e; line-height:1.55; }
+  .wrow{ display:flex; gap:9px; align-items:flex-start; margin-top:13px; }
+  .wnum{
+    flex:0 0 auto; width:24px; height:24px; margin-top:1px; border-radius:50%;
+    background:var(--navy); color:#fff; font-family:var(--ui); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .wbody{ flex:1; min-width:0; }
+  .starter{
+    display:block; font-family:var(--ui); font-size:11.5px; color:#93864f;
+    line-height:1.4; margin-bottom:2px;
+  }
+  .winput{
+    width:100%; border:0; border-bottom:1.5px solid #cdb977; background:transparent;
+    font-family:var(--body); font-size:16.5px; color:#1b232e;
+    padding:5px 2px 6px; outline:none; border-radius:0;
+    -webkit-appearance:none; appearance:none;
+  }
+  .winput:focus{ border-bottom-color:var(--crimson); background:#fffbe4; }
+  .winput::placeholder{ color:#bdb08a; font-style:italic; font-size:14px; }
+  .wprint{ display:none; }
+  .wrule{ display:none; }
+  .writing .wtip{
+    margin:14px 0 0; font-family:"Noto Sans KR", var(--ui); font-size:11.5px;
+    line-height:1.6; color:#7a6c42; background:#fff8dc; border-radius:8px; padding:8px 10px;
+  }
+  .writing .wtip b{ color:#6b4d00; }
+  .writing .wclear{
+    margin-top:10px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #d9c98d; background:#fff; color:#7a6c42; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+
+  /* ---------- Footer ---------- */
+  .paper-foot{
+    margin-top:28px; border-top:1px solid var(--rule); padding-top:12px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+    display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .paper-foot b{ color:var(--navy); }
+
+  /* ---------- Word popup ---------- */
+  #pop{
+    position:fixed; z-index:80; width:min(360px, calc(100vw - 24px));
+    background:#fff; border:1.5px solid var(--navy); border-radius:14px;
+    box-shadow:0 18px 44px rgba(16,26,40,.28);
+    padding:13px 14px 12px;
+    font-family:var(--ui);
+    opacity:0; transform:translateY(6px); pointer-events:none;
+    transition:opacity .16s ease, transform .16s ease;
+  }
+  #pop.show{ opacity:1; transform:none; pointer-events:auto; }
+  #pop .pop-top{ display:flex; align-items:flex-start; gap:8px; justify-content:space-between; }
+  #pop .pop-word{ font-family:var(--serif); font-weight:900; font-size:22px; line-height:1.2; color:#122c4a; }
+  #pop .pop-word .pos{ font-family:var(--ui); font-size:11px; font-weight:700; font-style:italic; color:#8a8478; margin-left:6px; }
+  #pop .pop-close{
+    border:0; background:#f1ede2; color:#544e42; width:30px; height:30px; border-radius:50%;
+    font-size:15px; line-height:1; cursor:pointer; flex:0 0 auto; font-weight:900;
+  }
+  #pop .pop-ko{ margin-top:6px; font-family:"Noto Sans KR", var(--ui); font-size:14px; font-weight:700; color:#1b232e; line-height:1.45; }
+  #pop .pop-ex{ margin-top:8px; font-family:var(--body); font-size:14.5px; line-height:1.6; color:#31394a; border-top:1px dashed #e3ddcd; padding-top:8px; }
+  #pop .pop-exko{ font-family:"Noto Sans KR", var(--ui); font-size:11.5px; color:#7b7568; margin-top:3px; }
+  #pop .pop-actions{ display:flex; gap:7px; margin-top:11px; flex-wrap:wrap; }
+  #pop .pop-actions button{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:inherit; font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fbf8f0; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:38px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #pop .pop-actions button.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  #pop .pop-actions button:active{ transform:scale(.97); }
+  #pop .pop-tag{ margin-top:9px; font-family:"Noto Sans KR", var(--ui); font-size:10.5px; color:#938d80; }
+
+  /* ---------- Print (A4 · 1~2 pages) ---------- */
+  @page{ size:A4; margin:10mm 12mm; }
+  @media print{
+    html, body{ background:#fff !important; }
+    body{
+      font-size:9.4pt; line-height:1.45;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .page{ box-shadow:none; max-width:none; width:auto; padding:0; margin:0; background:#fff; }
+
+    /* hide every piece of interactive UI */
+    .toolbar, .listen, #pop, .tips,
+    .q .hintbtn, .krq-btn, .speed, .pop-close{ display:none !important; }
+
+    /* translations print only when they were opened */
+    .kr-box{ display:none !important; }
+    .kr-box.open{
+      display:block !important; column-count:1;
+      break-inside:avoid; page-break-inside:avoid;
+      margin-top:5mm; padding:3mm 3.5mm 1mm; border-color:#cfdcc6;
+    }
+    .kr-box h3{ font-size:7.6pt; margin-bottom:2mm; }
+    .kr-box p{ font-size:8.6pt; line-height:1.55; margin-bottom:2mm; }
+    .krq{ display:none !important; }
+    .krq.open{ display:block !important; }
+
+    /* masthead */
+    .masthead{ border-top-width:4px; padding-top:1.6mm; }
+    .mast-top{ font-size:6.8pt; }
+    .badge-level{ border:1px solid #122c4a; background:#122c4a; color:#fff; font-size:6.4pt; padding:.7mm 2.2mm; }
+    .brand{ margin:1mm 0 1.4mm; }
+    .brand-kr{ font-size:22pt; }
+    .brand-en{ font-size:7.2pt; letter-spacing:.3em; margin-top:.8mm; }
+    .brand-rule{ height:1.6px; margin-top:1.4mm; }
+    .brand-sub{ font-size:6.6pt; padding:.8mm 0; }
+
+    /* key words */
+    .kwbox{ margin:2.2mm 0 1mm; padding:2.2mm 2.4mm 2.6mm; break-inside:avoid; page-break-inside:avoid; }
+    .kwbox h2{ font-size:7.8pt; margin-bottom:1.4mm; }
+    .kwbox h2 span{ display:none; }
+    .kw-grid{ grid-template-columns:repeat(4,1fr); gap:1.2mm; }
+    .kw-item{ min-height:0; padding:1.1mm 1.6mm; border-color:#c9dbf0; gap:0; }
+    .kw-item .w{ font-size:7.6pt; }
+    .kw-item .w .pos{ font-size:5.8pt; }
+    .kw-item .k{ font-size:6.4pt; line-height:1.3; }
+    .kw-item .ear{ display:none; }
+
+    /* stories */
+    main{ margin-top:0; }
+    .story{
+      break-inside:auto; page-break-inside:auto;
+      margin-top:2.2mm; padding-top:1.5mm; border-top-width:2px;
+    }
+    .story#s3{ break-before:page; page-break-before:always; margin-top:0; }
+    .story#s3 .headline{ font-size:15.5pt; }
+    .cat{ font-size:6.2pt; padding:.6mm 1.8mm; margin-bottom:1mm; break-after:avoid; page-break-after:avoid; }
+    .headline{ font-size:14.5pt; line-height:1.12; margin-bottom:.9mm; break-after:avoid; page-break-after:avoid; }
+    .story#s2 .headline, .story#s4 .headline{ font-size:12pt; }
+    .byline{ font-size:6.2pt; margin-bottom:1.6mm; break-after:avoid; page-break-after:avoid; }
+    .layout{ display:grid; grid-template-columns:minmax(0,1.72fr) minmax(0,1fr); gap:4mm; align-items:start; }
+    .layout .text{ column-count:2; column-gap:4mm; }
+    .layout.single{ grid-template-columns:1fr; }
+    .layout.single .text{ column-count:2; }
+    .text p{ font-size:7.95pt; line-height:1.35; margin-bottom:1.2mm; orphans:2; widows:2; }
+    .figure{ margin-bottom:1.5mm; border-color:#e2dbcb; break-inside:avoid; page-break-inside:avoid; }
+    .figure figcaption{ font-size:6pt; line-height:1.35; padding:1mm 1.6mm; }
+    .callout{
+      font-size:6.6pt; line-height:1.45; padding:1.5mm 1.8mm; margin-top:1.5mm;
+      break-inside:avoid; page-break-inside:avoid;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+
+    /* highlights keep their look on paper */
+    .kw{
+      background:#ffe98a !important;
+      border-bottom:1px dashed #b07800 !important;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .s.speaking{ background:transparent !important; box-shadow:none !important; }
+
+    /* quiz */
+    .quiz{ margin-top:3mm; padding:2.2mm 2.8mm 2.8mm; break-inside:avoid; page-break-inside:avoid; }
+    .quiz h2{ font-size:8.2pt; }
+    .quiz .lead{ font-size:6.4pt; margin-bottom:1.6mm; }
+    .q{ padding:1.2mm 2mm; margin-bottom:1.1mm; }
+    .q p{ font-size:8.3pt; line-height:1.4; }
+
+    /* today's 3-line writing: blank ruled lines for handwriting */
+    .writing{
+      margin-top:2.2mm; padding:1.8mm 2.4mm 1.6mm;
+      background:#fff !important; border:1px solid #b58a00;
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .writing h2{ font-size:7.8pt; margin-bottom:.5mm; }
+    .writing .wlead{ font-size:6.2pt; line-height:1.3; margin-bottom:0; }
+    .wrow{ margin-top:1mm; gap:1.6mm; }
+    .wnum{ width:3.4mm; height:3.4mm; font-size:5.6pt; margin-top:.2mm; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .starter{ font-size:6pt; margin-bottom:.2mm; }
+    .winput{ display:none !important; }
+    .wprint{
+      display:block; min-height:0; padding:0;
+      font-size:7.8pt; line-height:1.25; color:#1b232e;
+      white-space:pre-wrap; word-break:break-word;
+    }
+    .wprint:empty{ display:none; }
+    .wrule{
+      display:block; height:5.8mm; border-bottom:.28mm solid #b0a077;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .writing .wtip{ font-size:5.9pt; padding:.9mm 1.6mm; margin-top:1mm; line-height:1.32; background:#fdf7e2 !important; }
+    .writing .wclear{ display:none !important; }
+
+    /* footer */
+    .paper-foot{
+      margin-top:2mm; padding-top:1.4mm; font-size:6.6pt;
+      break-before:avoid; page-break-before:avoid;
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .listen.playing .eq i{ animation:none; height:9px; }
+  }
+</style>
+<style id="print-tune">
+  @media print{
+    .text p{ font-size:7.5pt; line-height:1.28; }
+    .story#s3 .headline{ font-size:14pt; }
+    .quiz{ margin-top:2mm; padding:1.6mm 2.6mm 2mm; }
+    .q{ padding:0.7mm 1.8mm; margin-bottom:0.6mm; }
+    .q p{ font-size:7.8pt; line-height:1.32; }
+    .writing{ margin-top:1.4mm; padding:1.3mm 2.2mm 1.2mm; }
+    .wrow{ margin-top:0.5mm; }
+    .wrule{ height:4.8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= TOOLBAR ================= -->
+  <div class="toolbar" role="toolbar" aria-label="읽기 도구">
+    <button class="tool-btn primary" id="print-btn" type="button">🖨️ 인쇄하기 (A4)</button>
+    <button class="tool-btn" id="kr-all" type="button">🇰🇷 전체 번역 보기</button>
+    <button class="tool-btn kncal-btn" id="kid-cal-btn" type="button" aria-haspopup="dialog" aria-controls="kncal-modal" aria-expanded="false" aria-label="발행된 날짜 달력 열기" title="발행된 날짜 달력">
+      <svg class="kncal-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="7.5" y="13.2" width="3" height="3" rx=".7" fill="currentColor"/></svg>
+      <span>날짜</span>
+    </button>
+    <span class="spacer"></span>
+    <span class="tool-note">인쇄하면 재생 버튼·팝업은 빠지고 A4 1~2장으로 나와요</span>
+  </div>
+
+  <!-- ================= MASTHEAD ================= -->
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="date">Wednesday, December 30, 2026</span>
+      <span class="badge-level">Grade 4 · AR 4.5–5.5</span>
+    </div>
+    <div class="brand">
+      <span class="brand-kr">으노은호의 어린이 신문</span>
+      <span class="brand-en">KIDS ENGLISH NEWSPAPER</span>
+    </div>
+    <div class="brand-rule"></div>
+    <div class="brand-sub">
+      <span><b>Today's 4 stories</b> · Science · Society · History · Culture</span>
+      <span>Adapted from Kid Chosun Ilbo (Dec. 29 Edition)</span>
+    </div>
+    <div class="tips">
+      <span class="tip"><span class="dot y"></span>노란 단어를 누르면 발음과 뜻이 나와요</span>
+      <span class="tip"><span class="dot" style="background:#122c4a"></span>🔊 기사 듣기 로 문장마다 따라 읽어 보세요</span>
+      <span class="tip"><span class="dot" style="background:#2f7a4f"></span>🇰🇷 막히면 한글 번역 · 필요하면 🖨️ A4 인쇄</span>
+    </div>
+  </header>
+
+  <!-- ================= KEY WORDS ================= -->
+  <section class="kwbox" aria-labelledby="kw-title">
+    <h2 id="kw-title">Key Words &amp; Expressions <span>단어를 눌러 발음을 들어 보세요</span></h2>
+    <div class="kw-grid" id="kw-grid"></div>
+  </section>
+
+  <main>
+
+    <!-- ================= STORY 1 ================= -->
+    <article class="story" id="s1">
+      <span class="cat purple">Science &amp; Nature</span>
+      <h1 class="headline">Could People Hibernate Too? The Science of Winter Sleep</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By An Ye-jin</p>
+      <div class="listen" data-story="s1">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s1">🇰🇷 한글 번역</button>
+        <span class="state">24문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">In the movie Project Hail Mary, a <span class="kw" data-w="scientist">scientist</span> named Ryland Grace wakes up on a <span class="kw" data-w="spaceship">spaceship</span> far from Earth.</span>
+            <span class="s">In another movie, Interstellar, <span class="kw" data-w="astronaut">astronauts</span> sleep through a long trip in space.</span>
+            <span class="s">This kind of long sleep is called <span class="kw" data-w="hibernation">hibernation</span>.</span>
+            <span class="s">Animals do it every winter, and now scientists are asking: could people do it too?</span>
+          </p>
+          <p>
+            <span class="s">Hibernation is how animals like bears and <span class="kw" data-w="squirrel">squirrels</span> get through the cold winter.</span>
+            <span class="s">When an animal hibernates, its body works very slowly.</span>
+            <span class="s">Its body <span class="kw" data-w="temperature">temperature</span> drops, and its <span class="kw" data-w="heartbeat">heartbeat</span> slows down.</span>
+            <span class="s">Because it uses less <span class="kw" data-w="energy">energy</span>, it can <span class="kw" data-w="survive">survive</span> the winter with very little food.</span>
+            <span class="s">Best of all, its <span class="kw" data-w="muscle">muscles</span> hardly <span class="kw" data-w="shrink">shrink</span>, even when they are not used.</span>
+            <span class="s">For example, a ground squirrel loses one third of its body <span class="kw" data-w="weight">weight</span>, but its muscles stay the same.</span>
+          </p>
+          <p>
+            <span class="s">Some people may have a little hibernation in their bodies, too.</span>
+            <span class="s">Last October, a team at Amsterdam University Medical Center shared a woman <span class="kw" data-w="patient">patient</span>'s story.</span>
+            <span class="s">Every winter, her body temperature dropped and her <span class="kw" data-w="activity">activity</span> fell, but in summer she returned to <span class="kw" data-w="normal">normal</span>.</span>
+            <span class="s">Her body numbers looked just like a hibernating animal's.</span>
+          </p>
+          <p>
+            <span class="s">Scientists think hibernation could help people in two big ways.</span>
+            <span class="s">First, it could make space travel easier.</span>
+            <span class="s">In space there is no <span class="kw" data-w="gravity">gravity</span>, so astronauts' muscles and <span class="kw" data-w="bone">bones</span> get <span class="kw" data-w="weak">weaker</span>.</span>
+            <span class="s">If astronauts hibernated, their muscles would stay strong during a long trip.</span>
+            <span class="s">NASA and ESA are <span class="kw" data-w="support">supporting</span> universities in the US and Germany to study human hibernation.</span>
+          </p>
+          <p>
+            <span class="s">Second, hibernation could help patients.</span>
+            <span class="s">People who stay in bed a long time lose muscle and bone, like astronauts.</span>
+            <span class="s">Hibernation could keep their bodies stronger and help them get well.</span>
+            <span class="s">It might even make <span class="kw" data-w="organ">organ</span> <span class="kw" data-w="transplant">transplant</span> <span class="kw" data-w="surgery">surgery</span> safer, because a lower body temperature slows everything down.</span>
+            <span class="s">For now, human hibernation is still a dream — but scientists keep working on it.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-30-hibernate.jpg" width="1000" height="750" alt="A storybook watercolor illustration of a cozy underground burrow in winter where a sleepy brown bear and a small ground squirrel sleep side by side, snow and bare trees above, a warm lantern glow, and a dreamy bubble showing a silver spaceship with a sleeping astronaut inside." loading="lazy" decoding="async" />
+            <figcaption>In winter, animals like bears and squirrels sleep deeply to save energy. Scientists are now asking whether people could hibernate too.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Hibernation</b> <b>Hibernation</b> is a long winter sleep. An animal’s <b>temperature</b> drops, its <b>heartbeat</b> slows, and it uses very little <b>energy</b>. Its <b>muscles</b> hardly shrink. Scientists are studying whether human hibernation could help <b>astronauts</b> in space.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s1">
+        <h3>🇰🇷 한글 번역 · 기사 1</h3>
+        <p>영화 「프로젝트 헤일메리」에서 과학자 라일랜드 그레이스는 지구에서 멀리 떨어진 우주선에서 눈을 떠요. 또 다른 영화 「인터스텔라」에서는 우주비행사들이 우주에서의 긴 여행 동안 잠을 잡니다. 이렇게 오래 자는 것을 ‘동면’이라고 해요. 동물들은 해마다 겨울이면 동면을 하는데, 이제 과학자들은 사람도 그럴 수 있는지 묻고 있답니다.</p>
+        <p>동면은 곰이나 다람쥐 같은 동물이 추운 겨울을 나기 위해 하는 잠이에요. 동물이 동면에 들면 몸이 아주 느리게 움직여요. 체온이 내려가고 심장 박동도 느려지지요. 에너지를 덜 쓰기 때문에 아주 적은 먹이로도 겨울을 버틸 수 있어요. 무엇보다 좋은 점은 근육을 쓰지 않아도 근육이 거의 줄어들지 않는다는 거예요. 예를 들어 땅다람쥐는 동면 동안 몸무게의 3분의 1이 줄지만 근육은 그대로 남습니다.</p>
+        <p>어떤 사람은 몸속에 동면과 비슷한 성질을 조금 가지고 있을지도 몰라요. 지난 10월 네덜란드 암스테르담대학병원 연구팀은 한 여성 환자의 이야기를 발표했어요. 해마다 겨울이면 그녀는 체온이 내려가고 활동이 줄었지만, 여름이면 다시 평소처럼 돌아갔지요. 그녀의 몸속 수치가 동면하는 동물들의 수치와 닮아 있었다고 해요.</p>
+        <p>과학자들은 동면이 사람에게 두 가지 큰 도움이 될 수 있다고 생각해요. 첫째, 우주여행이 더 쉬워져요. 우주에는 중력이 없어서 우주비행사의 근육과 뼈가 약해지는데, 동면을 하면 긴 여행 동안에도 근육이 튼튼하게 남지요. 미국의 NASA와 유럽의 ESA는 미국과 독일의 대학들을 지원해 사람의 동면을 연구하고 있어요.</p>
+        <p>둘째, 동면은 환자들에게도 도움이 돼요. 오랫동안 침대에 누워 있어야 하는 사람들은 우주비행사처럼 근육과 뼈를 잃어요. 동면은 그들의 몸을 더 튼튼하게 지켜 줄 수 있지요. 체온이 낮아지면 모든 것이 느려지기 때문에 장기 이식 수술이 더 안전해질 수도 있어요. 지금은 사람의 동면이 아직 꿈이지만, 과학자들은 계속 그것을 연구하고 있답니다.</p>
+        <p class="kr-note">「동면」은 추운 겨울에 동물이 활동을 멈추고 잠을 자며 겨울을 나는 일이에요. 「중력」은 지구처럼 물체를 서로 끌어당기는 힘이고요. 「장기 이식」은 다른 사람의 장기를 옮겨 심는 수술이에요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 2 ================= -->
+    <article class="story" id="s2">
+      <span class="cat teal">Society &amp; Technology</span>
+      <h1 class="headline">Made by Humans! Why Levi's Spent 2,000 Hours on One Ad</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Lee Da-in</p>
+      <div class="listen" data-story="s2">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s2">🇰🇷 한글 번역</button>
+        <span class="state">23문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Crash! On a snowy winter night, a <span class="kw" data-w="furry">furry</span> <span class="kw" data-w="monster">monster</span> stomps into a <span class="kw" data-w="cozy">cozy</span> <span class="kw" data-w="cabin">cabin</span> in the woods.</span>
+            <span class="s">The quiet room turns into a big mess.</span>
+            <span class="s">Then someone throws a red <span class="kw" data-w="sweater">sweater</span>.</span>
+            <span class="s">The monster puts it on, and it becomes <span class="kw" data-w="calm">calm</span> and friendly.</span>
+            <span class="s">This is a Christmas ad from the clothing <span class="kw" data-w="brand">brand</span> Levi's, shared last month.</span>
+          </p>
+          <p>
+            <span class="s">After the ad came out, many <span class="kw" data-w="viewer">viewers</span> wrote, “This looks like a <span class="kw" data-w="cheap">cheap</span> video made by AI.”</span>
+            <span class="s">So Levi's showed how it was really made — and surprised everyone.</span>
+            <span class="s">No AI was used at all.</span>
+            <span class="s">Every scene was built with <span class="kw" data-w="clay">clay</span> <span class="kw" data-w="figure">figures</span> and moved by hand.</span>
+            <span class="s">It took four hours to <span class="kw" data-w="film">film</span> just one second, and more than 2,000 hours to build the <span class="kw" data-w="set">sets</span> and <span class="kw" data-w="costume">costumes</span>.</span>
+          </p>
+          <p>
+            <span class="s">Today, AI can write a story or draw a picture in seconds.</span>
+            <span class="s">As a result, the internet is full of <span class="kw" data-w="look-alike">look-alike</span> AI <span class="kw" data-w="content">content</span>, and real and <span class="kw" data-w="fake">fake</span> look almost the same.</span>
+            <span class="s">People are growing <span class="kw" data-w="tired">tired</span> of it.</span>
+            <span class="s">Suddenly, the special <span class="kw" data-w="touch">touch</span> only a person can give has started to <span class="kw" data-w="shine">shine</span>.</span>
+          </p>
+          <p>
+            <span class="s">Many brands now show a “human-made” <span class="kw" data-w="label">label</span>.</span>
+            <span class="s">In 2023, after ChatGPT appeared, a <span class="kw" data-w="mark">mark</span> called “Not by AI” was created.</span>
+            <span class="s">It can go on a book, picture, song, or film if more than 90 <span class="kw" data-w="percent">percent</span> was made by people.</span>
+            <span class="s">Last year, US writers also started a “Human Authored” mark.</span>
+            <span class="s">To use it, writers may not use AI except for small jobs like spell-checking.</span>
+          </p>
+          <p>
+            <span class="s">Experts say this <span class="kw" data-w="trend">trend</span> will grow next year.</span>
+            <span class="s">One world report picked “Human-made is premium,” and a Korean report chose “Human Edge.”</span>
+            <span class="s">The message is the same: work with a person's <span class="kw" data-w="care">care</span> and <span class="kw" data-w="effort">effort</span> can be worth more than perfect work from AI.</span>
+            <span class="s">After all, being human is something no machine can copy.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-30-ad.jpg" width="1000" height="750" alt="A storybook watercolor illustration of a clay stop-motion film set in a warm craft workshop: a friendly furry monster in a bright red knitted sweater standing in a tiny snowy cabin diorama, small clay people around a table, a camera on a tripod, clay blocks and tools on the workbench, artist hands adjusting a clay figure." loading="lazy" decoding="async" />
+            <figcaption>Levi's built its Christmas ad scene by scene with clay figures. One second of film took four hours to make.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Human-made</b> <b>Human-made</b> means made by people, not by AI. Levi’s spent over 2,000 hours building <b>clay</b> <b>figures</b> for one ad. As <b>AI content</b> fills the internet, people are growing <b>tired</b> of it, and the human <b>touch</b> is starting to <b>shine</b> again.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s2">
+        <h3>🇰🇷 한글 번역 · 기사 2</h3>
+        <p>쾅! 눈 덮인 겨울밤, 털복숭이 괴물이 숲속의 아늑한 오두막 안으로 성큼성큼 걸어 들어와요. 조용하던 방은 순식간에 엉망이 되지요. 그때 누군가 빨간 스웨터를 던져요. 괴물이 스웨터를 받아 입자 온순하고 다정해져요. 이것은 지난달 의류 브랜드 리바이스가 공개한 크리스마스 광고예요.</p>
+        <p>광고가 나오자 많은 시청자가 “AI로 만든 값싼 영상 같다”고 댓글을 달았어요. 그래서 리바이스는 광고가 실제로 어떻게 만들어졌는지 보여 줬고, 모두를 놀라게 했지요. AI는 전혀 쓰지 않았어요. 모든 장면은 점토 인형으로 만들고 손으로 조금씩 움직여 촬영했어요. 단 1초를 찍는 데 네 시간이 걸렸고, 세트장과 의상을 만드는 데는 2,000시간이 넘게 걸렸답니다.</p>
+        <p>오늘날 AI는 몇 초 만에 이야기를 쓰고 그림을 그릴 수 있어요. 그 결과 인터넷에는 비슷하게 생긴 AI 콘텐츠가 넘쳐나고, 무엇이 진짜이고 가짜인지 구별하기가 점점 어려워졌지요. 사람들은 이것에 점점 지치기 시작했어요. 그러자 오직 사람만이 줄 수 있는 특별한 손길이 다시 빛나기 시작했답니다.</p>
+        <p>이제 많은 브랜드가 ‘휴먼메이드(사람이 만들었다)’라는 표시를 내걸어요. 2023년 챗GPT가 등장한 뒤에는 사람만의 창작을 지키기 위한 ‘낫 바이 AI(Not by AI)’라는 인증 마크가 만들어졌지요. 책, 그림, 노래, 영화 등에서 90퍼센트 이상을 사람이 직접 만들었다면 이 마크를 붙일 수 있어요. 지난해에는 미국 작가들도 ‘휴먼 오서드(Human Authored)’라는 인증 마크를 만들었답니다. 이 마크를 붙이려면 맞춤법 검사처럼 작은 일을 빼고는 AI를 쓸 수 없어요.</p>
+        <p>전문가들은 이런 유행이 내년에도 계속 커질 것으로 보고 있어요. 한 세계 보고서는 ‘사람이 만든 것은 고급품’을 큰 소비 트렌드로 꼽았고, 한국의 한 보고서는 ‘휴먼엣지’를 골랐지요. 메시지는 같아요. 사람의 정성과 노력이 담긴 작품은 AI가 만든 완벽한 작품보다 더 값어치 있을 수 있다는 거예요. 결국 사람다움은 어떤 기계도 따라 할 수 없는 것이니까요.</p>
+        <p class="kr-note">「휴먼메이드」는 AI 대신 사람이 직접 만들었다는 뜻이에요. 「콘텐츠」는 영상·글·그림처럼 사람들이 보고 즐기는 내용물이고요. 「휴먼워싱」은 AI가 한 일을 사람이 한 것처럼 속이는 행동을 말해요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 3 ================= -->
+    <article class="story" id="s3">
+      <span class="cat blue">History &amp; World</span>
+      <h1 class="headline">Bombs Over Cuba: A 65-Year-Old History Returns</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Jang Se-in</p>
+      <div class="listen" data-story="s3">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s3">🇰🇷 한글 번역</button>
+        <span class="state">22문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Before 2 a.m. on December 28, people in Havana, the <span class="kw" data-w="capital">capital</span> of Cuba, heard a huge <span class="kw" data-w="boom">boom</span>.</span>
+            <span class="s">The US dropped 32 bombs on a <span class="kw" data-w="navy">naval</span> <span class="kw" data-w="shipyard">shipyard</span>, hitting sea <span class="kw" data-w="drone">drones</span> and <span class="kw" data-w="missile">missiles</span>.</span>
+            <span class="s">President Donald Trump called the <span class="kw" data-w="strike">strike</span> “perfectly successful” and said the <span class="kw" data-w="cruel">cruel</span> <span class="kw" data-w="dictatorship">dictatorship</span> must not be left alone.</span>
+            <span class="s">People now remember an event from 65 years ago: the Bay of Pigs <span class="kw" data-w="invasion">invasion</span>.</span>
+          </p>
+          <p>
+            <span class="s">It began at <span class="kw" data-w="dawn">dawn</span> on April 17, 1961, when 1,400 <span class="kw" data-w="armed">armed</span> soldiers landed in southern Cuba.</span>
+            <span class="s">They were Cuban <span class="kw" data-w="exile">exiles</span> trained in secret by the CIA.</span>
+            <span class="s">Why did the US attack? Cuba lies only 145 kilometers from Florida — the distance from Seoul to Daejeon.</span>
+            <span class="s">In 1959, Fidel Castro and Che Guevara led a <span class="kw" data-w="revolution">revolution</span> and took power.</span>
+            <span class="s">Then US-owned land, factories, and banks became state <span class="kw" data-w="property">property</span>, and Cuba grew close to the Soviets.</span>
+          </p>
+          <p>
+            <span class="s">The US felt <span class="kw" data-w="threaten">threatened</span> and wanted to remove Castro.</span>
+            <span class="s">But the plan had <span class="kw" data-w="leak">leaked</span>, and Cuban soldiers were waiting.</span>
+            <span class="s">In 72 hours, about 100 invaders were killed and 1,200 taken <span class="kw" data-w="prisoner">prisoner</span>.</span>
+            <span class="s">The US sent 54 million dollars' worth of food and medicine to free them.</span>
+            <span class="s">Castro became a hero.</span>
+          </p>
+          <p>
+            <span class="s">Afraid of another invasion, Cuba turned to the Soviet Union.</span>
+            <span class="s">In 1962, the Soviet Union began building <span class="kw" data-w="nuclear">nuclear</span> missile sites in Cuba.</span>
+            <span class="s">In October, a US <span class="kw" data-w="spy">spy</span> plane found them, and the world neared nuclear war.</span>
+            <span class="s">The Soviets took their missiles home, and the US promised not to invade Cuba.</span>
+            <span class="s">But the US also cut off trade and ties, starting <span class="kw" data-w="sanction">sanctions</span> that continue today.</span>
+          </p>
+          <p>
+            <span class="s">After the revolution, Castro ruled for 49 years.</span>
+            <span class="s">Today Cuba's <span class="kw" data-w="economy">economy</span> is in trouble: a worker earns about 10 dollars a month, and a tray of eggs costs 6 dollars.</span>
+            <span class="s">Many go hungry, and people have taken to the streets to <span class="kw" data-w="protest">protest</span>.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-30-cuba.jpg" width="1000" height="750" alt="A gentle watercolor history illustration for children: an old map of the Caribbean Sea showing the green island of Cuba and the Florida coast close together, a vintage propeller plane flying over turquoise water, small boats near a beach, and the colorful old buildings of Havana at sunrise." loading="lazy" decoding="async" />
+            <figcaption>Cuba lies only 145 kilometers from Florida. In 1961, about 1,400 soldiers landed at the Bay of Pigs in southern Cuba.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Bay of Pigs</b> In 1961, about 1,400 Cuban <b>exiles</b> landed in Cuba in the Bay of Pigs <b>invasion</b>. The plan failed in 72 hours. A year later, the Cuban Missile Crisis brought the world close to <b>nuclear</b> war.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s3">
+        <h3>🇰🇷 한글 번역 · 기사 3</h3>
+        <p>12월 28일 새벽 2시가 조금 안 된 시각, 쿠바의 수도 아바나 사람들은 큰 ‘쾅’ 소리를 들었어요. 미국은 해군 조선소에 폭탄 32발을 떨어뜨려 그곳에 있던 해상 드론과 미사일을 맞혔어요. 도널드 트럼프 미국 대통령은 이번 공격을 “완벽하게 성공했다”고 불렀고, 잔혹한 독재 정권을 그냥 둘 수 없다고 말했지요. 이제 사람들은 65년 전의 유명한 사건, 피그스만 침공을 떠올리고 있어요.</p>
+        <p>침공은 1961년 4월 17일 새벽에 시작됐어요. 그때 약 1,400명의 무장한 군인이 쿠바 남부의 해변에 상륙했지요. 그들은 미국 중앙정보국(CIA)이 비밀리에 훈련시킨 쿠바 망명자들이었어요. 미국은 왜 쿠바를 공격했을까요? 쿠바는 미국의 플로리다주에서 불과 145킬로미터 떨어져 있어요. 서울에서 대전까지의 거리와 비슷해요. 1959년 피델 카스트로와 체 게바라가 혁명을 이끌며 권력을 잡았어요. 그 뒤 쿠바에 있던 미국인 소유의 땅과 공장, 은행은 모두 국가의 재산이 됐고, 쿠바는 소련과 가까워졌지요.</p>
+        <p>미국은 위협을 느껴 카스트로를 몰아내려 했어요. 하지만 작전 계획이 미리 새어 나갔고, 쿠바 군인들이 해변에서 기다리고 있었어요. 단 72시간 만에 침공군 약 100명이 숨지고 약 1,200명이 포로로 잡혔지요. 미국은 포로들을 데려오기 위해 약 5,400만 달러어치의 식량과 의약품을 보내야 했어요. 카스트로는 쿠바의 영웅이 됐답니다.</p>
+        <p>또 다른 침공이 두려웠던 쿠바는 소련에 도움을 요청했어요. 1962년 소련은 쿠바에 핵미사일 기지를 세우기 시작했어요. 10월, 미국의 정찰기가 이를 발견했고 세계는 핵전쟁 직전까지 갔지요. 결국 소련은 미사일을 철수했고, 미국은 쿠바를 침공하지 않겠다고 약속했어요. 하지만 미국은 무역과 관계를 끊고 오늘날까지 이어지는 제재를 시작했답니다.</p>
+        <p>혁명 이후 카스트로는 49년 동안 쿠바를 다스렸어요. 오늘날 쿠바 경제는 어려움을 겪고 있어요. 일꾼의 한 달 월급이 약 10달러인데 달걀 한 판은 6달러나 해요. 많은 사람이 굶고 있으며, 사람들은 거리로 나가 시위하고 있답니다.</p>
+        <p class="kr-note">「침공」은 다른 나라의 땅에 군대를 보내 공격하는 것이에요. 「망명자」는 자기 나라를 떠나 다른 나라에 머무는 사람이고요. 「제재」는 무역이나 거래를 막아 압박하는 것을 뜻해요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 4 ================= -->
+    <article class="story" id="s4">
+      <span class="cat amber">Culture &amp; Economy</span>
+      <h1 class="headline">Haechi Dolls and Dreami Ramen: Cities Compete with Their Mascots</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By An Ye-jin</p>
+      <div class="listen" data-story="s4">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s4">🇰🇷 한글 번역</button>
+        <span class="state">21문장</span>
+      </div>
+      <div class="layout single">
+        <div class="text">
+          <p>
+            <span class="s">Which <span class="kw" data-w="mascot">mascot</span> <span class="kw" data-w="represent">represents</span> your city or town?</span>
+            <span class="s">In Seoul, a friendly creature called Haechi and its friends are the city's stars.</span>
+            <span class="s">In Busan, a <span class="kw" data-w="seagull">seagull</span> named Boogi waves hello, and in Daejeon, the Dreami family smiles at visitors.</span>
+            <span class="s">These days, <span class="kw" data-w="local">local</span> <span class="kw" data-w="government">governments</span> are turning their characters into dolls, snacks, and other <span class="kw" data-w="goods">goods</span>.</span>
+            <span class="s">Not only Koreans — <span class="kw" data-w="visitor">visitors</span> from around the world are buying them, too.</span>
+          </p>
+          <p>
+            <span class="s">Seoul's Haechi and Soul Friends can now be seen on Netflix, after <span class="kw" data-w="stream">streaming</span> on YouTube.</span>
+            <span class="s">They have won <span class="kw" data-w="fan">fans</span> far and wide.</span>
+            <span class="s">At the Seoul My Soul Shop in Gwanghwamun, <span class="kw" data-w="foreign">foreign</span> <span class="kw" data-w="tourist">tourists</span> <span class="kw" data-w="fill">filled</span> the store.</span>
+            <span class="s">American visitor Aaron Gomez said his children wanted Haechi dolls and Seoul ramen.</span>
+          </p>
+          <p>
+            <span class="s">Other cities are joining the <span class="kw" data-w="race">race</span>.</span>
+            <span class="s">Busan let local companies use Boogi <span class="kw" data-w="free">for free</span>, and its <span class="kw" data-w="online">online</span> shop, Boogi Town, sold over 100 million won of goods this year.</span>
+            <span class="s">In Yongin, Gyeonggi Province, three Joyong goods shops made 380 million won last year.</span>
+            <span class="s">Daejeon's Dreami did even better: its <span class="kw" data-w="product">products</span> earned over 2.7 billion won last year.</span>
+          </p>
+          <p>
+            <span class="s">Why are cities so serious about their characters?</span>
+            <span class="s">A cute character can be <span class="kw" data-w="print">printed</span> on almost anything: T-shirts, <span class="kw" data-w="keychain">keychains</span>, snacks, noodles.</span>
+            <span class="s">Selling these goods brings money to the city and <span class="kw" data-w="create">creates</span> new <span class="kw" data-w="job">jobs</span>, like working in the shops.</span>
+            <span class="s">A good character also makes a city easy to <span class="kw" data-w="remember">remember</span> and love.</span>
+          </p>
+          <p>
+            <span class="s">Of course, a character does not become <span class="kw" data-w="popular">popular</span> in a day.</span>
+            <span class="s">A mascot works best when it feels special and tells a story people love.</span>
+            <span class="s">Each city is now looking for its own way to <span class="kw" data-w="stand out">stand out</span>.</span>
+            <span class="s">So next time you <span class="kw" data-w="travel">travel</span> in Korea, keep your eyes open: you might meet one in a shop, on a snack bag, or on TV.</span>
+          </p>
+        </div>
+
+      </div>
+      <div class="callout" style="margin-top:12px;"><b>Word Box · City Mascots</b> Many Korean cities have their own <b>mascots</b>, like Seoul’s Haechi, Busan’s Boogi, and Daejeon’s Dreami. City <b>governments</b> turn them into dolls, snacks, and other <b>goods</b>. Selling these products brings money and <b>creates</b> new <b>jobs</b>.</div>
+      <div class="kr-box" data-kr="s4">
+        <h3>🇰🇷 한글 번역 · 기사 4</h3>
+        <p>여러분이 사는 도시나 동네를 대표하는 마스코트는 무엇인가요? 서울에는 해치와 친구들이, 부산에는 갈매기 ‘부기’가, 대전에는 ‘꿈돌이’ 가족이 그 지역의 대표 캐릭터로 이름을 알리고 있어요. 요즘 지방자치단체들은 자기 지역 캐릭터를 인형, 과자, 기념품 같은 상품으로 만들고 있지요. 한국인뿐만 아니라 전 세계에서 온 방문객들도 이 상품들을 사고 있답니다.</p>
+        <p>서울의 해치와 소울프렌즈는 유튜브에 이어 넷플릭스에서도 볼 수 있게 됐어요. 그들은 멀리서도 많은 팬을 불러모았지요. 광화문 크리스마스 마켓의 ‘서울마이소울샵’에는 외국인 관광객으로 가게가 가득 찼어요. 미국에서 온 방문객 애런 고메즈 씨는 “아이들이 넷플릭스에서 본 해치 인형과 서울라면을 사려고 한다”고 말했답니다.</p>
+        <p>다른 도시들도 이 경쟁에 뛰어들고 있어요. 부산은 지역 기업이라면 누구나 부기를 무료로 쓸 수 있게 했고, 온라인 가게 ‘부기타운’은 올해 1억 원이 넘는 상품을 팔았지요. 경기 용인의 캐릭터 ‘조아용’ 상품을 파는 가게 세 곳은 지난해 3억 8,000만 원어치를 팔았어요. 대전의 꿈돌이는 더 대단했어요. 관련 상품 매출이 지난해 27억 원이 넘었답니다.</p>
+        <p>도시들은 왜 이렇게 캐릭터에 진심일까요? 귀여운 캐릭터는 티셔츠, 열쇠고리, 과자, 심지어 라면까지 거의 무엇에나 인쇄할 수 있어요. 이런 상품을 팔면 도시에 돈이 들어오고, 가게에서 일하는 것 같은 새로운 일자리도 생기지요. 좋은 캐릭터는 도시를 기억하고 사랑하기 쉽게 만들어 주기도 해요.</p>
+        <p>물론 캐릭터가 하루아침에 인기를 얻지는 않아요. 마스코트는 특별하게 느껴지고 사람들이 함께 즐길 수 있는 이야기를 담고 있을 때 가장 빛나지요. 각 도시는 이제 자기만의 방식으로 눈에 띄려고 고민하고 있답니다. 다음에 한국을 여행할 때 눈을 크게 뜨고 보세요. 가게나 과자 봉지, 아니면 TV에서 유명한 캐릭터를 만날지도 모르니까요.</p>
+        <p class="kr-note">「지방자치단체」는 일정한 지역의 일을 맡아 처리하는 기관이에요. 「마스코트」는 지역이나 회사를 대표하는 캐릭터이고요. 「상품」은 팔기 위해 만든 물건을 뜻해요.</p>
+      </div>
+    </article>
+
+    <!-- ================= THINK & TALK ================= -->
+    <section class="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Think &amp; Talk · Today’s Reading Check</h2>
+      <p class="lead">영어로 답해 보거나, 가족과 함께 이야기해 보세요. 정답 예시는 버튼을 누르면 볼 수 있어요.</p>
+
+      <div class="q">
+        <p><span class="no">Q1.</span>Why might hibernation be useful for astronauts, and what happens to an animal's body during hibernation?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">동면은 왜 우주비행사에게 도움이 될까요? 또 동물의 몸에서는 동면 동안 어떤 일이 일어나나요?</div>
+        <div class="answer"><span class="en">During hibernation, an animal's body works very slowly. Its body temperature drops, its heartbeat slows, and it uses very little energy, so it can get through winter with almost no food. Its muscles hardly shrink even when they are not used. In space there is no gravity, so astronauts' muscles and bones get weaker on long trips. If astronauts hibernated, their muscles would stay strong. Scientists at universities in the US and Germany, supported by NASA and ESA, are studying this. Hibernation might also help patients who must stay in bed, and it might make organ transplant surgery safer.</span><br />→ 동면 동안 동물의 몸은 아주 느리게 움직여요. 체온이 내려가고 심장 박동이 느려지며, 에너지를 아주 조금 써서 거의 먹지 않고도 겨울을 버틸 수 있지요. 근육을 쓰지 않아도 근육은 거의 줄어들지 않아요. 우주에는 중력이 없어서 긴 여행 동안 우주비행사의 근육과 뼈가 약해지는데, 동면을 하면 근육이 튼튼하게 남아요. 미국과 독일의 대학 연구팀이 NASA와 ESA의 지원을 받아 이를 연구하고 있답니다. 동면은 오래 누워 있어야 하는 환자들에게 도움이 되고, 장기 이식 수술을 더 안전하게 만들 수도 있어요.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q2.</span>Why did Levi's say its Christmas ad was “human-made,” and what is the “Not by AI” mark?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">리바이스는 왜 크리스마스 광고가 ‘휴먼메이드’라고 밝혔나요? ‘낫 바이 AI’ 마크는 무엇인가요?</div>
+        <div class="answer"><span class="en">After the ad came out, some viewers said it looked like a cheap AI video. So Levi's showed how it was made: every scene was built with clay figures and moved by hand. No AI was used. It took four hours to film one second, and more than 2,000 hours to build the sets and costumes. These days AI content is everywhere and looks alike, so people are growing tired of it and value the human touch. The “Not by AI” mark, created in 2023, can go on a book, picture, song, or film if more than 90 percent of it was made by people.</span><br />→ 광고가 나오자 일부 시청자는 값싼 AI 영상 같다고 말했어요. 그래서 리바이스는 모든 장면을 점토 인형으로 만들고 손으로 움직여 촬영했으며 AI를 전혀 쓰지 않았다고 보여 줬지요. 1초를 찍는 데 네 시간, 세트장과 의상을 만드는 데 2,000시간이 넘게 걸렸어요. 요즘에는 비슷한 AI 콘텐츠가 넘쳐나 사람들이 지치고 사람의 손길을 더 소중히 여기기 때문이에요. 2023년에 만든 ‘낫 바이 AI’ 마크는 90퍼센트 이상을 사람이 만들었다면 책, 그림, 노래, 영화 등에 붙일 수 있답니다.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q3.</span>What happened in the Bay of Pigs invasion in 1961, and why is it in the news again?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">1961년 피그스만 침공에서는 무슨 일이 있었나요? 그리고 왜 지금 다시 뉴스에 나오나요?</div>
+        <div class="answer"><span class="en">On April 17, 1961, about 1,400 Cuban exiles trained by the CIA landed at the Bay of Pigs in southern Cuba. The United States wanted to remove Fidel Castro, who had led a revolution in 1959. But the plan had leaked, and Cuban soldiers were waiting. In 72 hours, about 100 invaders were killed and about 1,200 were taken prisoner. Castro became a hero. The next year, the Soviet Union put nuclear missiles in Cuba, and the world came close to nuclear war. On December 28, the United States dropped 32 bombs on a naval shipyard in Havana, and people are remembering the Bay of Pigs again.</span><br />→ 1961년 4월 17일, CIA가 훈련시킨 쿠바 망명자 약 1,400명이 쿠바 남부의 피그스만 해변에 상륙했어요. 미국은 1959년 혁명으로 권력을 잡은 피델 카스트로를 몰아내려 했지요. 하지만 계획이 새어 나가 쿠바 군인들이 기다리고 있었고, 72시간 만에 침공군 약 100명이 숨지고 1,200명가량이 포로가 됐어요. 카스트로는 영웅이 됐고, 이듬해 소련이 쿠바에 핵미사일을 두면서 세계는 핵전쟁 직전까지 갔답니다. 지난 12월 28일 미국이 아바나의 해군 조선소에 폭탄 32발을 떨어뜨리자 사람들이 다시 피그스만 침공을 떠올리고 있어요.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q4.</span>How do Korean cities use their mascots to help their local economy?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">한국 도시들은 지역 경제를 위해 캐릭터를 어떻게 활용하고 있나요?</div>
+        <div class="answer"><span class="en">Cities make dolls, snacks, and other goods with their mascots. Seoul's Haechi and Soul Friends are now on Netflix and bring tourists to the Seoul My Soul Shop. Busan lets any local company use Boogi for free, and its online shop Boogi Town sold more than 100 million won of goods this year. Yongin's Joyong goods made 380 million won last year, and Daejeon's Dreami products brought in more than 2.7 billion won. Selling these goods brings money to the city and creates new jobs, like working in the shops that sell them.</span><br />→ 도시들은 캐릭터로 인형, 과자, 기념품 같은 상품을 만들어요. 서울의 해치와 소울프렌즈는 넷플릭스에 나오며 서울마이소울샵에 관광객을 불러모으고 있지요. 부산은 지역 기업이 부기를 무료로 쓸 수 있게 했고, 온라인 가게 부기타운은 올해 1억 원이 넘는 상품을 팔았어요. 용인의 조아용 상품은 지난해 3억 8,000만 원, 대전의 꿈돌이 상품은 27억 원이 넘는 매출을 올렸답니다. 이런 상품을 팔면 도시에 돈이 들어오고, 가게에서 일하는 것 같은 새 일자리도 생겨요.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 3-LINE WRITING ================= -->
+  <section class="writing" aria-labelledby="writing-title">
+    <h2 id="writing-title">✍️ Today’s 3-Line Writing</h2>
+    <p class="wlead">오늘 기사 중 하나를 골라 영어로 세 줄을 써 보세요. 시작 문장을 그대로 써도 좋아요.</p>
+
+    <div class="wrow">
+      <span class="wnum">1</span>
+      <div class="wbody">
+        <span class="starter">Topic: Today I read about ______.</span>
+        <input class="winput" id="w1" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="오늘 읽은 기사를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">2</span>
+      <div class="wbody">
+        <span class="starter">Opinion: I think ______ because ______.</span>
+        <input class="winput" id="w2" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="내 생각과 그 이유를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">3</span>
+      <div class="wbody">
+        <span class="starter">My Idea / Example: For example, ______.</span>
+        <input class="winput" id="w3" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="예시나 내 아이디어를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="wtip">💡 오늘의 표현을 하나 꼭 넣어 보세요: <b>hibernation</b> · <b>muscle</b> · <b>content</b> · <b>label</b> · <b>invasion</b> · <b>missile</b> · <b>mascot</b> · <b>goods</b><br />
+      2번 줄은 <b>I think … because …</b>, 3번 줄은 <b>For example, …</b>로 이어 쓰면 쉬워요.</p>
+    <button class="wclear" type="button">✏️ 입력 지우기</button>
+  </section>
+
+  <footer class="paper-foot">
+    <span><b>으노은호의 어린이 신문</b> · KIDS ENGLISH NEWSPAPER</span>
+    <span>December 30, 2026 · Grade 4 · AR 4.5–5.5 · Adapted from Kid Chosun Ilbo</span>
+  </footer>
+</div>
+
+<!-- ================= WORD POPUP ================= -->
+<div id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-word" aria-hidden="true">
+  <div class="pop-top">
+    <div>
+      <div class="pop-word" id="pop-word"><span class="w"></span><span class="pos"></span></div>
+      <div class="pop-ko"></div>
+    </div>
+    <button class="pop-close" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="pop-ex"><span class="en"></span><div class="pop-exko"></div></div>
+  <div class="pop-actions">
+    <button type="button" class="primary" data-speak="1"><span aria-hidden="true">🔊</span> 다시 듣기 1.0x</button>
+    <button type="button" data-speak="0.8"><span aria-hidden="true">🐢</span> 천천히 0.8x</button>
+  </div>
+  <div class="pop-tag">단어를 다시 누르거나 바깥을 누르면 닫혀요</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- dictionary ---------------- */
+  var WORDS = {
+  "scientist": {
+    "word": "scientist",
+    "pos": "n.",
+    "ko": "과학자",
+    "exko": "영화 「프로젝트 헤일메리」에서 라일랜드 그레이스라는 과학자는 지구에서 아주 멀리 떨어진 우주선에서 눈을 떠요.",
+    "ex": "In the movie Project Hail Mary, a scientist named Ryland Grace wakes up on a spaceship far from Earth."
+  },
+  "spaceship": {
+    "word": "spaceship",
+    "pos": "n.",
+    "ko": "우주선",
+    "exko": "영화 「프로젝트 헤일메리」에서 라일랜드 그레이스라는 과학자는 지구에서 아주 멀리 떨어진 우주선에서 눈을 떠요.",
+    "ex": "In the movie Project Hail Mary, a scientist named Ryland Grace wakes up on a spaceship far from Earth."
+  },
+  "astronaut": {
+    "word": "astronaut",
+    "pos": "n.",
+    "ko": "우주비행사",
+    "exko": "또 다른 영화 「인터스텔라」에서는 우주비행사들이 우주에서의 긴 여행 동안 잠을 자요.",
+    "ex": "In another movie, Interstellar, astronauts sleep through a long trip in space."
+  },
+  "hibernation": {
+    "word": "hibernation",
+    "pos": "n.",
+    "ko": "동면, 겨울잠",
+    "exko": "이렇게 오래 자는 것을 ‘동면(겨울잠)’이라고 불러요.",
+    "ex": "This kind of long sleep is called hibernation."
+  },
+  "squirrel": {
+    "word": "squirrel",
+    "pos": "n.",
+    "ko": "다람쥐",
+    "exko": "동면은 곰이나 다람쥐 같은 동물이 추운 겨울을 나기 위해 하는 잠이에요.",
+    "ex": "Hibernation is how animals like bears and squirrels get through the cold winter."
+  },
+  "temperature": {
+    "word": "temperature",
+    "pos": "n.",
+    "ko": "온도, 체온",
+    "exko": "몸의 온도가 내려가고 심장 박동이 느려져요.",
+    "ex": "Its body temperature drops, and its heartbeat slows down."
+  },
+  "heartbeat": {
+    "word": "heartbeat",
+    "pos": "n.",
+    "ko": "심장 박동",
+    "exko": "몸의 온도가 내려가고 심장 박동이 느려져요.",
+    "ex": "Its body temperature drops, and its heartbeat slows down."
+  },
+  "energy": {
+    "word": "energy",
+    "pos": "n.",
+    "ko": "에너지, 기운",
+    "exko": "에너지를 덜 쓰기 때문에 아주 적은 먹이로도 겨울을 버틸 수 있지요.",
+    "ex": "Because it uses less energy, it can survive the winter with very little food."
+  },
+  "survive": {
+    "word": "survive",
+    "pos": "v.",
+    "ko": "살아남다, 버티다",
+    "exko": "에너지를 덜 쓰기 때문에 아주 적은 먹이로도 겨울을 버틸 수 있지요.",
+    "ex": "Because it uses less energy, it can survive the winter with very little food."
+  },
+  "muscle": {
+    "word": "muscle",
+    "pos": "n.",
+    "ko": "근육",
+    "exko": "무엇보다 좋은 점은 근육을 쓰지 않아도 근육이 거의 줄어들지 않는다는 거예요.",
+    "ex": "Best of all, its muscles hardly shrink, even when they are not used."
+  },
+  "shrink": {
+    "word": "shrink",
+    "pos": "v.",
+    "ko": "줄어들다, 오그라들다",
+    "exko": "무엇보다 좋은 점은 근육을 쓰지 않아도 근육이 거의 줄어들지 않는다는 거예요.",
+    "ex": "Best of all, its muscles hardly shrink, even when they are not used."
+  },
+  "weight": {
+    "word": "weight",
+    "pos": "n.",
+    "ko": "무게, 몸무게",
+    "exko": "예를 들어 땅다람쥐는 동면 동안 몸무게의 3분의 1이 줄지만 근육은 그대로 남아요.",
+    "ex": "For example, a ground squirrel loses one third of its body weight, but its muscles stay the same."
+  },
+  "patient": {
+    "word": "patient",
+    "pos": "n.",
+    "ko": "환자",
+    "exko": "지난 10월 네덜란드 암스테르담대학병원 연구팀은 한 여성 환자의 이야기를 발표했어요.",
+    "ex": "Last October, a team at Amsterdam University Medical Center shared a woman patient's story."
+  },
+  "activity": {
+    "word": "activity",
+    "pos": "n.",
+    "ko": "활동",
+    "exko": "해마다 겨울이면 그녀는 체온이 내려가고 활동이 줄었지만, 여름이면 다시 평소처럼 돌아갔어요.",
+    "ex": "Every winter, her body temperature dropped and her activity fell, but in summer she returned to normal."
+  },
+  "normal": {
+    "word": "normal",
+    "pos": "n.",
+    "ko": "정상, 평소",
+    "exko": "해마다 겨울이면 그녀는 체온이 내려가고 활동이 줄었지만, 여름이면 다시 평소처럼 돌아갔어요.",
+    "ex": "Every winter, her body temperature dropped and her activity fell, but in summer she returned to normal."
+  },
+  "gravity": {
+    "word": "gravity",
+    "pos": "n.",
+    "ko": "중력",
+    "exko": "우주에는 중력이 없어서 우주비행사의 근육과 뼈가 약해져요.",
+    "ex": "In space there is no gravity, so astronauts' muscles and bones get weaker."
+  },
+  "bone": {
+    "word": "bone",
+    "pos": "n.",
+    "ko": "뼈",
+    "exko": "우주에는 중력이 없어서 우주비행사의 근육과 뼈가 약해져요.",
+    "ex": "In space there is no gravity, so astronauts' muscles and bones get weaker."
+  },
+  "weak": {
+    "word": "weak",
+    "pos": "adj.",
+    "ko": "약한",
+    "exko": "우주에는 중력이 없어서 우주비행사의 근육과 뼈가 약해져요.",
+    "ex": "In space there is no gravity, so astronauts' muscles and bones get weaker."
+  },
+  "support": {
+    "word": "support",
+    "pos": "v.",
+    "ko": "지원하다",
+    "exko": "미국의 NASA와 유럽의 ESA는 미국과 독일의 대학들을 지원해 사람의 동면을 연구하고 있어요.",
+    "ex": "NASA and ESA are supporting universities in the US and Germany to study human hibernation."
+  },
+  "organ": {
+    "word": "organ",
+    "pos": "n.",
+    "ko": "장기",
+    "exko": "낮아진 체온이 모든 것을 느리게 만들기 때문에 장기 이식 수술이 더 안전해질 수도 있어요.",
+    "ex": "It might even make organ transplant surgery safer, because a lower body temperature slows everything down."
+  },
+  "transplant": {
+    "word": "transplant",
+    "pos": "n.",
+    "ko": "이식",
+    "exko": "낮아진 체온이 모든 것을 느리게 만들기 때문에 장기 이식 수술이 더 안전해질 수도 있어요.",
+    "ex": "It might even make organ transplant surgery safer, because a lower body temperature slows everything down."
+  },
+  "surgery": {
+    "word": "surgery",
+    "pos": "n.",
+    "ko": "수술",
+    "exko": "낮아진 체온이 모든 것을 느리게 만들기 때문에 장기 이식 수술이 더 안전해질 수도 있어요.",
+    "ex": "It might even make organ transplant surgery safer, because a lower body temperature slows everything down."
+  },
+  "furry": {
+    "word": "furry",
+    "pos": "adj.",
+    "ko": "털복숭이의, 털이 많은",
+    "exko": "쾅! 눈 덮인 겨울밤, 털복숭이 괴물이 숲속의 아늑한 오두막 안으로 성큼성큼 걸어 들어와요.",
+    "ex": "Crash! On a snowy winter night, a furry monster stomps into a cozy cabin in the woods."
+  },
+  "monster": {
+    "word": "monster",
+    "pos": "n.",
+    "ko": "괴물",
+    "exko": "쾅! 눈 덮인 겨울밤, 털복숭이 괴물이 숲속의 아늑한 오두막 안으로 성큼성큼 걸어 들어와요.",
+    "ex": "Crash! On a snowy winter night, a furry monster stomps into a cozy cabin in the woods."
+  },
+  "cozy": {
+    "word": "cozy",
+    "pos": "adj.",
+    "ko": "아늑한, 포근한",
+    "exko": "쾅! 눈 덮인 겨울밤, 털복숭이 괴물이 숲속의 아늑한 오두막 안으로 성큼성큼 걸어 들어와요.",
+    "ex": "Crash! On a snowy winter night, a furry monster stomps into a cozy cabin in the woods."
+  },
+  "cabin": {
+    "word": "cabin",
+    "pos": "n.",
+    "ko": "오두막",
+    "exko": "쾅! 눈 덮인 겨울밤, 털복숭이 괴물이 숲속의 아늑한 오두막 안으로 성큼성큼 걸어 들어와요.",
+    "ex": "Crash! On a snowy winter night, a furry monster stomps into a cozy cabin in the woods."
+  },
+  "sweater": {
+    "word": "sweater",
+    "pos": "n.",
+    "ko": "스웨터",
+    "exko": "그때 누군가 빨간 스웨터를 던져요.",
+    "ex": "Then someone throws a red sweater."
+  },
+  "calm": {
+    "word": "calm",
+    "pos": "adj.",
+    "ko": "차분한, 온순한",
+    "exko": "괴물이 스웨터를 받아 입자 온순하고 다정해져요.",
+    "ex": "The monster puts it on, and it becomes calm and friendly."
+  },
+  "brand": {
+    "word": "brand",
+    "pos": "n.",
+    "ko": "브랜드, 상표",
+    "exko": "이것은 지난달 의류 브랜드 리바이스가 공개한 크리스마스 광고예요.",
+    "ex": "This is a Christmas ad from the clothing brand Levi's, shared last month."
+  },
+  "viewer": {
+    "word": "viewer",
+    "pos": "n.",
+    "ko": "시청자",
+    "exko": "광고가 나오자 많은 시청자가 “AI로 만든 값싼 영상 같다”고 댓글을 달았어요.",
+    "ex": "After the ad came out, many viewers wrote, “This looks like a cheap video made by AI.”"
+  },
+  "cheap": {
+    "word": "cheap",
+    "pos": "adj.",
+    "ko": "값싼, 질 낮은",
+    "exko": "광고가 나오자 많은 시청자가 “AI로 만든 값싼 영상 같다”고 댓글을 달았어요.",
+    "ex": "After the ad came out, many viewers wrote, “This looks like a cheap video made by AI.”"
+  },
+  "clay": {
+    "word": "clay",
+    "pos": "n.",
+    "ko": "점토, 찰흙",
+    "exko": "모든 장면은 점토 인형으로 만들고 손으로 조금씩 움직여 촬영했어요.",
+    "ex": "Every scene was built with clay figures and moved by hand."
+  },
+  "figure": {
+    "word": "figure",
+    "pos": "n.",
+    "ko": "인형, 형상",
+    "exko": "모든 장면은 점토 인형으로 만들고 손으로 조금씩 움직여 촬영했어요.",
+    "ex": "Every scene was built with clay figures and moved by hand."
+  },
+  "film": {
+    "word": "film",
+    "pos": "v.",
+    "ko": "촬영하다",
+    "exko": "단 1초를 찍는 데 네 시간이 걸렸고, 세트장과 의상을 만드는 데는 2,000시간이 넘게 걸렸지요.",
+    "ex": "It took four hours to film just one second, and more than 2,000 hours to build the sets and costumes."
+  },
+  "set": {
+    "word": "set",
+    "pos": "n.",
+    "ko": "세트장, 무대 장치",
+    "exko": "단 1초를 찍는 데 네 시간이 걸렸고, 세트장과 의상을 만드는 데는 2,000시간이 넘게 걸렸지요.",
+    "ex": "It took four hours to film just one second, and more than 2,000 hours to build the sets and costumes."
+  },
+  "costume": {
+    "word": "costume",
+    "pos": "n.",
+    "ko": "의상",
+    "exko": "단 1초를 찍는 데 네 시간이 걸렸고, 세트장과 의상을 만드는 데는 2,000시간이 넘게 걸렸지요.",
+    "ex": "It took four hours to film just one second, and more than 2,000 hours to build the sets and costumes."
+  },
+  "look-alike": {
+    "word": "look-alike",
+    "pos": "adj.",
+    "ko": "비슷하게 생긴",
+    "exko": "그 결과 인터넷에는 비슷하게 생긴 AI 콘텐츠가 넘쳐나고, 무엇이 진짜이고 가짜인지 구별하기가 점점 어려워졌어요.",
+    "ex": "As a result, the internet is full of look-alike AI content, and real and fake look almost the same."
+  },
+  "content": {
+    "word": "content",
+    "pos": "n.",
+    "ko": "콘텐츠, 내용물",
+    "exko": "그 결과 인터넷에는 비슷하게 생긴 AI 콘텐츠가 넘쳐나고, 무엇이 진짜이고 가짜인지 구별하기가 점점 어려워졌어요.",
+    "ex": "As a result, the internet is full of look-alike AI content, and real and fake look almost the same."
+  },
+  "fake": {
+    "word": "fake",
+    "pos": "adj.",
+    "ko": "가짜의",
+    "exko": "그 결과 인터넷에는 비슷하게 생긴 AI 콘텐츠가 넘쳐나고, 무엇이 진짜이고 가짜인지 구별하기가 점점 어려워졌어요.",
+    "ex": "As a result, the internet is full of look-alike AI content, and real and fake look almost the same."
+  },
+  "tired": {
+    "word": "tired",
+    "pos": "adj.",
+    "ko": "지친, 물린",
+    "exko": "사람들은 이것에 점점 지치기 시작했어요.",
+    "ex": "People are growing tired of it."
+  },
+  "touch": {
+    "word": "touch",
+    "pos": "n.",
+    "ko": "손길, 감촉",
+    "exko": "그러자 오직 사람만이 줄 수 있는 특별한 손길이 다시 빛나기 시작했답니다.",
+    "ex": "Suddenly, the special touch only a person can give has started to shine."
+  },
+  "shine": {
+    "word": "shine",
+    "pos": "v.",
+    "ko": "빛나다",
+    "exko": "그러자 오직 사람만이 줄 수 있는 특별한 손길이 다시 빛나기 시작했답니다.",
+    "ex": "Suddenly, the special touch only a person can give has started to shine."
+  },
+  "label": {
+    "word": "label",
+    "pos": "n.",
+    "ko": "표시, 꼬리표",
+    "exko": "이제 많은 브랜드가 ‘휴먼메이드(사람이 만들었다)’라는 표시를 내걸어요.",
+    "ex": "Many brands now show a “human-made” label."
+  },
+  "mark": {
+    "word": "mark",
+    "pos": "n.",
+    "ko": "마크, 표시",
+    "exko": "2023년 챗GPT가 등장한 뒤에는 ‘낫 바이 AI(Not by AI)’라는 인증 마크가 만들어졌어요.",
+    "ex": "In 2023, after ChatGPT appeared, a mark called “Not by AI” was created."
+  },
+  "percent": {
+    "word": "percent",
+    "pos": "n.",
+    "ko": "퍼센트",
+    "exko": "책, 그림, 노래, 영화 등에서 90퍼센트 이상을 사람이 직접 만들었다면 이 마크를 붙일 수 있어요.",
+    "ex": "It can go on a book, picture, song, or film if more than 90 percent was made by people."
+  },
+  "trend": {
+    "word": "trend",
+    "pos": "n.",
+    "ko": "유행, 추세",
+    "exko": "전문가들은 이런 유행이 내년에도 계속 커질 것으로 보고 있어요.",
+    "ex": "Experts say this trend will grow next year."
+  },
+  "care": {
+    "word": "care",
+    "pos": "n.",
+    "ko": "정성, 돌봄",
+    "exko": "사람의 정성과 노력이 담긴 작품은 AI가 만든 완벽한 작품보다 더 값어치 있을 수 있다는 거예요.",
+    "ex": "The message is the same: work with a person's care and effort can be worth more than perfect work from AI."
+  },
+  "effort": {
+    "word": "effort",
+    "pos": "n.",
+    "ko": "노력, 수고",
+    "exko": "사람의 정성과 노력이 담긴 작품은 AI가 만든 완벽한 작품보다 더 값어치 있을 수 있다는 거예요.",
+    "ex": "The message is the same: work with a person's care and effort can be worth more than perfect work from AI."
+  },
+  "capital": {
+    "word": "capital",
+    "pos": "n.",
+    "ko": "수도",
+    "exko": "12월 28일 새벽 2시가 조금 안 된 시각, 쿠바의 수도 아바나 사람들은 큰 ‘쾅’ 소리에 잠에서 깼어요.",
+    "ex": "Before 2 a.m. on December 28, people in Havana, the capital of Cuba, heard a huge boom."
+  },
+  "boom": {
+    "word": "boom",
+    "pos": "n.",
+    "ko": "쾅 하는 소리",
+    "exko": "12월 28일 새벽 2시가 조금 안 된 시각, 쿠바의 수도 아바나 사람들은 큰 ‘쾅’ 소리에 잠에서 깼어요.",
+    "ex": "Before 2 a.m. on December 28, people in Havana, the capital of Cuba, heard a huge boom."
+  },
+  "navy": {
+    "word": "navy",
+    "pos": "n.",
+    "ko": "해군",
+    "exko": "해군 기지 위로 회색 연기가 피어올랐지요.",
+    "ex": "The US dropped 32 bombs on a naval shipyard, hitting sea drones and missiles."
+  },
+  "shipyard": {
+    "word": "shipyard",
+    "pos": "n.",
+    "ko": "조선소",
+    "exko": "미국은 해군 조선소에 폭탄 32발을 떨어뜨려 그곳에 있던 해상 드론과 미사일을 맞혔어요.",
+    "ex": "The US dropped 32 bombs on a naval shipyard, hitting sea drones and missiles."
+  },
+  "drone": {
+    "word": "drone",
+    "pos": "n.",
+    "ko": "드론, 무인기",
+    "exko": "미국은 해군 조선소에 폭탄 32발을 떨어뜨려 그곳에 있던 해상 드론과 미사일을 맞혔어요.",
+    "ex": "The US dropped 32 bombs on a naval shipyard, hitting sea drones and missiles."
+  },
+  "missile": {
+    "word": "missile",
+    "pos": "n.",
+    "ko": "미사일",
+    "exko": "미국은 해군 조선소에 폭탄 32발을 떨어뜨려 그곳에 있던 해상 드론과 미사일을 맞혔어요.",
+    "ex": "The US dropped 32 bombs on a naval shipyard, hitting sea drones and missiles."
+  },
+  "strike": {
+    "word": "strike",
+    "pos": "n.",
+    "ko": "공격, 타격",
+    "exko": "도널드 트럼프 미국 대통령은 이번 공격이 “완벽하게 성공했다”며 잔혹한 독재 정권을 그냥 둘 수 없다고 말했어요.",
+    "ex": "President Donald Trump called the strike “perfectly successful” and said the cruel dictatorship must not be left alone."
+  },
+  "cruel": {
+    "word": "cruel",
+    "pos": "adj.",
+    "ko": "잔혹한",
+    "exko": "도널드 트럼프 미국 대통령은 이번 공격이 “완벽하게 성공했다”며 잔혹한 독재 정권을 그냥 둘 수 없다고 말했어요.",
+    "ex": "President Donald Trump called the strike “perfectly successful” and said the cruel dictatorship must not be left alone."
+  },
+  "dictatorship": {
+    "word": "dictatorship",
+    "pos": "n.",
+    "ko": "독재",
+    "exko": "도널드 트럼프 미국 대통령은 이번 공격이 “완벽하게 성공했다”며 잔혹한 독재 정권을 그냥 둘 수 없다고 말했어요.",
+    "ex": "President Donald Trump called the strike “perfectly successful” and said the cruel dictatorship must not be left alone."
+  },
+  "invasion": {
+    "word": "invasion",
+    "pos": "n.",
+    "ko": "침공, 침략",
+    "exko": "이제 사람들은 65년 전의 유명한 사건, 피그스만 침공을 떠올리고 있어요.",
+    "ex": "People now remember an event from 65 years ago: the Bay of Pigs invasion."
+  },
+  "dawn": {
+    "word": "dawn",
+    "pos": "n.",
+    "ko": "새벽, 동틀 녘",
+    "exko": "피그스만 침공은 1961년 4월 17일 새벽에 시작됐어요.",
+    "ex": "It began at dawn on April 17, 1961, when 1,400 armed soldiers landed in southern Cuba."
+  },
+  "armed": {
+    "word": "armed",
+    "pos": "adj.",
+    "ko": "무장한",
+    "exko": "약 1,400명의 무장한 군인이 쿠바 남부의 해변에 상륙했지요.",
+    "ex": "It began at dawn on April 17, 1961, when 1,400 armed soldiers landed in southern Cuba."
+  },
+  "exile": {
+    "word": "exile",
+    "pos": "n.",
+    "ko": "망명자",
+    "exko": "그들은 미국 중앙정보국(CIA)이 비밀리에 훈련시킨 쿠바 망명자들이었어요.",
+    "ex": "They were Cuban exiles trained in secret by the CIA."
+  },
+  "revolution": {
+    "word": "revolution",
+    "pos": "n.",
+    "ko": "혁명",
+    "exko": "1959년 피델 카스트로와 체 게바라가 혁명을 이끌며 권력을 잡았어요.",
+    "ex": "In 1959, Fidel Castro and Che Guevara led a revolution and took power."
+  },
+  "property": {
+    "word": "property",
+    "pos": "n.",
+    "ko": "재산, 소유물",
+    "exko": "그 뒤 쿠바에 있던 미국인 소유의 땅과 공장, 은행은 모두 국가의 재산이 됐고, 쿠바는 소련과 가까워졌지요.",
+    "ex": "Then US-owned land, factories, and banks became state property, and Cuba grew close to the Soviets."
+  },
+  "threaten": {
+    "word": "threaten",
+    "pos": "v.",
+    "ko": "위협하다",
+    "exko": "미국은 위협을 느껴 카스트로를 몰아내려 했어요.",
+    "ex": "The US felt threatened and wanted to remove Castro."
+  },
+  "leak": {
+    "word": "leak",
+    "pos": "v.",
+    "ko": "새어 나가다, 누설되다",
+    "exko": "하지만 작전 계획이 미리 새어 나갔고, 쿠바 군인들이 해변에서 기다리고 있었어요.",
+    "ex": "But the plan had leaked, and Cuban soldiers were waiting."
+  },
+  "prisoner": {
+    "word": "prisoner",
+    "pos": "n.",
+    "ko": "포로, 죄수",
+    "exko": "단 72시간 만에 침공군 약 100명이 숨지고 약 1,200명이 포로로 잡혔어요.",
+    "ex": "In 72 hours, about 100 invaders were killed and 1,200 taken prisoner."
+  },
+  "nuclear": {
+    "word": "nuclear",
+    "pos": "adj.",
+    "ko": "핵의",
+    "exko": "1962년 소련은 쿠바에 핵미사일 기지를 세우기 시작했어요.",
+    "ex": "In 1962, the Soviet Union began building nuclear missile sites in Cuba."
+  },
+  "spy": {
+    "word": "spy",
+    "pos": "n.",
+    "ko": "첩보, 스파이",
+    "exko": "10월, 미국의 정찰기가 이를 발견했고 세계는 핵전쟁 직전까지 갔지요.",
+    "ex": "In October, a US spy plane found them, and the world neared nuclear war."
+  },
+  "sanction": {
+    "word": "sanction",
+    "pos": "n.",
+    "ko": "제재",
+    "exko": "하지만 미국은 무역과 관계를 끊고 오늘날까지 이어지는 제재를 시작했어요.",
+    "ex": "But the US also cut off trade and ties, starting sanctions that continue today."
+  },
+  "economy": {
+    "word": "economy",
+    "pos": "n.",
+    "ko": "경제",
+    "exko": "오늘날 쿠바 경제는 큰 어려움을 겪고 있어요. 일꾼의 한 달 월급이 약 10달러인데 달걀 한 판은 6달러나 해요.",
+    "ex": "Today Cuba's economy is in trouble: a worker earns about 10 dollars a month, and a tray of eggs costs 6 dollars."
+  },
+  "protest": {
+    "word": "protest",
+    "pos": "v.",
+    "ko": "시위하다, 항의하다",
+    "exko": "많은 사람이 굶고 있으며, 사람들은 거리로 나가 시위하고 있어요.",
+    "ex": "Many go hungry, and people have taken to the streets to protest."
+  },
+  "mascot": {
+    "word": "mascot",
+    "pos": "n.",
+    "ko": "마스코트",
+    "exko": "여러분이 사는 도시나 동네를 대표하는 마스코트는 무엇인가요?",
+    "ex": "Which mascot represents your city or town?"
+  },
+  "represent": {
+    "word": "represent",
+    "pos": "v.",
+    "ko": "대표하다, 나타내다",
+    "exko": "여러분이 사는 도시나 동네를 대표하는 마스코트는 무엇인가요?",
+    "ex": "Which mascot represents your city or town?"
+  },
+  "seagull": {
+    "word": "seagull",
+    "pos": "n.",
+    "ko": "갈매기",
+    "exko": "부산에는 갈매기 ‘부기’가 인사를 하고, 대전에는 ‘꿈돌이’ 가족이 방문객에게 웃어요.",
+    "ex": "In Busan, a seagull named Boogi waves hello, and in Daejeon, the Dreami family smiles at visitors."
+  },
+  "local": {
+    "word": "local",
+    "pos": "adj.",
+    "ko": "지역의, 현지의",
+    "exko": "요즘 지방자치단체들은 자기 지역 캐릭터를 인형, 과자, 기념품 같은 상품으로 만들고 있어요.",
+    "ex": "These days, local governments are turning their characters into dolls, snacks, and other goods."
+  },
+  "government": {
+    "word": "government",
+    "pos": "n.",
+    "ko": "정부, 자치단체",
+    "exko": "요즘 지방자치단체들은 자기 지역 캐릭터를 인형, 과자, 기념품 같은 상품으로 만들고 있어요.",
+    "ex": "These days, local governments are turning their characters into dolls, snacks, and other goods."
+  },
+  "goods": {
+    "word": "goods",
+    "pos": "n.",
+    "ko": "상품, 물품",
+    "exko": "요즘 지방자치단체들은 자기 지역 캐릭터를 인형, 과자, 기념품 같은 상품으로 만들고 있어요.",
+    "ex": "These days, local governments are turning their characters into dolls, snacks, and other goods."
+  },
+  "visitor": {
+    "word": "visitor",
+    "pos": "n.",
+    "ko": "방문객, 관광객",
+    "exko": "한국인뿐만 아니라 전 세계에서 온 방문객들도 이 상품들을 사고 있지요.",
+    "ex": "Not only Koreans — visitors from around the world are buying them, too."
+  },
+  "stream": {
+    "word": "stream",
+    "pos": "v.",
+    "ko": "송출되다, 스트리밍하다",
+    "exko": "서울의 해치와 소울프렌즈는 유튜브에 이어 넷플릭스에서도 볼 수 있게 됐어요.",
+    "ex": "Seoul's Haechi and Soul Friends can now be seen on Netflix, after streaming on YouTube."
+  },
+  "fan": {
+    "word": "fan",
+    "pos": "n.",
+    "ko": "팬, 열성 독자",
+    "exko": "그들은 멀리서도 많은 팬을 불러모았어요.",
+    "ex": "They have won fans far and wide."
+  },
+  "foreign": {
+    "word": "foreign",
+    "pos": "adj.",
+    "ko": "외국의",
+    "exko": "광화문 크리스마스 마켓의 ‘서울마이소울샵’에는 외국인 관광객으로 가게가 가득 찼지요.",
+    "ex": "At the Seoul My Soul Shop in Gwanghwamun, foreign tourists filled the store."
+  },
+  "tourist": {
+    "word": "tourist",
+    "pos": "n.",
+    "ko": "관광객",
+    "exko": "광화문 크리스마스 마켓의 ‘서울마이소울샵’에는 외국인 관광객으로 가게가 가득 찼지요.",
+    "ex": "At the Seoul My Soul Shop in Gwanghwamun, foreign tourists filled the store."
+  },
+  "fill": {
+    "word": "fill",
+    "pos": "v.",
+    "ko": "가득 채우다",
+    "exko": "광화문 크리스마스 마켓의 ‘서울마이소울샵’에는 외국인 관광객으로 가게가 가득 찼지요.",
+    "ex": "At the Seoul My Soul Shop in Gwanghwamun, foreign tourists filled the store."
+  },
+  "race": {
+    "word": "race",
+    "pos": "n.",
+    "ko": "경쟁, 경주",
+    "exko": "다른 도시들도 이 경쟁에 뛰어들고 있어요.",
+    "ex": "Other cities are joining the race."
+  },
+  "free": {
+    "word": "for free",
+    "pos": "phr.",
+    "ko": "무료로, 공짜로",
+    "exko": "부산은 지역 기업이라면 누구나 부기를 무료로 쓸 수 있게 했고, 온라인 가게 ‘부기타운’은 올해 1억 원이 넘는 상품을 팔았어요.",
+    "ex": "Busan let local companies use Boogi for free, and its online shop, Boogi Town, sold over 100 million won of goods this year."
+  },
+  "online": {
+    "word": "online",
+    "pos": "adj.",
+    "ko": "온라인의",
+    "exko": "부산은 지역 기업이라면 누구나 부기를 무료로 쓸 수 있게 했고, 온라인 가게 ‘부기타운’은 올해 1억 원이 넘는 상품을 팔았어요.",
+    "ex": "Busan let local companies use Boogi for free, and its online shop, Boogi Town, sold over 100 million won of goods this year."
+  },
+  "product": {
+    "word": "product",
+    "pos": "n.",
+    "ko": "상품, 제품",
+    "exko": "대전의 꿈돌이는 더 대단했어요. 관련 상품 매출이 지난해 27억 원이 넘었지요.",
+    "ex": "Daejeon's Dreami did even better: its products earned over 2.7 billion won last year."
+  },
+  "print": {
+    "word": "print",
+    "pos": "v.",
+    "ko": "인쇄하다, 찍다",
+    "exko": "귀여운 캐릭터는 티셔츠, 열쇠고리, 과자, 심지어 라면까지 거의 무엇에나 인쇄할 수 있어요.",
+    "ex": "A cute character can be printed on almost anything: T-shirts, keychains, snacks, noodles."
+  },
+  "keychain": {
+    "word": "keychain",
+    "pos": "n.",
+    "ko": "열쇠고리",
+    "exko": "귀여운 캐릭터는 티셔츠, 열쇠고리, 과자, 심지어 라면까지 거의 무엇에나 인쇄할 수 있어요.",
+    "ex": "A cute character can be printed on almost anything: T-shirts, keychains, snacks, noodles."
+  },
+  "create": {
+    "word": "create",
+    "pos": "v.",
+    "ko": "만들다, 창출하다",
+    "exko": "이런 상품을 팔면 도시에 돈이 들어오고, 가게에서 일하는 것 같은 새로운 일자리도 생겨요.",
+    "ex": "Selling these goods brings money to the city and creates new jobs, like working in the shops."
+  },
+  "job": {
+    "word": "job",
+    "pos": "n.",
+    "ko": "일자리, 직업",
+    "exko": "이런 상품을 팔면 도시에 돈이 들어오고, 가게에서 일하는 것 같은 새로운 일자리도 생겨요.",
+    "ex": "Selling these goods brings money to the city and creates new jobs, like working in the shops."
+  },
+  "remember": {
+    "word": "remember",
+    "pos": "v.",
+    "ko": "기억하다",
+    "exko": "좋은 캐릭터는 도시를 기억하고 사랑하기 쉽게 만들어 주지요.",
+    "ex": "A good character also makes a city easy to remember and love."
+  },
+  "popular": {
+    "word": "popular",
+    "pos": "adj.",
+    "ko": "인기 있는",
+    "exko": "물론 캐릭터가 하루아침에 인기를 얻지는 않아요.",
+    "ex": "Of course, a character does not become popular in a day."
+  },
+  "stand out": {
+    "word": "stand out",
+    "pos": "phr.",
+    "ko": "눈에 띄다, 두드러지다",
+    "exko": "각 도시는 이제 자기만의 방식으로 눈에 띄려고 고민하고 있답니다.",
+    "ex": "Each city is now looking for its own way to stand out."
+  },
+  "travel": {
+    "word": "travel",
+    "pos": "v.",
+    "ko": "여행하다",
+    "exko": "다음에 한국을 여행할 때 눈을 크게 뜨고 보세요. 가게나 과자 봉지, 아니면 TV에서 유명한 캐릭터를 만날지도 몰라요.",
+    "ex": "So next time you travel in Korea, keep your eyes open: you might meet one in a shop, on a snack bag, or on TV."
+  }
+};
+
+  var CORE = [
+  "hibernation",
+  "muscle",
+  "content",
+  "label",
+  "invasion",
+  "missile",
+  "mascot",
+  "goods"
+];
+
+  var SHORT = {
+  "hibernation": "동면",
+  "muscle": "근육",
+  "content": "콘텐츠",
+  "label": "표시",
+  "invasion": "침공",
+  "missile": "미사일",
+  "mascot": "마스코트",
+  "goods": "상품"
+};
+
+  /* ---------------- build key-word cards ---------------- */
+  var grid = document.getElementById("kw-grid");
+  CORE.forEach(function (key) {
+    var d = WORDS[key];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "kw-item";
+    b.setAttribute("data-w", key);
+    b.innerHTML =
+      '<span class="w"><span class="ear" aria-hidden="true">🔊</span>' + d.word +
+      ' <span class="pos">' + d.pos + '</span></span>' +
+      '<span class="k">' + (SHORT[key] || d.ko) + '</span>';
+    grid.appendChild(b);
+  });
+
+  /* ---------------- speech ---------------- */
+  var synth = window.speechSynthesis || null;
+  var voices = [];
+
+  function refreshVoices() {
+    if (!synth) return;
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+  }
+  refreshVoices();
+  if (synth) {
+    if (typeof synth.addEventListener === "function") {
+      synth.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      synth.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function pickVoice() {
+    if (!voices.length) refreshVoices();
+    var us = voices.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+    var preferred = us.filter(function (v) {
+      return /samantha|ava|allison|alex|google us english|aria|jenny|zira|natural/i.test(v.name);
+    });
+    if (preferred.length) return preferred[0];
+    if (us.length) return us[0];
+    var anyEn = voices.filter(function (v) { return /^en/i.test(v.lang); });
+    return anyEn[0] || null;
+  }
+
+  function makeUtterance(text, rate) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = rate || 1;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if (v) { u.voice = v; }
+    return u;
+  }
+
+  /* ---------------- article player ---------------- */
+  var player = {
+    section: null,       // <article> element
+    bar: null,
+    sents: [],
+    i: 0,
+    rate: 1,
+    playing: false,
+    utter: null,
+    tick: null
+  };
+
+  function setBarState(bar, on) {
+    if (!bar) return;
+    bar.classList.toggle("playing", !!on);
+    var play = bar.querySelector('[data-act="play"]');
+    var stop = bar.querySelector('[data-act="stop"]');
+    var state = bar.querySelector(".state");
+    if (play) {
+      play.querySelector(".lbl").textContent = on ? "일시정지" : "기사 듣기";
+    }
+    if (stop) stop.disabled = !on;
+    if (state && on) { state.classList.add("live"); }
+    else if (state) { state.classList.remove("live"); }
+  }
+
+  function clearSpeaking() {
+    document.querySelectorAll(".s.speaking").forEach(function (el) {
+      el.classList.remove("speaking");
+    });
+  }
+
+  function reveal(el) {
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || 640;
+    if (r.top < 90 || r.bottom > vh - 40) {
+      try { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      catch (e) { el.scrollIntoView(); }
+    }
+  }
+
+  function halt(clearPos) {
+    player.playing = false;
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (player.bar) setBarState(player.bar, false);
+    clearSpeaking();
+    if (clearPos) { player.i = 0; player.sents = []; player.section = null; player.bar = null; }
+  }
+
+  function speakCurrent(retry) {
+    if (!player.playing || !synth) return;
+    if (player.i >= player.sents.length) {
+      // finished
+      player.playing = false;
+      setBarState(player.bar, false);
+      clearSpeaking();
+      var st = player.bar && player.bar.querySelector(".state");
+      if (st) { st.textContent = "읽기 끝! ✔"; st.classList.remove("live"); }
+      return;
+    }
+    var el = player.sents[player.i];
+    clearSpeaking();
+    el.classList.add("speaking");
+    reveal(el);
+
+    var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!text) { player.i += 1; speakCurrent(); return; }
+
+    var u = makeUtterance(text, player.rate);
+    var started = false;
+    u.onstart = function () { started = true; };
+    u.onend = function () {
+      started = true;
+      if (!player.playing) return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    u.onerror = function (ev) {
+      started = true;
+      var err = ev && ev.error ? ev.error : "";
+      if (err === "interrupted" || err === "canceled") return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    player.utter = u;
+    try { synth.speak(u); } catch (e) {}
+
+    // watchdog: Safari sometimes drops the very first speak() after cancel()
+    setTimeout(function () {
+      if (!player.playing || started) return;
+      var busy = false;
+      try { busy = synth.speaking || synth.pending; } catch (e) { busy = false; }
+      if (busy) return;
+      var retryU = makeUtterance(text, player.rate);
+      retryU.onstart = function () { started = true; };
+      retryU.onend = u.onend;
+      retryU.onerror = u.onerror;
+      player.utter = retryU;
+      try { synth.speak(retryU); } catch (e) {}
+    }, 400);
+  }
+
+  function startStory(section, bar, resume) {
+    if (!synth) {
+      alert("이 브라우저에서는 소리 읽기를 지원하지 않아요. 사파리나 크롬에서 열어 주세요.");
+      return;
+    }
+    var wasSame = (player.section === section);
+
+    // stop any other article first
+    if (!wasSame) {
+      halt(true);
+      player.section = section;
+      player.bar = bar;
+      player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      player.i = 0;
+      player.rate = currentRate(bar);
+      setBarState(bar, false);
+    } else {
+      player.bar = bar;
+      player.rate = currentRate(bar);
+      if (!player.sents.length) {
+        player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      }
+    }
+    if (!resume) { player.i = 0; }
+
+    // iOS Safari: cancel() then speak() from inside the user gesture
+    try { synth.cancel(); } catch (e) {}
+    player.playing = true;
+    setBarState(bar, true);
+    var st = bar.querySelector(".state");
+    if (st) { st.textContent = "읽는 중…"; }
+
+    speakCurrent();
+  }
+
+  function currentRate(bar) {
+    var on = bar.querySelector(".speed button.on");
+    return on ? parseFloat(on.getAttribute("data-rate")) : 1;
+  }
+
+  /* ---------------- listen bar wiring ---------------- */
+  document.querySelectorAll(".listen").forEach(function (bar) {
+    var section = document.getElementById(bar.getAttribute("data-story"));
+    if (!section) return;
+    if (!synth) { bar.style.display = "none"; return; }
+
+    bar.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest("button") : null;
+      if (!btn) return;
+
+      if (btn.hasAttribute("data-rate")) {
+        bar.querySelectorAll(".speed button").forEach(function (b) { b.classList.remove("on"); });
+        btn.classList.add("on");
+        var rate = parseFloat(btn.getAttribute("data-rate"));
+        if (player.playing && player.section === section) {
+          player.rate = rate;
+          // restart the current sentence at the new speed
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setTimeout(function () { if (player.playing) speakCurrent(); }, 40);
+        }
+        return;
+      }
+
+      var act = btn.getAttribute("data-act");
+      if (act === "stop") {
+        halt(true);
+        var st = bar.querySelector(".state");
+        if (st) st.textContent = bar.getAttribute("data-count") || "정지됨";
+        return;
+      }
+      if (act === "play") {
+        var sameSection = (player.section === section);
+        if (sameSection && player.playing) {
+          // pause: keep position, so resume re-reads the current sentence
+          player.playing = false;
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setBarState(bar, false);
+          var s2 = bar.querySelector(".state");
+          if (s2) { s2.textContent = "일시정지"; s2.classList.remove("live"); }
+          return;
+        }
+        // resume only in the middle of an article; a finished article starts over
+        var midArticle = sameSection && player.i > 0 && player.sents.length > 0 &&
+                         player.i < player.sents.length;
+        startStory(section, bar, midArticle);
+      }
+    });
+  });
+
+  /* ---------------- word popup ---------------- */
+  var pop = document.getElementById("pop");
+  var popWord = pop.querySelector("#pop-word .w");
+  var popPos = pop.querySelector("#pop-word .pos");
+  var popKo = pop.querySelector(".pop-ko");
+  var popExEn = pop.querySelector(".pop-ex .en");
+  var popExKo = pop.querySelector(".pop-ex .pop-exko");
+  var popKey = null;
+
+  function speakWord(key, rate) {
+    if (!synth) return;
+    var d = WORDS[key];
+    if (!d) return;
+    try { synth.cancel(); } catch (e) {}
+    var u = makeUtterance(d.word, rate || 0.95);
+    u.pitch = 1.0;
+    setTimeout(function () {
+      try { synth.speak(u); } catch (e) {}
+    }, 60);
+  }
+
+  function openPop(el) {
+    var key = el.getAttribute("data-w");
+    var d = WORDS[key];
+    if (!d) return;
+
+    // if narration is running, pause it so the word can be heard
+    if (player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+      if (player.bar) {
+        var st = player.bar.querySelector(".state");
+        if (st) { st.textContent = "일시정지"; st.classList.remove("live"); }
+      }
+    }
+
+    popKey = key;
+    popWord.textContent = d.word;
+    popPos.textContent = d.pos;
+    popKo.textContent = d.ko;
+    popExEn.textContent = "“" + d.ex + "”";
+    popExKo.textContent = d.exko;
+    pop.classList.add("show");
+    pop.setAttribute("aria-hidden", "false");
+
+    placePop(el);
+    speakWord(key, 0.95);
+
+    el.classList.add("kw-visited");
+  }
+
+  function placePop(el) {
+    var r = el.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    if (vw < 700) {
+      pop.style.left = "12px";
+      pop.style.right = "12px";
+      pop.style.width = "auto";
+      pop.style.top = "auto";
+      pop.style.bottom = "calc(12px + env(safe-area-inset-bottom, 0px))";
+    } else {
+      pop.style.width = "";
+      pop.style.right = "auto";
+      pop.style.bottom = "auto";
+      var w = pop.offsetWidth || 360;
+      var h = pop.offsetHeight || 220;
+      var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+      var top = r.bottom + 10;
+      if (top + h > vh - 12) { top = Math.max(12, r.top - h - 10); }
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+  }
+
+  function closePop() {
+    pop.classList.remove("show");
+    pop.setAttribute("aria-hidden", "true");
+    popKey = null;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var kw = t.closest ? t.closest(".kw, .kw-item") : null;
+    if (kw) {
+      ev.preventDefault();
+      openPop(kw);
+      return;
+    }
+    if (pop.classList.contains("show")) {
+      if (t.closest && t.closest("#pop")) {
+        if (t.closest(".pop-close")) closePop();
+        var sp = t.closest("[data-speak]");
+        if (sp && popKey) speakWord(popKey, parseFloat(sp.getAttribute("data-speak")));
+        return;
+      }
+      closePop();
+    }
+  }, false);
+
+  // keyboard support
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && pop.classList.contains("show")) closePop();
+  });
+
+  document.querySelectorAll(".kw").forEach(function (el) {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPop(el); }
+    });
+  });
+
+  /* stop narration when the tab is hidden, so it does not talk alone */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+    }
+  });
+
+  /* ---------------- quiz hints ---------------- */
+  document.querySelectorAll(".quiz .hintbtn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ans = btn.parentNode.querySelector(".answer");
+      if (!ans) return;
+      var open = ans.classList.toggle("show");
+      btn.textContent = open ? "힌트 · 예시 답 숨기기" : "힌트 · 예시 답 보기";
+    });
+  });
+
+  /* ---------------- Korean translation toggles ---------------- */
+  function krBox(id) {
+    return document.querySelector('.kr-box[data-kr="' + id + '"]');
+  }
+  function krButtons(id) {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('[data-act="kr"][data-for="' + id + '"]')
+    );
+  }
+  function syncKrAll() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+    var g = document.getElementById('kr-all');
+    if (!g || !boxes.length) return;
+    var allOpen = boxes.every(function (b) { return b.classList.contains('open'); });
+    if (allOpen) { g.classList.add('on'); g.textContent = '🇰🇷 전체 번역 숨기기'; }
+    else { g.classList.remove('on'); g.textContent = '🇰🇷 전체 번역 보기'; }
+  }
+  function setKr(id, on) {
+    var box = krBox(id);
+    if (!box) return;
+    box.classList.toggle('open', !!on);
+    krButtons(id).forEach(function (b) {
+      b.classList.toggle('on', !!on);
+      b.textContent = on ? '🇰🇷 한글 번역 닫기' : '🇰🇷 한글 번역';
+    });
+    syncKrAll();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    var krBtn = t.closest('[data-act="kr"]');
+    if (krBtn) {
+      var id = krBtn.getAttribute('data-for');
+      var box = krBox(id);
+      setKr(id, box ? !box.classList.contains('open') : true);
+      return;
+    }
+
+    if (t.closest('#kr-all')) {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+      var openAll = !boxes.every(function (b) { return b.classList.contains('open'); });
+      boxes.forEach(function (b) { setKr(b.getAttribute('data-kr'), openAll); });
+      return;
+    }
+
+    var qbtn = t.closest('.krq-btn');
+    if (qbtn) {
+      var q = qbtn.closest('.q');
+      var kq = q ? q.querySelector('.krq') : null;
+      if (!kq) return;
+      var opened = kq.classList.toggle('open');
+      qbtn.textContent = opened ? '🇰🇷 문제 뜻 숨기기' : '🇰🇷 문제 뜻 보기';
+      return;
+    }
+
+    if (t.closest('#print-btn')) {
+      try { window.print(); } catch (e) {}
+    }
+  }, false);
+
+  /* ---------------- 3-line writing: save + print mirror ---------------- */
+  var WKEY = "kidchosun-writing-2026-12-30";
+  var winputs = Array.prototype.slice.call(document.querySelectorAll(".winput"));
+  function mirrorWriting() {
+    winputs.forEach(function (inp) {
+      var p = inp.parentNode.querySelector(".wprint");
+      if (p) p.textContent = (inp.value || "").trim();
+    });
+  }
+  function saveWriting() {
+    try { localStorage.setItem(WKEY, JSON.stringify(winputs.map(function (i) { return i.value; }))); } catch (e) {}
+  }
+  try {
+    var savedW = JSON.parse(localStorage.getItem(WKEY) || "null");
+    if (savedW && savedW.length) {
+      winputs.forEach(function (inp, i) { if (typeof savedW[i] === "string") inp.value = savedW[i]; });
+    }
+  } catch (e) {}
+  mirrorWriting();
+  var wTimer = null;
+  winputs.forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      mirrorWriting();
+      clearTimeout(wTimer);
+      wTimer = setTimeout(saveWriting, 500);
+    });
+  });
+  window.addEventListener("beforeprint", mirrorWriting);
+  var clearW = document.querySelector(".writing .wclear");
+  if (clearW) {
+    clearW.addEventListener("click", function () {
+      winputs.forEach(function (i) { i.value = ""; });
+      mirrorWriting(); saveWriting();
+    });
+  }
+
+  /* count sentences per article into the bar label */
+  document.querySelectorAll(".story").forEach(function (sec) {
+    var bar = sec.querySelector(".listen");
+    if (!bar) return;
+    var n = sec.querySelectorAll(".s").length;
+    bar.setAttribute("data-count", n + "문장");
+    var st = bar.querySelector(".state");
+    if (st && !bar.classList.contains("playing")) st.textContent = n + "문장";
+  });
+})();
+</script>
+<script id="kid-news-archive" type="application/json">{"latest":"2026-12-30","editions":[{"date":"2026-12-17","file":"kid-chosun-2026-12-17.html","title":"가성비 ‘미니멀 트리’ 유행 · 대방어 가격 차이 · 올해의 사자성어 ‘무치지치’ · 재키 량 추모 행진","headline":"“Minimal Trees” Become a Holiday Hit as Prices Rise"},{"date":"2026-12-18","file":"kid-chosun-2026-12-18.html","title":"아틀라스 로봇 공장 투입 · AI 가짜 사진 ‘블랙 컨슈머’ · 1914년 크리스마스 휴전 · 올림픽 종목 인기도 개편","headline":"Oops! This Robot Picks Up Its Own Mistake — Atlas Is Heading to the Factory"},{"date":"2026-12-19","file":"kid-chosun-2026-12-19.html","title":"먹을 수 있는 로봇 · Q데이와 양자컴퓨터 · 루이바오·후이바오 중국 반환 · 겨울 길거리 간식","headline":"Crash! Rubble! Then a Cookie Rolls In — Meet the Edible Robot"},{"date":"2026-12-20","file":"kid-chosun-2026-12-20.html","title":"모두의 AI · 다람쥐와 부엉이 니콘 사진전 · 유물 굿즈 ‘유물Z’ · 도쿄 염소 제초","headline":"“AI for Everyone” Is Here — Korea’s New Helper Can Call, Text, and Plan for You"},{"date":"2026-12-21","file":"kid-chosun-2026-12-21.html","title":"치이카와 열풍 · 12월 반바지와 포근한 겨울 · 블랙베리 자동차 소프트웨어 · 모네와 인상주의","headline":"Move Over, Hamburgers! People Are Lining Up for the Chiikawa Toy"},{"date":"2026-12-22","file":"kid-chosun-2026-12-22.html","title":"펀치와 오랑우탄 인형 · 바닷속 프랙털 산호 · 금값 하락과 한국은행의 금 매입 · 김만중과 구운몽","headline":"Why Did Little Monkey Punch Hug an Orangutan Toy?"},{"date":"2026-12-23","file":"kid-chosun-2026-12-23.html","title":"불의 고리와 동시다발 지진 · 브라질 고함원숭이 신종 · 홍대 올리브영·무신사 뷰티 전쟁 · 아시아나항공 38년 만에 통합","headline":"Three Earthquakes in One Day: Is the Ring of Fire Waking Up?"},{"date":"2026-12-24","file":"kid-chosun-2026-12-24.html","title":"우주정거장 러닝머신 · 260만 년 전 코끼리 사냥 · AI 독순술 · 갤럭시 군용폰","headline":"Run, Float, Run! Why Astronauts Strap Themselves to a Treadmill"},{"date":"2026-12-25","file":"kid-chosun-2026-12-25.html","title":"습설과 수퍼 엘니뇨 · 5000년 전 보드게임 · 순천만 흑두루미 · 크리스마스 특수 실종","headline":"Heavy Snow! Why Wet Snow Weighs Twice as Much as Dry Snow"},{"date":"2026-12-26","file":"kid-chosun-2026-12-26.html","title":"도시로 내려오는 야생동물 · 크리스마스 단골 영화 · 중고생 출판 · 청소년 모두의 카드","headline":"Wild Neighbors! Why Cougars, Coyotes, and Monkeys Are Coming to Town"},{"date":"2026-12-27","file":"kid-chosun-2026-12-27.html","title":"영국 16세 투표권 확대 · 방과 후 다이소 · 아테나와 그리스 신화 · 백제의 노래 정읍사","headline":"Votes at 16! Britain Plans to Let Teenagers Have Their Say"},{"date":"2026-12-28","file":"kid-chosun-2026-12-28.html","title":"로봇 아이돌 데뷔 · 길고양이 급식소 논쟁 · BTS노믹스 · 짱구와 노스탤지어 마케팅","headline":"No Sweat! Meet the Robot Idols Getting Ready for Their Big Debut"},{"date":"2026-12-29","file":"kid-chosun-2026-12-29.html","title":"스페이스X 더블 캐치 · 토스트 영상과 격려 소비 · 운영비 버는 AI · 편리미엄 비즈니스","headline":"Catch It Twice! SpaceX Grabs Both Parts of Its Giant Rocket"},{"date":"2026-12-30","file":"kid-chosun-2026-12-30.html","title":"사람도 겨울잠 · 리바이스 휴먼메이드 광고 · 미국의 쿠바 공습과 피그스만 침공 · 지역 캐릭터 경쟁","headline":"Could People Hibernate Too? The Science of Winter Sleep"}],"updated":"2026-12-30"}</script>
+<script defer src="assets/kid-news/sentence-tts.js"></script>
+<script src="assets/kid-news/calendar.js" defer></script>
+</body>
+</html>
