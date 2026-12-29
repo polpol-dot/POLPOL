@@ -1,6 +1,6 @@
 {
-  "latest": "2026-12-29",
-  "updated": "2026-12-29",
+  "latest": "2026-12-30",
+  "updated": "2026-12-30",
   "editions": [
     {
       "date": "2026-12-17",
@@ -79,6 +79,12 @@
       "file": "kid-chosun-2026-12-29.html",
       "title": "스페이스X 더블 캐치 · 토스트 영상과 격려 소비 · 운영비 버는 AI · 편리미엄 비즈니스",
       "headline": "Catch It Twice! SpaceX Grabs Both Parts of Its Giant Rocket"
+    },
+    {
+      "date": "2026-12-30",
+      "file": "kid-chosun-2026-12-30.html",
+      "title": "사람도 겨울잠 · 리바이스 휴먼메이드 광고 · 미국의 쿠바 공습과 피그스만 침공 · 지역 캐릭터 경쟁",
+      "headline": "Could People Hibernate Too? The Science of Winter Sleep"
     }
   ]
 }
