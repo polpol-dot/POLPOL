@@ -1,6 +1,6 @@
 {
-  "latest": "2026-12-30",
-  "updated": "2026-12-30",
+  "latest": "2026-12-31",
+  "updated": "2026-12-31",
   "editions": [
     {
       "date": "2026-12-17",
@@ -85,6 +85,12 @@
       "file": "kid-chosun-2026-12-30.html",
       "title": "사람도 겨울잠 · 리바이스 휴먼메이드 광고 · 미국의 쿠바 공습과 피그스만 침공 · 지역 캐릭터 경쟁",
       "headline": "Could People Hibernate Too? The Science of Winter Sleep"
+    },
+    {
+      "date": "2026-12-31",
+      "file": "kid-chosun-2026-12-31.html",
+      "title": "2027년 첫 해와 독도 · 정미년 ‘붉은 양의 해’ · 삼권분립과 헌법 · 야구장 응원가",
+      "headline": "Where Does 2027's First Sun Rise? Dokdo Wins the Race!"
     }
   ]
 }

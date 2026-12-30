@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>으노은호의 어린이 신문 | KIDS ENGLISH NEWSPAPER — December 31, 2026</title>
+<meta name="description" content="으노은호의 어린이 신문 영문판 — Thursday, December 31, 2026. Grade 4 · AR 4.5–5.5. 단어를 누르면 발음과 뜻이 들려주는 인터랙티브 영문 신문." />
+<meta name="theme-color" content="#122c4a" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif:wght@600;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf8;
+    --ink:#1b232e;
+    --ink-soft:#3d4652;
+    --muted:#7b7568;
+    --crimson:#c8102e;
+    --navy:#122c4a;
+    --rule:#ddd6c6;
+    --rule-strong:#122c4a;
+    --hl:#ffe98a;
+    --hl-under:#c98a06;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif", Georgia, "Times New Roman", "Noto Serif KR", serif;
+    --body: Georgia, "Noto Serif", "Times New Roman", serif;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:#f2ecdf;
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.65;
+  }
+  .page{
+    max-width:1120px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 10px 40px rgba(30,25,10,.10);
+    padding:22px 18px 40px;
+  }
+  @media (min-width:760px){ .page{ padding:34px 44px 56px; } }
+
+  /* ---------- Toolbar (print / translate) ---------- */
+  .toolbar{
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,253,248,.95);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    padding:9px 0; margin:0 0 4px; border-bottom:1px solid var(--rule);
+  }
+  .tool-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--ui); font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:40px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tool-btn.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .tool-btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .tool-btn:active{ transform:scale(.98); }
+  .toolbar .spacer{ margin-left:auto; }
+  .toolbar .tool-note{ font-family:var(--ui); font-size:11px; color:var(--muted); }
+  @media (max-width:520px){ .toolbar .tool-note{ display:none; } }
+
+  /* ---------- Korean translation boxes ---------- */
+  .kr-box{
+    display:none; margin-top:16px;
+    border:1px solid #d7e3d0; border-radius:11px;
+    background:#f7faf3; padding:13px 14px 4px;
+    font-family:"Noto Sans KR", var(--ui);
+  }
+  .kr-box.open{ display:block; }
+  .kr-box h3{
+    margin:0 0 9px; font-size:11.5px; font-weight:900; letter-spacing:.08em;
+    color:#356b43; text-transform:uppercase;
+  }
+  .kr-box p{ margin:0 0 10px; font-size:14.5px; line-height:1.75; color:#28302c; }
+  .kr-box .kr-note{ font-size:11.5px; color:#7d8b7e; line-height:1.55; margin:0 0 10px; }
+
+  @media (min-width:900px){
+    .kr-box{ column-count:1; }
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead{ border-top:5px double var(--crimson); padding-top:10px; }
+  .mast-top{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    font-family:var(--ui); font-size:11px; font-weight:700; letter-spacing:.02em;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .mast-top .date{ letter-spacing:.06em; }
+  .badge-level{
+    background:var(--navy); color:#fff; border-radius:999px;
+    padding:4px 10px; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .brand{ text-align:center; margin:6px 0 8px; }
+  .brand-kr{
+    display:block;
+    font-family:"Noto Serif KR","Noto Serif",var(--serif);
+    font-weight:900; color:var(--crimson);
+    font-size:clamp(27px, 8.2vw, 52px);
+    line-height:1.1; letter-spacing:-.01em;
+  }
+  .brand-en{
+    display:block; margin-top:6px;
+    font-family:var(--ui); font-weight:800; color:var(--navy);
+    font-size:clamp(10px, 2.7vw, 13.5px);
+    letter-spacing:.34em; text-transform:uppercase;
+    padding-left:.34em;
+  }
+  .brand-rule{ height:3px; background:var(--navy); margin-top:10px; }
+  .brand-sub{
+    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    border-bottom:1px solid var(--rule); padding:7px 0 8px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+  }
+  .brand-sub b{ color:var(--navy); }
+
+  /* ---------- How to use / tips ---------- */
+  .tips{
+    display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0;
+    font-family:var(--ui); font-size:12px; line-height:1.5;
+  }
+  .tip{
+    display:flex; align-items:center; gap:6px;
+    background:#f7f2e4; border:1px solid #e7dfc9; border-radius:9px;
+    padding:6px 10px; color:#5c5546;
+  }
+  .tip .dot{ width:8px; height:8px; border-radius:50%; flex:0 0 auto; }
+  .tip .dot.y{ background:var(--hl); box-shadow:0 0 0 1px var(--hl-under) inset; }
+
+  /* ---------- Key words ---------- */
+  .kwbox{
+    margin:18px 0 6px; border:1.5px solid #2b6cb0; border-radius:12px;
+    background:#f1f6fd; padding:12px 12px 14px;
+  }
+  .kwbox h2{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    margin:0 0 10px; font-family:var(--ui);
+    font-size:14px; font-weight:900; letter-spacing:.1em; color:#123c6b; text-transform:uppercase;
+  }
+  .kwbox h2 span{ font-size:11px; font-weight:700; letter-spacing:0; color:#3b5d88; text-transform:none; }
+  .kw-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  @media (min-width:760px){ .kw-grid{ grid-template-columns:repeat(4,1fr); } }
+  .kw-item{
+    text-align:left; cursor:pointer; font-family:var(--ui);
+    background:#fff; border:1px solid #c9dbf0; border-radius:9px;
+    padding:8px 10px; min-height:56px; display:flex; flex-direction:column; gap:3px;
+    transition:transform .08s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .kw-item:active{ transform:scale(.98); }
+  .kw-item:hover{ border-color:#2b6cb0; box-shadow:0 2px 8px rgba(43,108,176,.16); }
+  .kw-item .w{ font-weight:800; color:#17408b; font-size:13.5px; line-height:1.25; }
+  .kw-item .w .pos{ font-weight:600; font-size:10.5px; color:#7a8798; margin-left:4px; font-style:italic; }
+  .kw-item .k{ font-size:12px; color:#3f4652; line-height:1.35; }
+  .kw-item .ear{ float:right; font-size:12px; color:#2b6cb0; }
+
+  /* ---------- Stories ---------- */
+  main{ margin-top:8px; }
+  .story{ border-top:2.5px solid var(--navy); padding-top:12px; margin-top:26px; }
+  .story:first-of-type{ margin-top:20px; }
+  .cat{
+    display:inline-block; font-family:var(--ui); font-size:10px; font-weight:900;
+    letter-spacing:.12em; text-transform:uppercase; color:#fff;
+    padding:4px 9px; border-radius:3px; margin-bottom:8px;
+  }
+  .cat.teal{ background:#0d7d72; }
+  .cat.amber{ background:#a25b06; }
+  .cat.purple{ background:#5b3ea8; }
+  .cat.blue{ background:#1f4fa8; }
+  .headline{
+    font-family:var(--serif); font-weight:900; color:#10161f;
+    font-size:clamp(21px, 5.6vw, 33px); line-height:1.16; margin:0 0 6px;
+    letter-spacing:-.01em;
+  }
+  .byline{
+    font-family:var(--ui); font-size:11px; color:var(--muted); margin:0;
+  }
+  .byline b{ color:#4b5563; }
+
+  /* listen bar */
+  .listen{
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+    background:#f6f2e6; border:1px solid #e4dcc8; border-radius:11px;
+    padding:7px 8px; margin:11px 0 15px;
+    font-family:var(--ui);
+  }
+  .listen .btn{
+    display:inline-flex; align-items:center; gap:5px;
+    border:1px solid #cfc6ae; background:#fff; color:#2c2a22;
+    border-radius:8px; padding:0 11px; height:38px; min-width:44px;
+    font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .listen .btn.play{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .listen .btn.stop{ background:#fff; }
+  .listen .btn[disabled]{ opacity:.4; pointer-events:none; }
+  .listen .btn.kr{ font-size:12px; padding:0 9px; }
+  .listen .btn.on{ background:#ffe9a6; border-color:#dcbf62; color:#5a4300; }
+  .listen .btn:active{ transform:scale(.97); }
+  .speed{ display:inline-flex; border:1px solid #cfc6ae; border-radius:8px; overflow:hidden; background:#fff; }
+  .speed button{
+    border:0; background:transparent; font-family:inherit; font-weight:800; font-size:12px;
+    color:#6b6455; padding:0 9px; height:38px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .speed button + button{ border-left:1px solid #e4dcc8; }
+  .speed button.on{ background:#ffe9a6; color:#5a4300; }
+  .listen .state{ font-size:11.5px; color:#7b7568; margin-left:auto; font-weight:700; }
+  .listen .state.live{ color:#a1470b; }
+  .eq{ display:inline-flex; align-items:flex-end; gap:2px; height:11px; margin-right:2px; }
+  .eq i{ width:2.5px; background:#c8102e; border-radius:1px; height:3px; display:block; }
+  .listen.playing .eq i{ animation:eq .9s ease-in-out infinite; }
+  .listen.playing .eq i:nth-child(2){ animation-delay:.15s; }
+  .listen.playing .eq i:nth-child(3){ animation-delay:.3s; }
+  @keyframes eq{ 0%,100%{ height:3px } 50%{ height:11px } }
+
+  /* layout */
+  .layout{ }
+  .text{ column-gap:24px; }
+  .text p{ margin:0 0 12px; font-size:17px; line-height:1.78; text-align:left; }
+  .text p:last-child{ margin-bottom:0; }
+  .figure{ margin:0 0 12px; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:#fff; }
+  .figure img{ display:block; width:100%; height:auto; }
+  .figure figcaption{
+    font-family:var(--ui); font-size:11.5px; line-height:1.5; color:#5b5548;
+    padding:7px 9px; background:#faf7ef; border-top:1px solid #eee7d7;
+  }
+  .callout{
+    font-family:"Noto Sans KR", var(--ui); font-size:12.5px; line-height:1.6;
+    color:#1f4d38; background:#eaf7f0; border-left:4px solid #0f9d69;
+    border-radius:6px; padding:9px 11px; margin:12px 0 0;
+  }
+  .callout b{ color:#0b5c40; }
+  .callout.idiom{ background:#f5f2ff; border-left-color:#7c5ce0; color:#332a5e; }
+  .callout.idiom b{ color:#4b2fa8; }
+  .callout.idiom .zh{ font-family:var(--serif); font-size:14px; }
+
+  @media (min-width:900px){
+    .layout{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:26px; align-items:start; }
+    .layout .text{ column-count:2; }
+    .layout.single{ grid-template-columns:minmax(0,1fr); }
+    .layout.single .text{ column-count:2; }
+    .layout .side{ }
+  }
+
+  /* highlight words */
+  .kw{
+    background:var(--hl);
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+    border-bottom:2px dashed var(--hl-under);
+    border-radius:3px; padding:0 2px;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .kw:hover, .kw:focus{ background:#ffe259; outline:none; }
+
+  /* sentence highlight while reading */
+  .s{ -webkit-box-decoration-break:clone; box-decoration-break:clone; border-radius:3px; transition:background .18s ease; }
+  .s.speaking{ background:#fff1b8; box-shadow:0 0 0 2px #fff1b8; }
+
+  /* ---------- Think & Talk ---------- */
+  .quiz{
+    margin-top:30px; border:1.5px solid #c8102e; border-radius:12px;
+    background:#fdf3f3; padding:14px 14px 16px;
+  }
+  .quiz h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.1em; color:#8f0b1c; text-transform:uppercase;
+  }
+  .quiz .lead{ font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a5a60; margin:0 0 12px; }
+  .q{ background:#fff; border:1px solid #f0cdd0; border-radius:9px; padding:10px 12px; margin-bottom:9px; }
+  .q p{ margin:0; font-size:16.5px; line-height:1.7; }
+  .q .no{ font-family:var(--ui); font-weight:900; color:#c8102e; margin-right:5px; }
+  .q .hintbtn{
+    margin-top:8px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #e5b6bb; background:#fff7f7; color:#a0122a; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .answer{
+    display:none; margin-top:8px; font-family:"Noto Sans KR", var(--ui);
+    font-size:12.5px; line-height:1.65; color:#3c3a44;
+    background:#fbf7ee; border-left:3px solid #e0c67a; border-radius:5px; padding:8px 10px;
+  }
+  .q .answer.show{ display:block; }
+  .q .answer .en{ font-family:var(--body); font-size:15px; }
+  .q .krq-btn{
+    margin-top:8px; margin-left:6px;
+    font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #b9c9d8; background:#f4f8fc; color:#20456b; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .q .krq{
+    display:none; margin-top:8px;
+    font-family:"Noto Sans KR", var(--ui); font-size:13px; line-height:1.65; color:#2b3a48;
+    background:#f2f7fb; border-left:3px solid #6f9dc4; border-radius:5px; padding:8px 10px;
+  }
+  .q .krq.open{ display:block; }
+
+  /* ---------- Today's 3-line writing ---------- */
+  .writing{
+    margin-top:26px; border:1.5px dashed #b58a00; border-radius:12px;
+    background:#fffdf0; padding:15px 14px 16px;
+  }
+  .writing h2{
+    margin:0 0 4px; font-family:var(--ui); font-size:14px; font-weight:900;
+    letter-spacing:.08em; color:#7a5300; text-transform:uppercase;
+  }
+  .writing .wlead{ margin:0 0 4px; font-family:"Noto Sans KR", var(--ui); font-size:12px; color:#8a7a4e; line-height:1.55; }
+  .wrow{ display:flex; gap:9px; align-items:flex-start; margin-top:13px; }
+  .wnum{
+    flex:0 0 auto; width:24px; height:24px; margin-top:1px; border-radius:50%;
+    background:var(--navy); color:#fff; font-family:var(--ui); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .wbody{ flex:1; min-width:0; }
+  .starter{
+    display:block; font-family:var(--ui); font-size:11.5px; color:#93864f;
+    line-height:1.4; margin-bottom:2px;
+  }
+  .winput{
+    width:100%; border:0; border-bottom:1.5px solid #cdb977; background:transparent;
+    font-family:var(--body); font-size:16.5px; color:#1b232e;
+    padding:5px 2px 6px; outline:none; border-radius:0;
+    -webkit-appearance:none; appearance:none;
+  }
+  .winput:focus{ border-bottom-color:var(--crimson); background:#fffbe4; }
+  .winput::placeholder{ color:#bdb08a; font-style:italic; font-size:14px; }
+  .wprint{ display:none; }
+  .wrule{ display:none; }
+  .writing .wtip{
+    margin:14px 0 0; font-family:"Noto Sans KR", var(--ui); font-size:11.5px;
+    line-height:1.6; color:#7a6c42; background:#fff8dc; border-radius:8px; padding:8px 10px;
+  }
+  .writing .wtip b{ color:#6b4d00; }
+  .writing .wclear{
+    margin-top:10px; font-family:"Noto Sans KR", var(--ui); font-size:11.5px; font-weight:800;
+    border:1px solid #d9c98d; background:#fff; color:#7a6c42; border-radius:7px;
+    padding:6px 10px; cursor:pointer;
+  }
+
+  /* ---------- Footer ---------- */
+  .paper-foot{
+    margin-top:28px; border-top:1px solid var(--rule); padding-top:12px;
+    font-family:var(--ui); font-size:11px; color:var(--muted);
+    display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .paper-foot b{ color:var(--navy); }
+
+  /* ---------- Word popup ---------- */
+  #pop{
+    position:fixed; z-index:80; width:min(360px, calc(100vw - 24px));
+    background:#fff; border:1.5px solid var(--navy); border-radius:14px;
+    box-shadow:0 18px 44px rgba(16,26,40,.28);
+    padding:13px 14px 12px;
+    font-family:var(--ui);
+    opacity:0; transform:translateY(6px); pointer-events:none;
+    transition:opacity .16s ease, transform .16s ease;
+  }
+  #pop.show{ opacity:1; transform:none; pointer-events:auto; }
+  #pop .pop-top{ display:flex; align-items:flex-start; gap:8px; justify-content:space-between; }
+  #pop .pop-word{ font-family:var(--serif); font-weight:900; font-size:22px; line-height:1.2; color:#122c4a; }
+  #pop .pop-word .pos{ font-family:var(--ui); font-size:11px; font-weight:700; font-style:italic; color:#8a8478; margin-left:6px; }
+  #pop .pop-close{
+    border:0; background:#f1ede2; color:#544e42; width:30px; height:30px; border-radius:50%;
+    font-size:15px; line-height:1; cursor:pointer; flex:0 0 auto; font-weight:900;
+  }
+  #pop .pop-ko{ margin-top:6px; font-family:"Noto Sans KR", var(--ui); font-size:14px; font-weight:700; color:#1b232e; line-height:1.45; }
+  #pop .pop-ex{ margin-top:8px; font-family:var(--body); font-size:14.5px; line-height:1.6; color:#31394a; border-top:1px dashed #e3ddcd; padding-top:8px; }
+  #pop .pop-exko{ font-family:"Noto Sans KR", var(--ui); font-size:11.5px; color:#7b7568; margin-top:3px; }
+  #pop .pop-actions{ display:flex; gap:7px; margin-top:11px; flex-wrap:wrap; }
+  #pop .pop-actions button{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:inherit; font-size:12.5px; font-weight:800;
+    border:1px solid #cfc6ae; background:#fbf8f0; color:#2c2a22;
+    border-radius:9px; padding:0 12px; height:38px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #pop .pop-actions button.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  #pop .pop-actions button:active{ transform:scale(.97); }
+  #pop .pop-tag{ margin-top:9px; font-family:"Noto Sans KR", var(--ui); font-size:10.5px; color:#938d80; }
+
+  /* ---------- Print (A4 · 1~2 pages) ---------- */
+  @page{ size:A4; margin:10mm 12mm; }
+  @media print{
+    html, body{ background:#fff !important; }
+    body{
+      font-size:9.4pt; line-height:1.45;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .page{ box-shadow:none; max-width:none; width:auto; padding:0; margin:0; background:#fff; }
+
+    /* hide every piece of interactive UI */
+    .toolbar, .listen, #pop, .tips,
+    .q .hintbtn, .krq-btn, .speed, .pop-close{ display:none !important; }
+
+    /* translations print only when they were opened */
+    .kr-box{ display:none !important; }
+    .kr-box.open{
+      display:block !important; column-count:1;
+      break-inside:avoid; page-break-inside:avoid;
+      margin-top:5mm; padding:3mm 3.5mm 1mm; border-color:#cfdcc6;
+    }
+    .kr-box h3{ font-size:7.6pt; margin-bottom:2mm; }
+    .kr-box p{ font-size:8.6pt; line-height:1.55; margin-bottom:2mm; }
+    .krq{ display:none !important; }
+    .krq.open{ display:block !important; }
+
+    /* masthead */
+    .masthead{ border-top-width:4px; padding-top:1.6mm; }
+    .mast-top{ font-size:6.8pt; }
+    .badge-level{ border:1px solid #122c4a; background:#122c4a; color:#fff; font-size:6.4pt; padding:.7mm 2.2mm; }
+    .brand{ margin:1mm 0 1.4mm; }
+    .brand-kr{ font-size:22pt; }
+    .brand-en{ font-size:7.2pt; letter-spacing:.3em; margin-top:.8mm; }
+    .brand-rule{ height:1.6px; margin-top:1.4mm; }
+    .brand-sub{ font-size:6.6pt; padding:.8mm 0; }
+
+    /* key words */
+    .kwbox{ margin:2.2mm 0 1mm; padding:2.2mm 2.4mm 2.6mm; break-inside:avoid; page-break-inside:avoid; }
+    .kwbox h2{ font-size:7.8pt; margin-bottom:1.4mm; }
+    .kwbox h2 span{ display:none; }
+    .kw-grid{ grid-template-columns:repeat(4,1fr); gap:1.2mm; }
+    .kw-item{ min-height:0; padding:1.1mm 1.6mm; border-color:#c9dbf0; gap:0; }
+    .kw-item .w{ font-size:7.6pt; }
+    .kw-item .w .pos{ font-size:5.8pt; }
+    .kw-item .k{ font-size:6.4pt; line-height:1.3; }
+    .kw-item .ear{ display:none; }
+
+    /* stories */
+    main{ margin-top:0; }
+    .story{
+      break-inside:auto; page-break-inside:auto;
+      margin-top:2.2mm; padding-top:1.5mm; border-top-width:2px;
+    }
+    .story#s3{ break-before:page; page-break-before:always; margin-top:0; }
+    .story#s3 .headline{ font-size:15.5pt; }
+    .cat{ font-size:6.2pt; padding:.6mm 1.8mm; margin-bottom:1mm; break-after:avoid; page-break-after:avoid; }
+    .headline{ font-size:14.5pt; line-height:1.12; margin-bottom:.9mm; break-after:avoid; page-break-after:avoid; }
+    .story#s2 .headline, .story#s4 .headline{ font-size:12pt; }
+    .byline{ font-size:6.2pt; margin-bottom:1.6mm; break-after:avoid; page-break-after:avoid; }
+    .layout{ display:grid; grid-template-columns:minmax(0,1.72fr) minmax(0,1fr); gap:4mm; align-items:start; }
+    .layout .text{ column-count:2; column-gap:4mm; }
+    .layout.single{ grid-template-columns:1fr; }
+    .layout.single .text{ column-count:2; }
+    .text p{ font-size:7.95pt; line-height:1.35; margin-bottom:1.2mm; orphans:2; widows:2; }
+    .figure{ margin-bottom:1.5mm; border-color:#e2dbcb; break-inside:avoid; page-break-inside:avoid; }
+    .figure figcaption{ font-size:6pt; line-height:1.35; padding:1mm 1.6mm; }
+    .callout{
+      font-size:6.6pt; line-height:1.45; padding:1.5mm 1.8mm; margin-top:1.5mm;
+      break-inside:avoid; page-break-inside:avoid;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+
+    /* highlights keep their look on paper */
+    .kw{
+      background:#ffe98a !important;
+      border-bottom:1px dashed #b07800 !important;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .s.speaking{ background:transparent !important; box-shadow:none !important; }
+
+    /* quiz */
+    .quiz{ margin-top:3mm; padding:2.2mm 2.8mm 2.8mm; break-inside:avoid; page-break-inside:avoid; }
+    .quiz h2{ font-size:8.2pt; }
+    .quiz .lead{ font-size:6.4pt; margin-bottom:1.6mm; }
+    .q{ padding:1.2mm 2mm; margin-bottom:1.1mm; }
+    .q p{ font-size:8.3pt; line-height:1.4; }
+
+    /* today's 3-line writing: blank ruled lines for handwriting */
+    .writing{
+      margin-top:2.2mm; padding:1.8mm 2.4mm 1.6mm;
+      background:#fff !important; border:1px solid #b58a00;
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .writing h2{ font-size:7.8pt; margin-bottom:.5mm; }
+    .writing .wlead{ font-size:6.2pt; line-height:1.3; margin-bottom:0; }
+    .wrow{ margin-top:1mm; gap:1.6mm; }
+    .wnum{ width:3.4mm; height:3.4mm; font-size:5.6pt; margin-top:.2mm; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .starter{ font-size:6pt; margin-bottom:.2mm; }
+    .winput{ display:none !important; }
+    .wprint{
+      display:block; min-height:0; padding:0;
+      font-size:7.8pt; line-height:1.25; color:#1b232e;
+      white-space:pre-wrap; word-break:break-word;
+    }
+    .wprint:empty{ display:none; }
+    .wrule{
+      display:block; height:5.8mm; border-bottom:.28mm solid #b0a077;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .writing .wtip{ font-size:5.9pt; padding:.9mm 1.6mm; margin-top:1mm; line-height:1.32; background:#fdf7e2 !important; }
+    .writing .wclear{ display:none !important; }
+
+    /* footer */
+    .paper-foot{
+      margin-top:2mm; padding-top:1.4mm; font-size:6.6pt;
+      break-before:avoid; page-break-before:avoid;
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .listen.playing .eq i{ animation:none; height:9px; }
+  }
+</style>
+<style id="print-tune">
+  @media print{
+    .text p{ font-size:7.5pt; line-height:1.28; }
+    .story#s3 .headline{ font-size:14pt; }
+    .quiz{ margin-top:2mm; padding:1.6mm 2.6mm 2mm; }
+    .q{ padding:0.7mm 1.8mm; margin-bottom:0.6mm; }
+    .q p{ font-size:7.8pt; line-height:1.32; }
+    .writing{ margin-top:1.4mm; padding:1.3mm 2.2mm 1.2mm; }
+    .wrow{ margin-top:0.5mm; }
+    .wrule{ height:4.8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= TOOLBAR ================= -->
+  <div class="toolbar" role="toolbar" aria-label="읽기 도구">
+    <button class="tool-btn primary" id="print-btn" type="button">🖨️ 인쇄하기 (A4)</button>
+    <button class="tool-btn" id="kr-all" type="button">🇰🇷 전체 번역 보기</button>
+    <button class="tool-btn kncal-btn" id="kid-cal-btn" type="button" aria-haspopup="dialog" aria-controls="kncal-modal" aria-expanded="false" aria-label="발행된 날짜 달력 열기" title="발행된 날짜 달력">
+      <svg class="kncal-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="7.5" y="13.2" width="3" height="3" rx=".7" fill="currentColor"/></svg>
+      <span>날짜</span>
+    </button>
+    <span class="spacer"></span>
+    <span class="tool-note">인쇄하면 재생 버튼·팝업은 빠지고 A4 1~2장으로 나와요</span>
+  </div>
+
+  <!-- ================= MASTHEAD ================= -->
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="date">Thursday, December 31, 2026</span>
+      <span class="badge-level">Grade 4 · AR 4.5–5.5</span>
+    </div>
+    <div class="brand">
+      <span class="brand-kr">으노은호의 어린이 신문</span>
+      <span class="brand-en">KIDS ENGLISH NEWSPAPER</span>
+    </div>
+    <div class="brand-rule"></div>
+    <div class="brand-sub">
+      <span><b>Today's 4 stories</b> · Science · Culture · History · Sports</span>
+      <span>Adapted from Kid Chosun Ilbo (Dec. 30 Edition)</span>
+    </div>
+    <div class="tips">
+      <span class="tip"><span class="dot y"></span>노란 단어를 누르면 발음과 뜻이 나와요</span>
+      <span class="tip"><span class="dot" style="background:#122c4a"></span>🔊 기사 듣기 로 문장마다 따라 읽어 보세요</span>
+      <span class="tip"><span class="dot" style="background:#2f7a4f"></span>🇰🇷 막히면 한글 번역 · 필요하면 🖨️ A4 인쇄</span>
+    </div>
+  </header>
+
+  <!-- ================= KEY WORDS ================= -->
+  <section class="kwbox" aria-labelledby="kw-title">
+    <h2 id="kw-title">Key Words &amp; Expressions <span>단어를 눌러 발음을 들어 보세요</span></h2>
+    <div class="kw-grid" id="kw-grid"></div>
+  </section>
+
+  <main>
+
+    <!-- ================= STORY 1 ================= -->
+    <article class="story" id="s1">
+      <span class="cat purple">Science &amp; Nature</span>
+      <h1 class="headline">Where Does 2027's First Sun Rise? Dokdo Wins the Race!</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Seo-young</p>
+      <div class="listen" data-story="s1">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s1">🇰🇷 한글 번역</button>
+        <span class="state">22문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Tomorrow, a new year begins: 2027.</span>
+            <span class="s">Many people will travel to the east coast to see the first <span class="kw" data-w="sunrise">sunrise</span> of the year.</span>
+            <span class="s">The Korea Astronomy and Space Science Institute <span class="kw" data-w="announce">announced</span> the times for every city.</span>
+            <span class="s">The first sun of 2027 will rise at 7:26 a.m. on Dokdo, a small island far east of the <span class="kw" data-w="mainland">mainland</span>.</span>
+            <span class="s">On the mainland, Ulsan's Ganjeolgot and Bangeojin will be first, at 7:31 a.m.</span>
+            <span class="s">After that come Busan at 7:32, Daegu at 7:36, Gwangju at 7:41, Daejeon at 7:42, Sejong at 7:43, and Seoul at 7:47.</span>
+            <span class="s">At famous spots, the sun appears at 7:32 at Pohang's Homigot, 7:36 on Jeju's Seongsan Ilchulbong, and 7:39 at Gangneung's Jeongdongjin.</span>
+          </p>
+          <p>
+            <span class="s">But what does “the sun rises” really mean?</span>
+            <span class="s">In <span class="kw" data-w="astronomy">astronomy</span>, sunrise is the moment the sun's top <span class="kw" data-w="edge">edge</span> first touches the <span class="kw" data-w="horizon">horizon</span>.</span>
+            <span class="s">There is one more thing to know.</span>
+            <span class="s">Sunlight <span class="kw" data-w="bend">bends</span> a little as it passes through the air, which is called <span class="kw" data-w="refraction">refraction</span>.</span>
+            <span class="s">Because of refraction, we can see the sun even when it is still <span class="kw" data-w="actually">actually</span> below the horizon.</span>
+          </p>
+          <p>
+            <span class="s">The times above were <span class="kw" data-w="calculate">calculated</span> for <span class="kw" data-w="sea level">sea level</span>, or 0 meters high.</span>
+            <span class="s">So from a higher place, you can see the sun earlier.</span>
+            <span class="s">At 100 meters up, the sun is seen about two minutes earlier.</span>
+            <span class="s">Why does <span class="kw" data-w="height">height</span> change the time?</span>
+            <span class="s">From a high place, the horizon looks lower.</span>
+            <span class="s">This <span class="kw" data-w="angle">angle</span> is called the “dip of the horizon.”</span>
+            <span class="s">The sun that is hidden behind the horizon on flat land is already in <span class="kw" data-w="view">view</span> from up high.</span>
+          </p>
+          <p>
+            <span class="s">So if you are <span class="kw" data-w="prepare">preparing</span> to greet the new year's first light, check both the time for your city and the height of your spot.</span>
+            <span class="s">In the same area, a <span class="kw" data-w="slightly">slightly</span> higher place will show you the first light of 2027 a little earlier.</span>
+            <span class="s">Happy New Year — and may your first sunrise be bright!</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-31-sunrise.jpg" width="1000" height="750" alt="A warm watercolor illustration of the first sunrise of the New Year over the calm East Sea: a golden sun touching the horizon, a small rocky island on the horizon, pink and orange sky, and a Korean family with a child in winter coats waving from a snowy hill." loading="lazy" decoding="async" />
+            <figcaption>The first sun of 2027 rises at 7:26 a.m. on Dokdo. On the mainland, Ulsan's Ganjeolgot is first at 7:31 a.m.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · First Sunrise</b> The first <b>sunrise</b> of 2027 appears at 7:26 a.m. on Dokdo. In <b>astronomy</b>, sunrise is when the sun’s top <b>edge</b> touches the <b>horizon</b>. Sunlight <b>bends</b> in the air — that is <b>refraction</b> — so we can see the sun a little early. From a higher <b>height</b>, the sun appears even earlier.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s1">
+        <h3>🇰🇷 한글 번역 · 기사 1</h3>
+        <p>내일이면 2027년 새해가 밝아요. 많은 사람이 동해안으로 첫 일출을 보러 떠날 텐데요. 한국천문연구원은 도시별 일출 시각을 발표했어요. 2027년 첫 해는 본토에서 멀리 동쪽에 있는 작은 섬 독도에서 오전 7시 26분에 가장 먼저 떠올라요. 육지에서는 울산 간절곶과 방어진이 오전 7시 31분으로 가장 빠르지요. 이어 부산 7시 32분, 대구 7시 36분, 광주 7시 41분, 대전 7시 42분, 세종 7시 43분, 서울 7시 47분 순서예요. 유명한 해맞이 명소로는 포항 호미곶이 7시 32분, 제주 성산일출봉이 7시 36분, 강릉 정동진이 7시 39분에 해가 떠오릅니다.</p>
+        <p>그런데 ‘해가 뜬다’는 것은 정확히 어느 순간을 뜻할까요? 천문학에서는 태양의 위쪽 가장자리가 지평선에 처음 닿는 순간을 일출로 정해요. 여기에 한 가지가 더 있어요. 햇빛은 공기를 지나면서 살짝 휘는데, 이것을 ‘굴절’이라고 해요. 굴절 덕분에 태양이 실제로는 지평선 아래에 있어도 우리 눈에는 이미 떠오른 것처럼 보이지요.</p>
+        <p>위에 발표된 시각은 해수면, 즉 높이 0미터에서 본다고 가정해 계산한 값이에요. 그래서 더 높은 곳에서는 해를 더 일찍 볼 수 있어요. 해발 100미터 높이에서는 발표 시각보다 약 2분 빨리 해가 보입니다. 높이가 왜 시각을 바꿀까요? 높은 곳에서는 지평선이 더 낮게 보이기 때문이에요. 이 각도를 ‘지평선 내림각’이라고 해요. 평지에서는 지평선에 가려 아직 안 보이는 태양이 높은 곳에서는 이미 시야에 들어오는 셈이지요.</p>
+        <p>그래서 새해 첫 빛을 맞이할 준비를 한다면, 우리 도시의 시각과 함께 장소의 높이도 살펴보세요. 같은 지역이라도 조금 더 높은 곳에 올라가면 2027년의 첫 빛을 조금 더 일찍 만날 수 있답니다. 새해 복 많이 받으세요!</p>
+        <p class="kr-note">「일출」은 해가 뜸, 「굴절」은 햇빛이 공기 중에서 꺾여 휘는 현상이에요. 「천문학」은 별과 우주, 해와 달을 연구하는 학문이고요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 2 ================= -->
+    <article class="story" id="s2">
+      <span class="cat teal">Culture &amp; Tradition</span>
+      <h1 class="headline">Why 2027 Is the Year of the Red Sheep</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Ji-sun</p>
+      <div class="listen" data-story="s2">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s2">🇰🇷 한글 번역</button>
+        <span class="state">25문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">Tomorrow, 2027 arrives — Koreans call it the year of the Red Sheep.</span>
+            <span class="s">But <span class="kw" data-w="sheep">sheep</span> are usually white! Why is this one red?</span>
+          </p>
+          <p>
+            <span class="s">Long ago, Koreans believed red keeps bad luck away, because it reminds people of the sun, fire, and blood.</span>
+            <span class="s">That is why people ate red bean <span class="kw" data-w="porridge">porridge</span> on the winter <span class="kw" data-w="solstice">solstice</span>, the longest night.</span>
+            <span class="s">Red also stands for <span class="kw" data-w="courage">courage</span> and <span class="kw" data-w="passion">passion</span>.</span>
+            <span class="s">A sheep is gentle and lives in a group, so it stands for <span class="kw" data-w="plenty">plenty</span> and <span class="kw" data-w="harmony">harmony</span>.</span>
+            <span class="s">A story says Yi Seong-gye dreamed of a sheep before he founded Joseon.</span>
+            <span class="s">So a red sheep means a lucky animal that is kind, brave, and full of energy.</span>
+          </p>
+          <p>
+            <span class="s">2027 is also called <span class="kw" data-w="Jeongmi">Jeongmi</span>, and the name explains the red sheep.</span>
+            <span class="s">Long ago, people gave each year a two-letter name.</span>
+            <span class="s">They used ten <span class="kw" data-w="stem">heavenly stems</span> and twelve <span class="kw" data-w="branch">earthly branches</span>.</span>
+            <span class="s">The ten stems match five colors: blue, red, yellow, white, and black.</span>
+            <span class="s">The twelve branches are animals: rat, ox, tiger, rabbit, dragon, snake, horse, sheep, monkey, rooster, dog, and pig.</span>
+            <span class="s">These are the <span class="kw" data-w="zodiac">zodiac</span> signs that give us our birth-year animals.</span>
+          </p>
+          <p>
+            <span class="s">Why does the rat come first?</span>
+            <span class="s">An old Chinese legend says the Jade Emperor held a race.</span>
+            <span class="s">The small rat rode on the ox's back, jumped down before the finish line, and took first place.</span>
+            <span class="s">The dragon could fly, but bad weather slowed it down, so it came fifth.</span>
+            <span class="s">The snake came sixth, riding on the dragon's tail.</span>
+            <span class="s">Then came the horse, sheep, monkey, rooster, dog, and pig.</span>
+            <span class="s">One stem and one branch make a pair, and the pairs repeat every 60 years — this is the <span class="kw" data-w="cycle">60-year cycle</span>.</span>
+          </p>
+          <p>
+            <span class="s">Shops are now full of red sheep.</span>
+            <span class="s">The post office sells red sheep stamps, and Starbucks made a “Lucky Sheep Cake” that <span class="kw" data-w="sold out">sold out</span> in less than a week.</span>
+            <span class="s">Oreo has a sheep on its package, and GS25 sells a <span class="kw" data-w="traffic card">traffic card</span> with Chunsik as a red sheep.</span>
+            <span class="s">Everyone is joining the “Jeongmi <span class="kw" data-w="marketing">marketing</span>.”</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-31-sheep.jpg" width="1000" height="750" alt="A festive watercolor illustration of a fluffy red sheep standing on a snowy hill at sunset, with a bowl of red bean porridge, red postage stamps, a sheep-shaped cake, a round wheel of twelve zodiac animals in the sky, and Korean children in colorful hanbok waving." loading="lazy" decoding="async" />
+            <figcaption>2027 is Jeongmi, the year of the red sheep. The old calendar pairs ten heavenly stems with twelve earthly branches.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Red Sheep</b> 2027 is the year of the <b>red sheep</b>. In the old Korean <b>zodiac</b> calendar, the ten <b>heavenly stems</b> and twelve <b>earthly branches</b> pair up to name each year. “Jeong” means red fire, and “mi” means sheep — together, <b>Jeongmi</b>. Shops are busy with red sheep <b>marketing</b>, from stamps to cakes.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s2">
+        <h3>🇰🇷 한글 번역 · 기사 2</h3>
+        <p>내일이면 2027년이 찾아와요. 한국 사람들은 2027년을 ‘붉은 양의 해’라고 불러요. 그런데 양은 보통 흰색인데 말이죠! 왜 이 양은 붉을까요?</p>
+        <p>옛날 우리나라 백성들은 태양과 불, 피를 떠올리게 하는 붉은색이 나쁜 기운을 쫓아낸다고 믿었어요. 1년 중 밤이 가장 긴 동짓날 붉은 팥죽을 먹은 것도 이 때문이에요. 붉은색은 용기와 열정을 뜻하기도 하죠. 양은 성격이 온순하고 무리 지어 사는 습성이 있어 풍요와 화목을 상징해요. 조선을 세운 이성계가 양의 꿈을 꿨다는 이야기도 전해져요. 그래서 붉은 양은 온순하고 배려심 있으면서도 열정과 용기가 넘치는 복 있는 동물을 뜻해요.</p>
+        <p>2027년은 ‘정미년(丁未年)’이라고도 불러요. 불을 뜻하는 ‘정’과 양을 뜻하는 ‘미’가 합쳐진 이름이지요. 옛사람들은 열 개의 ‘천간’과 열두 개의 ‘지지’를 짝지어 해마다 두 글자 이름을 붙였어요. 십간은 파랑·빨강·노랑·하양·검정 다섯 색을 나타내고, 십이지는 쥐·소·호랑이·토끼·용·뱀·말·양·원숭이·닭·개·돼지 열두 동물이에요. 우리가 태어난 해의 ‘띠’, 즉 십이지도 여기서 나왔답니다.</p>
+        <p>왜 쥐가 첫 번째일까요? 중국의 옛 전설에 따르면 옥황상제가 동물들에게 경주를 시켰어요. 몸집이 작은 쥐는 소의 등에 올라탔다가 결승선 직전에 뛰어내려 1등을 차지했지요. 용은 날 수 있었지만 날씨가 나빠 느려져 5등, 뱀은 용의 꼬리에 감겨 6등으로 들어왔어요. 그 뒤를 말, 양, 원숭이, 닭, 개, 돼지가 이었답니다. 천간 한 글자와 지지 한 글자가 짝을 이루고 60년마다 되풀이되는데, 이것을 ‘육십갑자’라고 불러요.</p>
+        <p>요즘 가게에는 붉은 양이 가득해요. 우체국은 붉은 양이 그려진 우표를 팔고, 스타벅스는 ‘럭키 쉽 케이크’를 내놨는데 일주일도 안 돼 다 팔렸지요. 오레오는 포장지에 양을 그렸고, GS25는 춘식이가 붉은 양으로 변한 교통카드를 팔아요. 모두가 ‘정미년 마케팅’에 뛰어들고 있답니다.</p>
+        <p class="kr-note">「천간」과 「지지」는 해의 이름을 지을 때 쓰는 열 글자와 열두 글자예요. 「육십갑자」는 천간과 지지가 짝을 지어 60년마다 되풀이되는 순서이고요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 3 ================= -->
+    <article class="story" id="s3">
+      <span class="cat blue">History &amp; Civics</span>
+      <h1 class="headline">Three Branches, One Country: Why Students Marched for the Constitution</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Seo-young</p>
+      <div class="listen" data-story="s3">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s3">🇰🇷 한글 번역</button>
+        <span class="state">20문장</span>
+      </div>
+      <div class="layout">
+        <div class="text">
+          <p>
+            <span class="s">On December 27, students in school <span class="kw" data-w="uniform">uniforms</span> gathered near the National Assembly station in Seoul.</span>
+            <span class="s">Their signs read: “Three branches in our textbook! Young people will protect them.”</span>
+            <span class="s">On December 10, the National Assembly voted to <span class="kw" data-w="impeach">impeach</span> Chief Justice Cho Hee-dae.</span>
+            <span class="s">After university students, middle and high school students also held a <span class="kw" data-w="rally">rally</span> against the <span class="kw" data-w="impeachment">impeachment</span>.</span>
+          </p>
+          <p>
+            <span class="s">So what is “three branches”?</span>
+            <span class="s">A country's power is divided into three parts: making laws, running the country, and judging cases.</span>
+            <span class="s">In our social textbook, the National Assembly makes laws, the government runs the country, and the courts judge cases.</span>
+            <span class="s">Our <span class="kw" data-w="constitution">Constitution</span> says the same: Article 40, 66, and 101 give each power to its branch.</span>
+          </p>
+          <p>
+            <span class="s">Why should power be divided?</span>
+            <span class="s">Long ago, a king held all the power alone — an <span class="kw" data-w="absolute monarchy">absolute monarchy</span>.</span>
+            <span class="s">So the three branches <span class="kw" data-w="check">check</span> and <span class="kw" data-w="balance">balance</span> each other.</span>
+            <span class="s">This keeps people's <span class="kw" data-w="freedom">freedom</span> and rights safe and needs the <span class="kw" data-w="rule of law">rule of law</span>: everyone must follow the same laws.</span>
+          </p>
+          <p>
+            <span class="s">A French thinker named <span class="kw" data-w="Montesquieu">Montesquieu</span> wrote about it in 1748.</span>
+            <span class="s">The United States was the first to put it in its Constitution, in 1787.</span>
+            <span class="s">After its revolution, France declared that a society without separated powers has no constitution.</span>
+          </p>
+          <p>
+            <span class="s">People in Korea today do not agree about the impeachment.</span>
+            <span class="s">One side says it is a lawful tool that the Constitution gives the National Assembly to check the courts.</span>
+            <span class="s">The other side worries this could press the judges and shake trust in the law.</span>
+            <span class="s">They say political <span class="kw" data-w="calculation">calculations</span> may come <span class="kw" data-w="ahead of">ahead of</span> fair legal <span class="kw" data-w="judgment">judgment</span>.</span>
+            <span class="s">Either way, the <span class="kw" data-w="debate">debate</span> is about one thing: who checks the power, and how.</span>
+          </p>
+        </div>
+        <aside class="side">
+          <figure class="figure">
+            <img src="assets/kid-news/2026-12-31-branches.jpg" width="1000" height="750" alt="A gentle watercolor illustration of three equal white stone pillars holding up a traditional Korean pavilion roof together, carved with a scroll, a pen and book, and scales of justice, with Korean schoolchildren in uniforms linking hands around them and the National Assembly building in the distance." loading="lazy" decoding="async" />
+            <figcaption>The Constitution gives each of the three powers to a different branch.</figcaption>
+          </figure>
+          <div class="callout"><b>Word Box · Three Branches</b> The <b>Constitution</b> divides power: the National Assembly makes laws, the government runs the country, and the courts judge cases. The branches <b>check</b> and <b>balance</b> each other, protecting our <b>freedom</b>.</div>
+        </aside>      </div>
+      <div class="kr-box" data-kr="s3">
+        <h3>🇰🇷 한글 번역 · 기사 3</h3>
+        <p>12월 27일, 서울 영등포구 국회의사당역 근처에 교복 입은 학생들이 모여들었어요. 손에는 ‘교과서 속 삼권분립! 청소년이 지켜내자’라고 쓴 팻말이 들려 있었지요. 지난 10일 국회가 조희대 대법원장 탄핵소추안을 가결하자, 대학생들에 이어 중·고등학생들도 탄핵에 반대하는 집회를 연 거예요.</p>
+        <p>그렇다면 ‘삼권분립’은 무엇일까요? 나라의 권력을 법을 만드는 일, 나라를 운영하는 일, 재판하는 일 셋으로 나누어 맡기는 제도예요. 사회 교과서에는 국회가 법을 만들고, 정부가 나라를 운영하고, 법원이 재판을 맡는다고 나와 있지요. 우리 헌법도 같아요. 제40조, 제66조, 제101조가 각 권력을 서로 다른 기관에 준다고 정하고 있답니다.</p>
+        <p>왜 권력을 나누어야 할까요? 옛날에는 임금 한 사람이 모든 권력을 혼자 가졌어요. 이런 통치 방식을 ‘전제군주제’라고 해요. 그래서 세 기관이 서로 견제하고 균형을 이루는 거지요. 이렇게 국민의 자유와 권리를 지키고, ‘법치주의’도 지켜요. 모든 사람이 같은 법을 따라야 하니까요.</p>
+        <p>이 생각은 프랑스 사상가 몽테스키외가 1748년에 썼어요. 이를 헌법에 처음 담은 나라는 미국으로 1787년이었지요. 프랑스는 혁명 뒤 권력 분립이 없는 사회는 헌법이 없다고 선언했답니다.</p>
+        <p>오늘날 한국 사람들은 이번 탄핵을 두고 의견이 갈려요. 한쪽은 헌법이 국회에 준 정당한 견제 수단이라고 봐요. 다른 쪽은 이 일로 재판의 독립이 압박을 받고 법에 대한 신뢰가 흔들릴 수 있다고 걱정하지요. 정치적 계산이 공정한 법적 판단보다 앞설 수 있다는 우려도 있어요. 어느 쪽이든 이 논쟁의 핵심은 하나예요. 누가, 어떻게 권력을 견제하느냐 하는 것이지요.</p>
+        <p class="kr-note">「삼권분립」은 나라의 권력을 입법·행정·사법 셋으로 나누어 맡기는 제도예요. 「탄핵」은 고위 공직자가 법을 어겼을 때 국회가 책임을 묻는 절차이고요. 「법치주의」는 국민이 만든 법에 따라 나라를 다스린다는 원리예요.</p>
+      </div>
+    </article>
+
+    <!-- ================= STORY 4 ================= -->
+    <article class="story" id="s4">
+      <span class="cat amber">Sports &amp; Culture</span>
+      <h1 class="headline">Hit, Hit, Hong Chang-ki! Why Cheer Songs Move With the Players</h1>
+      <p class="byline">Adapted from <b>Kid Chosun Ilbo</b> · By Kim Seo-young</p>
+      <div class="listen" data-story="s4">
+        <button class="btn play" type="button" data-act="play"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">기사 듣기</span></button>
+        <button class="btn stop" type="button" data-act="stop" disabled>■ 정지</button>
+        <span class="speed" role="group" aria-label="속도">
+          <button type="button" data-rate="1" class="on">1.0x</button>
+          <button type="button" data-rate="0.8">0.8x</button>
+        </span>
+        <button class="btn kr" type="button" data-act="kr" data-for="s4">🇰🇷 한글 번역</button>
+        <span class="state">21문장</span>
+      </div>
+      <div class="layout single">
+        <div class="text">
+          <p>
+            <span class="s">“Hong Chang-ki, hit, hit, Hong Chang-ki!”</span>
+            <span class="s">Have you ever heard this <span class="kw" data-w="cheer song">cheer song</span> at a baseball game?</span>
+            <span class="s">It was <span class="kw" data-w="popular">popular</span> not only with LG Twins fans but also with fans of other teams.</span>
+            <span class="s">The melody was <span class="kw" data-w="catchy">catchy</span> and the moves were fun, so it even went into <span class="kw" data-w="karaoke">karaoke</span> rooms.</span>
+            <span class="s">But this December, Hong became a <span class="kw" data-w="free agent">free agent</span> and moved to the KIA Tigers for 10 billion won.</span>
+            <span class="s">Now fans cannot hear his old song at the <span class="kw" data-w="stadium">stadium</span> anymore.</span>
+            <span class="s">A cheer song is made for a player in a certain team's <span class="kw" data-w="jersey">jersey</span>.</span>
+            <span class="s">So when a player moves, the new team makes a new song for him.</span>
+          </p>
+          <p>
+            <span class="s">Cheering at Korean ballparks began with pro baseball in 1982.</span>
+            <span class="s">At first there were no set songs, so fans clapped or sang popular songs.</span>
+            <span class="s">In the 1990s, <span class="kw" data-w="cheer captain">cheer captains</span> and <span class="kw" data-w="cheerleader">cheerleaders</span> appeared, giving us today's style of singing with fun moves.</span>
+            <span class="s">So people from other countries call Korean ballparks “the world's biggest karaoke room.”</span>
+          </p>
+          <p>
+            <span class="s">Who makes these cheer songs?</span>
+            <span class="s">Each team's cheer captains do.</span>
+            <span class="s">They start working in January, long before the season opens.</span>
+            <span class="s">Kim Ju-il has been the cheer captain of the KT Wiz for 25 years.</span>
+            <span class="s">He says he keeps thinking of new <span class="kw" data-w="melody">melodies</span> even in his daily life.</span>
+            <span class="s">But some fans love EDM and some love <span class="kw" data-w="trot">trot</span>, so it is hard to make a song for everyone.</span>
+            <span class="s">Still, the cheer captains keep writing, hoping their songs will <span class="kw" data-w="excite">excite</span> the stadium next year.</span>
+          </p>
+          <p>
+            <span class="s">Maybe KIA fans will sing a brand-new song for Hong Chang-ki next year.</span>
+            <span class="s">Who knows? It might become the next big hit in Korean baseball.</span>
+          </p>
+        </div>
+
+      </div>
+      <div class="callout" style="margin-top:12px;"><b>Word Box · Cheer Songs</b> Korean baseball fans love to sing <b>cheer songs</b>. A song belongs to a player in a team’s <b>jersey</b>, so when Hong Chang-ki moved to the KIA Tigers as a <b>free agent</b>, his old song stayed with the LG Twins. Each team’s <b>cheer captains</b> write new <b>melodies</b> every winter — for fans who love EDM and <b>trot</b> alike.</div>
+      <div class="kr-box" data-kr="s4">
+        <h3>🇰🇷 한글 번역 · 기사 4</h3>
+        <p>“홍창기 안타 안타 날려 홍창기~” 야구장에서 이 응원가를 들어 본 적 있나요? 이 노래는 LG 트윈스 팬뿐 아니라 다른 팀 팬들도 따라 부를 만큼 인기가 많았어요. 멜로디가 귀에 쏙 들어오고 율동도 발랄해서 노래방에도 등록될 정도였지요. 그런데 올해 12월, 홍창기 선수는 자유계약선수(FA)가 되어 100억 원에 KIA 타이거즈로 옮겼어요. 이제 팬들은 경기장에서 그 옛 응원가를 더는 들을 수 없게 됐어요. 응원가는 특정 팀의 유니폼을 입은 선수에게 붙는 노래여서, 팀을 옮기면 새 팀에서 새로 만든 응원가를 부르게 되기 때문이에요.</p>
+        <p>우리나라 야구장 응원은 1982년 프로야구가 시작될 때 함께 출발했어요. 그때는 정해진 응원가가 없어서 팬들이 박수를 치거나 유행가를 따라 불렀지요. 1990년대에 응원단장과 치어리더가 등장하면서 다 함께 노래하고 율동도 곁들이는 지금의 응원 문화가 자리를 잡았답니다. 그래서 외국 사람들은 한국 야구장을 ‘세계에서 가장 큰 노래방’이라고 부르기도 해요. 올해 야구장 관중이 1,277만 명이나 된 데에도 신나는 응원이 한몫했지요.</p>
+        <p>그렇다면 응원가는 누가 만들까요? 바로 각 구단의 응원단장들이에요. 이들은 개막보다 훨씬 이른 1월부터 새 멜로디를 연구해요. 25년째 KT 위즈의 응원단장을 맡고 있는 김주일 씨는 일상 속에서도 새 멜로디를 계속 떠올린다고 해요. 하지만 EDM을 좋아하는 팬도, 트로트를 좋아하는 팬도 있어서 모두가 만족할 노래를 만드는 건 쉽지 않아요. 그래도 응원단장들은 내년 시즌 경기장을 다시 신나게 할 새 노래를 오늘도 열심히 만들고 있답니다.</p>
+        <p>어쩌면 내년에는 KIA 팬들이 부를 홍창기 선수의 새 응원가가 또 한 번 야구장을 들썩이게 할지도 몰라요. 과연 다음 큰 히트곡이 될 수 있을까요?</p>
+        <p class="kr-note">「FA(자유계약선수)」는 계약이 끝나 다른 팀과 자유롭게 협상할 수 있는 선수예요. 「응원단장」은 구단의 응원을 이끄는 사람이고요.</p>
+      </div>
+    </article>
+
+    <!-- ================= THINK & TALK ================= -->
+    <section class="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Think &amp; Talk · Today’s Reading Check</h2>
+      <p class="lead">영어로 답해 보거나, 가족과 함께 이야기해 보세요. 정답 예시는 버튼을 누르면 볼 수 있어요.</p>
+
+      <div class="q">
+        <p><span class="no">Q1.</span>Where does the first sun of 2027 rise, and why can we see the sun even when it is still below the horizon?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">2027년의 첫 해는 어디에서 가장 먼저 떠오르나요? 또 태양이 지평선 아래에 있는데도 우리가 볼 수 있는 이유는 무엇인가요?</div>
+        <div class="answer"><span class="en">The first sun of 2027 rises at 7:26 a.m. on Dokdo. On the mainland, Ulsan's Ganjeolgot and Bangeojin see it first at 7:31 a.m. Sunrise is the moment the sun's top edge first touches the horizon. Sunlight bends a little as it passes through the air, and this is called refraction. Because of refraction, we can see the sun even when it is actually below the horizon. Also, from a higher place the horizon looks lower, so the sun appears earlier — about two minutes earlier at 100 meters high.</span><br />→ 2027년 첫 해는 독도에서 오전 7시 26분에 가장 먼저 떠올라요. 육지에서는 울산 간절곶과 방어진이 오전 7시 31분으로 가장 빠르지요. 일출은 태양의 위쪽 가장자리가 지평선에 처음 닿는 순간이에요. 햇빛은 공기를 지나면서 조금 휘는데 이것을 굴절이라고 해요. 굴절 덕분에 태양이 실제로는 지평선 아래에 있어도 우리 눈에 보이지요. 또 높은 곳에서는 지평선이 더 낮게 보여서 해가 더 일찍 떠오르는데, 해발 100미터에서는 약 2분 빠르답니다.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q2.</span>Why is 2027 called the year of the Red Sheep, and how are years named in the 60-year cycle?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">2027년은 왜 ‘붉은 양의 해’일까요? 또 60년 주기로 해의 이름은 어떻게 붙이나요?</div>
+        <div class="answer"><span class="en">Long ago, Koreans believed red keeps bad luck away, and a sheep is gentle and stands for plenty and harmony. In the old calendar, the ten heavenly stems and twelve earthly branches pair up to name each year. One stem stands for fire and red, and the branch “mi” stands for sheep. So 2027 is called Jeongmi, the year of the red sheep. One stem and one branch make a pair, and the 60 pairs repeat every 60 years — this is the 60-year cycle.</span><br />→ 옛날 우리나라 사람들은 붉은색이 나쁜 기운을 쫓는다고 믿었고, 양은 온순하며 풍요와 화목을 상징했어요. 옛날에는 열 개의 천간과 열두 개의 지지를 짝지어 해마다 두 글자 이름을 붙였지요. 천간의 ‘정’은 붉은 불을, 지지의 ‘미’는 양을 뜻해요. 그래서 2027년은 ‘정미년’, 즉 붉은 양의 해예요. 천간 한 글자와 지지 한 글자가 짝을 이루고, 60개의 짝이 60년마다 되풀이되는데 이를 육십갑자라고 해요.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q3.</span>What are the three branches of government, and why do they need to check and balance each other?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">삼권분립이란 무엇이며, 왜 세 기관이 서로 견제하고 균형을 이루어야 할까요?</div>
+        <div class="answer"><span class="en">A country's power is divided into three parts: the National Assembly makes the laws, the government runs the country, and the courts judge cases. The Constitution gives each power to a different branch. Long ago, a king held all power alone. When power is shared, the three branches check and balance each other, so no one can use power just as they wish. This protects people's freedom and rights and keeps the rule of law. The idea came from the French thinker Montesquieu in 1748, and the United States first put it in its Constitution in 1787.</span><br />→ 나라의 권력은 입법, 행정, 사법 셋으로 나뉘어요. 국회가 법을 만들고, 정부가 나라를 운영하며, 법원이 재판을 맡지요. 헌법은 각 권력을 서로 다른 기관에 주지요. 옛날에는 임금 한 사람이 모든 권력을 가졌어요. 권력을 나누면 세 기관이 서로 견제하고 균형을 이루어 아무도 마음대로 권력을 쓸 수 없어요. 이렇게 국민의 자유와 권리, 법치주의를 지키는 거예요. 이 생각은 1748년 프랑스 사상가 몽테스키외에서 시작됐고, 미국이 1787년 헌법에 처음 담았답니다.</div>
+      </div>
+      <div class="q">
+        <p><span class="no">Q4.</span>Why can't LG Twins fans hear Hong Chang-ki's old cheer song anymore, and who makes new cheer songs?</p>
+        <button class="hintbtn" type="button">힌트 · 예시 답 보기</button>
+        <button class="krq-btn" type="button">🇰🇷 문제 뜻 보기</button>
+        <div class="krq">LG 트윈스 팬들이 왜 이제 홍창기 선수의 옛 응원가를 들을 수 없나요? 또 새 응원가는 누가 만드나요?</div>
+        <div class="answer"><span class="en">Hong Chang-ki became a free agent and moved to the KIA Tigers for 10 billion won. A cheer song belongs to a player in a certain team's jersey, so when he moved, he got a new song from his new team. Each team's cheer captains make the songs. They start working in January, long before the season opens, and it is hard because some fans love EDM and some love trot.</span><br />→ 홍창기 선수는 자유계약선수(FA)가 되어 100억 원에 KIA 타이거즈로 옮겼어요. 응원가는 특정 팀의 유니폼을 입은 선수에게 붙는 노래라서, 팀을 옮기면 새 팀에서 새 노래를 받지요. 응원가는 각 구단의 응원단장들이 만들어요. 이들은 개막보다 훨씬 이른 1월부터 작업을 시작하는데, EDM을 좋아하는 팬과 트로트를 좋아하는 팬이 모두 있어 만들기가 쉽지 않다고 해요.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 3-LINE WRITING ================= -->
+  <section class="writing" aria-labelledby="writing-title">
+    <h2 id="writing-title">✍️ Today’s 3-Line Writing</h2>
+    <p class="wlead">오늘 기사 중 하나를 골라 영어로 세 줄을 써 보세요. 시작 문장을 그대로 써도 좋아요.</p>
+
+    <div class="wrow">
+      <span class="wnum">1</span>
+      <div class="wbody">
+        <span class="starter">Topic: Today I read about ______.</span>
+        <input class="winput" id="w1" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="오늘 읽은 기사를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">2</span>
+      <div class="wbody">
+        <span class="starter">Opinion: I think ______ because ______.</span>
+        <input class="winput" id="w2" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="내 생각과 그 이유를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="wrow">
+      <span class="wnum">3</span>
+      <div class="wbody">
+        <span class="starter">My Idea / Example: For example, ______.</span>
+        <input class="winput" id="w3" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="예시나 내 아이디어를 한 줄로" />
+        <span class="wprint" aria-hidden="true"></span>
+        <span class="wrule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="wtip">💡 오늘의 표현을 하나 꼭 넣어 보세요: <b>sunrise</b> · <b>horizon</b> · <b>refraction</b> · <b>sheep</b> · <b>zodiac</b> · <b>constitution</b> · <b>impeach</b> · <b>cheer song</b><br />
+      2번 줄은 <b>I think … because …</b>, 3번 줄은 <b>For example, …</b>로 이어 쓰면 쉬워요.</p>
+    <button class="wclear" type="button">✏️ 입력 지우기</button>
+  </section>
+
+  <footer class="paper-foot">
+    <span><b>으노은호의 어린이 신문</b> · KIDS ENGLISH NEWSPAPER</span>
+    <span>December 31, 2026 · Grade 4 · AR 4.5–5.5 · Adapted from Kid Chosun Ilbo</span>
+  </footer>
+</div>
+
+<!-- ================= WORD POPUP ================= -->
+<div id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-word" aria-hidden="true">
+  <div class="pop-top">
+    <div>
+      <div class="pop-word" id="pop-word"><span class="w"></span><span class="pos"></span></div>
+      <div class="pop-ko"></div>
+    </div>
+    <button class="pop-close" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="pop-ex"><span class="en"></span><div class="pop-exko"></div></div>
+  <div class="pop-actions">
+    <button type="button" class="primary" data-speak="1"><span aria-hidden="true">🔊</span> 다시 듣기 1.0x</button>
+    <button type="button" data-speak="0.8"><span aria-hidden="true">🐢</span> 천천히 0.8x</button>
+  </div>
+  <div class="pop-tag">단어를 다시 누르거나 바깥을 누르면 닫혀요</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- dictionary ---------------- */
+  var WORDS = {
+  "sunrise": {
+    "word": "sunrise",
+    "pos": "n.",
+    "ko": "일출, 해돋이",
+    "exko": "많은 사람들이 한 해의 첫 일출을 보러 동해안으로 여행을 떠날 거예요.",
+    "ex": "Many people will travel to the east coast to see the first sunrise of the year."
+  },
+  "announce": {
+    "word": "announce",
+    "pos": "v.",
+    "ko": "발표하다, 알리다",
+    "exko": "한국천문연구원이 도시별 시각을 발표했어요.",
+    "ex": "The Korea Astronomy and Space Science Institute announced the times for every city."
+  },
+  "mainland": {
+    "word": "mainland",
+    "pos": "n.",
+    "ko": "본토, 육지",
+    "exko": "2027년의 첫 해는 본토에서 멀리 동쪽에 있는 작은 섬 독도에서 오전 7시 26분에 떠올라요.",
+    "ex": "The first sun of 2027 will rise at 7:26 a.m. on Dokdo, a small island far east of the mainland."
+  },
+  "astronomy": {
+    "word": "astronomy",
+    "pos": "n.",
+    "ko": "천문학",
+    "exko": "천문학에서 일출은 태양의 위쪽 가장자리가 지평선에 처음 닿는 순간이에요.",
+    "ex": "In astronomy, sunrise is the moment the sun's top edge first touches the horizon."
+  },
+  "edge": {
+    "word": "edge",
+    "pos": "n.",
+    "ko": "가장자리, 끝",
+    "exko": "천문학에서 일출은 태양의 위쪽 가장자리가 지평선에 처음 닿는 순간이에요.",
+    "ex": "In astronomy, sunrise is the moment the sun's top edge first touches the horizon."
+  },
+  "horizon": {
+    "word": "horizon",
+    "pos": "n.",
+    "ko": "지평선",
+    "exko": "천문학에서 일출은 태양의 위쪽 가장자리가 지평선에 처음 닿는 순간이에요.",
+    "ex": "In astronomy, sunrise is the moment the sun's top edge first touches the horizon."
+  },
+  "bend": {
+    "word": "bend",
+    "pos": "v.",
+    "ko": "휘다, 굽다",
+    "exko": "햇빛은 공기를 지나가면서 조금 휘는데, 이것을 굴절이라고 해요.",
+    "ex": "Sunlight bends a little as it passes through the air, which is called refraction."
+  },
+  "refraction": {
+    "word": "refraction",
+    "pos": "n.",
+    "ko": "굴절",
+    "exko": "햇빛은 공기를 지나가면서 조금 휘는데, 이것을 굴절이라고 해요.",
+    "ex": "Sunlight bends a little as it passes through the air, which is called refraction."
+  },
+  "actually": {
+    "word": "actually",
+    "pos": "adv.",
+    "ko": "실제로는, 사실은",
+    "exko": "굴절 덕분에 태양이 실제로는 아직 지평선 아래에 있어도 우리 눈에 보인답니다.",
+    "ex": "Because of refraction, we can see the sun even when it is still actually below the horizon."
+  },
+  "calculate": {
+    "word": "calculate",
+    "pos": "v.",
+    "ko": "계산하다",
+    "exko": "위의 시각은 해수면, 즉 높이 0미터를 기준으로 계산한 값이에요.",
+    "ex": "The times above were calculated for sea level, or 0 meters high."
+  },
+  "sea level": {
+    "word": "sea level",
+    "pos": "n.",
+    "ko": "해수면",
+    "exko": "위의 시각은 해수면, 즉 높이 0미터를 기준으로 계산한 값이에요.",
+    "ex": "The times above were calculated for sea level, or 0 meters high."
+  },
+  "height": {
+    "word": "height",
+    "pos": "n.",
+    "ko": "높이, 고도",
+    "exko": "높이가 왜 시각을 바꾸는 걸까요?",
+    "ex": "Why does height change the time?"
+  },
+  "angle": {
+    "word": "angle",
+    "pos": "n.",
+    "ko": "각도",
+    "exko": "이 각도를 ‘지평선 내림각’이라고 불러요.",
+    "ex": "This angle is called the “dip of the horizon.”"
+  },
+  "view": {
+    "word": "view",
+    "pos": "n.",
+    "ko": "시야, 보이는 것",
+    "exko": "평지에서는 지평선에 가려 안 보이는 태양이 높은 곳에서는 이미 시야에 들어와요.",
+    "ex": "The sun that is hidden behind the horizon on flat land is already in view from up high."
+  },
+  "prepare": {
+    "word": "prepare",
+    "pos": "v.",
+    "ko": "준비하다",
+    "exko": "그래서 새해 첫 빛을 맞이할 준비를 한다면, 우리 도시의 시각과 장소의 높이를 모두 확인해 보세요.",
+    "ex": "So if you are preparing to greet the new year's first light, check both the time for your city and the height of your spot."
+  },
+  "slightly": {
+    "word": "slightly",
+    "pos": "adv.",
+    "ko": "약간, 조금",
+    "exko": "같은 지역이라도 조금 더 높은 곳에서는 2027년의 첫 빛을 조금 더 일찍 만날 수 있어요.",
+    "ex": "In the same area, a slightly higher place will show you the first light of 2027 a little earlier."
+  },
+  "sheep": {
+    "word": "sheep",
+    "pos": "n.",
+    "ko": "양",
+    "exko": "양은 보통 흰색인데 왜 이 양은 붉은 걸까요?",
+    "ex": "But sheep are usually white! Why is this one red?"
+  },
+  "porridge": {
+    "word": "porridge",
+    "pos": "n.",
+    "ko": "죽",
+    "exko": "그래서 사람들은 1년 중 밤이 가장 긴 동짓날 붉은 팥죽을 먹었어요.",
+    "ex": "That is why people ate red bean porridge on the winter solstice, the longest night."
+  },
+  "solstice": {
+    "word": "solstice",
+    "pos": "n.",
+    "ko": "동지(밤이 가장 긴 날)",
+    "exko": "그래서 사람들은 1년 중 밤이 가장 긴 동짓날 붉은 팥죽을 먹었어요.",
+    "ex": "That is why people ate red bean porridge on the winter solstice, the longest night."
+  },
+  "courage": {
+    "word": "courage",
+    "pos": "n.",
+    "ko": "용기",
+    "exko": "빨간색은 용기와 열정을 뜻하기도 해요.",
+    "ex": "Red also stands for courage and passion."
+  },
+  "passion": {
+    "word": "passion",
+    "pos": "n.",
+    "ko": "열정",
+    "exko": "빨간색은 용기와 열정을 뜻하기도 해요.",
+    "ex": "Red also stands for courage and passion."
+  },
+  "plenty": {
+    "word": "plenty",
+    "pos": "n.",
+    "ko": "풍요, 넉넉함",
+    "exko": "양은 성격이 온순하고 무리 지어 살아서 풍요와 화목을 상징해요.",
+    "ex": "A sheep is gentle and lives in a group, so it stands for plenty and harmony."
+  },
+  "harmony": {
+    "word": "harmony",
+    "pos": "n.",
+    "ko": "화목, 조화",
+    "exko": "양은 성격이 온순하고 무리 지어 살아서 풍요와 화목을 상징해요.",
+    "ex": "A sheep is gentle and lives in a group, so it stands for plenty and harmony."
+  },
+  "Jeongmi": {
+    "word": "Jeongmi",
+    "pos": "n.",
+    "ko": "정미년(붉은 양의 해)",
+    "exko": "2027년은 ‘정미년’이라고도 부르는데, 그 이름에 붉은 양의 뜻이 담겨 있어요.",
+    "ex": "2027 is also called Jeongmi, and the name explains the red sheep."
+  },
+  "stem": {
+    "word": "heavenly stem",
+    "pos": "n.",
+    "ko": "천간(십간)",
+    "exko": "대신 열 개의 ‘천간’과 열두 개의 ‘지지’를 짝지어 해마다 두 글자 이름을 붙였어요.",
+    "ex": "They used ten heavenly stems and twelve earthly branches."
+  },
+  "branch": {
+    "word": "earthly branch",
+    "pos": "n.",
+    "ko": "지지(십이지)",
+    "exko": "대신 열 개의 ‘천간’과 열두 개의 ‘지지’를 짝지어 해마다 두 글자 이름을 붙였어요.",
+    "ex": "They used ten heavenly stems and twelve earthly branches."
+  },
+  "zodiac": {
+    "word": "zodiac",
+    "pos": "n.",
+    "ko": "십이지, 띠",
+    "exko": "이 동물들은 우리가 태어난 해를 나타내는 ‘띠’, 즉 십이지가 되었지요.",
+    "ex": "These are the zodiac signs that give us our birth-year animals."
+  },
+  "cycle": {
+    "word": "cycle",
+    "pos": "n.",
+    "ko": "주기, 순환",
+    "exko": "천간 한 글자와 지지 한 글자가 짝을 이루고 60년마다 되풀이되는데, 이것을 ‘육십갑자’라고 해요.",
+    "ex": "One stem and one branch make a pair, and the pairs repeat every 60 years — this is the 60-year cycle."
+  },
+  "sold out": {
+    "word": "sold out",
+    "pos": "phr.",
+    "ko": "매진되다, 다 팔리다",
+    "exko": "스타벅스는 ‘럭키 쉽 케이크’를 내놨는데, 일주일도 안 돼 다 팔렸어요.",
+    "ex": "The post office sells red sheep stamps, and Starbucks made a “Lucky Sheep Cake” that sold out in less than a week."
+  },
+  "traffic card": {
+    "word": "traffic card",
+    "pos": "n.",
+    "ko": "교통카드",
+    "exko": "오레오는 포장지에 양을 그렸고, GS25는 카카오 캐릭터 춘식이가 붉은 양으로 변한 교통카드를 팔아요.",
+    "ex": "Oreo has a sheep on its package, and GS25 sells a traffic card with Chunsik as a red sheep."
+  },
+  "marketing": {
+    "word": "marketing",
+    "pos": "n.",
+    "ko": "마케팅, 상품화 전략",
+    "exko": "인형, 열쇠고리, 수첩, 볼펜까지 — 모두가 ‘정미년 마케팅’에 뛰어들고 있답니다.",
+    "ex": "Everyone is joining the “Jeongmi marketing.”"
+  },
+  "uniform": {
+    "word": "uniform",
+    "pos": "n.",
+    "ko": "교복, 제복",
+    "exko": "12월 27일, 서울 국회의사당역 근처에 교복을 입은 학생들이 모여들었어요.",
+    "ex": "On December 27, students in school uniforms gathered near the National Assembly station in Seoul."
+  },
+  "impeach": {
+    "word": "impeach",
+    "pos": "v.",
+    "ko": "탄핵하다, 책임을 묻다",
+    "exko": "12월 10일 국회가 조희대 대법원장 탄핵소추안을 가결해서, 그는 직무를 할 수 없게 됐어요.",
+    "ex": "On December 10, the National Assembly voted to impeach Chief Justice Cho Hee-dae."
+  },
+  "impeachment": {
+    "word": "impeachment",
+    "pos": "n.",
+    "ko": "탄핵(소추)",
+    "exko": "대학생들에 이어 중·고등학생들도 탄핵소추에 반대하는 집회를 열었어요.",
+    "ex": "After university students, middle and high school students also held a rally against the impeachment."
+  },
+  "rally": {
+    "word": "rally",
+    "pos": "n.",
+    "ko": "집회, 시위",
+    "exko": "대학생들에 이어 중·고등학생들도 탄핵소추에 반대하는 집회를 열었어요.",
+    "ex": "After university students, middle and high school students also held a rally against the impeachment."
+  },
+  "constitution": {
+    "word": "constitution",
+    "pos": "n.",
+    "ko": "헌법",
+    "exko": "우리 헌법도 같은 내용을 말하고 있어요.",
+    "ex": "Our Constitution says the same: Article 40, 66, and 101 give each power to its branch."
+  },
+  "absolute monarchy": {
+    "word": "absolute monarchy",
+    "pos": "n.",
+    "ko": "전제군주제",
+    "exko": "이런 통치 방식을 ‘전제군주제’라고 불러요.",
+    "ex": "Long ago, a king held all the power alone — an absolute monarchy."
+  },
+  "check": {
+    "word": "check",
+    "pos": "v.",
+    "ko": "견제하다",
+    "exko": "그래서 세 기관은 서로 견제하고 균형을 맞춰요.",
+    "ex": "So the three branches check and balance each other."
+  },
+  "balance": {
+    "word": "balance",
+    "pos": "v.",
+    "ko": "균형을 이루다",
+    "exko": "그래서 세 기관은 서로 견제하고 균형을 맞춰요.",
+    "ex": "So the three branches check and balance each other."
+  },
+  "freedom": {
+    "word": "freedom",
+    "pos": "n.",
+    "ko": "자유",
+    "exko": "이것이 국민의 자유와 권리를 지켜 줍니다.",
+    "ex": "This keeps people's freedom and rights safe and needs the rule of law: everyone must follow the same laws."
+  },
+  "rule of law": {
+    "word": "rule of law",
+    "pos": "n.",
+    "ko": "법치주의",
+    "exko": "법치주의도 필요해요. 지도자를 포함한 모든 사람이 같은 법을 따라야 하지요.",
+    "ex": "This keeps people's freedom and rights safe and needs the rule of law: everyone must follow the same laws."
+  },
+  "Montesquieu": {
+    "word": "Montesquieu",
+    "pos": "n.",
+    "ko": "몽테스키외(프랑스 사상가)",
+    "exko": "프랑스 사상가 몽테스키외는 1748년 『법의 정신』이라는 책에서 이 생각을 썼어요.",
+    "ex": "A French thinker named Montesquieu wrote about it in 1748."
+  },
+  "calculation": {
+    "word": "calculation",
+    "pos": "n.",
+    "ko": "계산, 셈",
+    "exko": "그들은 정치적 계산이 공정한 법적 판단보다 앞설 수 있다고 걱정해요.",
+    "ex": "They say political calculations may come ahead of fair legal judgment."
+  },
+  "judgment": {
+    "word": "judgment",
+    "pos": "n.",
+    "ko": "판단, 재판",
+    "exko": "그들은 정치적 계산이 공정한 법적 판단보다 앞설 수 있다고 걱정해요.",
+    "ex": "They say political calculations may come ahead of fair legal judgment."
+  },
+  "ahead of": {
+    "word": "ahead of",
+    "pos": "prep.",
+    "ko": "~보다 앞서",
+    "exko": "그들은 정치적 계산이 공정한 법적 판단보다 앞설 수 있다고 걱정해요.",
+    "ex": "They say political calculations may come ahead of fair legal judgment."
+  },
+  "debate": {
+    "word": "debate",
+    "pos": "n.",
+    "ko": "논쟁, 토론",
+    "exko": "어느 쪽이든, 이 논쟁의 핵심은 하나예요. 누가, 어떻게 권력을 견제하느냐 하는 것이지요.",
+    "ex": "Either way, the debate is about one thing: who checks the power, and how."
+  },
+  "cheer song": {
+    "word": "cheer song",
+    "pos": "n.",
+    "ko": "응원가",
+    "exko": "야구장에서 이 응원가를 들어 본 적 있나요?",
+    "ex": "Have you ever heard this cheer song at a baseball game?"
+  },
+  "popular": {
+    "word": "popular",
+    "pos": "adj.",
+    "ko": "인기 있는",
+    "exko": "이 노래는 LG 트윈스 팬뿐 아니라 다른 팀 팬들도 따라 부를 만큼 인기가 많았어요.",
+    "ex": "It was popular not only with LG Twins fans but also with fans of other teams."
+  },
+  "catchy": {
+    "word": "catchy",
+    "pos": "adj.",
+    "ko": "귀에 쏙 들어오는",
+    "exko": "멜로디가 귀에 쏙 들어오고 율동도 발랄해서 이 노래는 노래방에도 들어갔어요.",
+    "ex": "The melody was catchy and the moves were fun, so it even went into karaoke rooms."
+  },
+  "karaoke": {
+    "word": "karaoke",
+    "pos": "n.",
+    "ko": "노래방",
+    "exko": "멜로디가 귀에 쏙 들어오고 율동도 발랄해서 이 노래는 노래방에도 들어갔어요.",
+    "ex": "The melody was catchy and the moves were fun, so it even went into karaoke rooms."
+  },
+  "free agent": {
+    "word": "free agent",
+    "pos": "n.",
+    "ko": "자유계약선수(FA)",
+    "exko": "그런데 올해 12월, 홍창기 선수는 자유계약선수(FA)가 되어 100억 원에 KIA 타이거즈로 옮겼어요.",
+    "ex": "But this December, Hong became a free agent and moved to the KIA Tigers for 10 billion won."
+  },
+  "stadium": {
+    "word": "stadium",
+    "pos": "n.",
+    "ko": "야구장, 경기장",
+    "exko": "이제 팬들은 경기장에서 그 옛 응원가를 더는 들을 수 없게 됐지요.",
+    "ex": "Now fans cannot hear his old song at the stadium anymore."
+  },
+  "jersey": {
+    "word": "jersey",
+    "pos": "n.",
+    "ko": "유니폼, 팀 셔츠",
+    "exko": "응원가는 특정 팀의 유니폼을 입은 선수에게 붙는 노래예요.",
+    "ex": "A cheer song is made for a player in a certain team's jersey."
+  },
+  "cheer captain": {
+    "word": "cheer captain",
+    "pos": "n.",
+    "ko": "응원단장",
+    "exko": "1990년대에 응원단장과 치어리더가 등장하면서 지금처럼 다 함께 노래하고 율동하는 응원 문화가 자리를 잡았어요.",
+    "ex": "In the 1990s, cheer captains and cheerleaders appeared, giving us today's style of singing with fun moves."
+  },
+  "cheerleader": {
+    "word": "cheerleader",
+    "pos": "n.",
+    "ko": "치어리더",
+    "exko": "1990년대에 응원단장과 치어리더가 등장하면서 지금처럼 다 함께 노래하고 율동하는 응원 문화가 자리를 잡았어요.",
+    "ex": "In the 1990s, cheer captains and cheerleaders appeared, giving us today's style of singing with fun moves."
+  },
+  "melody": {
+    "word": "melody",
+    "pos": "n.",
+    "ko": "멜로디, 가락",
+    "exko": "그는 일상 속에서도 계속 새 멜로디를 떠올린다고 해요.",
+    "ex": "He says he keeps thinking of new melodies even in his daily life."
+  },
+  "trot": {
+    "word": "trot",
+    "pos": "n.",
+    "ko": "트로트",
+    "exko": "하지만 EDM을 좋아하는 팬도, 트로트를 좋아하는 팬도 있어서 모두가 만족할 노래를 만들기는 쉽지 않아요.",
+    "ex": "But some fans love EDM and some love trot, so it is hard to make a song for everyone."
+  },
+  "excite": {
+    "word": "excite",
+    "pos": "v.",
+    "ko": "신나게 하다, 흥분시키다",
+    "exko": "그래도 응원단장들은 내년에 경기장을 다시 신나게 할 새 노래를 만들고 있답니다.",
+    "ex": "Still, the cheer captains keep writing, hoping their songs will excite the stadium next year."
+  }
+};
+
+  var CORE = [
+  "sunrise",
+  "horizon",
+  "refraction",
+  "sheep",
+  "zodiac",
+  "constitution",
+  "impeach",
+  "cheer song"
+];
+
+  var SHORT = {
+  "sunrise": "일출",
+  "horizon": "지평선",
+  "refraction": "굴절",
+  "sheep": "양",
+  "zodiac": "십이지·띠",
+  "constitution": "헌법",
+  "impeach": "탄핵하다",
+  "cheer song": "응원가"
+};
+
+  /* ---------------- build key-word cards ---------------- */
+  var grid = document.getElementById("kw-grid");
+  CORE.forEach(function (key) {
+    var d = WORDS[key];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "kw-item";
+    b.setAttribute("data-w", key);
+    b.innerHTML =
+      '<span class="w"><span class="ear" aria-hidden="true">🔊</span>' + d.word +
+      ' <span class="pos">' + d.pos + '</span></span>' +
+      '<span class="k">' + (SHORT[key] || d.ko) + '</span>';
+    grid.appendChild(b);
+  });
+
+  /* ---------------- speech ---------------- */
+  var synth = window.speechSynthesis || null;
+  var voices = [];
+
+  function refreshVoices() {
+    if (!synth) return;
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+  }
+  refreshVoices();
+  if (synth) {
+    if (typeof synth.addEventListener === "function") {
+      synth.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      synth.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function pickVoice() {
+    if (!voices.length) refreshVoices();
+    var us = voices.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+    var preferred = us.filter(function (v) {
+      return /samantha|ava|allison|alex|google us english|aria|jenny|zira|natural/i.test(v.name);
+    });
+    if (preferred.length) return preferred[0];
+    if (us.length) return us[0];
+    var anyEn = voices.filter(function (v) { return /^en/i.test(v.lang); });
+    return anyEn[0] || null;
+  }
+
+  function makeUtterance(text, rate) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = rate || 1;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if (v) { u.voice = v; }
+    return u;
+  }
+
+  /* ---------------- article player ---------------- */
+  var player = {
+    section: null,       // <article> element
+    bar: null,
+    sents: [],
+    i: 0,
+    rate: 1,
+    playing: false,
+    utter: null,
+    tick: null
+  };
+
+  function setBarState(bar, on) {
+    if (!bar) return;
+    bar.classList.toggle("playing", !!on);
+    var play = bar.querySelector('[data-act="play"]');
+    var stop = bar.querySelector('[data-act="stop"]');
+    var state = bar.querySelector(".state");
+    if (play) {
+      play.querySelector(".lbl").textContent = on ? "일시정지" : "기사 듣기";
+    }
+    if (stop) stop.disabled = !on;
+    if (state && on) { state.classList.add("live"); }
+    else if (state) { state.classList.remove("live"); }
+  }
+
+  function clearSpeaking() {
+    document.querySelectorAll(".s.speaking").forEach(function (el) {
+      el.classList.remove("speaking");
+    });
+  }
+
+  function reveal(el) {
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || 640;
+    if (r.top < 90 || r.bottom > vh - 40) {
+      try { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      catch (e) { el.scrollIntoView(); }
+    }
+  }
+
+  function halt(clearPos) {
+    player.playing = false;
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (player.bar) setBarState(player.bar, false);
+    clearSpeaking();
+    if (clearPos) { player.i = 0; player.sents = []; player.section = null; player.bar = null; }
+  }
+
+  function speakCurrent(retry) {
+    if (!player.playing || !synth) return;
+    if (player.i >= player.sents.length) {
+      // finished
+      player.playing = false;
+      setBarState(player.bar, false);
+      clearSpeaking();
+      var st = player.bar && player.bar.querySelector(".state");
+      if (st) { st.textContent = "읽기 끝! ✔"; st.classList.remove("live"); }
+      return;
+    }
+    var el = player.sents[player.i];
+    clearSpeaking();
+    el.classList.add("speaking");
+    reveal(el);
+
+    var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!text) { player.i += 1; speakCurrent(); return; }
+
+    var u = makeUtterance(text, player.rate);
+    var started = false;
+    u.onstart = function () { started = true; };
+    u.onend = function () {
+      started = true;
+      if (!player.playing) return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    u.onerror = function (ev) {
+      started = true;
+      var err = ev && ev.error ? ev.error : "";
+      if (err === "interrupted" || err === "canceled") return;
+      el.classList.remove("speaking");
+      player.i += 1;
+      speakCurrent();
+    };
+    player.utter = u;
+    try { synth.speak(u); } catch (e) {}
+
+    // watchdog: Safari sometimes drops the very first speak() after cancel()
+    setTimeout(function () {
+      if (!player.playing || started) return;
+      var busy = false;
+      try { busy = synth.speaking || synth.pending; } catch (e) { busy = false; }
+      if (busy) return;
+      var retryU = makeUtterance(text, player.rate);
+      retryU.onstart = function () { started = true; };
+      retryU.onend = u.onend;
+      retryU.onerror = u.onerror;
+      player.utter = retryU;
+      try { synth.speak(retryU); } catch (e) {}
+    }, 400);
+  }
+
+  function startStory(section, bar, resume) {
+    if (!synth) {
+      alert("이 브라우저에서는 소리 읽기를 지원하지 않아요. 사파리나 크롬에서 열어 주세요.");
+      return;
+    }
+    var wasSame = (player.section === section);
+
+    // stop any other article first
+    if (!wasSame) {
+      halt(true);
+      player.section = section;
+      player.bar = bar;
+      player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      player.i = 0;
+      player.rate = currentRate(bar);
+      setBarState(bar, false);
+    } else {
+      player.bar = bar;
+      player.rate = currentRate(bar);
+      if (!player.sents.length) {
+        player.sents = Array.prototype.slice.call(section.querySelectorAll(".s"));
+      }
+    }
+    if (!resume) { player.i = 0; }
+
+    // iOS Safari: cancel() then speak() from inside the user gesture
+    try { synth.cancel(); } catch (e) {}
+    player.playing = true;
+    setBarState(bar, true);
+    var st = bar.querySelector(".state");
+    if (st) { st.textContent = "읽는 중…"; }
+
+    speakCurrent();
+  }
+
+  function currentRate(bar) {
+    var on = bar.querySelector(".speed button.on");
+    return on ? parseFloat(on.getAttribute("data-rate")) : 1;
+  }
+
+  /* ---------------- listen bar wiring ---------------- */
+  document.querySelectorAll(".listen").forEach(function (bar) {
+    var section = document.getElementById(bar.getAttribute("data-story"));
+    if (!section) return;
+    if (!synth) { bar.style.display = "none"; return; }
+
+    bar.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest("button") : null;
+      if (!btn) return;
+
+      if (btn.hasAttribute("data-rate")) {
+        bar.querySelectorAll(".speed button").forEach(function (b) { b.classList.remove("on"); });
+        btn.classList.add("on");
+        var rate = parseFloat(btn.getAttribute("data-rate"));
+        if (player.playing && player.section === section) {
+          player.rate = rate;
+          // restart the current sentence at the new speed
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setTimeout(function () { if (player.playing) speakCurrent(); }, 40);
+        }
+        return;
+      }
+
+      var act = btn.getAttribute("data-act");
+      if (act === "stop") {
+        halt(true);
+        var st = bar.querySelector(".state");
+        if (st) st.textContent = bar.getAttribute("data-count") || "정지됨";
+        return;
+      }
+      if (act === "play") {
+        var sameSection = (player.section === section);
+        if (sameSection && player.playing) {
+          // pause: keep position, so resume re-reads the current sentence
+          player.playing = false;
+          try { synth.cancel(); } catch (e) {}
+          clearSpeaking();
+          setBarState(bar, false);
+          var s2 = bar.querySelector(".state");
+          if (s2) { s2.textContent = "일시정지"; s2.classList.remove("live"); }
+          return;
+        }
+        // resume only in the middle of an article; a finished article starts over
+        var midArticle = sameSection && player.i > 0 && player.sents.length > 0 &&
+                         player.i < player.sents.length;
+        startStory(section, bar, midArticle);
+      }
+    });
+  });
+
+  /* ---------------- word popup ---------------- */
+  var pop = document.getElementById("pop");
+  var popWord = pop.querySelector("#pop-word .w");
+  var popPos = pop.querySelector("#pop-word .pos");
+  var popKo = pop.querySelector(".pop-ko");
+  var popExEn = pop.querySelector(".pop-ex .en");
+  var popExKo = pop.querySelector(".pop-ex .pop-exko");
+  var popKey = null;
+
+  function speakWord(key, rate) {
+    if (!synth) return;
+    var d = WORDS[key];
+    if (!d) return;
+    try { synth.cancel(); } catch (e) {}
+    var u = makeUtterance(d.word, rate || 0.95);
+    u.pitch = 1.0;
+    setTimeout(function () {
+      try { synth.speak(u); } catch (e) {}
+    }, 60);
+  }
+
+  function openPop(el) {
+    var key = el.getAttribute("data-w");
+    var d = WORDS[key];
+    if (!d) return;
+
+    // if narration is running, pause it so the word can be heard
+    if (player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+      if (player.bar) {
+        var st = player.bar.querySelector(".state");
+        if (st) { st.textContent = "일시정지"; st.classList.remove("live"); }
+      }
+    }
+
+    popKey = key;
+    popWord.textContent = d.word;
+    popPos.textContent = d.pos;
+    popKo.textContent = d.ko;
+    popExEn.textContent = "“" + d.ex + "”";
+    popExKo.textContent = d.exko;
+    pop.classList.add("show");
+    pop.setAttribute("aria-hidden", "false");
+
+    placePop(el);
+    speakWord(key, 0.95);
+
+    el.classList.add("kw-visited");
+  }
+
+  function placePop(el) {
+    var r = el.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    if (vw < 700) {
+      pop.style.left = "12px";
+      pop.style.right = "12px";
+      pop.style.width = "auto";
+      pop.style.top = "auto";
+      pop.style.bottom = "calc(12px + env(safe-area-inset-bottom, 0px))";
+    } else {
+      pop.style.width = "";
+      pop.style.right = "auto";
+      pop.style.bottom = "auto";
+      var w = pop.offsetWidth || 360;
+      var h = pop.offsetHeight || 220;
+      var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+      var top = r.bottom + 10;
+      if (top + h > vh - 12) { top = Math.max(12, r.top - h - 10); }
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+  }
+
+  function closePop() {
+    pop.classList.remove("show");
+    pop.setAttribute("aria-hidden", "true");
+    popKey = null;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var kw = t.closest ? t.closest(".kw, .kw-item") : null;
+    if (kw) {
+      ev.preventDefault();
+      openPop(kw);
+      return;
+    }
+    if (pop.classList.contains("show")) {
+      if (t.closest && t.closest("#pop")) {
+        if (t.closest(".pop-close")) closePop();
+        var sp = t.closest("[data-speak]");
+        if (sp && popKey) speakWord(popKey, parseFloat(sp.getAttribute("data-speak")));
+        return;
+      }
+      closePop();
+    }
+  }, false);
+
+  // keyboard support
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && pop.classList.contains("show")) closePop();
+  });
+
+  document.querySelectorAll(".kw").forEach(function (el) {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPop(el); }
+    });
+  });
+
+  /* stop narration when the tab is hidden, so it does not talk alone */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && player.playing) {
+      player.playing = false;
+      try { synth && synth.cancel(); } catch (e) {}
+      clearSpeaking();
+      if (player.bar) setBarState(player.bar, false);
+    }
+  });
+
+  /* ---------------- quiz hints ---------------- */
+  document.querySelectorAll(".quiz .hintbtn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ans = btn.parentNode.querySelector(".answer");
+      if (!ans) return;
+      var open = ans.classList.toggle("show");
+      btn.textContent = open ? "힌트 · 예시 답 숨기기" : "힌트 · 예시 답 보기";
+    });
+  });
+
+  /* ---------------- Korean translation toggles ---------------- */
+  function krBox(id) {
+    return document.querySelector('.kr-box[data-kr="' + id + '"]');
+  }
+  function krButtons(id) {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('[data-act="kr"][data-for="' + id + '"]')
+    );
+  }
+  function syncKrAll() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+    var g = document.getElementById('kr-all');
+    if (!g || !boxes.length) return;
+    var allOpen = boxes.every(function (b) { return b.classList.contains('open'); });
+    if (allOpen) { g.classList.add('on'); g.textContent = '🇰🇷 전체 번역 숨기기'; }
+    else { g.classList.remove('on'); g.textContent = '🇰🇷 전체 번역 보기'; }
+  }
+  function setKr(id, on) {
+    var box = krBox(id);
+    if (!box) return;
+    box.classList.toggle('open', !!on);
+    krButtons(id).forEach(function (b) {
+      b.classList.toggle('on', !!on);
+      b.textContent = on ? '🇰🇷 한글 번역 닫기' : '🇰🇷 한글 번역';
+    });
+    syncKrAll();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    var krBtn = t.closest('[data-act="kr"]');
+    if (krBtn) {
+      var id = krBtn.getAttribute('data-for');
+      var box = krBox(id);
+      setKr(id, box ? !box.classList.contains('open') : true);
+      return;
+    }
+
+    if (t.closest('#kr-all')) {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('.kr-box'));
+      var openAll = !boxes.every(function (b) { return b.classList.contains('open'); });
+      boxes.forEach(function (b) { setKr(b.getAttribute('data-kr'), openAll); });
+      return;
+    }
+
+    var qbtn = t.closest('.krq-btn');
+    if (qbtn) {
+      var q = qbtn.closest('.q');
+      var kq = q ? q.querySelector('.krq') : null;
+      if (!kq) return;
+      var opened = kq.classList.toggle('open');
+      qbtn.textContent = opened ? '🇰🇷 문제 뜻 숨기기' : '🇰🇷 문제 뜻 보기';
+      return;
+    }
+
+    if (t.closest('#print-btn')) {
+      try { window.print(); } catch (e) {}
+    }
+  }, false);
+
+  /* ---------------- 3-line writing: save + print mirror ---------------- */
+  var WKEY = "kidchosun-writing-2026-12-31";
+  var winputs = Array.prototype.slice.call(document.querySelectorAll(".winput"));
+  function mirrorWriting() {
+    winputs.forEach(function (inp) {
+      var p = inp.parentNode.querySelector(".wprint");
+      if (p) p.textContent = (inp.value || "").trim();
+    });
+  }
+  function saveWriting() {
+    try { localStorage.setItem(WKEY, JSON.stringify(winputs.map(function (i) { return i.value; }))); } catch (e) {}
+  }
+  try {
+    var savedW = JSON.parse(localStorage.getItem(WKEY) || "null");
+    if (savedW && savedW.length) {
+      winputs.forEach(function (inp, i) { if (typeof savedW[i] === "string") inp.value = savedW[i]; });
+    }
+  } catch (e) {}
+  mirrorWriting();
+  var wTimer = null;
+  winputs.forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      mirrorWriting();
+      clearTimeout(wTimer);
+      wTimer = setTimeout(saveWriting, 500);
+    });
+  });
+  window.addEventListener("beforeprint", mirrorWriting);
+  var clearW = document.querySelector(".writing .wclear");
+  if (clearW) {
+    clearW.addEventListener("click", function () {
+      winputs.forEach(function (i) { i.value = ""; });
+      mirrorWriting(); saveWriting();
+    });
+  }
+
+  /* count sentences per article into the bar label */
+  document.querySelectorAll(".story").forEach(function (sec) {
+    var bar = sec.querySelector(".listen");
+    if (!bar) return;
+    var n = sec.querySelectorAll(".s").length;
+    bar.setAttribute("data-count", n + "문장");
+    var st = bar.querySelector(".state");
+    if (st && !bar.classList.contains("playing")) st.textContent = n + "문장";
+  });
+})();
+</script>
+<script id="kid-news-archive" type="application/json">{"latest":"2026-12-31","editions":[{"date":"2026-12-17","file":"kid-chosun-2026-12-17.html","title":"가성비 ‘미니멀 트리’ 유행 · 대방어 가격 차이 · 올해의 사자성어 ‘무치지치’ · 재키 량 추모 행진","headline":"“Minimal Trees” Become a Holiday Hit as Prices Rise"},{"date":"2026-12-18","file":"kid-chosun-2026-12-18.html","title":"아틀라스 로봇 공장 투입 · AI 가짜 사진 ‘블랙 컨슈머’ · 1914년 크리스마스 휴전 · 올림픽 종목 인기도 개편","headline":"Oops! This Robot Picks Up Its Own Mistake — Atlas Is Heading to the Factory"},{"date":"2026-12-19","file":"kid-chosun-2026-12-19.html","title":"먹을 수 있는 로봇 · Q데이와 양자컴퓨터 · 루이바오·후이바오 중국 반환 · 겨울 길거리 간식","headline":"Crash! Rubble! Then a Cookie Rolls In — Meet the Edible Robot"},{"date":"2026-12-20","file":"kid-chosun-2026-12-20.html","title":"모두의 AI · 다람쥐와 부엉이 니콘 사진전 · 유물 굿즈 ‘유물Z’ · 도쿄 염소 제초","headline":"“AI for Everyone” Is Here — Korea’s New Helper Can Call, Text, and Plan for You"},{"date":"2026-12-21","file":"kid-chosun-2026-12-21.html","title":"치이카와 열풍 · 12월 반바지와 포근한 겨울 · 블랙베리 자동차 소프트웨어 · 모네와 인상주의","headline":"Move Over, Hamburgers! People Are Lining Up for the Chiikawa Toy"},{"date":"2026-12-22","file":"kid-chosun-2026-12-22.html","title":"펀치와 오랑우탄 인형 · 바닷속 프랙털 산호 · 금값 하락과 한국은행의 금 매입 · 김만중과 구운몽","headline":"Why Did Little Monkey Punch Hug an Orangutan Toy?"},{"date":"2026-12-23","file":"kid-chosun-2026-12-23.html","title":"불의 고리와 동시다발 지진 · 브라질 고함원숭이 신종 · 홍대 올리브영·무신사 뷰티 전쟁 · 아시아나항공 38년 만에 통합","headline":"Three Earthquakes in One Day: Is the Ring of Fire Waking Up?"},{"date":"2026-12-24","file":"kid-chosun-2026-12-24.html","title":"우주정거장 러닝머신 · 260만 년 전 코끼리 사냥 · AI 독순술 · 갤럭시 군용폰","headline":"Run, Float, Run! Why Astronauts Strap Themselves to a Treadmill"},{"date":"2026-12-25","file":"kid-chosun-2026-12-25.html","title":"습설과 수퍼 엘니뇨 · 5000년 전 보드게임 · 순천만 흑두루미 · 크리스마스 특수 실종","headline":"Heavy Snow! Why Wet Snow Weighs Twice as Much as Dry Snow"},{"date":"2026-12-26","file":"kid-chosun-2026-12-26.html","title":"도시로 내려오는 야생동물 · 크리스마스 단골 영화 · 중고생 출판 · 청소년 모두의 카드","headline":"Wild Neighbors! Why Cougars, Coyotes, and Monkeys Are Coming to Town"},{"date":"2026-12-27","file":"kid-chosun-2026-12-27.html","title":"영국 16세 투표권 확대 · 방과 후 다이소 · 아테나와 그리스 신화 · 백제의 노래 정읍사","headline":"Votes at 16! Britain Plans to Let Teenagers Have Their Say"},{"date":"2026-12-28","file":"kid-chosun-2026-12-28.html","title":"로봇 아이돌 데뷔 · 길고양이 급식소 논쟁 · BTS노믹스 · 짱구와 노스탤지어 마케팅","headline":"No Sweat! Meet the Robot Idols Getting Ready for Their Big Debut"},{"date":"2026-12-29","file":"kid-chosun-2026-12-29.html","title":"스페이스X 더블 캐치 · 토스트 영상과 격려 소비 · 운영비 버는 AI · 편리미엄 비즈니스","headline":"Catch It Twice! SpaceX Grabs Both Parts of Its Giant Rocket"},{"date":"2026-12-30","file":"kid-chosun-2026-12-30.html","title":"사람도 겨울잠 · 리바이스 휴먼메이드 광고 · 미국의 쿠바 공습과 피그스만 침공 · 지역 캐릭터 경쟁","headline":"Could People Hibernate Too? The Science of Winter Sleep"},{"date":"2026-12-31","file":"kid-chosun-2026-12-31.html","title":"2027년 첫 해와 독도 · 정미년 ‘붉은 양의 해’ · 삼권분립과 헌법 · 야구장 응원가","headline":"Where Does 2027's First Sun Rise? Dokdo Wins the Race!"}],"updated":"2026-12-31"}</script>
+<script defer src="assets/kid-news/sentence-tts.js"></script>
+<script src="assets/kid-news/calendar.js" defer></script>
+</body>
+</html>
