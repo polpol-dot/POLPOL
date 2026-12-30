@@ -29,7 +29,9 @@
     "history_quiz_scores_v1",
     "history_quiz_state_v1",
     "polpol_korean_books_done_v1",
-    "polpol_korean_quiz_last_v1"
+    "polpol_korean_quiz_last_v1",
+    "geronimo_quiz_scores_v1",
+    "geronimo_quiz_state_v1"
   ];
   var KEY_SET = {};
   for (var i = 0; i < SYNC_KEYS.length; i++) { KEY_SET[SYNC_KEYS[i]] = true; }
