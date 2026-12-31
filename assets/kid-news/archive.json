@@ -1,6 +1,6 @@
 {
-  "latest": "2026-12-31",
-  "updated": "2026-12-31",
+  "latest": "2027-01-01",
+  "updated": "2027-01-01",
   "editions": [
     {
       "date": "2026-12-17",
@@ -91,6 +91,12 @@
       "file": "kid-chosun-2026-12-31.html",
       "title": "2027년 첫 해와 독도 · 정미년 ‘붉은 양의 해’ · 삼권분립과 헌법 · 야구장 응원가",
       "headline": "Where Does 2027's First Sun Rise? Dokdo Wins the Race!"
+    },
+    {
+      "date": "2027-01-01",
+      "file": "kid-chosun-2027-01-01.html",
+      "title": "메이저리그 첫 여성 심판 · 중국과 티베트 갈등 · 사법부가 무너진 나라들 · 관용어 ‘배가 아프다’",
+      "headline": "She Earned Her Place: First Woman Umpire in MLB History"
     }
   ]
 }
