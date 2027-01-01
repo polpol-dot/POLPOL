@@ -1,6 +1,6 @@
 {
-  "latest": "2027-01-01",
-  "updated": "2027-01-01",
+  "latest": "2027-01-02",
+  "updated": "2027-01-02",
   "editions": [
     {
       "date": "2026-12-17",
@@ -97,6 +97,12 @@
       "file": "kid-chosun-2027-01-01.html",
       "title": "메이저리그 첫 여성 심판 · 중국과 티베트 갈등 · 사법부가 무너진 나라들 · 관용어 ‘배가 아프다’",
       "headline": "She Earned Her Place: First Woman Umpire in MLB History"
+    },
+    {
+      "date": "2027-01-02",
+      "file": "kid-chosun-2027-01-02.html",
+      "title": "튤립 버블 · 한지 유네스코 등재 · 파란 장미 유전자 · 가장 빠른 톡토기",
+      "headline": "One Bulb, One House: The Great Tulip Bubble"
     }
   ]
 }
