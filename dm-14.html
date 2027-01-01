@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="The Land of the Spring Dragon (Dragon Masters #14) — 핵심 단어장과 15문제 영어 퀴즈">
+<title>The Land of the Spring Dragon — 영어 퀴즈 (15문제) · Dragon Masters #14</title>
+<style>
+  :root{
+    --night:#0a0f24; --night-2:#0e142e; --night-3:#141c3c;
+    --moon:#fdf4d8; --gold:#e5ad55; --gold-2:#f3cd8b; --gold-deep:#b07c28;
+    --paper:#fdf8ec; --paper-2:#f8efdb; --line:#e6d6b4;
+    --ink:#2b2318; --ink-2:#6d5b41; --ink-3:#8d7a5d;
+    --green:#2f7d59; --green-bg:#e9f6ee; --red:#b04a30; --red-bg:#fbeae4;
+    --radius:20px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; color:var(--ink); font-family:var(--sans);
+    font-size:16px; line-height:1.5; background:#0a0f24;
+    padding-bottom:calc(94px + env(safe-area-inset-bottom));
+    -webkit-tap-highlight-color:transparent; overflow-x:hidden;
+  }
+  /* 별이 총총한 밤하늘 */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(1.7px 1.7px at 14% 9%, rgba(255,255,255,.85), transparent 60%),
+      radial-gradient(1.3px 1.3px at 27% 18%, rgba(255,246,220,.70), transparent 60%),
+      radial-gradient(1.1px 1.1px at 42% 6%, rgba(255,255,255,.55), transparent 60%),
+      radial-gradient(1.9px 1.9px at 68% 11%, rgba(255,255,255,.80), transparent 60%),
+      radial-gradient(1.2px 1.2px at 86% 7%, rgba(255,246,220,.75), transparent 60%),
+      radial-gradient(1.4px 1.4px at 93% 24%, rgba(255,255,255,.60), transparent 60%),
+      radial-gradient(1.2px 1.2px at 6% 34%, rgba(255,255,255,.50), transparent 60%),
+      radial-gradient(1.6px 1.6px at 33% 44%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(1.1px 1.1px at 55% 36%, rgba(255,255,255,.40), transparent 60%),
+      radial-gradient(1.5px 1.5px at 78% 50%, rgba(255,246,220,.45), transparent 60%),
+      radial-gradient(1.2px 1.2px at 97% 62%, rgba(255,255,255,.40), transparent 60%),
+      radial-gradient(1.3px 1.3px at 12% 70%, rgba(255,255,255,.42), transparent 60%),
+      radial-gradient(1.4px 1.4px at 46% 82%, rgba(255,246,220,.40), transparent 60%),
+      radial-gradient(1.1px 1.1px at 72% 92%, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(1.6px 1.6px at 88% 79%, rgba(255,255,255,.40), transparent 60%),
+      radial-gradient(900px 520px at 50% -12%, rgba(52,74,148,.40), transparent 70%),
+      radial-gradient(700px 420px at 92% 30%, rgba(96,68,150,.16), transparent 72%),
+      linear-gradient(180deg,#0a0f24 0%, #0b1128 42%, #080c1c 100%);
+  }
+
+  /* ---------- 히어로 ---------- */
+  .hero{
+    position:relative; z-index:1; overflow:hidden;
+    display:flex; align-items:flex-start; justify-content:center;
+    min-height:clamp(360px, 54vh, 500px);
+    padding:calc(30px + env(safe-area-inset-top)) 20px 26px;
+    text-align:center; color:#fff; background:#050813;
+  }
+  .hero-art{
+    position:absolute; inset:-1px;
+    background-repeat:no-repeat; background-size:cover; background-position:50% 32%;
+  }
+  .hero-veil{
+    position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(6,9,24,.86) 0%, rgba(6,9,24,.66) 22%, rgba(6,9,24,.28) 40%, rgba(6,9,24,.12) 54%, rgba(7,11,26,.72) 80%, #0a0f24 100%),
+      radial-gradient(72% 52% at 50% 108%, rgba(229,145,60,.24), transparent 70%);
+  }
+  .hero-copy{position:relative; z-index:2; max-width:640px;}
+  .kicker{
+    display:inline-block; margin:0; padding:5px 12px; border-radius:99px;
+    font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+    color:#f7e0b2; background:rgba(229,173,85,.16); border:1px solid rgba(229,173,85,.45);
+    backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+  }
+  h1{
+    margin:12px 0 5px; font-family:var(--serif);
+    font-size:clamp(29px,7.9vw,48px); line-height:1.08; font-weight:700; letter-spacing:-.01em;
+    color:#fffdf4; text-shadow:0 6px 26px rgba(0,0,0,.65), 0 1px 0 rgba(0,0,0,.45);
+  }
+  .hero-sub{margin:0; font-size:12.5px; font-weight:600; color:#e4d0a6; letter-spacing:.03em;}
+  .hero-rule{display:block; width:70px; height:1px; margin:13px auto 0;
+    background:linear-gradient(90deg, transparent, rgba(229,173,85,.9), transparent);}
+
+  /* ---------- 진행·속도 바 ---------- */
+  .sticky{
+    position:sticky; top:0; z-index:30;
+    background:rgba(9,13,32,.90);
+    backdrop-filter:blur(14px) saturate(120%); -webkit-backdrop-filter:blur(14px) saturate(120%);
+    border-bottom:1px solid rgba(229,173,85,.16);
+    box-shadow:0 8px 22px rgba(0,0,0,.35);
+  }
+  .sticky-inner{max-width:720px; margin:0 auto; padding:9px 16px 8px;}
+  .prog-row{display:flex; align-items:center; gap:10px;}
+  .prog-text{font-size:11.5px; font-weight:800; color:#f0d9ad; white-space:nowrap;}
+  .track{flex:1; height:6px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden;}
+  .fill{height:100%; width:0%; border-radius:99px;
+    background:linear-gradient(90deg,#c9902f,#f3cd8b); transition:width .25s ease;}
+  .sound-row{display:flex; align-items:center; gap:8px; margin-top:8px; min-width:0;}
+  .sound-label{display:inline-flex; align-items:center; gap:4px; flex:0 0 auto;
+    font-size:10.5px; font-weight:800; color:rgba(246,226,187,.62); letter-spacing:.02em;}
+  .sound-label svg{display:block;}
+  .speed{display:flex; gap:3px; flex:0 0 auto; padding:2px; border-radius:99px;
+    background:rgba(255,255,255,.06); border:1px solid rgba(229,173,85,.20);}
+  .speed-btn{
+    min-height:28px; padding:0 10px; border:0; border-radius:99px; background:transparent;
+    color:#e6d3ad; font:inherit; font-size:11px; font-weight:700; cursor:pointer;
+    -webkit-appearance:none; appearance:none; white-space:nowrap;
+    transition:background .18s ease, color .18s ease;
+  }
+  .speed-btn:focus-visible{outline:2px solid rgba(229,173,85,.65); outline-offset:1px;}
+  .speed-btn[aria-pressed="true"]{
+    background:linear-gradient(145deg,#f4d196,#dda23f); color:#3a2506;
+    box-shadow:0 2px 8px rgba(229,173,85,.32);
+  }
+  .sound-state{
+    flex:1 1 auto; min-width:0; text-align:right;
+    font-size:10.5px; font-weight:600; color:rgba(246,226,187,.55);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+
+  /* ---------- 본문 ---------- */
+  main{position:relative; z-index:1; max-width:720px; margin:0 auto; padding:16px 16px 6px;}
+  .intro{display:flex; gap:8px; align-items:flex-start; margin:2px 2px 14px;
+    font-size:12.5px; line-height:1.65; color:#c6b9a0;}
+  .intro svg{flex:0 0 auto; margin-top:2px;}
+  .intro b{color:#f3d79b; font-weight:800;}
+
+  /* ---------- 누적 성적판 ---------- */
+  .board{
+    position:relative; margin:0 0 14px; padding:13px 14px 12px; border-radius:18px;
+    color:#f4e3c0;
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(229,173,85,.16), transparent 60%),
+      linear-gradient(160deg,#141c3c,#0e1531);
+    border:1px solid rgba(229,173,85,.34);
+    box-shadow:0 12px 26px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .board-head{display:flex; align-items:center; gap:8px;}
+  .board-title{flex:1 1 auto; font-size:12.5px; font-weight:800; color:#f6dcaa;}
+  .board-reset{
+    flex:0 0 auto; min-height:26px; padding:0 9px; border-radius:99px;
+    font:inherit; font-size:10.5px; font-weight:700; color:rgba(246,226,187,.62);
+    background:transparent; border:1px solid rgba(246,226,187,.22); cursor:pointer;
+    -webkit-appearance:none; appearance:none;
+  }
+  .board-reset:hover{color:#f6e6c4; border-color:rgba(229,173,85,.5);}
+  .board-total{margin:7px 0 0; font-size:15px; font-weight:800; color:#ffe9bd; letter-spacing:.01em;}
+  .board-empty{margin:6px 0 0; font-size:12px; color:rgba(246,226,187,.62);}
+  .board-badges{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;}
+  .badge{font-size:11px; font-weight:700; padding:4px 9px; border-radius:99px; line-height:1.35;
+    color:#efdcb6; background:rgba(255,255,255,.06); border:1px solid rgba(229,173,85,.26);}
+  .badge.current{color:#3a2506; background:linear-gradient(145deg,#f4d196,#dda23f); border-color:#e8b45a;}
+  .board-note{margin:8px 0 0; font-size:10.5px; line-height:1.5; color:rgba(246,226,187,.5);}
+  .is-off{display:none !important;}
+  /* 이미 푼 기록 안내 */
+  .resume-note{
+    margin:0 0 12px; padding:12px 14px; border-radius:14px;
+    font-size:12.5px; font-weight:800; line-height:1.55;
+    color:#17694a; background:#e8f8f0; border:1px solid #bfe6d2;
+  }
+
+
+  /* ---------- 결과 ---------- */
+  .result{
+    display:none; position:relative; overflow:hidden;
+    margin:0 0 16px; padding:22px 18px 20px; border-radius:22px; text-align:center;
+    color:var(--moon);
+    background:
+      radial-gradient(120% 100% at 50% 0%, rgba(229,173,85,.20), transparent 62%),
+      linear-gradient(170deg,#151d3d,#0d132b 58%,#0a1024);
+    border:1px solid rgba(229,173,85,.40);
+    box-shadow:0 18px 36px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+    scroll-margin-top:84px;
+  }
+  .result.show{display:block; animation:rise .34s ease both;}
+  @keyframes rise{from{opacity:0; transform:translateY(12px) scale(.99);} to{opacity:1; transform:none;}}
+  .score-line{display:flex; align-items:baseline; justify-content:center; gap:6px;}
+  .score-num{font-family:var(--serif); font-size:clamp(48px,15vw,68px); font-weight:700;
+    line-height:1; letter-spacing:-.03em; color:#f8ddaa;
+    text-shadow:0 0 26px rgba(229,173,85,.45);}
+  .score-den{font-size:20px; font-weight:800; color:rgba(246,226,187,.7);}
+  .score-pct{display:inline-block; margin-top:11px; padding:4px 12px; border-radius:99px;
+    font-size:12px; font-weight:700; color:#f7e6c2; background:rgba(255,255,255,.10);
+    border:1px solid rgba(229,173,85,.28);}
+  .score-msg{margin:12px 0 0; font-size:15.5px; font-weight:800; color:#fff6e0;}
+  .chips{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:11px;}
+  .chip{font-size:12.5px; font-weight:700; padding:5px 12px; border-radius:99px;
+    background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.10);}
+  .chip.ok{color:#c9f2d9; background:rgba(64,170,120,.20); border-color:rgba(80,190,140,.32);}
+  .chip.no{color:#f8cfc2; background:rgba(190,80,55,.26); border-color:rgba(210,110,80,.32);}
+  .score-note{margin:12px 0 0; font-size:12.5px; line-height:1.6; color:rgba(246,226,187,.66);}
+  .score-total{
+    display:inline-block; margin:12px 0 0; padding:5px 12px; border-radius:99px;
+    font-size:12px; font-weight:800; color:#ffe3ac;
+    background:rgba(229,173,85,.14); border:1px solid rgba(229,173,85,.34);
+  }
+
+  /* ---------- 문제 카드 ---------- */
+  .card{
+    position:relative; padding:15px 14px 13px; margin-bottom:13px;
+    background:linear-gradient(180deg,#fdf9ee,#f8efdb);
+    border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:0 14px 28px rgba(0,0,0,.34), inset 0 1px 0 #fffdf6;
+    transition:border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .card::before{
+    content:""; position:absolute; left:14px; right:14px; top:0; height:2px;
+    border-radius:0 0 2px 2px;
+    background:linear-gradient(90deg, transparent, rgba(229,173,85,.55), transparent);
+  }
+  .card.correct{border-color:#a9d8bd; background:linear-gradient(180deg,#f7fdf8,#edf8f1);}
+  .card.wrong{border-color:#efc0b0; background:linear-gradient(180deg,#fffaf8,#fbece6);}
+
+  .q-head{
+    display:flex; align-items:flex-start; gap:10px; width:100%;
+    margin:0 0 11px; padding:2px; border:0; border-radius:12px; background:none;
+    font:inherit; color:inherit; text-align:left; cursor:pointer;
+    -webkit-appearance:none; appearance:none;
+    transition:background .18s ease;
+  }
+  .q-head:hover{background:rgba(229,173,85,.09);}
+  .q-head:focus-visible{outline:3px solid rgba(190,135,55,.45); outline-offset:3px;}
+  .q-num{
+    flex:0 0 auto; width:31px; height:31px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif); font-size:12.5px; font-weight:700; color:#5a3c10;
+    background:radial-gradient(circle at 32% 26%, #fdeccb, #efc37a 62%, #d79a3c);
+    border:1px solid #c98f3c;
+    box-shadow:0 2px 6px rgba(120,80,20,.25), inset 0 1px 0 rgba(255,255,255,.65);
+  }
+  .card.correct .q-num{background:radial-gradient(circle at 32% 26%,#d9f5e5,#7fcca5 62%,#3f9a6e); border-color:#3f9a6e; color:#0f422d;}
+  .card.wrong .q-num{background:radial-gradient(circle at 32% 26%,#fde0d6,#f0a68d 62%,#cf6a4f); border-color:#cf6a4f; color:#5c1f10;}
+  .q-body{flex:1 1 auto; min-width:0;}
+  .q-text{margin:0; font-size:15.5px; line-height:1.45; font-weight:700; color:var(--ink); word-break:break-word;}
+  .q-head .spk{flex:0 0 auto; margin-top:5px; color:#b3936a; opacity:.85;}
+  .q-head.speaking{background:linear-gradient(90deg, rgba(229,173,85,.26), rgba(229,173,85,0) 85%);}
+  .q-head.speaking .spk{color:#a86f14; opacity:1; animation:ping .75s ease-in-out infinite;}
+
+  .options{display:flex; flex-direction:column; gap:8px;}
+  .opt{
+    display:flex; align-items:center; gap:9px; width:100%; min-height:52px;
+    padding:9px 11px; text-align:left; font:inherit; font-size:14.5px; line-height:1.38;
+    color:var(--ink); background:#fffdf6; border:1.5px solid #ecdfc2; border-radius:13px;
+    cursor:pointer; -webkit-appearance:none; appearance:none;
+    transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .opt:hover{border-color:#dcc196; background:#fffaf0;}
+  .opt:focus-visible{outline:3px solid rgba(190,135,55,.4); outline-offset:2px;}
+  .opt:active{transform:scale(.996);}
+  .letter{
+    flex:0 0 auto; width:25px; height:25px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11.5px; font-weight:800; color:#8a6620; text-transform:uppercase;
+    background:#f7e7c4; border:1px solid #e8d29f;
+  }
+  .opt-label{flex:1 1 auto; min-width:0; word-break:break-word;}
+  .opt .spk{flex:0 0 auto; margin-left:auto; color:#c0a478; opacity:.7;}
+  .mark{flex:0 0 auto; font-size:14px; font-weight:800; color:transparent;}
+
+  .opt.speaking{border-color:#e3bb74; background:#fdf4e0;}
+  .opt.speaking .spk{color:#a86f14; opacity:1; animation:ping .75s ease-in-out infinite;}
+  .opt[aria-pressed="true"]{border-color:#d9a24a; background:#fdf3dd; box-shadow:0 0 0 3px rgba(229,173,85,.18);}
+  .opt[aria-pressed="true"] .letter{background:linear-gradient(145deg,#e9b862,#c98f33); color:#fffdf5; border-color:#c98f33;}
+  .opt.correct{border-color:#3f9a6e; background:var(--green-bg); box-shadow:none;}
+  .opt.correct .letter{background:#3f9a6e; color:#fff; border-color:#3f9a6e;}
+  .opt.correct .mark{color:var(--green);}
+  .opt.wrong{border-color:#cf6a4f; background:var(--red-bg); box-shadow:none;}
+  .opt.wrong .letter{background:#cf6a4f; color:#fff; border-color:#cf6a4f;}
+  .opt.wrong .mark{color:var(--red);}
+  .card.correct .opt:not(.correct){opacity:.6;}
+  .card.wrong .opt:not(.correct):not(.wrong){opacity:.55;}
+
+  .feedback{
+    display:none; margin:9px 0 0; padding:9px 11px; border-radius:11px;
+    font-size:12.5px; line-height:1.55; color:var(--ink-2);
+    background:rgba(120,90,40,.07); border:1px solid rgba(180,140,80,.18);
+    word-break:break-word;
+  }
+  .feedback.show{display:block;}
+  .card.correct .feedback{color:#1f6a4a; background:#eaf6ee; border-color:#c7e6d5;}
+  .card.wrong .feedback{color:#96402a; background:#fbeae4; border-color:#f0cdc1;}
+  .feedback b{font-weight:800;}
+
+  /* ---------- 하단 버튼 ---------- */
+  .actionbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(10,14,34,.93);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-top:1px solid rgba(229,173,85,.20);
+  }
+  .actionbar-inner{max-width:720px; margin:0 auto; display:flex; gap:10px;}
+  .btn{
+    flex:1 1 auto; min-height:52px; padding:0 14px; border-radius:14px;
+    font:inherit; font-size:15.5px; font-weight:800; border:1.5px solid transparent;
+    cursor:pointer; -webkit-appearance:none; appearance:none;
+    transition:transform .12s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .btn:active{transform:scale(.986);}
+  .btn:focus-visible{outline:3px solid rgba(229,173,85,.55); outline-offset:2px;}
+  .btn-primary{
+    flex:1 1 62%; color:#3a2506;
+    background:linear-gradient(145deg,#f6d79c,#dfa848);
+    box-shadow:0 10px 22px rgba(200,140,50,.28), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn-primary:disabled{background:rgba(255,255,255,.10); color:rgba(246,226,187,.45); box-shadow:none; cursor:default;}
+  .btn-ghost{flex:0 0 40%; font-size:12.5px; padding:12px 6px; line-height:1.25; letter-spacing:-.02em;
+    display:flex; align-items:center; justify-content:center; text-align:center; color:#f0d9ad; background:rgba(255,255,255,.07); border-color:rgba(229,173,85,.32);}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:50;
+    transform:translate(-50%,10px); opacity:0; pointer-events:none;
+    padding:10px 16px; border-radius:18px; white-space:normal; text-align:center; line-height:1.45; width:max-content;
+    font-size:13px; font-weight:700; color:#241a08; background:#f3d9a6;
+    box-shadow:0 10px 24px rgba(0,0,0,.4);
+    transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 32px); overflow:hidden; text-overflow:ellipsis;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+
+  footer{
+    position:relative; z-index:1;
+    max-width:720px; margin:0 auto; padding:8px 20px 24px;
+    text-align:center; font-size:11.5px; line-height:1.7; color:rgba(246,226,187,.42);
+  }
+  footer b{color:rgba(246,226,187,.62); font-weight:700;}
+
+  @keyframes ping{0%,100%{opacity:.55; transform:scale(.94);} 50%{opacity:1; transform:scale(1.06);}}
+
+  @media (min-width:600px){
+    .sticky-inner{display:flex; align-items:center; gap:18px; padding:11px 20px 10px;}
+    .prog-row{flex:1 1 auto;}
+    .sound-row{margin-top:0; flex:0 0 auto;}
+    .sound-state{max-width:170px;}
+    main{padding:20px 20px 6px;}
+    .card{padding:19px 20px 17px; margin-bottom:15px;}
+    .q-text{font-size:17px;}
+    .opt{font-size:15px; min-height:54px; padding:10px 13px;}
+    .letter{width:27px; height:27px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+  /* ---------- 전체 성적표(mth-scores.html) 링크 ---------- */
+  .board-link{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:4px;
+    min-height:26px; padding:0 10px; border-radius:99px; text-decoration:none; white-space:nowrap;
+    font-size:10.5px; font-weight:800; color:#3a2a0c;
+    background:linear-gradient(145deg,#f5d79b,#e0a84f); border:1px solid rgba(168,114,31,.45);
+  }
+  .board-link:hover{background:linear-gradient(145deg,#f8e2b6,#e6b063);}
+  .score-table{
+    display:inline-flex; align-items:center; gap:6px; margin:12px 0 0; padding:6px 14px;
+    border-radius:99px; text-decoration:none; white-space:nowrap;
+    font-size:12.5px; font-weight:800; color:#33240c;
+    background:linear-gradient(145deg,#f7e0b1,#e0a84f); border:1px solid rgba(255,240,205,.55);
+    box-shadow:0 6px 16px rgba(0,0,0,.20);
+  }
+  .score-table:hover{background:linear-gradient(145deg,#fbe9c4,#e6b063);}
+
+  /* 넓은 화면: 세로 일러스트를 가운데 두고 양옆은 밤하늘로 잇는다. */
+  @media (min-width:760px){
+    .hero{ min-height:600px; }
+    .hero-art{
+      left:50%; right:auto; width:min(100%,660px); transform:translateX(-50%);
+      -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+      mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+    }
+    .hero-veil{
+      background:
+        linear-gradient(90deg,#0a0f24 0%,rgba(10,15,36,0) 20%,rgba(10,15,36,0) 80%,#0a0f24 100%),
+        linear-gradient(180deg, rgba(6,9,24,.82) 0%, rgba(6,9,24,.58) 20%, rgba(6,9,24,.18) 40%, rgba(6,9,24,.10) 54%, rgba(7,11,26,.72) 80%, #0a0f24 100%),
+        radial-gradient(72% 52% at 50% 108%, rgba(229,145,60,.24), transparent 70%);
+    }
+    .hero-copy{ max-width:700px; }
+  }
+</style>
+
+
+<style id="mth-vocab-style">
+  #mth-vocab{max-width:720px;margin:0 auto;padding:0 16px 2px;position:relative;z-index:2;}
+  #mth-vocab .mv-card{background:#fff;border:1px solid #e6eaea;border-radius:18px;padding:16px 15px 12px;
+    box-shadow:0 10px 24px rgba(10,25,35,.10);color:#152232;}
+  #mth-vocab .mv-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+  #mth-vocab .mv-link{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-size:10.5px;font-weight:800;
+    color:#33475a;background:#f2f6f7;border:1px solid #e2e9ea;border-radius:99px;padding:5px 10px;white-space:nowrap;}
+  #mth-vocab .mv-rate{margin-left:auto;display:inline-flex;border:1px solid #e2e9ea;border-radius:99px;overflow:hidden;background:#fff;}
+  #mth-vocab .mv-rate-btn{border:0;background:transparent;font:inherit;font-size:10px;font-weight:800;color:#5c6b7a;padding:4px 8px;cursor:pointer;}
+  #mth-vocab .mv-rate-btn[aria-pressed="true"]{background:#b9791c;color:#fff;}
+  #mth-vocab .mv-link.gold{white-space:nowrap;color:#5b4413;background:linear-gradient(145deg,#f6e2b6,#e0b366);border-color:rgba(160,120,40,.35);}
+  #mth-vocab .mv-title{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3;}
+  #mth-vocab .mv-title span{color:#b9791c;font-size:12px;font-weight:800;}
+  #mth-vocab .mv-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;}
+  #mth-vocab .mv-title{margin:0;min-width:0;}
+  #mth-vocab .mv-chip{margin-left:auto;font-size:10px;font-weight:800;color:#b9791c;background:#f1f6f7;
+    border:1px solid #e2eaea;border-radius:99px;padding:3px 8px;margin-top:4px;}
+  #mth-vocab .mv-sub{margin:3px 0 10px;font-size:11.5px;color:#5c6b7a;}
+  #mth-vocab .word{display:grid;grid-template-columns:36px 1fr;gap:1px 10px;align-items:start;
+    padding:10px 0;border-top:1px dashed #e3e8ee;}
+  #mth-vocab .word:first-of-type{border-top:0;}
+  #mth-vocab .mv-play{grid-row:span 3;align-self:start;margin-top:2px;width:36px;height:36px;border-radius:50%;cursor:pointer;padding:0;
+    border:1px solid color-mix(in srgb, #b9791c 32%, #fff);background:color-mix(in srgb, #b9791c 10%, #fff);color:#b9791c;font-size:15px;
+    display:flex;align-items:center;justify-content:center;}
+  #mth-vocab .mv-play.speaking{background:#b9791c;color:#fff;}
+  #mth-vocab .mv-top2,.mv-top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;}
+  #mth-vocab .mv-word{font-size:16px;font-weight:800;color:#152232;}
+  #mth-vocab .mv-pos{font-size:10px;font-weight:800;color:#b9791c;background:color-mix(in srgb, #b9791c 10%, #fff);border-radius:5px;padding:1px 5px;}
+  #mth-vocab .mv-ko{margin:2px 0 0;font-size:13px;font-weight:700;color:#152232;line-height:1.4;}
+  #mth-vocab .mv-ex{margin:3px 0 0;font-size:12.5px;color:#31465a;line-height:1.45;}
+  #mth-vocab .mv-ex .ko{display:block;font-size:11.5px;color:#5c6b7a;margin-top:1px;}
+  #mth-vocab .mv-note{margin:9px 0 0;font-size:10.5px;color:#93a29a;text-align:right;}
+  @media (prefers-color-scheme:dark){ #mth-vocab .mv-card{background:#fff;} }
+</style>
+
+
+<style id="polpol-solved-at-css">
+  .solved-at{margin:0 2px 13px; padding:9px 12px; border-radius:12px; font-size:11.5px; font-weight:800; line-height:1.45; text-align:center; color:#f3d79b; background:rgba(255,255,255,.06); border:1px solid rgba(229,173,85,.28);}
+  .solved-at.is-off{display:none !important;}
+  .solved-at-result{display:block; margin:11px 0 0; font-size:12px; font-weight:800; color:#f3d79b;}
+  .solved-at-result:empty{display:none;}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-art" role="img" aria-label="분홍 하늘 아래 꽃으로 뒤덮인 언덕에서 연두빛 잎사귀 날개를 펼친 봄 드래곤 팔린과 붉은 곱슬머리 소녀 브린, 작은 요정들과 드레이크가 마주 서 있는 그림" style="background-image:url('assets/dragon-masters/dm-14.jpg')"></div>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="kicker">Dragon Masters · Book #14</p>
+    <h1>The Land of the Spring Dragon</h1>
+    <p class="hero-sub">by Tracey West · 영어 퀴즈 · 15 Questions</p>
+    <span class="hero-rule" aria-hidden="true"></span>
+  </div>
+</header>
+<section id="mth-vocab" aria-labelledby="mthVocabTitle">
+  <div class="mv-card">
+    <div class="mv-top">
+      <a class="mv-link" href="./dm-workbook.html">🐉 드래곤 마스터즈 워크북</a>
+      <a class="mv-link gold" href="./hub.html">🏠 대표 허브</a>
+      <span class="mv-rate" role="group" aria-label="단어 발음 속도">
+        <button type="button" class="mv-rate-btn" data-rate="1" aria-pressed="true">1.0x</button>
+        <button type="button" class="mv-rate-btn" data-rate="0.78" aria-pressed="false">0.8x</button>
+      </span>
+    </div>
+    <div class="mv-head">
+      <h2 class="mv-title" id="mthVocabTitle">🔤 핵심 단어장 <span>Key Vocabulary</span></h2>
+      <span class="mv-chip">10 words</span>
+    </div>
+    <p class="mv-sub">문제를 풀기 전에 이 단어부터 소리 내어 읽어 보세요. 🔊 를 누르면 발음을 들려줘요.</p>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="crop" aria-label="crop 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">crop</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">농작물</p>
+      <p class="mv-ex"><span lang="en">The earthquake had destroyed the crops, and the whole kingdom could go hungry.</span><span class="ko">지진이 농작물을 망가뜨려 나라 전체가 굶주릴 수도 있었다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="wits" aria-label="wits 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">wits</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">지혜, 재치</p>
+      <p class="mv-ex"><span lang="en">To find Fallyn, you will have to use your courage and your wits.</span><span class="ko">팔린을 찾으려면 용기와 재치를 모두 써야 해.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="redcap" aria-label="redcap 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">redcap</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">빨간 모자 요정</p>
+      <p class="mv-ex"><span lang="en">The redcaps marched in a line, singing and banging their feet.</span><span class="ko">빨간 모자 요정들은 노래하며 발을 구르고 줄지어 행진했다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="pooka" aria-label="pooka 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">pooka</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">변신하는 요정 생물</p>
+      <p class="mv-ex"><span lang="en">A pooka is a fairy creature that can take any shape.</span><span class="ko">푸카는 어떤 모습으로든 변할 수 있는 요정 생물이다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="fog" aria-label="fog 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">fog</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">안개</p>
+      <p class="mv-ex"><span lang="en">The fog rolled in when Hinky Pink visited the fairy world.</span><span class="ko">힝키 핑크가 요정 세계에 올 때마다 안개가 몰려왔다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="sprite" aria-label="sprite 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">sprite</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">요정</p>
+      <p class="mv-ex"><span lang="en">My name is Kiora, and we are the wood sprites.</span><span class="ko">내 이름은 키오라이고, 우리는 숲의 요정들이란다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="ogre" aria-label="ogre 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">ogre</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">식인귀, 큰 도깨비</p>
+      <p class="mv-ex"><span lang="en">Breen said an evil ogre had scooped her up and taken her to the cave.</span><span class="ko">브린은 나쁜 식인귀가 자신을 채가 동굴에 가뒀다고 말했다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="sprout" aria-label="sprout 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">sprout</span><span class="mv-pos">동사</span></div>
+      <p class="mv-ko">싹이 트다</p>
+      <p class="mv-ex"><span lang="en">Slowly, tiny green shoots sprouted up from the dirt.</span><span class="ko">천천히 흙 속에서 작은 초록 싹이 돋아났다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="wither" aria-label="wither 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">wither</span><span class="mv-pos">동사</span></div>
+      <p class="mv-ko">시들다</p>
+      <p class="mv-ex"><span lang="en">Breen looked around at the cracked earth and withered crops.</span><span class="ko">브린은 갈라진 땅과 시들어 버린 농작물을 둘러보았다.</span></p>
+    </div>
+    <div class="word">
+      <button type="button" class="mv-play" data-say="rumble" aria-label="rumble 발음 듣기">🔊</button>
+      <div class="mv-top"><span class="mv-word" lang="en">rumble</span><span class="mv-pos">명사</span></div>
+      <p class="mv-ko">낮게 울리는 소리</p>
+      <p class="mv-ex"><span lang="en">Suddenly, they all heard the low rumble of thunder.</span><span class="ko">갑자기 모두 낮게 울리는 천둥소리를 들었다.</span></p>
+    </div>
+    <p class="mv-note">예문은 이 책의 장면을 살려 쓴 문장이에요.</p>
+  </div>
+</section>
+
+
+<div class="sticky" id="sticky">
+  <div class="sticky-inner">
+    <div class="prog-row">
+      <span class="prog-text" id="progressText">0 / 15 답함</span>
+      <div class="track" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-label="푼 문제 수">
+        <div class="fill" id="progressFill"></div>
+      </div>
+    </div>
+    <div class="sound-row">
+      <span class="sound-label">
+        <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 9.4h3.3L12 5.4v13.2L7.3 14.6H4z" fill="currentColor"/>
+          <path d="M15.4 8.7a4.7 4.7 0 0 1 0 6.6M18 6.1a8.3 8.3 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        듣기 속도
+      </span>
+      <div class="speed" id="speedGroup" role="group" aria-label="읽기 속도">
+        <button type="button" class="speed-btn" id="speedNormal" data-rate="1" aria-pressed="true">보통 1.0x</button>
+        <button type="button" class="speed-btn" id="speedSlow" data-rate="0.78" aria-pressed="false">천천히 0.78x</button>
+      </div>
+      <span class="sound-state" id="speechStatus" aria-live="polite">탭하면 영어로 읽어요</span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <p class="intro">
+    <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.8 8.8 0 1 0 10.9 10.9z" fill="#e5ad55" opacity=".9"/>
+    </svg>
+    <span>문제나 보기를 <b>탭하면 원어민 발음</b>으로 읽어 줍니다. 정답은 <b>채점하기</b>를 누른 뒤에 보여요.</span>
+  </p>
+
+  <p class="solved-at is-off" id="solvedAt" aria-live="polite"></p>
+
+  <section class="board" id="board" aria-live="polite">
+    <div class="board-head">
+      <span class="board-title">🐉 드래곤 마스터즈 누적 성적</span>
+      <a class="board-link" href="./dm-workbook.html">🐉 워크북</a>
+    </div>
+    <p class="board-total is-off" id="boardTotal"></p>
+    <p class="board-empty" id="boardEmpty">첫 기록을 기다리고 있어요!</p>
+    <div class="board-badges" id="boardBadges"></div>
+    <p class="board-note is-off" id="boardNote"></p>
+  </section>
+
+  <section class="result" id="result" aria-live="polite">
+    <div class="score-line"><span class="score-num" id="scoreNum">0</span><span class="score-den" id="scoreDen">/ 15</span></div>
+    <div><span class="score-pct" id="scorePct">정답률 0%</span></div>
+    <p class="score-msg" id="scoreMsg"></p>
+    <div class="chips">
+      <span class="chip ok" id="chipOk">정답 0</span>
+      <span class="chip no" id="chipNo">오답 0</span>
+    </div>
+    <p class="score-note" id="scoreNote"></p>
+    <p class="score-total is-off" id="scoreTotal"></p>
+    <p class="solved-at-result" id="resultSolvedAt"></p>
+    <a class="score-table" href="./dm-workbook.html">🐉 드래곤 마스터즈 워크북에서 보기</a>
+  </section>
+
+  <p class="resume-note is-off" id="resumeNote" hidden></p>
+
+  <div id="quiz"></div>
+</main>
+
+<footer>
+  <b>The Land of the Spring Dragon</b> · Dragon Masters #14 · Tracey West<br>
+  틀린 문제는 채점 후 카드에서 정답과 해설을 확인할 수 있어요.<br>
+  <a href="./dm-workbook.html" style="color:#f3d79b; text-decoration:underline;">🐉 드래곤 마스터즈 워크북</a> · <a href="./hub.html" style="color:#f3d79b; text-decoration:underline;">🏠 대표 허브</a>
+</footer>
+
+<div class="actionbar">
+  <div class="actionbar-inner">
+    <button type="button" class="btn btn-primary" id="checkBtn">채점하기 · Check</button>
+    <button type="button" class="btn btn-ghost" id="resetBtn">🔄 다시 풀기 (리셋)</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./assets/polpol-sync.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var QUESTIONS = [
+    {
+      q: "Why do Drake, Petra, and Rori meet in Griffith's workshop at the start of the story?",
+      opts: [
+        "They are searching for a way to bring Bracken's crops back after the earthquake",
+        "They are planning a festival to welcome a new Dragon Master",
+        "They are asking the Dragon Stone to stop the earthquakes for good"
+      ]
+    },
+    {
+      q: "What does the old book say about the Spring Dragon?",
+      opts: [
+        "She is the only dragon that can control the Naga",
+        "She lives in a cave under King Roland's castle",
+        "She is connected to nature and brings spring back to Inis Banba every year"
+      ]
+    },
+    {
+      q: "Why is it unusual that Breen can see and hear Drake and the others through the Dragon Stone?",
+      opts: [
+        "Breen is a wizard who can read the minds of dragons",
+        "They are watching her through her stone well, which works like a portal",
+        "Breen has a piece of the Dragon Stone that is much larger than theirs"
+      ]
+    },
+    {
+      q: "Why can't Breen just bring Fallyn to Bracken to fix the crops?",
+      opts: [
+        "Fallyn is too weak to fly to another kingdom",
+        "Fallyn belongs to everyone in Inis Banba and must decide for herself whether to go",
+        "Breen's Dragon Stone cannot command a dragon that large"
+      ]
+    },
+    {
+      q: "Why must Drake go into the fairy world alone, without Worm?",
+      opts: [
+        "Worm is afraid of fairies and their magic tricks",
+        "Griffith wants Worm to guard the castle while Drake is away",
+        "Fallyn will see only one brave Dragon Master, and there is room for only one dragon"
+      ]
+    },
+    {
+      q: "How does Drake escape from the redcaps?",
+      opts: [
+        "He gives them a red jewel so they will let him pass",
+        "He teaches them hide-and-seek and tells them to count to ten thousand, six hundred, and twenty-three",
+        "He asks Hinky Pink to blow the redcaps away with fog"
+      ]
+    },
+    {
+      q: "According to Hinky Pink, what can chase his fog away?",
+      opts: [
+        "Something bright",
+        "A song sung by wood sprites",
+        "A gift of blue flowers"
+      ]
+    },
+    {
+      q: "How does Drake catch the boy who pretends to be Bo?",
+      opts: [
+        "He mentions the trip to Maldred's workshop and catches the fake Bo saying he was there, when it was Rori",
+        "He asks the boy to name the dragon he rides, and the boy says Vulcan",
+        "He asks the boy to swim across the river like Bo"
+      ]
+    },
+    {
+      q: "What does the pooka turn into after Drake tricks it?",
+      opts: [
+        "A tiny redcap with a pointy hat",
+        "An enormous ogre that shakes the ground",
+        "A shining blue horse"
+      ]
+    },
+    {
+      q: "What flower does the wood sprites' riddle ask Drake to find?",
+      opts: [
+        "A flower the color of a cherry, with yellow eyes, and exactly eight petals",
+        "A flower the color of the sky, with a cherry for an eye, with more petals than a horse's legs and fewer than a spider's legs",
+        "A flower the color of the sun, with leaves like a dragon's spikes, and ten petals"
+      ]
+    },
+    {
+      q: "Why is the blue flower with six petals not the right one?",
+      opts: [
+        "The flower has eight petals, which is too many",
+        "In the fairy world the sky is pink, not blue",
+        "Its center is yellow, not red like a cherry"
+      ]
+    },
+    {
+      q: "Why does Drake stay in front of the cave instead of running away from the ogre?",
+      opts: [
+        "He wants to steal the ogre's lantern for Hinky Pink",
+        "Breen orders him to fight the ogre for her",
+        "He refuses to leave Breen behind to be eaten"
+      ]
+    },
+    {
+      q: "What does Breen reveal about the ogre Blorp?",
+      opts: [
+        "He is a gentle friend, and the whole capture was another test",
+        "He is a wizard who was turned into an ogre by Maldred",
+        "He is the guardian of the fairy mound and the well"
+      ]
+    },
+    {
+      q: "What happens when Fallyn sends her power into the fields of Bracken?",
+      opts: [
+        "Rain falls for the first time in months and fills the river",
+        "The ruined huts rebuild themselves out of the broken wood",
+        "The cracks close up, and crops like wheat, spinach, and onions sprout and grow fast"
+      ]
+    },
+    {
+      q: "Why does Neru come to Bracken at the end of the story?",
+      opts: [
+        "He is worried because his Dragon Master Eko is missing",
+        "He wants Fallyn to bring spring to his own homeland",
+        "Griffith asked him to guard the fields from Maldred"
+      ]
+    }
+  ];
+
+  /* 정답 키와 해설은 화면에 그대로 두지 않고, 채점할 때만 풀어서 쓴다. */
+  var KEY_B64 = "YWNiYmNiYWFjYmJjYWNh";
+  var EXPL_B64 = "WyJcdWM5YzBcdWM5YzRcdWM3M2NcdWI4NWMgXHViYzJkXHVjNzc0IFx1YjlkZFx1YWMwMFx1YzgzOCBcdWFkNzZcdWM4ZmNcdWI5YjQgXHVjMjE4IFx1Yzc4OFx1YjI5NCBcdWJlMGNcdWI3OThcdWQwNzBcdWM3NDQgXHVjMGI0XHViOWI0IFx1YmMyOVx1YmM5NVx1Yzc0NCBcdWFkZjhcdWI5YWNcdWQ1M2NcdWMyYTRcdWM3NTggXHVjNzkxXHVjNWM1XHVjMmU0XHVjNWQwXHVjMTFjIFx1Y2MzZVx1YWNlMCBcdWM3ODhcdWM1YjRcdWM2OTQuIiwgIlx1YmQwNCBcdWI0ZGNcdWI3OThcdWFjZTRcdWM3NDAgXHVjNzkwXHVjNWYwXHVhY2ZjIFx1Yzc3NFx1YzViNFx1YzgzOCBcdWM3ODhcdWM1YjQgXHVkNTc0XHViOWM4XHViMmU0IFx1Yzc3NFx1YjJjOFx1YzJhNCBcdWJjMThcdWJjMTRcdWM1ZDAgXHViZDA0XHVjNzQ0IFx1YmQ4OFx1YjdlY1x1YzYyNFx1YWNlMCBcdWMyZGRcdWJiM2NcdWM3NDQgXHVjNzkwXHViNzdjXHVhYzhjIFx1ZDU3NFx1YzY5NC4iLCAiXHViNGRjXHViNzk4XHVhY2U0IFx1YzJhNFx1ZDFhNFx1YzczY1x1Yjg1Y1x1YjI5NCBcdWJjZjRcdWQxYjUgXHVkNTVjXHVjYWJkIFx1YmMyOVx1ZDVhNVx1YzczY1x1Yjg1Y1x1YjljYyBcdWJjZjRcdWM3NzRcdWIyOTRcdWIzNzAsIFx1YmUwY1x1YjliMFx1Yzc1OCBcdWM2YjBcdWJiM2NcdWM3NzQgXHVkM2VjXHVkMTM4IFx1YzVlZFx1ZDU2MFx1Yzc0NCBcdWQ1NzRcdWMxMWMgXHVjMTFjXHViODVjIFx1YmNmNFx1YWNlMCBcdWI0ZTRcdWI4MjRcdWM2OTQuIiwgIlx1ZDMxNFx1YjliMFx1Yzc0MCBcdWJlMGNcdWI5YjBcdWI5Y2NcdWM3NTggXHViNGRjXHViNzk4XHVhY2U0XHVjNzc0IFx1YzU0NFx1YjJjOFx1Yjc3YyBcdWM3NzRcdWIyYzhcdWMyYTQgXHViYzE4XHViYzE0IFx1YmFhOFx1YjQ1MFx1Yzc1OCBcdWI0ZGNcdWI3OThcdWFjZTRcdWM3NzRcdWI3N2MgXHVjMmE0XHVjMmE0XHViODVjIFx1YWNiMFx1YzgxNVx1ZDU3NFx1YzU3YyBcdWQ1NzRcdWM2OTQuIiwgIlx1ZDMxNFx1YjliMFx1Yzc0MCBcdWM2YTlcdWFlMzAgXHVjNzg4XHViMjk0IFx1YjRkY1x1Yjc5OFx1YWNlNCBcdWI5YzhcdWMyYTRcdWQxMzAgXHVkNTVjIFx1YmE4NVx1YjljYyBcdWI5Y2NcdWIwOTggXHVjOGZjXHVhY2UwLCBcdWM2OTRcdWM4MTUgXHVjMTM4XHVhY2M0XHVjNWQwXHViMjk0IFx1YjRkY1x1Yjc5OFx1YWNlNCBcdWQ1NWMgXHViOWM4XHViOWFjXHViOWNjIFx1YjRlNFx1YzViNFx1YWMwOCBcdWMyMTggXHVjNzg4XHVjNWI0XHVjNjk0LiIsICJcdWI0ZGNcdWI4MDhcdWM3NzRcdWQwNmNcdWIyOTQgXHVjMjI4XHViYzE0XHVhZjJkXHVjOWM4XHVjNzQ0IFx1YWMwMFx1Yjk3NFx1Y2NkMCBcdWM4ZmNcdWFjZTAsIFx1YzY5NFx1YzgxNVx1YjRlNFx1Yzc3NCBcdWQwNzAgXHVjMThjXHViOWFjXHViODVjIFx1YzIyYlx1Yzc5MFx1Yjk3YyBcdWMxMzhcdWIyOTQgXHViM2Q5XHVjNTQ4IFx1YmUwY1x1YjliMFx1YWNmYyBcdWIyZWNcdWM1NDRcdWIwOThcdWM2OTQuIiwgIlx1YzU0OFx1YWMxY1x1YWMwMCBcdWMyZWJcdWIyZTRcdWJhNzQgXHViYjM0XHVjNWI4XHVhYzAwIFx1YmMxZFx1Yzc0MCBcdWFjODNcdWM3M2NcdWI4NWMgXHVjYWQzXHVjNTQ0XHViMGI0XHViNzdjXHVhY2UwIFx1ZDU3NFx1YzExYywgXHViNGRjXHViODA4XHVjNzc0XHVkMDZjXHViMjk0IFx1YzZkY1x1Yzc1OCBcdWIzYzRcdWM2YzBcdWM3M2NcdWI4NWMgXHViNGRjXHViNzk4XHVhY2U0IFx1YzJhNFx1ZDFhNFx1Yzc0NCBcdWJjMWRcdWQ2MDBcdWM2OTQuIiwgIlx1YjlkMFx1YjRkY1x1YjgwOFx1YjRkY1x1Yzc1OCBcdWM3OTFcdWM1YzVcdWMyZTRcdWM1ZDAgXHVkNTY4XHVhZWQ4IFx1YWMwNCBcdWFjODNcdWM3NDAgXHViODVjXHViOWFjXHVjNjAwXHViMjk0XHViMzcwIFx1YWMwMFx1YzlkYyBcdWJjZjRcdWFjMDAgXHViOWRlXHViMmU0XHVhY2UwIFx1ZDU1OFx1Yzc5MCwgXHViNGRjXHViODA4XHVjNzc0XHVkMDZjXHViMjk0IFx1YzgxNVx1Y2NiNFx1Yjk3YyBcdWM1NGNcdWM1NDRcdWNjNDRcdWM2OTQuIiwgIlx1YzE4ZFx1Yzc4NFx1YzIxOFx1Yjk3YyBcdWI0ZTRcdWQwYTggXHVkNDc4XHVjZTc0XHViMjk0IFx1ZDMwY1x1Yjc4MCBcdWJlNWJcdWM3NzQgXHViYzg4XHVjYTRkXHVkNTU4XHViMzU0XHViMmM4IFx1YmU1Ylx1YjA5OFx1YjI5NCBcdWQzMGNcdWI3ODAgXHViOWQwXHViODVjIFx1YmNjMFx1ZDU3NCBcdWIyZWNcdWM1NDRcdWIwOThcdWM2OTQuIiwgIlx1ZDU1OFx1YjI5OFx1YzBjOSBcdWFmNDNcdWM3OGVcdWM1ZDAgXHVjY2I0XHViOWFjIFx1YWMxOVx1Yzc0MCBcdWJlNjhcdWFjMDQgXHVjOTExXHVjMmVjLCBcdWI5ZDBcdWM3NTggXHViMmU0XHViOWFjIFx1YjEyNCBcdWFjMWNcdWJjZjRcdWIyZTQgXHViOWNlXHVhY2UwIFx1YWM3MFx1YmJmOFx1Yzc1OCBcdWIyZTRcdWI5YWMgXHVjNWVjXHViMzVmIFx1YWMxY1x1YmNmNFx1YjJlNCBcdWM4MDFcdWM3NDAgXHVhZjQzXHVjNzhlXHVjNzQ0IFx1Y2MzZVx1YzczY1x1Yjc3YyBcdWQ1ODhcdWM1YjRcdWM2OTQuIiwgIlx1YjRkY1x1YjgwOFx1Yzc3NFx1ZDA2Y1x1YWMwMCBcdWM3MDRcdWI5N2MgXHViY2Y0XHViMmM4IFx1YzY5NFx1YzgxNSBcdWMxMzhcdWFjYzRcdWM3NTggXHVkNTU4XHViMjk4XHVjNzQwIFx1ZDMwY1x1Yjc4MFx1YzBjOVx1Yzc3NCBcdWM1NDRcdWIyYzhcdWI3N2MgXHViZDg0XHVkNjRkXHVjMGM5XHVjNzc0XHVjNWM4XHVjNWI0XHVjNjk0LiIsICJcdWIzYzRcdWI5ZGRcdWNjZDBcdWIzYzQgXHVkMzE0XHViOWIwXHVjNzQ0IFx1Y2MzZVx1YzljMCBcdWJhYmJcdWQ1NjAgXHVjMjE4IFx1Yzc4OFx1YzljMFx1YjljYywgXHViNGRjXHViODA4XHVjNzc0XHVkMDZjXHViMjk0IFx1YmUwY1x1YjliMFx1Yzc0NCBcdWI0NTBcdWFjZTAgXHVhYzA4IFx1YzIxOCBcdWM1YzZcdWM1YjQgXHVjNTVlXHVjNzQ0IFx1YWMwMFx1Yjg1Y1x1YjljOVx1YzU0NFx1YzY5NC4iLCAiXHViZTE0XHViODVjXHVkNTA0XHViMjk0IFx1YzBhY1x1YzJlNCBcdWMyMWNcdWI0NjVcdWM3NzRcdWI3N2NcdWFjZTAsIFx1YmUwY1x1YjliMFx1Yzc0NCBcdWM3YTFcdWM1NDRcdWJhMzlcdWM3NDQgXHViZWQ0XHVkNTVjIFx1Y2M5OVx1ZDU1YyBcdWFjODNcdWM3NDAgXHViNjEwIFx1YjJlNFx1Yjk3OCBcdWMyZGNcdWQ1ZDhcdWM3NzRcdWM1YzhcdWM1YjRcdWM2OTQuIiwgIlx1ZDMxNFx1YjliMFx1Yzc1OCBcdWJlNWJcdWM3NzQgXHViNTQ1XHVjNzNjXHViODVjIFx1ZDM3Y1x1YzljMFx1Yzc5MCBcdWFjMDhcdWI3N2NcdWM5YzQgXHViNTQ1XHVjNzc0IFx1YmQ5OVx1YWNlMCBcdWJjMDAsIFx1YzJkY1x1YWUwOFx1Y2U1OCwgXHVjNTkxXHVkMzBjIFx1YWMxOVx1Yzc0MCBcdWM3OTFcdWJiM2NcdWM3NzQgXHVhZTA4XHVjMTM4IFx1Yzc5MFx1Yjc3Y1x1YjA5OFx1YzY5NC4iLCAiXHVjYzljXHViNDY1IFx1YjRkY1x1Yjc5OFx1YWNlNCBcdWIxMjRcdWI4ZThcdWIyOTQgXHVjNWQwXHVjZjU0XHVhYzAwIFx1YzBhY1x1Yjc3Y1x1YzgzOCBcdWFjNzFcdWM4MTVcdWI0MWNcdWIyZTRcdWJhNzAgXHVjNmRjXHVjNWQwXHVhYzhjIFx1YjljOFx1Yzc0Y1x1Yzc0NCBcdWM4MDRcdWQ1NzRcdWM2OTQuIl0=";
+
+  var TOTAL = QUESTIONS.length;
+  var LETTERS = ["a", "b", "c"];
+  var HINT_IDLE = "탭하면 영어로 읽어요";
+
+  var SPK_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path d="M4 9.4h3.3L12 5.4v13.2L7.3 14.6H4z" fill="currentColor"/>' +
+    '<path d="M15.4 8.7a4.7 4.7 0 0 1 0 6.6M18 6.1a8.3 8.3 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' +
+    '</svg>';
+
+  /* 아기자기한 애플 보조 음성(Bad News, Bells …)은 원어민 낭독에 쓰지 않는다. */
+  var NOVELTY = /bad news|bells|boing|bubbles|cellos|trinoids|whisper|wobble|zarvox|bahh|jester|organ|superstar|good news|deranged|hysterical|princess|ralph/i;
+  var PREFERRED = ["samantha", "ava", "allison", "google us english", "microsoft aria",
+                   "microsoft jenny", "microsoft zira", "microsoft michelle", "siri",
+                   "alex", "nicky", "kathy", "aaron"];
+
+  var answers = new Array(TOTAL);
+  for (var ai = 0; ai < TOTAL; ai++) { answers[ai] = null; }
+  var graded = false;
+  var lastScore = 0;
+
+  var cards = [];
+  var optionEls = [];
+  var feedbackEls = [];
+  var els = {};
+
+  /* ================= 읽어주기 (Web Speech API) ================= */
+  var SYNTH = (typeof window !== "undefined" && window.speechSynthesis) ? window.speechSynthesis : null;
+  var UTTER = (typeof window !== "undefined" && window.SpeechSynthesisUtterance) ? window.SpeechSynthesisUtterance : null;
+  var speech = { supported: !!(SYNTH && UTTER), synth: SYNTH, voice: null, rate: 1, token: 0, lastEl: null };
+
+  function pickVoice() {
+    var s = speech.synth;
+    if (!speech.supported || !s || typeof s.getVoices !== "function") { return null; }
+    var list = [];
+    try { list = s.getVoices() || []; } catch (e) { list = []; }
+    var best = null;
+    var bestScore = -1000000;
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i] || {};
+      var name = String(v.name || "").toLowerCase();
+      var lang = String(v.lang || "").toLowerCase().replace(/_/g, "-");
+      if (lang.indexOf("en") !== 0) { continue; }
+      var score = 0;
+      if (lang === "en-us" || lang.indexOf("en-us-") === 0) { score += 60; }
+      else { score += 20; }
+      if (NOVELTY.test(name)) { score -= 500; }
+      for (var p = 0; p < PREFERRED.length; p++) {
+        if (name.indexOf(PREFERRED[p]) >= 0) { score += 300 - p * 12; break; }
+      }
+      if (/natural|premium|enhanced|neural/.test(name)) { score += 40; }
+      if (v.localService) { score += 5; }
+      if (score > bestScore) { bestScore = score; best = v; }
+    }
+    return best;
+  }
+
+  function refreshVoice() {
+    var v = pickVoice();
+    if (v) { speech.voice = v; }
+  }
+
+  function setStatus(msg) {
+    if (!els.speechStatus) { return; }
+    els.speechStatus.textContent = msg;
+  }
+
+  function rateLabel() {
+    return speech.rate < 0.9 ? "천천히 0.78x" : "보통 1.0x";
+  }
+
+  function speakText(text, el) {
+    if (!text) { return false; }
+    if (!speech.supported) {
+      setStatus("이 브라우저는 읽어주기를 지원하지 않아요");
+      return false;
+    }
+    var s = speech.synth;
+    var token = ++speech.token;
+    try { s.cancel(); } catch (e) {}
+    if (speech.lastEl && speech.lastEl !== el) { speech.lastEl.classList.remove("speaking"); }
+    speech.lastEl = el;
+    try { if (s.paused && typeof s.resume === "function") { s.resume(); } } catch (e) {}
+    if (!speech.voice) { refreshVoice(); }
+
+    var started = false;
+    function markOff() {
+      if (el) { el.classList.remove("speaking"); }
+      if (token === speech.token) { setStatus(rateLabel()); }
+    }
+    function fire() {
+      var u;
+      try { u = new UTTER(text); } catch (e) { return false; }
+      u.lang = "en-US";
+      u.rate = speech.rate;
+      u.pitch = 1;
+      u.volume = 1;
+      if (speech.voice) { u.voice = speech.voice; }
+      u.onstart = function () {
+        if (token !== speech.token) { return; }
+        started = true;
+        if (el) { el.classList.add("speaking"); }
+        setStatus("읽는 중…");
+      };
+      u.onend = function () {
+        if (token !== speech.token) { return; }
+        markOff();
+      };
+      u.onerror = function () {
+        if (token !== speech.token) { return; }
+        markOff();
+      };
+      try { s.speak(u); } catch (e) { return false; }
+      return true;
+    }
+
+    var ok = fire();
+    /* iOS Safari·Chrome: cancel() 직후 첫 발화가 묵음이 되는 경우가 있어 한 번만 다시 시도한다. */
+    if (ok && typeof setTimeout === "function") {
+      setTimeout(function () {
+        if (token !== speech.token || started) { return; }
+        var busy = false;
+        try { busy = !!s.speaking || !!s.pending; } catch (e) { busy = false; }
+        if (!busy) { fire(); }
+      }, 400);
+    }
+    return ok;
+  }
+
+  function setRate(rate) {
+    speech.rate = rate;
+    if (els.speedNormal && els.speedSlow) {
+      els.speedNormal.setAttribute("aria-pressed", rate === 1 ? "true" : "false");
+      els.speedSlow.setAttribute("aria-pressed", rate === 1 ? "false" : "true");
+    }
+    setStatus(rateLabel());
+  }
+
+  /* ================= 누적 성적 (localStorage · mth_quiz_scores_v1) =================
+     여러 권의 퀴즈 페이지가 같은 키를 함께 쓴다.
+     다른 책 페이지는 아래 BOOK 값만 바꾸면 그대로 연동된다. (예: dolphins-9 / 9 / Dolphins at Daybreak) */
+  var SCORES_KEY = "dm_quiz_scores_v1";
+  var BOOK = { id: "dm-14", bookNum: 14, title: "Dragon Masters #14: The Land of the Spring Dragon" };
+  var storage = { ok: true, checked: false };
+
+  function checkStorage() {
+    if (storage.checked) { return storage.ok; }
+    storage.checked = true;
+    storage.ok = false;
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return false; }
+      var probe = "__mth_quiz_probe__";
+      window.localStorage.setItem(probe, "1");
+      window.localStorage.removeItem(probe);
+      storage.ok = true;
+    } catch (e) { storage.ok = false; }
+    return storage.ok;
+  }
+
+  function readScores() {
+    var empty = { books: {} };
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return empty; }
+      var raw = window.localStorage.getItem(SCORES_KEY);
+      if (!raw) { return empty; }
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || !data.books || typeof data.books !== "object") { return empty; }
+      return data;
+    } catch (e) { return empty; }
+  }
+
+  function writeScores(data) {
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return false; }
+      window.localStorage.setItem(SCORES_KEY, JSON.stringify(data));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function saveScore(correct) {
+    var data = readScores();
+    if (!data.books) { data.books = {}; }
+    data.books[BOOK.id] = {
+      bookNum: BOOK.bookNum,
+      title: BOOK.title,
+      correct: correct,
+      total: TOTAL,
+      updatedAt: new Date().toISOString()
+    };
+    return writeScores(data);
+  }
+
+  function removeScore() {
+    var data = readScores();
+    if (data.books && data.books[BOOK.id]) {
+      delete data.books[BOOK.id];
+      return writeScores(data);
+    }
+    return true;
+  }
+
+  /* ================= 문항별 풀던 기록 (localStorage · dm_quiz_state_v1) ================= */
+  var STATE_KEY = "dm_quiz_state_v1";
+
+  function readStates() {
+    var empty = { books: {} };
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return empty; }
+      var raw = window.localStorage.getItem(STATE_KEY);
+      if (!raw) { return empty; }
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || !data.books || typeof data.books !== "object") { return empty; }
+      return data;
+    } catch (e) { return empty; }
+  }
+
+  function writeStates(data) {
+    try {
+      if (typeof window === "undefined" || !window.localStorage) { return false; }
+      window.localStorage.setItem(STATE_KEY, JSON.stringify(data));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function readBookState() {
+    var data = readStates();
+    var s = (data.books && data.books[BOOK.id]) || null;
+    if (!s || typeof s !== "object") { return null; }
+    var arr = s.answers;
+    if (!arr || typeof arr.length !== "number" || arr.length !== TOTAL) { return null; }
+    var list = [];
+    for (var i = 0; i < TOTAL; i++) {
+      var v = arr[i];
+      list.push(typeof v === "number" && v >= 0 && v < 4 ? v : null);
+    }
+    return { answers: list, graded: !!s.graded, score: Number(s.score) || 0, updatedAt: s.updatedAt || "" };
+  }
+
+  function saveBookState() {
+    var data = readStates();
+    if (!data.books) { data.books = {}; }
+    var list = [];
+    for (var i = 0; i < TOTAL; i++) { list.push(answers[i] === null || answers[i] === undefined ? null : answers[i]); }
+    data.books[BOOK.id] = {
+      bookNum: BOOK.bookNum,
+      title: BOOK.title,
+      answers: list,
+      graded: !!graded,
+      score: graded ? lastScore : null,
+      updatedAt: new Date().toISOString()
+    };
+    return writeStates(data);
+  }
+
+  /* 이 책의 풀이 기록만 지운다. 누적 점수(mth_quiz_scores_v1)는 건드리지 않는다. */
+  function resetBookState() {
+    var data = readStates();
+    if (!data.books) { data.books = {}; }
+    var blank = [];
+    for (var i = 0; i < TOTAL; i++) { blank.push(null); }
+    data.books[BOOK.id] = {
+      bookNum: BOOK.bookNum,
+      title: BOOK.title,
+      answers: blank,
+      graded: false,
+      score: null,
+      reset: true,
+      updatedAt: new Date().toISOString()
+    };
+    return writeStates(data);
+  }
+
+  function savedScoreOf() {
+    var data = readScores();
+    var b = (data.books && data.books[BOOK.id]) || null;
+    if (!b) { return null; }
+    var c = Number(b.correct), t = Number(b.total);
+    if (!isFinite(c) || !isFinite(t) || t <= 0) { return null; }
+    return { correct: c, total: t };
+  }
+
+  function totalsOf(data) {
+    var books = (data && data.books) || {};
+    var ids = [];
+    var correct = 0, total = 0, count = 0;
+    for (var id in books) {
+      if (Object.prototype.hasOwnProperty.call(books, id)) { ids.push(id); }
+    }
+    ids.sort(function (a, b) {
+      var A = books[a] || {}, B = books[b] || {};
+      return (Number(A.bookNum) || 999) - (Number(B.bookNum) || 999);
+    });
+    for (var i = 0; i < ids.length; i++) {
+      var b = books[ids[i]] || {};
+      var c = Number(b.correct), t = Number(b.total);
+      if (!isFinite(c) || !isFinite(t) || t <= 0 || c < 0) { continue; }
+      correct += c;
+      total += t;
+      count++;
+    }
+    return { ids: ids, correct: correct, total: total, count: count,
+             pct: total > 0 ? Math.round(correct / total * 100) : 0 };
+  }
+
+  function bookLabel(b) {
+    var t = String((b && b.title) || "");
+    var n = Number((b && b.bookNum) || 0) || 0;
+    if (t.indexOf("The Alien Next Door #") === 0) {
+      return t.replace(/^The Alien Next Door #\d+:?\s*/, "Alien #" + n + " · ");
+    }
+    if (t.indexOf("Dragon Masters #") === 0) {
+      return t.replace(/^Dragon Masters #\d+:?\s*/, "DM #" + n + " · ");
+    }
+    return "#" + n + " " + t;
+  }
+
+  function renderBoard() {
+    if (!els.boardTotal || !els.boardBadges) { return; }
+    var data = readScores();
+    var books = (data && data.books) || {};
+    var t = totalsOf(data);
+
+    if (t.count === 0) {
+      els.boardTotal.textContent = "";
+      els.boardTotal.classList.add("is-off");
+      els.boardEmpty.classList.remove("is-off");
+      if (els.boardReset) { els.boardReset.classList.add("is-off"); }
+    } else {
+      els.boardTotal.textContent = "총 " + t.correct + " / " + t.total + "문제 · " + t.pct + "%";
+      els.boardTotal.classList.remove("is-off");
+      els.boardEmpty.classList.add("is-off");
+      if (els.boardReset) { els.boardReset.classList.remove("is-off"); }
+    }
+
+    els.boardBadges.textContent = "";
+    for (var i = 0; i < t.ids.length; i++) {
+      var b = books[t.ids[i]] || {};
+      var bt = Number(b.total) || 0;
+      var pct = bt > 0 ? Math.round(Number(b.correct) / bt * 100) : 0;
+      var chip = makeEl("span", "badge",
+        bookLabel(b) + " " + b.correct + "/" + b.total + " (" + pct + "%)");
+      if (t.ids[i] === BOOK.id) { chip.classList.add("current"); }
+      els.boardBadges.appendChild(chip);
+    }
+  }
+
+  function resetScores() {
+    var ok = true;
+    if (typeof window !== "undefined" && typeof window.confirm === "function") {
+      ok = window.confirm("정말 모든 책의 누적 기록을 초기화할까요? 지운 기록은 되돌릴 수 없어요.");
+    }
+    if (!ok) { return; }
+    try {
+      if (window.localStorage) { window.localStorage.removeItem(SCORES_KEY); window.localStorage.removeItem(STATE_KEY); }
+    } catch (e) {}
+    renderBoard();
+    if (els.scoreTotal) {
+      els.scoreTotal.textContent = "";
+      els.scoreTotal.classList.add("is-off");
+    }
+    toast("누적 기록을 지웠어요");
+  }
+
+  /* ================= 화면 만들기 ================= */
+  /* base64 → ASCII 문자열 (해설은 \u 이스케이프된 JSON이라 ASCII만 나온다) */
+  function decodeB64Text(src) {
+    var table = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    var s = String(src).replace(/=+$/, "");
+    var bits = 0, buf = 0, out = "";
+    for (var i = 0; i < s.length; i++) {
+      var v = table.indexOf(s.charAt(i));
+      if (v < 0) { continue; }
+      buf = (buf << 6) | v;
+      bits += 6;
+      if (bits >= 8) {
+        bits -= 8;
+        out += String.fromCharCode((buf >> bits) & 255);
+      }
+    }
+    return out;
+  }
+
+  function decodeKey() {
+    var out = decodeB64Text(KEY_B64);
+    var key = [];
+    for (var j = 0; j < out.length; j++) {
+      key.push(LETTERS.indexOf(out.charAt(j)));
+    }
+    return key;
+  }
+
+  var EXPLANATIONS = null;
+  function explanations() {
+    if (EXPLANATIONS) { return EXPLANATIONS; }
+    EXPLANATIONS = [];
+    try {
+      var parsed = JSON.parse(decodeB64Text(EXPL_B64));
+      if (parsed && parsed.length === TOTAL) { EXPLANATIONS = parsed; }
+    } catch (e) { EXPLANATIONS = []; }
+    return EXPLANATIONS;
+  }
+
+  /* ================= 푼 날짜·시간 표시 (한국 시간 기준) ================= */
+  function polpolTimeParts(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) { return null; }
+    try {
+      var f = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+      var p = {};
+      f.formatToParts(d).forEach(function (x) { if (x.type !== "literal") { p[x.type] = x.value; } });
+      if (p.year && p.month && p.day && p.hour && p.minute) {
+        return { y: p.year, m: p.month, d: p.day, hh: (p.hour === "24" ? "00" : p.hour), mm: p.minute };
+      }
+    } catch (e) {}
+    return { y: String(d.getFullYear()), m: pad2(d.getMonth() + 1), d: pad2(d.getDate()), hh: pad2(d.getHours()), mm: pad2(d.getMinutes()) };
+  }
+  function polpolFull(iso) {
+    var p = polpolTimeParts(iso);
+    return p ? (p.y + "." + p.m + "." + p.d + " " + p.hh + ":" + p.mm) : "";
+  }
+  function solvedScoreRec() {
+    var data = readScores();
+    return (data.books && data.books[BOOK.id]) || null;
+  }
+  function lastSolvedIso() {
+    var rec = solvedScoreRec();
+    return rec && typeof rec.updatedAt === "string" ? rec.updatedAt : "";
+  }
+  function hasScoreRecord() { return !!solvedScoreRec(); }
+  function renderSolvedAt() {
+    var full = polpolFull(lastSolvedIso());
+    var top = document.getElementById("solvedAt");
+    if (top) {
+      if (full) {
+        top.textContent = "🕒 마지막으로 푼 때 · " + full;
+        top.setAttribute("title", "한국 시간 기준 · " + full);
+        top.classList.remove("is-off");
+      } else if (hasScoreRecord()) {
+        top.textContent = "🕒 시간 기록 없음";
+        top.setAttribute("title", "예전 기록이라 푼 시간이 저장되어 있지 않아요");
+        top.classList.remove("is-off");
+      } else {
+        top.textContent = "";
+        top.classList.add("is-off");
+      }
+    }
+    var res = document.getElementById("resultSolvedAt");
+    if (res) { res.textContent = full ? ("🕒 푼 날짜 · " + full) : ""; }
+  }
+
+  function makeEl(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) { el.className = className; }
+    if (text !== undefined && text !== null) { el.textContent = text; }
+    return el;
+  }
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function buildCard(item, index) {
+    var card = makeEl("section", "card");
+    card.setAttribute("data-q", String(index));
+
+    var head = makeEl("div", "q-head");
+    head.setAttribute("role", "button");
+    head.setAttribute("tabindex", "0");
+    head.setAttribute("aria-label", "문제 " + (index + 1) + " 영어로 듣기");
+
+    var num = makeEl("span", "q-num", pad2(index + 1));
+    num.setAttribute("aria-hidden", "true");
+
+    var body = makeEl("div", "q-body");
+    var text = makeEl("h2", "q-text", item.q);
+    text.setAttribute("lang", "en");
+    body.appendChild(text);
+
+    var qSpk = makeEl("span", "spk");
+    qSpk.setAttribute("aria-hidden", "true");
+    qSpk.innerHTML = SPK_SVG;
+
+    head.appendChild(num);
+    head.appendChild(body);
+    head.appendChild(qSpk);
+
+    head.addEventListener("click", function () {
+      speakText(item.q, head);
+    });
+    head.addEventListener("keydown", function (ev) {
+      var k = ev && (ev.key || ev.code);
+      if (k === "Enter" || k === " " || k === "Spacebar") {
+        if (typeof ev.preventDefault === "function") { ev.preventDefault(); }
+        speakText(item.q, head);
+      }
+    });
+
+    var list = makeEl("div", "options");
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", "Question " + (index + 1) + " options");
+
+    var buttons = [];
+    for (var oi = 0; oi < item.opts.length; oi++) {
+      (function (qIndex, optIndex) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt";
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("data-opt", String(optIndex));
+        btn.appendChild(makeEl("span", "letter", LETTERS[optIndex]));
+
+        var label = makeEl("span", "opt-label", item.opts[optIndex]);
+        label.setAttribute("lang", "en");
+        btn.appendChild(label);
+
+        var spk = makeEl("span", "spk");
+        spk.setAttribute("aria-hidden", "true");
+        spk.innerHTML = SPK_SVG;
+        btn.appendChild(spk);
+
+        btn.appendChild(makeEl("span", "mark", ""));
+
+        btn.addEventListener("click", function () {
+          chooseOption(qIndex, optIndex);
+        });
+        list.appendChild(btn);
+        buttons.push(btn);
+      })(index, oi);
+    }
+
+    var fb = makeEl("p", "feedback", "");
+    fb.setAttribute("aria-live", "polite");
+
+    card.appendChild(head);
+    card.appendChild(list);
+    card.appendChild(fb);
+
+    cards[index] = card;
+    optionEls[index] = buttons;
+    feedbackEls[index] = fb;
+    return card;
+  }
+
+  function render() {
+    var quiz = document.getElementById("quiz");
+    for (var i = 0; i < TOTAL; i++) {
+      quiz.appendChild(buildCard(QUESTIONS[i], i));
+    }
+  }
+
+  function answeredCount() {
+    var n = 0;
+    for (var i = 0; i < TOTAL; i++) {
+      if (answers[i] !== null) { n++; }
+    }
+    return n;
+  }
+
+  function updateProgress() {
+    var n = answeredCount();
+    if (graded) {
+      els.progressText.textContent = "채점 완료 · " + lastScore + " / " + TOTAL;
+    } else {
+      els.progressText.textContent = n + " / " + TOTAL + " 답함";
+    }
+    els.progressFill.style.width = (n / TOTAL * 100) + "%";
+    if (els.progressBar && els.progressBar.setAttribute) {
+      els.progressBar.setAttribute("aria-valuenow", String(n));
+    }
+  }
+
+  function chooseOption(qIndex, optIndex) {
+    var btn = optionEls[qIndex][optIndex];
+    /* 채점 뒤에도 발음은 다시 들을 수 있다. (선택만 잠긴다) */
+    speakText(QUESTIONS[qIndex].opts[optIndex], btn);
+    if (graded) { return; }
+    answers[qIndex] = optIndex;
+    var buttons = optionEls[qIndex];
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", i === optIndex ? "true" : "false");
+    }
+    updateProgress();
+    saveBookState();
+  }
+
+  /* 저장된 답안·채점 결과를 화면에 되살린다 */
+  function restoreBookState() {
+    var s = readBookState();
+    if (!s) { return false; }
+    for (var i = 0; i < TOTAL; i++) { answers[i] = s.answers[i]; }
+    if (s.graded) {
+      applyGrade(false, answeredCount(), false);
+      return true;
+    }
+    for (var q = 0; q < TOTAL; q++) {
+      var pick = answers[q];
+      if (pick === null) { continue; }
+      var buttons = optionEls[q];
+      for (var k = 0; k < buttons.length; k++) {
+        buttons[k].setAttribute("aria-pressed", k === pick ? "true" : "false");
+      }
+    }
+    updateProgress();
+    return true;
+  }
+
+  /* 점수는 남아 있는데 이 기기에 답안이 없을 때 (업데이트 전에 푼 책) */
+  function showResumeNote() {
+    if (!els.resumeNote) { return; }
+    var prev = savedScoreOf();
+    if (!prev || readBookState()) { hideResumeNote(); return; }
+    els.resumeNote.textContent = "✅ 이미 푼 책이에요 (저장된 점수: " + prev.correct + " / " + prev.total
+      + "점) · 다시 풀려면 아래 '🔄 다시 풀기 (리셋)' 버튼을 눌러 주세요";
+    els.resumeNote.hidden = false;
+    els.resumeNote.classList.remove("is-off");
+  }
+
+  function hideResumeNote() {
+    if (!els.resumeNote) { return; }
+    els.resumeNote.hidden = true;
+    els.resumeNote.classList.add("is-off");
+  }
+
+  function messageFor(pct, correct) {
+    if (correct === TOTAL) { return "완벽해요! 드래곤 마스터도 놀랄 실력이에요 🐉"; }
+    if (pct >= 90) { return "정말 잘했어요! 거의 다 맞혔어요 🐉✨"; }
+    if (pct >= 75) { return "좋아요! 조금만 더 하면 완벽해요 🌟"; }
+    if (pct >= 50) { return "괜찮아요! 책을 한 번 더 펼쳐 볼까요? 📖"; }
+    return "다시 읽으면서 천천히 풀어 봐요 🌙";
+  }
+
+  function showResult(correct, answered, scroll) {
+    renderSolvedAt();
+    var pct = Math.round(correct / TOTAL * 100);
+    if (!els.result) { return; }
+    els.scoreNum.textContent = String(correct);
+    els.scoreDen.textContent = "/ " + TOTAL;
+    els.scorePct.textContent = "정답률 " + pct + "%";
+    els.scoreMsg.textContent = messageFor(pct, correct);
+    els.chipOk.textContent = "정답 " + correct;
+    els.chipNo.textContent = "오답 " + (TOTAL - correct);
+
+    var blank = TOTAL - answered;
+    if (correct === TOTAL) {
+      els.scoreNote.textContent = TOTAL + "문제를 모두 맞혔어요! Wonderful!";
+    } else if (blank > 0) {
+      els.scoreNote.textContent = "선택하지 않은 " + blank + "문제는 오답으로 처리했어요. 다시 풀기로 새로 시작할 수 있어요.";
+    } else {
+      els.scoreNote.textContent = "틀린 문제는 카드에서 내 답과 정답을 함께 확인해 보세요. 보기를 탭하면 발음을 다시 들을 수 있어요.";
+    }
+
+    els.result.classList.add("show");
+    els.checkBtn.disabled = true;
+    els.checkBtn.textContent = "채점 완료";
+    updateProgress();
+
+    if (els.scoreTotal) {
+      var tt = totalsOf(readScores());
+      if (tt.count > 0) {
+        els.scoreTotal.textContent = "🏆 누적 " + tt.correct + " / " + tt.total + "문제 · " + tt.pct + "%";
+        els.scoreTotal.classList.remove("is-off");
+      } else {
+        els.scoreTotal.textContent = "";
+        els.scoreTotal.classList.add("is-off");
+      }
+    }
+
+    if (scroll && els.result.scrollIntoView) {
+      els.result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function grade() {
+    if (graded) { return; }
+    var answered = answeredCount();
+    if (answered === 0) {
+      toast("먼저 보기를 하나 골라 주세요");
+      return;
+    }
+    applyGrade(true, answered, true);
+  }
+
+  function applyGrade(saveRecord, answered, scrollTo) {
+    graded = true;
+    if (typeof answered !== "number") { answered = answeredCount(); }
+    var key = decodeKey();
+    var expls = explanations();
+    var correct = 0;
+
+    for (var i = 0; i < TOTAL; i++) {
+      var isRight = answers[i] === key[i];
+      var card = cards[i];
+      if (isRight) { correct++; }
+      card.className = "card " + (isRight ? "correct" : "wrong");
+      card.classList.remove("speaking");
+
+      var buttons = optionEls[i];
+      for (var j = 0; j < buttons.length; j++) {
+        var btn = buttons[j];
+        btn.setAttribute("aria-disabled", "true");
+        if (j === key[i]) {
+          btn.className = "opt correct";
+          btn.setAttribute("aria-pressed", answers[i] === j ? "true" : "false");
+          btn.lastChild.textContent = "✓";
+        } else if (j === answers[i]) {
+          btn.className = "opt wrong";
+          btn.setAttribute("aria-pressed", "true");
+          btn.lastChild.textContent = "✕";
+        } else {
+          btn.className = "opt";
+          btn.setAttribute("aria-pressed", "false");
+          btn.lastChild.textContent = "";
+        }
+      }
+
+      var fb = feedbackEls[i];
+      if (isRight) {
+        fb.textContent = "Correct! 정답이에요." + (expls[i] ? " " + expls[i] : "");
+      } else {
+        var mine = answers[i] === null
+          ? "선택 안 함"
+          : LETTERS[answers[i]] + ") " + QUESTIONS[i].opts[answers[i]];
+        fb.textContent = "내 답: " + mine + "  ·  정답: " + LETTERS[key[i]] + ") " + QUESTIONS[i].opts[key[i]]
+          + (expls[i] ? " — " + expls[i] : "");
+      }
+      fb.classList.add("show");
+    }
+
+    if (speech.supported) {
+      try { speech.synth.cancel(); } catch (e) {}
+    }
+    if (speech.lastEl) {
+      speech.lastEl.classList.remove("speaking");
+      speech.lastEl = null;
+    }
+    lastScore = correct;
+    var saved = true;
+    if (saveRecord) { saved = saveScore(correct); }
+    hideResumeNote();
+    renderBoard();
+    showResult(correct, answered, scrollTo !== false);
+    saveBookState();
+    if (!saved) { toast("누적 기록을 저장하지 못했어요"); }
+  }
+
+  function resetQuiz() {
+    resetBookState();
+    removeScore();
+    graded = false;
+    lastScore = 0;
+    for (var i = 0; i < TOTAL; i++) {
+      answers[i] = null;
+      cards[i].className = "card";
+      var fb = feedbackEls[i];
+      fb.textContent = "";
+      fb.classList.remove("show");
+      var buttons = optionEls[i];
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].className = "opt";
+        buttons[j].setAttribute("aria-pressed", "false");
+        buttons[j].setAttribute("aria-disabled", "false");
+        buttons[j].lastChild.textContent = "";
+      }
+    }
+    els.result.classList.remove("show");
+    if (els.scoreTotal) {
+      els.scoreTotal.textContent = "";
+      els.scoreTotal.classList.add("is-off");
+    }
+    els.checkBtn.disabled = false;
+    els.checkBtn.textContent = "채점하기 · Check";
+    updateProgress();
+    hideResumeNote();
+    renderBoard();
+    renderSolvedAt();
+    toast("이 책의 풀이 기록과 점수를 지웠어요");
+    if (els.top && els.top.scrollIntoView) {
+      els.top.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  var toastTimer = null;
+  function toast(message) {
+    if (!els.toast) { return; }
+    els.toast.textContent = message;
+    els.toast.classList.add("show");
+    if (typeof setTimeout === "function") {
+      if (toastTimer) { clearTimeout(toastTimer); }
+      toastTimer = setTimeout(function () {
+        els.toast.classList.remove("show");
+      }, 2200);
+    }
+  }
+
+  function init() {
+    renderSolvedAt();
+    els.progressText = document.getElementById("progressText");
+    els.progressFill = document.getElementById("progressFill");
+    els.progressBar = document.getElementById("progressBar");
+    els.result = document.getElementById("result");
+    els.scoreNum = document.getElementById("scoreNum");
+    els.scoreDen = document.getElementById("scoreDen");
+    els.scorePct = document.getElementById("scorePct");
+    els.scoreMsg = document.getElementById("scoreMsg");
+    els.chipOk = document.getElementById("chipOk");
+    els.chipNo = document.getElementById("chipNo");
+    els.scoreNote = document.getElementById("scoreNote");
+    els.checkBtn = document.getElementById("checkBtn");
+    els.resetBtn = document.getElementById("resetBtn");
+    els.toast = document.getElementById("toast");
+    els.top = document.getElementById("top");
+    els.speedNormal = document.getElementById("speedNormal");
+    els.speedSlow = document.getElementById("speedSlow");
+    els.speechStatus = document.getElementById("speechStatus");
+    els.boardTotal = document.getElementById("boardTotal");
+    els.boardEmpty = document.getElementById("boardEmpty");
+    els.boardBadges = document.getElementById("boardBadges");
+    els.boardReset = document.getElementById("boardReset");
+    els.boardNote = document.getElementById("boardNote");
+    els.scoreTotal = document.getElementById("scoreTotal");
+    els.resumeNote = document.getElementById("resumeNote");
+
+    render();
+    updateProgress();
+
+    if (els.speedNormal && els.speedSlow) {
+      els.speedNormal.setAttribute("aria-pressed", speech.rate === 1 ? "true" : "false");
+      els.speedSlow.setAttribute("aria-pressed", speech.rate === 1 ? "false" : "true");
+    }
+
+    els.checkBtn.addEventListener("click", grade);
+    els.resetBtn.addEventListener("click", resetQuiz);
+    if (els.boardReset) {
+      els.boardReset.addEventListener("click", resetScores);
+    }
+    if (els.speedNormal) {
+      els.speedNormal.addEventListener("click", function () { setRate(1); });
+    }
+    if (els.speedSlow) {
+      els.speedSlow.addEventListener("click", function () { setRate(0.78); });
+    }
+
+    if (speech.supported) {
+      refreshVoice();
+      if (typeof speech.synth.addEventListener === "function") {
+        speech.synth.addEventListener("voiceschanged", refreshVoice);
+      } else {
+        speech.synth.onvoiceschanged = refreshVoice;
+      }
+      setStatus(HINT_IDLE);
+    } else {
+      setStatus("읽어주기를 지원하지 않아요");
+    }
+
+    if (!checkStorage() && els.boardNote) {
+      els.boardNote.textContent = "이 브라우저에서는 누적 기록을 저장할 수 없어요. (시크릿 모드에서는 저장이 제한될 수 있어요)";
+      els.boardNote.classList.remove("is-off");
+    }
+    renderBoard();
+    if (!restoreBookState()) { showResumeNote(); }
+  }
+
+  window.addEventListener("polpol-sync-updated", function () { renderSolvedAt(); renderBoard(); });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+
+<script id="mth-vocab-script">
+(function () {
+  "use strict";
+  var synth = (typeof window !== "undefined" && window.speechSynthesis) ? window.speechSynthesis : null;
+  var Utter = (typeof window !== "undefined" && window.SpeechSynthesisUtterance) ? window.SpeechSynthesisUtterance : null;
+  var NOVELTY = /bad news|bells|boing|bubbles|cellos|trinoids|whisper|wobble|zarvox|bahh|jester|organ|superstar|good news|deranged|hysterical|princess|ralph/i;
+  var PREFERRED = ["samantha","ava","allison","google us english","microsoft aria","microsoft jenny","siri","alex","nicky","kathy","aaron"];
+  var voice = null, last = null, rate = 1;
+  function pick() {
+    if (!synth || typeof synth.getVoices !== "function") { return null; }
+    var list = []; try { list = synth.getVoices() || []; } catch (e) { return null; }
+    var best = null, bestScore = -1e9;
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i] || {}, name = String(v.name || "").toLowerCase(), lang = String(v.lang || "").toLowerCase();
+      if (lang.indexOf("en") !== 0) { continue; }
+      var score = (lang.indexOf("en-us") === 0) ? 60 : 20;
+      if (NOVELTY.test(name)) { score -= 500; }
+      for (var p = 0; p < PREFERRED.length; p++) { if (name.indexOf(PREFERRED[p]) >= 0) { score += 300 - p * 10; break; } }
+      if (/natural|premium|enhanced|neural/.test(name)) { score += 40; }
+      if (score > bestScore) { bestScore = score; best = v; }
+    }
+    return best;
+  }
+  function speak(text, btn) {
+    if (!text || !synth || !Utter) { return; }
+    try { synth.cancel(); } catch (e) {}
+    if (last && last !== btn) { last.classList.remove("speaking"); }
+    last = btn;
+    if (!voice) { voice = pick(); }
+    var u = new Utter(text);
+    u.lang = "en-US"; u.rate = rate; u.pitch = 1; u.volume = 1;
+    if (voice) { u.voice = voice; }
+    u.onstart = function () { if (btn) { btn.classList.add("speaking"); } };
+    u.onend = function () { if (btn) { btn.classList.remove("speaking"); } };
+    u.onerror = function () { if (btn) { btn.classList.remove("speaking"); } };
+    try { synth.speak(u); } catch (e) {}
+  }
+  if (synth) {
+    voice = pick();
+    if (typeof synth.addEventListener === "function") { synth.addEventListener("voiceschanged", function () { voice = pick(); }); }
+  }
+  var rateBtns = document.querySelectorAll("#mth-vocab .mv-rate-btn");
+  for (var r = 0; r < rateBtns.length; r++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        rate = parseFloat(btn.getAttribute("data-rate")) || 1;
+        for (var q = 0; q < rateBtns.length; q++) {
+          rateBtns[q].setAttribute("aria-pressed", rateBtns[q] === btn ? "true" : "false");
+        }
+      });
+    })(rateBtns[r]);
+  }
+  var buttons = document.querySelectorAll("#mth-vocab .mv-play");
+  for (var i = 0; i < buttons.length; i++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        speak(btn.getAttribute("data-say") || "", btn);
+        var row = btn.parentNode;
+        var ex = row ? row.querySelector(".mv-ex [lang='en']") : null;
+        if (ex) {
+          setTimeout(function () { if (last === btn) { speak(ex.textContent, null); } }, 1100);
+        }
+      });
+    })(buttons[i]);
+  }
+})();
+</script>
+
+</body>
+</html>
