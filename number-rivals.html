@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-<title>숫자 라이벌 — 게임 설계도 v1.3 · POLPOL</title>
-<meta name="description" content="초4 아드님이 직접 기획한 로블록스 게임 「숫자 라이벌 (Number Rivals)」 v1.3 설계도 — 숫자 총 진화(1 → 1.5 → 2 …) · 데미지 100 환생 · 나사 상점 · 구급상자(나사 120 / 로벅스 99 · 3분) · 9개 세계(석촌 호수 · 귤나무 · 블랙홀 우주 · 바다 속 · 화산 섬 · 얼음 빙하 · 리그 · Falling down · 기본 평지) · 로벅스 패스 6종 + 상품 10종 + 기부함/친구 선물 (모두 ID 0 자리표시 · Studio 안전 테스트 모드) · 원클릭 루아 코드 복사 + Studio 실행 체크리스트">
+<title>숫자 라이벌 — 게임 설계도 v1.4 · POLPOL</title>
+<meta name="description" content="초4 아드님이 직접 기획한 로블록스 게임 「숫자 라이벌 (Number Rivals)」 v1.4 설계도 — 숫자 총 진화(1 → 1.5 → 2 …) · 데미지 100 환생 · 나사 상점 · 구급상자(나사 120 / 로벅스 99 · 3분) · 10개 세계(석촌 호수 · 귤나무 · 블랙홀 우주 · 바다 속 · 화산 섬 · 얼음 빙하 · 리그 · Falling down · 기본 평지 · 쿠키 미로) · 🍪 세계 10 쿠키 미로: 보스 3명(용감한 쿠키 · 딸기맛 쿠키 · 마법사맛 쿠키 · 상어 기준 1×/2×) · 캔디 브레이커 망치 · 보물 상자 회복 · 로벅스 패스 6종 + 상품 10종 + 기부함/친구 선물 (모두 ID 0 자리표시 · Studio 안전 테스트 모드) · 원클릭 루아 코드 복사 + Studio 실행 체크리스트">
 <style>
   @font-face{font-family:'Galmuri11';font-style:normal;font-weight:400;font-display:swap;
     src:url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2') format('woff2');}
@@ -122,6 +122,7 @@
   .c-pass{grid-template-columns:minmax(0,1.35fr) 56px minmax(0,1.25fr);}
   .c-cmp{grid-template-columns:44px 54px 64px minmax(0,1fr);}
   .c-med{grid-template-columns:minmax(0,0.95fr) minmax(0,1.2fr);}
+  .c-boss{grid-template-columns:minmax(0,1.1fr) 34px 38px minmax(0,1.5fr);}
   .tr.warn{background:#FFF6DC;}
   .tr.sel{background:#EAF7EE;}
   .sw{display:inline-block; width:11px; height:11px; border-radius:3px; border:1.5px solid var(--border);
@@ -176,8 +177,8 @@
       <div class="hero-copy">
         <span class="brand">NUMBER RIVALS · GAME DESIGN</span>
         <h1>🔫 숫자 라이벌</h1>
-        <p class="lead">초등 4학년 아드님이 직접 기획한 로블록스 게임!<br>숫자 총을 키우고, 환생하고, 9개 세계를 누비며 사냥해요!</p>
-        <span class="version-chip">v1.3 — 🦈 세계 4 바다 속 상어 총 5마리 · 9개 세계(🏆 리그 · 🍯 Falling down · 🟩 기본 평지) · 로벅스 패스 6 + 상품 10 · 🧪 Studio 안전 테스트 모드</span>
+        <p class="lead">초등 4학년 아드님이 직접 기획한 로블록스 게임!<br>숫자 총을 키우고, 환생하고, 10개 세계를 누비며 사냥해요!</p>
+        <span class="version-chip">v1.4 — 🍪 세계 10 쿠키 미로 (보스 3명 · 🍬 캔디 브레이커 망치 · 🎁 보물 상자) · 10개 세계(🏆 리그 · 🍯 Falling down · 🟩 기본 평지 · 🍪 쿠키 미로) · 로벅스 패스 6 + 상품 10 · 🧪 Studio 안전 테스트 모드</span>
       </div>
       <div class="emblem" aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">
@@ -189,21 +190,22 @@
         </svg>
       </div>
     </div>
-    <p class="date-line">v1.3 · 2026.12.28 · ServerScriptService 스크립트 1개로 완성!</p>
+    <p class="date-line">v1.4 · 2027.01.01 · ServerScriptService 스크립트 1개로 완성!</p>
   </header>
 
-<p class="note"><b>「숫자 라이벌」 v1.3</b> — 아드님이 직접 기획한 규칙을 하나도 빠뜨리지 않고 <b>Roblox Studio 서버 스크립트 1개</b>로 만들었어요. 로비에서 <b>15초</b> 기다리면 <b>맵 투표(20초)</b> → 가장 많은 표를 받은 맵으로 전원 이동 → <b>라운드 5분</b> → <b>휴식 30초</b> → 다시 투표! 기본 무기 <b>「1」 모양 숫자 총</b>으로 처치할 때마다 <b>데미지 +0.5</b> · 총 외형 진화 · <b>데미지 100 → 환생</b> · 처치당 <b>나사 +5개</b> · <b>구급상자(나사 120 / 로벅스 99 · 쿨타임 3분)</b> · 9개 세계 <b>석촌 호수 · 귤나무 · 블랙홀 우주 · 바다 속 · 화산 섬 · 얼음 빙하 · 🏆 리그 · 🍯 Falling down · 🟩 기본 평지</b> · 로벅스 <b>패스 6종 + 상품 10종 + 기부함/친구 선물</b>(모두 <b>ID 0 자리표시 · Studio 안전 테스트 모드</b>)까지 전부 들어 있어요!</p>
-<nav class="toc" aria-label="목차"><a href="#rules">핵심 규칙</a><a href="#flow">한 판의 흐름</a><a href="#maps">9개 세계</a><a href="#gun">숫자 총 · 환생</a><a href="#medkit">구급상자 밸런스</a><a href="#shop">상점 업그레이드</a><a href="#robux">로벅스 상품</a><a href="#checklist">Studio 실행</a><a href="#code">루아 코드 복사</a></nav>
-<section id="rules"><h2>📜 핵심 규칙 요약</h2><div class="rgrid"><div class="rc" data-c="1"><span class="ic">🕹️</span><div><p class="rt">한 판의 흐름</p><p class="rb">로비 대기 <b>15초</b> → <b>맵 투표 20초</b> → <b>라운드 5분</b> → <b>휴식 30초</b> → 다시 맵 투표 → 라운드 반복! 최다 득표 맵으로 전원이 이동해요.</p></div></div><div class="rc" data-c="2"><span class="ic">🔫</span><div><p class="rt">숫자 총</p><p class="rb">기본 무기는 <b>「1」 모양 총</b>. 자동 발사 O/X · 🔍 줌 토글 · 조준선 · 사거리 <b>120</b>. 숫자 라벨이 총 위에 떠 있어요!</p></div></div><div class="rc" data-c="3"><span class="ic">💥</span><div><p class="rt">처치 진화</p><p class="rb">적·봇을 처치할 때마다 <b>데미지 +0.5</b> (0환생) &amp; 총 외형 진화 <b>「1」 → 「1.5」 → 「2」 → …</b> · 이번 판에 얻은 총 숫자는 <b>다음 판에도 그대로 유지</b>!</p></div></div><div class="rc" data-c="4"><span class="ic">🌀</span><div><p class="rt">환생</p><p class="rb">데미지 <b>100</b> 달성 → 환생! 데미지가 <b>1</b>로 초기화되는 대신 처치당 상승량이 영구히 커져요 (<b>+0.5 → +1 → +1.5 → +2</b>).</p></div></div><div class="rc" data-c="5"><span class="ic">🔩</span><div><p class="rt">나사 &amp; 상점</p><p class="rb">처치당 <b>나사 +5개</b>. 나사로 <b>체력 업그레이드 · 연사 강화 · 무기 강화</b>를 사고, 구급상자(<b>나사 120개</b>)도 살 수 있어요.</p></div></div><div class="rc" data-c="6"><span class="ic">🧰</span><div><p class="rt">구급상자</p><p class="rb"><b>나사 120개</b> 또는 <b>로벅스 99</b> · 쿨타임 <b>3분</b> · 체력 <b>100% 풀 회복</b>! (원본 999나사/800로벅스를 추천 밸런스로 조정 — 아래에서 이유를 설명해요)</p></div></div><div class="rc" data-c="7"><span class="ic">🤖</span><div><p class="rt">봇 타겟 · 개발자 패널</p><p class="rb">AI 더미(이동 타겟)가 <b>맵마다 5마리</b> 자동 스폰! 혼자서도 Studio에서 바로 테스트할 수 있고, 🛠 개발자 버튼으로 <b>즉시 맵 변경 · 투표 스킵 · 강제 환생</b>도 돼요.</p></div></div><div class="rc" data-c="8"><span class="ic">💰</span><div><p class="rt">로벅스 상품</p><p class="rb"><b>패스 6종 + 상품 10종 + 기부함/친구 선물</b>. 모두 <b>ID = 0 자리표시</b> · <b>🧪 Studio 안전 테스트 모드</b> — 실제 결제(MarketplaceService) 호출은 절대 없어요!</p></div></div></div></section>
-<section id="flow"><h2>🔁 한 판의 흐름</h2><div class="flow"><div class="fi"><span class="fn">01</span><div><p class="ft">🏠 로비 대기실</p><p class="fb">안전 바닥 · 🏆 랭킹판 · 🛒 상점 · 🌀 환생 제단 · 💖 기부함. 첫 입장 뒤 <b>15초</b> 대기</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">02</span><div><p class="ft">🗳️ 맵 투표</p><p class="fb"><b>20초</b> 동안 9개 맵 중 원하는 맵을 눌러요. 가장 많은 표를 받은 맵으로 확정 (동점이면 랜덤)</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">03</span><div><p class="ft">🎮 라운드</p><p class="fb"><b>5분</b> 동안 그 맵에서 사냥! 맵마다 고유 기믹이 발동해요</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">04</span><div><p class="ft">☕ 휴식</p><p class="fb"><b>30초</b> — 로비로 돌아와 체력 풀 회복 + 상점 · 환생 · 구급상자</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">05</span><div><p class="ft">🗳️ 다시 맵 투표</p><p class="fb">휴식이 끝나면 바로 투표 → 2번으로 돌아가 무한 반복!</p></div></div></div></div></section>
-<section id="maps"><h2>🗺️ 정식 확정 9개 세계</h2><p class="sub">9개 맵 모두 실제 지형 + 기믹이 스크립트로 만들어져요. 맵은 서로 겹치지 않게 600칸씩 떨어져 있고, 스폰 위치는 맵마다 안전한 발판 위예요.</p><div class="map-card"><div class="map-head"><span class="map-num" style="background:#FF8FB8">세계 1</span><span class="map-name">🌸 석촌 호수</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">아침 밝은 하늘 · 분홍색 원형 벚꽃 산책길 + 가로등</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>가운데 호수(펜스 없음 · 빠지면 즉사!)</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">호수에 빠지면 즉사</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">둘레 산책길 · 가로등 · 이동 타겟 더미</span></div><div class="map-x">🔢 원형 산책길 반지름 40~68 · 24각도 × 3줄 = 72조각 · 가로등 12개 · 호수 반지름 40 · 높이 Y &lt; 중심-8 이면 즉사</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#FFB347">세계 2</span><span class="map-name">🍊 귤나무</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">맑은 하늘 · 펜스 안 귤나무 7그루</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>하늘에서 떨어지는 귤 — 1초 전 바닥 그림자 경고 → 맞으면 체력 50% 감소!</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">펜스 밖으로 나가면 즉사 · 귤 맞으면 체력 50% 감소</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">귤나무 7그루 그늘 아래 사냥</span></div><div class="map-x">🔢 귤나무 7그루 · 펜스 ±45 (밖으로 나가면 즉사!) · 4초마다 귤 2개 · <b>1초 전 바닥 그림자 경고</b> → 맞으면 <b>체력 -50%</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#7C5CFF">세계 3</span><span class="map-name">🪐 블랙홀 우주</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">별이 가득한 우주 · 가운데 거대 블랙홀</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>5분 안에 게임이 안 끝나면 모든 플레이어와 행성이 블랙홀로 빨려 들어감!</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">태양에 닿으면 즉사 · 지구는 튕겨 나감 · 목성은 천천히 끌어당김</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">화성·수성 행성 발판 · 지구 바운스</span></div><div class="map-x">🔢 블랙홀 반지름 14 · ☀️ 태양 12(즉사) · 🌍 지구 10(튕김) · 🔴 화성 8 · ⚪ 수성 6 · 🟠 목성 16(끌어당김) · 5분 종료 시 <b>블랙홀 5초 연출</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#2F9EDB">세계 4</span><span class="map-name">🦈 바다 속</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">스쿠버 다이버 분위기 · 공기방울 · 해초 · 해저 바위</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>작살 + 숫자 총 지급 · 상어 총 5마리 AI — 작살 12방 처치 → 데미지 +1.0 · 물리면 체력 20% 감소</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">상어에게 물리면 체력 20% 감소 (5번 물리면 사망)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">바닥 보석 — 주우면 체력 50% 회복!</span></div><div class="map-x">🔢 상어 총 5마리 · 🔱 작살 <b>12방</b> 처치 → <b>데미지 +1</b> · 물리면 <b>체력 -20%</b> (5번이면 사망) · 보석 6개 → <b>체력 +50%</b> · 상어 체력 12</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#E4572E">세계 5</span><span class="map-name">🌋 화산 섬</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">붉은 하늘 · 검은 현무암 섬들 + 좁은 돌다리 + 아래 용암 바다</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>1분마다 화산 폭발 → 불덩이 낙하 (1.5초 전 빨간 경고 원 · 맞으면 체력 30% 감소) · 황금 얼음 크리스탈 = 체력 40% 회복 + 5초 이동속도 1.5배</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">용암 바다에 빠지면 즉사 · 불덩이 맞으면 체력 30% 감소</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">황금 얼음 크리스탈 — 체력 40% 회복 + 5초 속도 1.5배</span></div><div class="map-x">🔢 <b>60초마다 화산 폭발</b> → 불덩이 8개 · <b>1.5초 전 빨간 경고 원</b> → 맞으면 <b>체력 -30%</b> · 황금 얼음 크리스탈 3개 → <b>체력 +40% + 5초 이동속도 ×1.5</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#56B7E8">세계 6</span><span class="map-name">❄️ 얼음 빙하</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">오로라 하늘 · 눈밭과 하늘빛 빙하 발판 + 아래 얼음 바다</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>발판 미끄러움 + 밟으면 3초 뒤 금 가며 부서짐(5초 뒤 복구!) · 30초마다 눈보라 10초 → 황금 눈결정</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">얼음 바다에 빠지면 즉사 · 부서진 발판 아래로 추락</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">황금 눈결정 — 나사 +10개 + 체력 30% 회복!</span></div><div class="map-x">🔢 발판 12개 · 미끄러움(마찰 0.08) · 밟으면 <b>3초 뒤 금 가며 부서짐</b> → <b>5초 뒤 복구</b> · <b>30초마다 눈보라 10초</b> → 황금 눈결정(나사 <b>+10</b> · 체력 <b>+30%</b>)</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#F2B33D">세계 7</span><span class="map-name">🏆 리그</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">경기장 조명 · 경기장 1~4 (1·2 예선 대전 · 3 결승전 · 4 시상대)</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>1대1 토너먼트: 예선 승자끼리 결승전 → 리그 우승! 체력 이월 · 홀수면 3인 난전 · 우승 보너스 나사 +30개</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">예선에서 깎인 체력이 결승전에도 그대로 이어짐 (구급상자·풀피 회복권으로 회복!)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">리그 우승 보너스 나사 +30개 · 경기마다 처치 보상</span></div><div class="map-x">🔢 경기장 4개 (1·2 예선 → 3 결승전 → 4 시상대) · 1대1 토너먼트 · <b>체력 이월</b> · 홀수 인원이면 <b>3인 난전</b> · 도전자 봇 체력 10 · 봇 총 데미지 10(2.5초마다) · <b>우승 보너스 나사 +30개</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#C96A3D">세계 8</span><span class="map-name">🍯 Falling down</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">노을빛 하늘 · 벌집 모양 육각 발판 12조각이 떠 있는 허공</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>15초마다 랜덤 1조각이 1.5초 전 빨간색으로 변하고 추락! 마지막 1조각까지 11번 추락</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">추락하는 조각 위에 있거나 맵 밖으로 떨어지면 즉사 (낙하 구출권·더블 점프로 대비!)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">마지막 1조각까지 살아남기 · 봇 타겟 처치</span></div><div class="map-x">🔢 벌집 육각 발판 <b>12조각</b> · <b>15초마다</b> 랜덤 1조각 추락(<b>1.5초 전 빨간색 경고</b>) → 마지막 1조각까지 <b>11번</b> 추락 · 추락/허공 <b>즉사</b> · 로벅스로 <b>🪂 낙하 구출권 · 🦘 더블 점프</b> 대비!</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#5BC236">세계 9</span><span class="map-name">🟩 기본 평지</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">맑은 한낮 하늘 · 밝은 잔디색 180×180 평지 + 은은한 격자</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>없음 — 장애물·함정·즉사 구역·특수 기믹 0! 순수 숫자 총 실력전</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">없음 (가장자리 보이지 않는 투명 벽으로 떨어짐 방지)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">넓고 완전히 평탄한 전장에서 자유롭게 사격</span></div><div class="map-x">🔢 바닥 <b>180 × 180</b> (두께 4 · 밝은 잔디) · 격자 줄무늬 20칸 간격 · 낮은 테두리 4 + <b>보이지 않는 투명 벽</b> 높이 30 (떨어짐 방지) · <b>장애물·함정·기믹 0</b></div></div></section>
-<section id="gun"><h2>🔫 숫자 총 진화 &amp; 환생표</h2><p class="sub">처치할 때마다 총의 숫자가 커지고 외형(색·빛)도 진화해요. 환생하면 숫자는 1로 돌아가지만 처치당 상승량이 영구히 커져서 더 빨리 강해져요!</p><h3>✨ 총 외형 진화 (7단계)</h3><div class="tab"><div class="tr head c-ev"><span>총 숫자 (데미지)</span><span class="c">외형</span><span>이름</span></div><div class="tr c-ev"><span>1 ~ 1.5</span><span class="c"><span class="sw" style="background:#9698A8"></span></span><span>회색 기본 총</span></div><div class="tr c-ev"><span>2 ~ 4.5</span><span class="c"><span class="sw" style="background:#CD7F32"></span></span><span>구리 총</span></div><div class="tr c-ev"><span>5 ~ 9.5</span><span class="c"><span class="sw" style="background:#CDD7E8"></span></span><span>은빛 총</span></div><div class="tr c-ev"><span>10 ~ 24.5</span><span class="c"><span class="sw" style="background:#FFCD3C"></span></span><span>황금 총</span></div><div class="tr c-ev"><span>25 ~ 49.5</span><span class="c"><span class="sw" style="background:#3CD28C"></span></span><span>에메랄드 총 ✨</span></div><div class="tr c-ev"><span>50 ~ 99.5</span><span class="c"><span class="sw" style="background:#FF5AC8"></span></span><span>무지개 총 ✨</span></div><div class="tr c-ev"><span>100 이상</span><span class="c"><span class="sw" style="background:#FFFFFF"></span></span><span>★ 환생 총 ★ ✨</span></div></div><h3>🌀 환생 — 데미지 100 도달 시</h3><div class="tab"><div class="tr head c-ev"><span>환생 횟수</span><span class="c">처치당 상승</span><span>비고</span></div><div class="tr c-ev"><span>0환생</span><span class="c">+0.5</span><span>기본 (0환생)</span></div><div class="tr c-ev"><span>1환생</span><span class="c">+1</span><span>1환생</span></div><div class="tr c-ev"><span>2환생</span><span class="c">+1.5</span><span>2환생</span></div><div class="tr c-ev"><span>3환생+</span><span class="c">+2</span><span>3환생 이상 (캡)</span></div></div><p class="sub" style="margin-top:6px">환생하면 → 데미지 <b>1</b>로 초기화 · 환생 횟수 +1 · 처치당 상승량이 위 표대로 영구히 증가! 아드님 노트 원본은 <b>「킬당 데미지 상승 +2씩」</b>이었어요 → 추천 밸런스는 <b>0환생 +0.5부터 시작해 3환생에서 +2 캡</b>. 원본 숫자(2)도 상수 <code>G.KILL_UPGRADE_USER_NOTE</code> 에 그대로 기록해 두었으니, <code>G.KILL_UPGRADE_BY_REBIRTH</code> 표만 고치면 바로 바꿀 수 있어요.</p><h3>🎯 총 스탯 · 줌 · 자동 발사</h3><div class="tab"><div class="tr head c-med"><span>항목</span><span class="r">값</span></div><div class="tr c-med"><span>기본 발사 간격</span><span class="r">0.35초</span></div><div class="tr c-med"><span>기본 사거리</span><span class="r">120</span></div><div class="tr c-med"><span>자동 에임 각도</span><span class="r">좌우 ±25°</span></div><div class="tr c-med"><span>🔍 줌 ON</span><span class="r">각도 ±12° · 사거리 ×1.6</span></div><div class="tr c-med"><span>🎯 에임 보조 패스</span><span class="r">각도 ×1.8 · 사거리 ×1.3</span></div><div class="tr c-med"><span>🎯 에임 보조 + 줌</span><span class="r">줌 확대 ×3</span></div><div class="tr c-med"><span>자동 발사</span><span class="r">ON / OFF 토글 (기본 ON) — OFF일 땐 💥 발사 버튼</span></div><div class="tr c-med"><span>조준선</span><span class="r">화면 가운데 노란 십자 조준선</span></div></div><div class="okbox"><p class="ot">🗡️ 처치 보상 한눈에</p><ul><li>일반 처치: 데미지 <b>+0.5</b> (0환생 기준) · 나사 <b>+5</b> · 처치 수 +1</li><li>🦈 상어(바다 속 · 총 5마리)를 🔱 작살 <b>12방</b>으로 처치: 데미지 <b>+1</b> (일반의 2배!)</li><li>처치한 봇은 <b>3초</b> 뒤 다시 등장 (봇 체력 6)</li></ul></div></section>
+<p class="note"><b>「숫자 라이벌」 v1.4</b> — 아드님이 직접 기획한 규칙을 하나도 빠뜨리지 않고 <b>Roblox Studio 서버 스크립트 1개</b>로 만들었어요. 로비에서 <b>15초</b> 기다리면 <b>맵 투표(20초)</b> → 가장 많은 표를 받은 맵으로 전원 이동 → <b>라운드 5분</b> → <b>휴식 30초</b> → 다시 투표! 기본 무기 <b>「1」 모양 숫자 총</b>으로 처치할 때마다 <b>데미지 +0.5</b> · 총 외형 진화 · <b>데미지 100 → 환생</b> · 처치당 <b>나사 +5개</b> · <b>구급상자(나사 120 / 로벅스 99 · 쿨타임 3분)</b> · 10개 세계 <b>석촌 호수 · 귤나무 · 블랙홀 우주 · 바다 속 · 화산 섬 · 얼음 빙하 · 🏆 리그 · 🍯 Falling down · 🟩 기본 평지 · 🍪 쿠키 미로</b> · 로벅스 <b>패스 6종 + 상품 10종 + 기부함/친구 선물</b>(모두 <b>ID 0 자리표시 · Studio 안전 테스트 모드</b>)까지 전부 들어 있어요!</p>
+<nav class="toc" aria-label="목차"><a href="#rules">핵심 규칙</a><a href="#flow">한 판의 흐름</a><a href="#maps">10개 세계</a><a href="#gun">숫자 총 · 환생</a><a href="#medkit">구급상자 밸런스</a><a href="#shop">상점 업그레이드</a><a href="#robux">로벅스 상품</a><a href="#checklist">Studio 실행</a><a href="#code">루아 코드 복사</a></nav>
+<section id="rules"><h2>📜 핵심 규칙 요약</h2><div class="rgrid"><div class="rc" data-c="1"><span class="ic">🕹️</span><div><p class="rt">한 판의 흐름</p><p class="rb">로비 대기 <b>15초</b> → <b>맵 투표 20초</b> → <b>라운드 5분</b> → <b>휴식 30초</b> → 다시 맵 투표 → 라운드 반복! 최다 득표 맵으로 전원이 이동해요.</p></div></div><div class="rc" data-c="2"><span class="ic">🔫</span><div><p class="rt">숫자 총</p><p class="rb">기본 무기는 <b>「1」 모양 총</b>. 자동 발사 O/X · 🔍 줌 토글 · 조준선 · 사거리 <b>120</b>. 숫자 라벨이 총 위에 떠 있어요!</p></div></div><div class="rc" data-c="3"><span class="ic">💥</span><div><p class="rt">처치 진화</p><p class="rb">적·봇을 처치할 때마다 <b>데미지 +0.5</b> (0환생) &amp; 총 외형 진화 <b>「1」 → 「1.5」 → 「2」 → …</b> · 이번 판에 얻은 총 숫자는 <b>다음 판에도 그대로 유지</b>!</p></div></div><div class="rc" data-c="4"><span class="ic">🌀</span><div><p class="rt">환생</p><p class="rb">데미지 <b>100</b> 달성 → 환생! 데미지가 <b>1</b>로 초기화되는 대신 처치당 상승량이 영구히 커져요 (<b>+0.5 → +1 → +1.5 → +2</b>).</p></div></div><div class="rc" data-c="5"><span class="ic">🔩</span><div><p class="rt">나사 &amp; 상점</p><p class="rb">처치당 <b>나사 +5개</b>. 나사로 <b>체력 업그레이드 · 연사 강화 · 무기 강화</b>를 사고, 구급상자(<b>나사 120개</b>)도 살 수 있어요.</p></div></div><div class="rc" data-c="6"><span class="ic">🧰</span><div><p class="rt">구급상자</p><p class="rb"><b>나사 120개</b> 또는 <b>로벅스 99</b> · 쿨타임 <b>3분</b> · 체력 <b>100% 풀 회복</b>! (원본 999나사/800로벅스를 추천 밸런스로 조정 — 아래에서 이유를 설명해요)</p></div></div><div class="rc" data-c="7"><span class="ic">🤖</span><div><p class="rt">봇 타겟 · 개발자 패널</p><p class="rb">AI 더미(이동 타겟)가 <b>맵마다 5마리</b> 자동 스폰! 혼자서도 Studio에서 바로 테스트할 수 있고, 🛠 개발자 버튼으로 <b>즉시 맵 변경 · 투표 스킵 · 강제 환생</b>도 돼요.</p></div></div><div class="rc" data-c="8"><span class="ic">🎁</span><div><p class="rt">세계 10 쿠키 미로</p><p class="rb">초콜릿 벽 <b>8×8 미로</b>에서 보스 3명(<b>🍪 용감한 쿠키 · 🍓 딸기맛 쿠키 · 🧙 마법사맛 쿠키</b>)이 돌아다니며 싸워요. 보스는 <b>🍬 캔디 브레이커 망치</b>로만 처치! 보물 상자를 열면 <b>체력 +50% 회복</b>(25초 뒤 다시 열림).</p></div></div><div class="rc" data-c="9"><span class="ic">💰</span><div><p class="rt">로벅스 상품</p><p class="rb"><b>패스 6종 + 상품 10종 + 기부함/친구 선물</b>. 모두 <b>ID = 0 자리표시</b> · <b>🧪 Studio 안전 테스트 모드</b> — 실제 결제(MarketplaceService) 호출은 절대 없어요!</p></div></div></div></section>
+<section id="flow"><h2>🔁 한 판의 흐름</h2><div class="flow"><div class="fi"><span class="fn">01</span><div><p class="ft">🏠 로비 대기실</p><p class="fb">안전 바닥 · 🏆 랭킹판 · 🛒 상점 · 🌀 환생 제단 · 💖 기부함. 첫 입장 뒤 <b>15초</b> 대기</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">02</span><div><p class="ft">🗳️ 맵 투표</p><p class="fb"><b>20초</b> 동안 10개 맵 중 원하는 맵을 눌러요. 가장 많은 표를 받은 맵으로 확정 (동점이면 랜덤)</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">03</span><div><p class="ft">🎮 라운드</p><p class="fb"><b>5분</b> 동안 그 맵에서 사냥! 맵마다 고유 기믹이 발동해요</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">04</span><div><p class="ft">☕ 휴식</p><p class="fb"><b>30초</b> — 로비로 돌아와 체력 풀 회복 + 상점 · 환생 · 구급상자</p></div></div><div class="arrow">▼</div><div class="fi"><span class="fn">05</span><div><p class="ft">🗳️ 다시 맵 투표</p><p class="fb">휴식이 끝나면 바로 투표 → 2번으로 돌아가 무한 반복!</p></div></div></div></div></section>
+<section id="maps"><h2>🗺️ 정식 확정 10개 세계</h2><p class="sub">10개 맵 모두 실제 지형 + 기믹이 스크립트로 만들어져요. 맵은 서로 겹치지 않게 600칸씩 떨어져 있고, 스폰 위치는 맵마다 안전한 발판 위예요.</p><div class="map-card"><div class="map-head"><span class="map-num" style="background:#FF8FB8">세계 1</span><span class="map-name">🌸 석촌 호수</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">아침 밝은 하늘 · 분홍색 원형 벚꽃 산책길 + 가로등</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>가운데 호수(펜스 없음 · 빠지면 즉사!)</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">호수에 빠지면 즉사</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">둘레 산책길 · 가로등 · 이동 타겟 더미</span></div><div class="map-x">🔢 원형 산책길 반지름 40~68 · 24각도 × 3줄 = 72조각 · 가로등 12개 · 호수 반지름 40 · 높이 Y &lt; 중심-8 이면 즉사</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#FFB347">세계 2</span><span class="map-name">🍊 귤나무</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">맑은 하늘 · 펜스 안 귤나무 7그루</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>하늘에서 떨어지는 귤 — 1초 전 바닥 그림자 경고 → 맞으면 체력 50% 감소!</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">펜스 밖으로 나가면 즉사 · 귤 맞으면 체력 50% 감소</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">귤나무 7그루 그늘 아래 사냥</span></div><div class="map-x">🔢 귤나무 7그루 · 펜스 ±45 (밖으로 나가면 즉사!) · 4초마다 귤 2개 · <b>1초 전 바닥 그림자 경고</b> → 맞으면 <b>체력 -50%</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#7C5CFF">세계 3</span><span class="map-name">🪐 블랙홀 우주</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">별이 가득한 우주 · 가운데 거대 블랙홀</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>5분 안에 게임이 안 끝나면 모든 플레이어와 행성이 블랙홀로 빨려 들어감!</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">태양에 닿으면 즉사 · 지구는 튕겨 나감 · 목성은 천천히 끌어당김</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">화성·수성 행성 발판 · 지구 바운스</span></div><div class="map-x">🔢 블랙홀 반지름 14 · ☀️ 태양 12(즉사) · 🌍 지구 10(튕김) · 🔴 화성 8 · ⚪ 수성 6 · 🟠 목성 16(끌어당김) · 5분 종료 시 <b>블랙홀 5초 연출</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#2F9EDB">세계 4</span><span class="map-name">🦈 바다 속</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">스쿠버 다이버 분위기 · 공기방울 · 해초 · 해저 바위</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>작살 + 숫자 총 지급 · 상어 총 5마리 AI — 작살 12방 처치 → 데미지 +1.0 · 물리면 체력 20% 감소</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">상어에게 물리면 체력 20% 감소 (5번 물리면 사망)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">바닥 보석 — 주우면 체력 50% 회복!</span></div><div class="map-x">🔢 상어 총 5마리 · 🔱 작살 <b>12방</b> 처치 → <b>데미지 +1</b> · 물리면 <b>체력 -20%</b> (5번이면 사망) · 보석 6개 → <b>체력 +50%</b> · 상어 체력 12</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#E4572E">세계 5</span><span class="map-name">🌋 화산 섬</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">붉은 하늘 · 검은 현무암 섬들 + 좁은 돌다리 + 아래 용암 바다</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>1분마다 화산 폭발 → 불덩이 낙하 (1.5초 전 빨간 경고 원 · 맞으면 체력 30% 감소) · 황금 얼음 크리스탈 = 체력 40% 회복 + 5초 이동속도 1.5배</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">용암 바다에 빠지면 즉사 · 불덩이 맞으면 체력 30% 감소</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">황금 얼음 크리스탈 — 체력 40% 회복 + 5초 속도 1.5배</span></div><div class="map-x">🔢 <b>60초마다 화산 폭발</b> → 불덩이 8개 · <b>1.5초 전 빨간 경고 원</b> → 맞으면 <b>체력 -30%</b> · 황금 얼음 크리스탈 3개 → <b>체력 +40% + 5초 이동속도 ×1.5</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#56B7E8">세계 6</span><span class="map-name">❄️ 얼음 빙하</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">오로라 하늘 · 눈밭과 하늘빛 빙하 발판 + 아래 얼음 바다</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>발판 미끄러움 + 밟으면 3초 뒤 금 가며 부서짐(5초 뒤 복구!) · 30초마다 눈보라 10초 → 황금 눈결정</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">얼음 바다에 빠지면 즉사 · 부서진 발판 아래로 추락</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">황금 눈결정 — 나사 +10개 + 체력 30% 회복!</span></div><div class="map-x">🔢 발판 12개 · 미끄러움(마찰 0.08) · 밟으면 <b>3초 뒤 금 가며 부서짐</b> → <b>5초 뒤 복구</b> · <b>30초마다 눈보라 10초</b> → 황금 눈결정(나사 <b>+10</b> · 체력 <b>+30%</b>)</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#F2B33D">세계 7</span><span class="map-name">🏆 리그</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">경기장 조명 · 경기장 1~4 (1·2 예선 대전 · 3 결승전 · 4 시상대)</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>1대1 토너먼트: 예선 승자끼리 결승전 → 리그 우승! 체력 이월 · 홀수면 3인 난전 · 우승 보너스 나사 +30개</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">예선에서 깎인 체력이 결승전에도 그대로 이어짐 (구급상자·풀피 회복권으로 회복!)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">리그 우승 보너스 나사 +30개 · 경기마다 처치 보상</span></div><div class="map-x">🔢 경기장 4개 (1·2 예선 → 3 결승전 → 4 시상대) · 1대1 토너먼트 · <b>체력 이월</b> · 홀수 인원이면 <b>3인 난전</b> · 도전자 봇 체력 10 · 봇 총 데미지 10(2.5초마다) · <b>우승 보너스 나사 +30개</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#C96A3D">세계 8</span><span class="map-name">🍯 Falling down</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">노을빛 하늘 · 벌집 모양 육각 발판 12조각이 떠 있는 허공</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>15초마다 랜덤 1조각이 1.5초 전 빨간색으로 변하고 추락! 마지막 1조각까지 11번 추락</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">추락하는 조각 위에 있거나 맵 밖으로 떨어지면 즉사 (낙하 구출권·더블 점프로 대비!)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">마지막 1조각까지 살아남기 · 봇 타겟 처치</span></div><div class="map-x">🔢 벌집 육각 발판 <b>12조각</b> · <b>15초마다</b> 랜덤 1조각 추락(<b>1.5초 전 빨간색 경고</b>) → 마지막 1조각까지 <b>11번</b> 추락 · 추락/허공 <b>즉사</b> · 로벅스로 <b>🪂 낙하 구출권 · 🦘 더블 점프</b> 대비!</div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#5BC236">세계 9</span><span class="map-name">🟩 기본 평지</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">맑은 한낮 하늘 · 밝은 잔디색 180×180 평지 + 은은한 격자</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>없음 — 장애물·함정·즉사 구역·특수 기믹 0! 순수 숫자 총 실력전</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">없음 (가장자리 보이지 않는 투명 벽으로 떨어짐 방지)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">넓고 완전히 평탄한 전장에서 자유롭게 사격</span></div><div class="map-x">🔢 바닥 <b>180 × 180</b> (두께 4 · 밝은 잔디) · 격자 줄무늬 20칸 간격 · 낮은 테두리 4 + <b>보이지 않는 투명 벽</b> 높이 30 (떨어짐 방지) · <b>장애물·함정·기믹 0</b></div></div><div class="map-card"><div class="map-head"><span class="map-num" style="background:#C97B3D">세계 10</span><span class="map-name">🍪 쿠키 미로</span></div><div class="map-row"><span class="map-k">🌤️ 분위기</span><span class="map-v">따뜻한 오븐 빛 하늘 · 초콜릿 벽 8×8 미로 (15×15 격자 · 150×150)</span></div><div class="map-row"><span class="map-k">⚙️ 기믹</span><span class="map-v"><b>미로 안 보스 3명: 🍪 용감한 쿠키(케인 막대기) · 🍓 딸기맛 쿠키(알사탕) · 🧙 마법사맛 쿠키(캔디 마법) — 🍬 캔디 브레이커 망치로만 처치! 보물 상자 → 체력 +50% 회복 (25초 뒤 다시 열림)</b></span></div><div class="map-row"><span class="map-k">☠️ 위험</span><span class="map-v">보스 공격: 용감한·딸기맛 체력 -20% (상어와 동일) · 마법사맛 체력 -40% (2배 · 1초 전 파란 마법진 경고!)</span></div><div class="map-row"><span class="map-k">🎁 보상</span><span class="map-v">보스 3명 모두 🍬 캔디 브레이커 망치로 처치 → 데미지 +1.0 · 보물 상자 체력 +50% · 마법사맛은 체력 24(2배)</span></div><div class="map-x">🔢 초콜릿 벽 미로 <b>8×8</b> (방 8×8 · 통로 칸 포함 15×15 격자 · 벽 높이 14 · 바닥 170×170 · 보물 상자 4개) · 🍬 캔디 브레이커 망치: <b>0.5초마다</b> 휘두르기 · 사거리 <b>9</b> · 좌우 ±55° · 한 방 <b>1</b> 데미지 → 용감·딸기맛 <b>12방</b> · 마법사맛 <b>24방</b> · 처치 시 데미지 <b>+1</b> · 6초 뒤 다시 등장</div></div></section>
+<section id="cookieboss"><h2>🍪 세계 10 쿠키 미로 — 보스 3명</h2><h3>🦈 상어 vs 🍪 쿠키 보스 3명 — 상어 기준 정확히 1× / 2×</h3><p class="sub">아드님이 정한 비례: 용감한 쿠키·딸기맛 쿠키는 <b>체력·공격력 모두 상어와 동일(1×)</b>, 마법사맛 쿠키는 <b>그것의 2배(2×)</b>! 보스는 <b>🍬 캔디 브레이커 망치</b>로만 처치할 수 있어요 (숫자 총은 보스를 조준하지 않아요).</p><div class="tab"><div class="tr head c-boss"><span>보스</span><span class="c">체력</span><span class="c">공격</span><span>공격 방식 · 비고</span></div><div class="tr c-boss"><span>🦈 상어 (세계 4 · 기준)</span><span class="c">12</span><span class="c">20%</span><span>물기 (사거리 6)<span class="mini">기준 1× · 🔱 작살 12방 처치</span></span></div><div class="tr c-boss"><span>🍪 용감한 쿠키</span><span class="c">12</span><span class="c">20%</span><span>케인 막대기 휘두르기 (사거리 7)<span class="mini">상어와 동일 1× · 망치 12방</span></span></div><div class="tr c-boss"><span>🍓 딸기맛 쿠키</span><span class="c">12</span><span class="c">20%</span><span>알사탕 던지기 (사거리 30 · 반지름 5)<span class="mini">상어와 동일 1× · 망치 12방</span></span></div><div class="tr c-boss"><span>🧙 마법사맛 쿠키</span><span class="c">24</span><span class="c">40%</span><span>캔디 마법 (사거리 36 · 1초 전 파란 마법진 경고 · 반지름 6)<span class="mini">상어의 2배 2× · 망치 24방</span></span></div></div><div class="okbox"><p class="ot">🍬 캔디 브레이커 망치 · 🎁 보물 상자</p><ul><li><b>🍬 캔디 브레이커</b>: 세계 10에서 시작 무기로 장착! <b>0.5초마다</b> 휘두르기 · 사거리 <b>9</b> · 좌우 ±55° 자동 조준 · 한 방 <b>1</b> 데미지</li><li>보스 처치 → <b>데미지 +1</b> · 나사 보상 · <b>6초</b> 뒤 다시 등장</li><li><b>🎁 보물 상자 4개</b>: 열면 <b>체력 +50% 회복</b> (바다 보석과 동일) · <b>25초</b> 뒤 다시 열려요</li><li>보스는 미로 안을 <b>돌아다니며</b> 가장 가까운 플레이어를 추격하고, 벽에 막히면 미로 통로를 찾아와요</li></ul></div></section>
+<section id="gun"><h2>🔫 숫자 총 진화 &amp; 환생표</h2><p class="sub">처치할 때마다 총의 숫자가 커지고 외형(색·빛)도 진화해요. 환생하면 숫자는 1로 돌아가지만 처치당 상승량이 영구히 커져서 더 빨리 강해져요!</p><h3>✨ 총 외형 진화 (7단계)</h3><div class="tab"><div class="tr head c-ev"><span>총 숫자 (데미지)</span><span class="c">외형</span><span>이름</span></div><div class="tr c-ev"><span>1 ~ 1.5</span><span class="c"><span class="sw" style="background:#9698A8"></span></span><span>회색 기본 총</span></div><div class="tr c-ev"><span>2 ~ 4.5</span><span class="c"><span class="sw" style="background:#CD7F32"></span></span><span>구리 총</span></div><div class="tr c-ev"><span>5 ~ 9.5</span><span class="c"><span class="sw" style="background:#CDD7E8"></span></span><span>은빛 총</span></div><div class="tr c-ev"><span>10 ~ 24.5</span><span class="c"><span class="sw" style="background:#FFCD3C"></span></span><span>황금 총</span></div><div class="tr c-ev"><span>25 ~ 49.5</span><span class="c"><span class="sw" style="background:#3CD28C"></span></span><span>에메랄드 총 ✨</span></div><div class="tr c-ev"><span>50 ~ 99.5</span><span class="c"><span class="sw" style="background:#FF5AC8"></span></span><span>무지개 총 ✨</span></div><div class="tr c-ev"><span>100 이상</span><span class="c"><span class="sw" style="background:#FFFFFF"></span></span><span>★ 환생 총 ★ ✨</span></div></div><h3>🌀 환생 — 데미지 100 도달 시</h3><div class="tab"><div class="tr head c-ev"><span>환생 횟수</span><span class="c">처치당 상승</span><span>비고</span></div><div class="tr c-ev"><span>0환생</span><span class="c">+0.5</span><span>기본 (0환생)</span></div><div class="tr c-ev"><span>1환생</span><span class="c">+1</span><span>1환생</span></div><div class="tr c-ev"><span>2환생</span><span class="c">+1.5</span><span>2환생</span></div><div class="tr c-ev"><span>3환생+</span><span class="c">+2</span><span>3환생 이상 (캡)</span></div></div><p class="sub" style="margin-top:6px">환생하면 → 데미지 <b>1</b>로 초기화 · 환생 횟수 +1 · 처치당 상승량이 위 표대로 영구히 증가! 아드님 노트 원본은 <b>「킬당 데미지 상승 +2씩」</b>이었어요 → 추천 밸런스는 <b>0환생 +0.5부터 시작해 3환생에서 +2 캡</b>. 원본 숫자(2)도 상수 <code>G.KILL_UPGRADE_USER_NOTE</code> 에 그대로 기록해 두었으니, <code>G.KILL_UPGRADE_BY_REBIRTH</code> 표만 고치면 바로 바꿀 수 있어요.</p><h3>🎯 총 스탯 · 줌 · 자동 발사</h3><div class="tab"><div class="tr head c-med"><span>항목</span><span class="r">값</span></div><div class="tr c-med"><span>기본 발사 간격</span><span class="r">0.35초</span></div><div class="tr c-med"><span>기본 사거리</span><span class="r">120</span></div><div class="tr c-med"><span>자동 에임 각도</span><span class="r">좌우 ±25°</span></div><div class="tr c-med"><span>🔍 줌 ON</span><span class="r">각도 ±12° · 사거리 ×1.6</span></div><div class="tr c-med"><span>🎯 에임 보조 패스</span><span class="r">각도 ×1.8 · 사거리 ×1.3</span></div><div class="tr c-med"><span>🎯 에임 보조 + 줌</span><span class="r">줌 확대 ×3</span></div><div class="tr c-med"><span>자동 발사</span><span class="r">ON / OFF 토글 (기본 ON) — OFF일 땐 💥 발사 버튼</span></div><div class="tr c-med"><span>조준선</span><span class="r">화면 가운데 노란 십자 조준선</span></div></div><div class="okbox"><p class="ot">🗡️ 처치 보상 한눈에</p><ul><li>일반 처치: 데미지 <b>+0.5</b> (0환생 기준) · 나사 <b>+5</b> · 처치 수 +1</li><li>🦈 상어(바다 속 · 총 5마리)를 🔱 작살 <b>12방</b>으로 처치: 데미지 <b>+1</b> (일반의 2배!)</li><li>🍪 쿠키 보스(쿠키 미로 · 3명)를 🍬 캔디 브레이커 망치로 처치: 데미지 <b>+1</b> · 망치 12방 = 용감·딸기맛 / 24방 = 마법사맛</li><li>처치한 봇은 <b>3초</b> 뒤 다시 등장 (봇 체력 6)</li></ul></div></section>
 <section id="medkit"><h2>🧰 구급상자 &amp; 밸런스 조정 이유</h2><div class="tab"><div class="tr head c-med"><span>구급상자 (v1.2)</span><span class="r">값</span></div><div class="tr c-med"><span>🔩 나사 가격</span><span class="r">120개</span></div><div class="tr c-med"><span>💰 로벅스 가격</span><span class="r">99 로벅스</span></div><div class="tr c-med"><span>⏱️ 쿨타임</span><span class="r">180초 (3분)</span></div><div class="tr c-med"><span>⏱️ 쿨타임 반감 패스</span><span class="r">90초 (1분)</span></div><div class="tr c-med"><span>❤️ 회복량</span><span class="r">체력 100% 풀 회복</span></div></div><h3>❓ 왜 원본 숫자를 바꿨나요?</h3><p class="sub">아드님 노트에는 <b>나사 999개 / 800 로벅스</b>로 적혀 있었어요. "부자연스러우면 바꿔 달라"고 해서 처치당 나사(5개)와 다른 상품 가격을 기준으로 <b>추천 밸런스</b>로 조정했어요.</p><div class="tab"><div class="tr head c-cmp"><span>항목</span><span>원본</span><span>추천 v1.2</span><span>이유</span></div><div class="tr c-cmp"><span>나사</span><span class="c">999</span><span class="c">120</span><span class="mini" style="font-size:10.6px">처치당 +5개 → 999나사는 약 <b>199처치</b>가 필요해 5분 라운드에선 너무 오래 걸려요. <b>120나사 = 24처치</b>면 한 판에 한두 번 쓸 수 있는 현실적인 가격!</span></div><div class="tr c-cmp"><span>로벅스</span><span class="c">800</span><span class="c">99</span><span class="mini" style="font-size:10.6px">다른 상품(패스 199~399 · 나사 팩 50~400)과 비교하면 800 로벅스는 너무 비싸요. <b>99 로벅스</b>는 「구급상자 즉시 구매」 상품(99 로벅스)과 같은 가격으로 부담이 적어요!</span></div><div class="tr c-cmp"><span>쿨타임</span><span class="c">3분</span><span class="c">180초</span><span class="mini" style="font-size:10.6px">원본 그대로 유지!</span></div><div class="tr c-cmp"><span>회복</span><span class="c">풀 회복</span><span class="c">100%</span><span class="mini" style="font-size:10.6px">원본 그대로 유지!</span></div></div><div class="hbox"><p class="ht">🔧 숫자 바꾸고 싶으면 여기만!</p><p class="hb"><code>G.MEDKIT_SCREW_COST</code> = 120 · <code>G.MEDKIT_ROBUX_COST</code> = 99 · <code>G.MEDKIT_COOLDOWN</code> = 180<br>원본 숫자도 <code>G.MEDKIT_USER_NOTE_SCREWS</code> = 999 · <code>G.MEDKIT_USER_NOTE_ROBUX</code> = 800 로 남겨 두었어요.</p></div></section>
 <section id="shop"><h2>🛒 상점 업그레이드 (나사)</h2><p class="sub">처치로 모은 나사로 사는 상점! 오른쪽 <b>🛒 상점</b> 버튼을 누르면 바로 살 수 있어요.</p><div class="tab"><div class="tr head c-up"><span>업그레이드</span><span class="r">첫 비용</span><span class="r">단계마다</span><span class="c">최대</span><span>효과</span></div><div class="tr c-up"><span>❤️ 체력 업그레이드<span class="mini">비용 20 · 35 · 50 · 65 …</span></span><span class="r">20🔩</span><span class="r">+15🔩</span><span class="c">10단계</span><span>최대 체력 +20 → 300</span></div><div class="tr c-up"><span>⚡ 연사 강화<span class="mini">비용 30 · 50 · 70 · 90 …</span></span><span class="r">30🔩</span><span class="r">+20🔩</span><span class="c">7단계</span><span>발사 간격 -0.03초 → 0.14초</span></div><div class="tr c-up"><span>🔫 무기 강화<span class="mini">비용 40 · 65 · 90 · 115 …</span></span><span class="r">40🔩</span><span class="r">+25🔩</span><span class="c">10단계</span><span>데미지 +0.25 → +2.5</span></div><div class="tr c-up"><span>🧰 구급상자<span class="mini">또는 로벅스 99</span></span><span class="r">120🔩</span><span class="r">고정</span><span class="c">쿨타임 180초</span><span>체력 100% 풀 회복</span></div></div><p class="sub" style="margin-top:8px">최고 단계 합계: 체력 <b>875🔩</b> (100 → 300) · 연사 <b>630🔩</b> (0.35 → 0.14초) · 무기 <b>1525🔩</b> (+2.5 데미지). 최고 단계에서는 버튼이 <b>MAX</b>로 바뀌어요.</p></section>
 <section id="robux"><h2>💰 로벅스 상품표 — 패스 6 + 상품 10</h2><p class="sub">아드님이 많이 벌 수 있게 <b>풍성하게</b> 설계했어요! 모든 가격·이름은 스크립트의 <code>G.PRODUCTS</code> 표 한 곳에서 관리하고, 이 페이지 표와 자동으로 대조해요.</p><h3>🎟️ 패스 6종 (한 번 사면 영구!)</h3><div class="tab"><div class="tr head c-pass"><span>패스</span><span class="r">가격</span><span>혜택</span></div><div class="tr c-pass"><span>🔩 영구 나사 2배</span><span class="r">299 R$</span><span>처치 나사 5개 → 10개 (영구 · 2배)</span></div><div class="tr c-pass"><span>🧰 영구 구급상자 쿨타임 반감</span><span class="r">399 R$</span><span>구급상자 쿨타임 180초 → 90초 (영구)</span></div><div class="tr c-pass"><span>👑 VIP 황금 숫자 총 스킨 + 채팅 칭호</span><span class="r">249 R$</span><span>황금 숫자 총 스킨 + 채팅 칭호 [VIP]</span></div><div class="tr c-pass"><span>🎯 자동 에임 보조 + 줌 확대</span><span class="r">199 R$</span><span>에임 각도 ×1.8 · 사거리 ×1.3 · 줌 확대 ×3.0</span></div><div class="tr c-pass"><span>🌈 네온 레인보우 숫자 총 스킨</span><span class="r">179 R$</span><span>무지개 네온 빔 + 총 발광 (영구)</span></div><div class="tr c-pass"><span>👑 VIP 우승 오라 &amp; 세리머니</span><span class="r">299 R$</span><span>발밑 금빛 오라 + 리그 우승 세리머니 (영구)</span></div></div><h3>🔁 개발자 상품 10종 (반복 구매)</h3><div class="tab"><div class="tr head c-pass"><span>상품</span><span class="r">가격</span><span>내용</span></div><div class="tr c-pass"><span>🔩 나사 팩 소</span><span class="r">50 R$</span><span>나사 100개</span></div><div class="tr c-pass"><span>🔩 나사 팩 중</span><span class="r">150 R$</span><span>나사 350개</span></div><div class="tr c-pass"><span>🔩 나사 팩 대</span><span class="r">400 R$</span><span>나사 1,000개</span></div><div class="tr c-pass"><span>🧰 구급상자 즉시 구매</span><span class="r">99 R$</span><span>쿨타임 무시 · 즉시 체력 100% 회복</span></div><div class="tr c-pass"><span>🔫 숫자 총 +1.0 부스트</span><span class="r">75 R$</span><span>숫자 총 데미지 +1.0</span></div><div class="tr c-pass"><span>🗺️ 강제 맵 선택권</span><span class="r">49 R$</span><span>다음 맵 투표에서 내가 고른 맵으로 확정</span></div><div class="tr c-pass"><span>🪂 Falling down 낙하 구출권</span><span class="r">39 R$</span><span>Falling down에서 허공으로 떨어질 때 1회 안전 구출</span></div><div class="tr c-pass"><span>🦘 Falling down 더블 점프</span><span class="r">59 R$</span><span>다음 Falling down 판에서 공중 점프 1회 가능</span></div><div class="tr c-pass"><span>💚 리그 풀피 회복권</span><span class="r">49 R$</span><span>다음 리그 결승전을 체력 100%로 시작 (체력 이월 대비)</span></div><div class="tr c-pass"><span>⚡ 서버 전체 2배 나사 (10분)</span><span class="r">129 R$</span><span>서버 전원 처치 나사 ×2 · 10분 동안</span></div></div><h3>💖 기부함 · 🎁 친구 선물</h3><div class="tab"><div class="tr head c-pass"><span>메뉴</span><span class="r">가격</span><span>내용</span></div><div class="tr c-pass"><span>💖 기부함</span><span class="r">50~1,000 R$</span><span>제작자(아드님)에게 응원 보내기 — 금액 버튼 50 · 100 · 500 · 1000 (테스트 모드 · 실제 결제 없음)</span></div><div class="tr c-pass"><span>🎁 친구 선물</span><span class="r">테스트</span><span>친구에게 나사 100개 선물 (테스트 모드에서는 나에게 +100나사)</span></div></div><div class="hbox"><p class="ht">🧪 Studio 안전 테스트 모드 — 정직하게 알려요!</p><p class="hb">· 모든 상품의 <b>Product ID / Pass ID 는 %d 자리표시</b>이고 <code>G.TEST_MODE = true</code> 예요.<br>· 스크립트는 <b>실제 결제(MarketplaceService.PromptProductPurchase / PromptGamePassPurchase)를 절대 호출하지 않아요</b> — Studio 에서 버튼을 누르면 <b>무료로 바로 적용</b>돼요.<br>· 나중에 진짜 판매를 붙이려면: Roblox <b>Creator Dashboard</b> 에서 패스·상품을 만들고 ID를 받은 뒤 <code>G.PRODUCTS</code> 의 <code>id = 0</code> 을 실제 ID로 바꾸고, 결제 호출 코드를 따로 연결해야 해요 (다음 단계 로드맵).</p></div></section>
-<section id="checklist"><h2>✅ Studio 실행 체크리스트</h2><ol class="chk"><li><span class="n">01</span><span>Roblox Studio → <b>새 Baseplate 경험</b> 만들기 (템플릿: Baseplate).</span></li><li><span class="n">02</span><span>Explorer 에서 <b>ServerScriptService</b> → + → <b>Script</b> 추가 → 기본 코드를 모두 지워요.</span></li><li><span class="n">03</span><span>아래 <b>복사</b> 버튼을 누르고, 스튜디오 코드 창에서 <span class="kbd">Ctrl+V</span> (Mac 은 <span class="kbd">⌘+V</span>) 로 붙여넣어요.</span></li><li><span class="n">04</span><span><b>▶ Play</b> (F5) → Output 에 <b>🚀 [숫자라이벌] v1.3 스크립트 시작!</b> → <b>✅ 1/6 로비 완료</b> → … → <b>✅ 6/6 …</b> → <b>🎮 숫자 라이벌 v1.3 준비 완료!</b> 가 보이고 빨간 오류가 없어야 해요.</span></li><li><span class="n">05</span><span>로비 안전 바닥에서 <b>15초</b> 뒤 첫 <b>맵 투표</b> → 맵을 누르면 라운드 시작! 혼자서도 <b>봇</b>이 자동으로 등장해요.</span></li><li><span class="n">06</span><span>오른쪽 <b>🛠 개발자</b> 버튼 → <b>▶ 라운드 시작 · 🗺 다음 맵으로 이동 · ⏭ 투표 스킵 · 🌀 강제 환생 · 🔩 나사 +100</b> 으로 9개 맵을 빠르게 확인!</span></li><li><span class="n">07</span><span>세계 4 <b>바다 속</b>에서는 <b>🔱 작살</b> 버튼으로 작살 ↔ 숫자 총을 바꿔요 (상어 총 5마리 · 작살 12방 → 상어 처치 · 데미지 +1.0).</span></li><li><span class="n">08</span><span>세계 7 <b>리그</b>는 경기장 1·2 예선 → 3 결승전 → 4 시상대! 혼자면 봇 3마리와 토너먼트를 치러요 (체력 이월 · 홀수 인원은 3인 난전).</span></li><li><span class="n">09</span><span>세계 8 <b>Falling down</b>은 <b>15초마다</b> 빨간색으로 변한 발판이 추락! <b>마지막 1조각</b>까지 살아남는 서바이벌이에요.</span></li><li><span class="n">10</span><span>오른쪽 <b>💰 로벅스 상점</b>은 <b>🧪 Studio 테스트 모드</b> — 버튼을 누르면 실제 결제 없이 무료로 적용돼요.</span></li><li><span class="n">11</span><span>기본 Baseplate·SpawnLocation 은 로비·9개 맵이 다 만들어진 뒤 스크립트가 자동으로 정리해요 (<b>Terrain 은 유지</b>). 그냥 ▶ Play 하면 끝!</span></li></ol><div class="okbox"><p class="ot">이렇게 되면 성공!</p><ul><li>Output 에 <b>🚀 [숫자라이벌] v1.3 스크립트 시작!</b> → <b>✅ 1/6 …</b> → <b>🎮 숫자 라이벌 v1.3 준비 완료!</b> 로그가 차례대로 찍혀요.</li><li>로비 안전 바닥(노란 스폰 발판) 위에 캐릭터가 <b>안전하게 서 있고</b>, 오른쪽에 버튼 기둥 · 위쪽에 상태바 · 왼쪽 아래에 체력 바가 보여요.</li><li><b>15초</b> 뒤 <b>🗳️ 맵 투표</b> 패널이 뜨고, 맵을 누르면 라운드가 시작돼요.</li><li>라운드에서 숫자 총이 <b>자동 발사</b>되어 봇을 잡고, 총 라벨 숫자가 <b>1 → 1.5 → 2 …</b> 로 커져요.</li></ul></div><div class="hbox"><p class="ht">⚠️ 정직하게: 아직 검증하지 않은 것</p><p class="hb">이 페이지의 스크립트는 <b>Python Luau 파서 + mock Roblox 실행 테스트(오류 0건)</b>까지 통과했지만, <b>Roblox Studio ▶ Play 실제 런타임(물리·카메라·모바일 터치)은 아직 직접 켜서 확인하지 않았어요.</b> 처음 ▶ Play 할 때 Output 로그와 화면을 한 번 확인해 주세요!</p></div></section>
-<section id="code"><h2>📋 루아 코드 — 통째로 복사해서 붙여넣기</h2><p class="sub">ServerScriptService 에 <b>Script 1개</b>를 만들고 아래 <b>복사</b> 버튼 → 코드 창에 붙여넣으면 끝! 맨 위 <code>local G = {}</code> 하나로 모든 상수를 모아 <b>Luau 최상위 local 200개 제한</b>을 피했어요.</p><div class="codemeta"><span class="chip">📄 number_rivals.lua</span><span class="chip">4,160줄</span><span class="chip">약 180 KB</span><span class="chip">ServerScriptService ▸ Script</span></div><div class="codebox"><div class="codebar"><span class="file"><span class="dot" aria-hidden="true"></span>ServerScriptService ▸ 숫자 라이벌 v1.3</span><button type="button" class="copy-btn" aria-label="숫자 라이벌 v1.3 루아 코드 복사">복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════════════════
---  🔫 숫자 라이벌 (Number Rivals) v1.3 — Roblox Studio 단일 서버 스크립트
+<section id="checklist"><h2>✅ Studio 실행 체크리스트</h2><ol class="chk"><li><span class="n">01</span><span>Roblox Studio → <b>새 Baseplate 경험</b> 만들기 (템플릿: Baseplate).</span></li><li><span class="n">02</span><span>Explorer 에서 <b>ServerScriptService</b> → + → <b>Script</b> 추가 → 기본 코드를 모두 지워요.</span></li><li><span class="n">03</span><span>아래 <b>복사</b> 버튼을 누르고, 스튜디오 코드 창에서 <span class="kbd">Ctrl+V</span> (Mac 은 <span class="kbd">⌘+V</span>) 로 붙여넣어요.</span></li><li><span class="n">04</span><span><b>▶ Play</b> (F5) → Output 에 <b>🚀 [숫자라이벌] v1.4 스크립트 시작!</b> → <b>✅ 1/6 로비 완료</b> → … → <b>✅ 6/6 …</b> → <b>🎮 숫자 라이벌 v1.4 준비 완료!</b> 가 보이고 빨간 오류가 없어야 해요.</span></li><li><span class="n">05</span><span>로비 안전 바닥에서 <b>15초</b> 뒤 첫 <b>맵 투표</b> → 맵을 누르면 라운드 시작! 혼자서도 <b>봇</b>이 자동으로 등장해요.</span></li><li><span class="n">06</span><span>오른쪽 <b>🛠 개발자</b> 버튼 → <b>▶ 라운드 시작 · 🗺 다음 맵으로 이동 · ⏭ 투표 스킵 · 🌀 강제 환생 · 🔩 나사 +100</b> 으로 10개 맵을 빠르게 확인!</span></li><li><span class="n">07</span><span>세계 4 <b>바다 속</b>에서는 <b>🔱 작살</b> 버튼으로 작살 ↔ 숫자 총을 바꿔요 (상어 총 5마리 · 작살 12방 → 상어 처치 · 데미지 +1.0).</span></li><li><span class="n">08</span><span>세계 10 <b>쿠키 미로</b>에서는 <b>🍬 캔디 브레이커</b> 망치가 기본 장착! 보스 3명(용감한·딸기맛 = 상어와 동일 1× · 마법사맛 = 2배)을 망치로 때려 잡고, <b>🎁 보물 상자</b>로 체력을 +50% 회복하세요 (25초 뒤 다시 열림).</span></li><li><span class="n">09</span><span>세계 7 <b>리그</b>는 경기장 1·2 예선 → 3 결승전 → 4 시상대! 혼자면 봇 3마리와 토너먼트를 치러요 (체력 이월 · 홀수 인원은 3인 난전).</span></li><li><span class="n">10</span><span>세계 8 <b>Falling down</b>은 <b>15초마다</b> 빨간색으로 변한 발판이 추락! <b>마지막 1조각</b>까지 살아남는 서바이벌이에요.</span></li><li><span class="n">11</span><span>오른쪽 <b>💰 로벅스 상점</b>은 <b>🧪 Studio 테스트 모드</b> — 버튼을 누르면 실제 결제 없이 무료로 적용돼요.</span></li><li><span class="n">12</span><span>기본 Baseplate·SpawnLocation 은 로비·10개 맵이 다 만들어진 뒤 스크립트가 자동으로 정리해요 (<b>Terrain 은 유지</b>). 그냥 ▶ Play 하면 끝!</span></li></ol><div class="okbox"><p class="ot">이렇게 되면 성공!</p><ul><li>Output 에 <b>🚀 [숫자라이벌] v1.4 스크립트 시작!</b> → <b>✅ 1/6 …</b> → <b>🎮 숫자 라이벌 v1.4 준비 완료!</b> 로그가 차례대로 찍혀요.</li><li>로비 안전 바닥(노란 스폰 발판) 위에 캐릭터가 <b>안전하게 서 있고</b>, 오른쪽에 버튼 기둥 · 위쪽에 상태바 · 왼쪽 아래에 체력 바가 보여요.</li><li><b>15초</b> 뒤 <b>🗳️ 맵 투표</b> 패널이 뜨고, 맵을 누르면 라운드가 시작돼요.</li><li>라운드에서 숫자 총이 <b>자동 발사</b>되어 봇을 잡고, 총 라벨 숫자가 <b>1 → 1.5 → 2 …</b> 로 커져요.</li></ul></div><div class="hbox"><p class="ht">⚠️ 정직하게: 아직 검증하지 않은 것</p><p class="hb">이 페이지의 스크립트는 <b>Python Luau 파서 + mock Roblox 실행 테스트(오류 0건)</b>까지 통과했지만, <b>Roblox Studio ▶ Play 실제 런타임(물리·카메라·모바일 터치)은 아직 직접 켜서 확인하지 않았어요.</b> 처음 ▶ Play 할 때 Output 로그와 화면을 한 번 확인해 주세요!</p></div></section>
+<section id="code"><h2>📋 루아 코드 — 통째로 복사해서 붙여넣기</h2><p class="sub">ServerScriptService 에 <b>Script 1개</b>를 만들고 아래 <b>복사</b> 버튼 → 코드 창에 붙여넣으면 끝! 맨 위 <code>local G = {}</code> 하나로 모든 상수를 모아 <b>Luau 최상위 local 200개 제한</b>을 피했어요.</p><div class="codemeta"><span class="chip">📄 number_rivals.lua</span><span class="chip">4,896줄</span><span class="chip">약 211 KB</span><span class="chip">ServerScriptService ▸ Script</span></div><div class="codebox"><div class="codebar"><span class="file"><span class="dot" aria-hidden="true"></span>ServerScriptService ▸ 숫자 라이벌 v1.4</span><button type="button" class="copy-btn" aria-label="숫자 라이벌 v1.4 루아 코드 복사">복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════════════════
+--  🔫 숫자 라이벌 (Number Rivals) v1.4 — Roblox Studio 단일 서버 스크립트
 --  초등 4학년 아드님이 직접 기획한 로블록스 게임!
 --  사용법: ServerScriptService 에 Script 1개를 만들고 이 코드를 통째로 붙여넣어요!
 --
@@ -217,29 +219,30 @@
 --  │ · 처치당 나사 +5개 → 체력 업그레이드 · 연사 강화 · 무기 강화           │
 --  │ · 구급상자: 나사 120개 또는 로벅스 99 (쿨타임 3분 · 체력 100% 회복)     │
 --  │ · 세계 1~6 + 7 리그(1:1 토너먼트) · 8 Falling down(12조각 추락) ·        │
---  │   9 기본 평지 — 9개 맵 모두 실제 지형 + 기믹 구현!                       │
+--  │   9 기본 평지 + 10 쿠키 미로(보스 3명 · 캔디 브레이커 망치 · 보물 상자)  │
+--  │   — 10개 맵 모두 실제 지형 + 기믹 구현!                                 │
 --  │ · 로벅스: 패스 6종 + 상품 10종 + 기부함/친구 선물 — 모두 ID = 0 자리표시,  │
 --  │   Studio 안전 테스트 모드(실제 결제 호출 절대 없음!)                    │
 --  └───────────────────────────────────────────────────────────────────────┘
 --
 --  🛡️ Luau 안전 규칙 (별똥별 게임에서 배운 것 그대로!)
 --   · 맨 위의 local 은 `local G = {}` 단 1개! (Luau 최상위 local 200개 제한 회피)
---   · 기본 Baseplate·SpawnLocation 정리는 로비·9개 맵이 100% 만들어진 뒤에만!
+--   · 기본 Baseplate·SpawnLocation 정리는 로비·10개 맵이 100% 만들어진 뒤에만!
 --     (Terrain 은 절대 지우지 않아요)
 --   · 각 단계는 pcall 로 격리하고 Output 에 단계별 로그를 찍어요
 --   · Y &lt; -25 로 떨어지면 안전한 스폰으로 복귀 (위험 맵은 빠지면 즉사 기믹!)
 --   · 실제 MarketplaceService 결제 호출 없음 — Studio 안전 테스트 모드
 -- ═══════════════════════════════════════════════════════════════════════════
-print("🚀 [숫자라이벌] v1.3 스크립트 시작!")
+print("🚀 [숫자라이벌] v1.4 스크립트 시작!")
 local G = {}
 
 -- ═══════════════════════════════════════════════════════════════════════════
 --  ① 기본 정보 · 시간표
 -- ═══════════════════════════════════════════════════════════════════════════
-G.VERSION = "v1.3"
+G.VERSION = "v1.4"
 G.GAME_NAME = "숫자 라이벌"
 G.ENGLISH_NAME = "Number Rivals"
-G.VERSION_READY_LOG = "🎮 숫자 라이벌 v1.3 준비 완료!"
+G.VERSION_READY_LOG = "🎮 숫자 라이벌 v1.4 준비 완료!"
 G.TEST_MODE = true                 -- 🧪 Studio 안전 테스트 모드 (로벅스 상품은 무료 시뮬레이션)
 G.ROBUX_ID_PLACEHOLDER = 0         -- 모든 Product / Pass ID 는 0 자리표시
 G.TICK_STEP = 0.1                  -- 메인 루프 간격 (초)
@@ -454,7 +457,45 @@ G.SCREW_BOOST_SECONDS = 600        -- ⚡ 서버 전체 2배 나사 부스트 10
 G.SCREW_BOOST_MULT = 2
 
 -- ═══════════════════════════════════════════════════════════════════════════
---  ⑪ 세계 9개 맵 데이터 (HTML 가이드와 자동 대조!)
+--  ⑩-3 세계 10 쿠키 미로 (2027-01-01 v1.4 · 보스 3명은 상어 기준 1×/2× 비례)
+-- ═══════════════════════════════════════════════════════════════════════════
+G.COOKIE_MAZE_ROOMS = 8               -- 미로 방 8×8 (통로 칸 포함 15×15 격자)
+G.COOKIE_MAZE_PITCH = 10              -- 방 중심 간격 (스터드)
+G.COOKIE_MAZE_WALL_HEIGHT = 14        -- 미로 벽 높이 (점프로 못 넘음)
+G.COOKIE_MAZE_WALL_SIZE = 10          -- 벽 블록 한 칸 크기
+G.COOKIE_MAZE_FLOOR_SIZE = 170        -- 미로 바닥 170×170
+G.COOKIE_MAZE_FLOOR_THICK = 4         -- 바닥 두께
+G.COOKIE_MAZE_SEED = 4157             -- 미로 씨앗 (항상 같은 미로)
+G.COOKIE_BOSS_COUNT = 3               -- 보스 3명
+G.COOKIE_BOSS_HP = 12                 -- 용감한·딸기맛 체력 = 상어와 동일 (G.SEA_SHARK_HP = 12)
+G.COOKIE_BOSS_WIZARD_HP = 24          -- 마법사맛 체력 = 상어의 2배 (12 × 2)
+G.COOKIE_BOSS_DMG_PCT = 20            -- 용감한·딸기맛 공격력 = 상어와 동일 (체력 20% 감소)
+G.COOKIE_BOSS_WIZARD_DMG_PCT = 40     -- 마법사맛 공격력 = 상어의 2배 (20% × 2 · 한 번 맞으면 크게 깎임)
+G.COOKIE_BOSS_SPEED = 10              -- 미로 안 이동 속도 (상어와 동일)
+G.COOKIE_BOSS_ATTACK_COOLDOWN = 1.5   -- 공격 간격 (상어 물기 1.5초와 동일)
+G.COOKIE_BOSS_AGGRO_RANGE = 140
+G.COOKIE_BOSS_RESPAWN_SECONDS = 6     -- 처치 후 6초 뒤 다시 등장
+G.COOKIE_BOSS_KILL_UPGRADE = 1.0      -- 망치로 처치 → 데미지 +1.0 (상어 작살과 동일)
+G.COOKIE_BRAVE_RANGE = 7              -- 용감한 쿠키 케인 막대기 휘두르기 사거리
+G.COOKIE_STRAWBERRY_RANGE = 30        -- 딸기맛 쿠키 알사탕 사거리
+G.COOKIE_STRAWBERRY_RADIUS = 5        -- 알사탕 착탄 범위
+G.COOKIE_STRAWBERRY_FLIGHT = 0.5      -- 알사탕 날아가는 시간 (초)
+G.COOKIE_WIZARD_RANGE = 36            -- 마법사맛 쿠키 캔디 마법 사거리
+G.COOKIE_WIZARD_RADIUS = 6            -- 캔디 마법 착탄 범위
+G.COOKIE_WIZARD_WARN = 1.0            -- 캔디 마법 1초 전 파란 마법진 경고!
+G.COOKIE_WIZARD_COOLDOWN = 2.2        -- 마법사맛 공격 간격
+G.COOKIE_DUMMY_BOTS = 2               -- 쿠키 미로에도 더미 봇 2마리
+G.HAMMER_INTERVAL = 0.5               -- 🍬 캔디 브레이커 망치 휘두르기 간격
+G.HAMMER_RANGE = 9                    -- 망치 사거리
+G.HAMMER_HALF_ANGLE_DEG = 55          -- 망치 자동 조준 각도 (좌우 ±55°)
+G.HAMMER_DAMAGE = 1                   -- 망치 한 방 = 1 데미지 (용감·딸기 12방 · 마법사 24방)
+G.COOKIE_CHEST_COUNT = 4              -- 🎁 보물 상자 4개
+G.COOKIE_CHEST_HEAL_PCT = 50          -- 상자를 열면 체력 50% 회복 (바다 보석과 동일)
+G.COOKIE_CHEST_RESPAWN = 25           -- 한 번 열면 25초 뒤 다시 열림
+G.COOKIE_CHEST_PICKUP_RANGE = 5
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ⑪ 세계 10개 맵 데이터 (HTML 가이드와 자동 대조!)
 --     center = 맵 중심 좌표 · spawns = 스폰 오프셋 {x, y, z} · botSpots = 봇 자리
 -- ═══════════════════════════════════════════════════════════════════════════
 G.MAPS = {
@@ -548,7 +589,21 @@ G.MAPS = {
 		spawns = { { -60, 5, -60 }, { 60, 5, -60 }, { -60, 5, 60 }, { 60, 5, 60 }, { 0, 5, -70 }, { 0, 5, 70 }, { -70, 5, 0 }, { 70, 5, 0 } },
 		botSpots = { { 0, 3.5, 0 }, { 40, 3.5, 40 }, { -40, 3.5, 40 }, { 40, 3.5, -40 }, { -40, 3.5, -40 } },
 	},
+	{
+		key = "cookie", world = 10, name = "쿠키 미로", short = "쿠키미로", emoji = "🍪", color = "#C97B3D",
+		sky = "따뜻한 오븐 빛 하늘 · 초콜릿 벽 8×8 미로 (15×15 격자 · 150×150)",
+		gimmick = "미로 안 보스 3명: 🍪 용감한 쿠키(케인 막대기) · 🍓 딸기맛 쿠키(알사탕) · 🧙 마법사맛 쿠키(캔디 마법) — 🍬 캔디 브레이커 망치로만 처치! 보물 상자 → 체력 +50% 회복 (25초 뒤 다시 열림)",
+		hazard = "보스 공격: 용감한·딸기맛 체력 -20% (상어와 동일) · 마법사맛 체력 -40% (2배 · 1초 전 파란 마법진 경고!)",
+		reward = "보스 3명 모두 🍬 캔디 브레이커 망치로 처치 → 데미지 +1.0 · 보물 상자 체력 +50% · 마법사맛은 체력 24(2배)",
+		center = Vector3.new(0, 0, 1200), hazardDeath = false,
+		spawns = { { -70, 5, -70 }, { 70, 5, -70 }, { -70, 5, 70 }, { 70, 5, 70 }, { -10, 5, -70 }, { 10, 5, 70 }, { -70, 5, -10 }, { 70, 5, 10 } },
+		botSpots = { { -10, 3.5, -10 }, { 10, 3.5, 10 }, { -30, 3.5, 30 }, { 30, 3.5, -30 }, { 10, 3.5, -10 } },
+	},
 }
+
+-- 세계 10 쿠키 미로 — 보물 상자 방 · 보스 시작 방 (방 번호 rx, rz 1~8)
+G.COOKIE_CHEST_ROOMS = { { 3, 3 }, { 6, 3 }, { 3, 6 }, { 6, 6 } }
+G.COOKIE_BOSS_SPAWNS = { { 3, 5 }, { 6, 2 }, { 4, 7 } }
 
 -- 귤나무 7그루 위치 (맵 중심 기준 오프셋)
 G.ORCHARD_TREE_SPOTS = { { 0, -15 }, { -26, -18 }, { 26, -18 }, { -28, 12 }, { 28, 12 }, { -14, 28 }, { 16, 28 } }
@@ -619,7 +674,7 @@ G.TweenService = game:GetService("TweenService")
 
 G.phase = "lobby"            -- "lobby" | "vote" | "round" | "rest"
 G.phaseEndsAt = 0
-G.roundMap = 1               -- 현재(또는 다음) 맵 번호 1~9
+G.roundMap = 1               -- 현재(또는 다음) 맵 번호 1~10
 G.roundStartAt = 0
 G.lobbyCountdownStarted = false
 G.slotCounter = 0
@@ -659,6 +714,11 @@ G.fallingTiles = {}          -- 🍯 세계 8 Falling down 발판 목록
 G.fallingNextDropAt = 0
 G.auraModels = {}            -- 👑 VIP 오라 모델
 G.screwBoostUntil = 0        -- ⚡ 서버 전체 2배 나사 부스트 종료 시각
+G.cookieBosses = {}          -- 🍪 세계 10 쿠키 보스 3명
+G.cookieChests = {}          -- 🎁 쿠키 미로 보물 상자
+G.cookieHazards = {}         -- 🍬 알사탕 · 캔디 마법 경고
+G.cookieWalls = nil          -- 미로 벽 격자 [gx][gz] = true
+G.cookiePassages = nil       -- 미로 방 연결 [rx][rz][dir] = true
 
 -- ═══════════════════════════════════════════════════════════════════════════
 --  ⑭ 공통 도우미
@@ -819,9 +879,9 @@ function G.newStats(slot)
 		hpLevel = 0, rateLevel = 0, powerLevel = 0,
 		zoom = false,                 -- 🔍 줌 토글
 		autoFire = true,              -- 🎯 자동 발사 O/X
-		weapon = "gun",               -- "gun" | "harpoon"
+		weapon = "gun",               -- "gun" | "harpoon" | "hammer"
 		medkitReadyAt = 0,
-		lastGunAt = 0, lastHarpoonAt = 0, lastManualAt = 0,
+		lastGunAt = 0, lastHarpoonAt = 0, lastHammerAt = 0, lastManualAt = 0,
 		passes = {},                  -- [pass key] = true
 		shots = 0,
 		slot = slot,
@@ -1137,8 +1197,12 @@ function G.updateHud(player)
 
 	G.setUiText(hh, "btnZoom", hh.btnZoom, st.zoom and "🔍 줌 ON" or "🔍 줌 OFF")
 	G.setUiText(hh, "btnAuto", hh.btnAuto, st.autoFire and "🎯 자동발사 ON" or "🎯 자동발사 OFF")
-	hh.btnHarpoon.Visible = (G.phase == "round" and G.roundMap == 4)
-	G.setUiText(hh, "btnHarpoon", hh.btnHarpoon, st.weapon == "harpoon" and "🔱 작살 ON" or "🔱 작살 OFF")
+	hh.btnHarpoon.Visible = (G.phase == "round" and (G.roundMap == 4 or G.roundMap == 10))
+	if G.roundMap == 10 then
+		G.setUiText(hh, "btnHarpoon", hh.btnHarpoon, st.weapon == "hammer" and "🍬 캔디 브레이커 ON" or "🍬 캔디 브레이커 OFF")
+	else
+		G.setUiText(hh, "btnHarpoon", hh.btnHarpoon, st.weapon == "harpoon" and "🔱 작살 ON" or "🔱 작살 OFF")
+	end
 	G.setUiText(hh, "btnRebirth", hh.btnRebirth, (st.damage &gt;= G.REBIRTH_DAMAGE) and "🌀 환생 가능!" or ("🌀 환생 " .. G.formatNumber(st.damage) .. "/" .. tostring(G.REBIRTH_DAMAGE)))
 	local cdLeft = (st.medkitReadyAt or 0) - now
 	if cdLeft &gt; 0 then
@@ -1341,6 +1405,7 @@ function G.rewardKill(player, kind)
 	st.kills = st.kills + 1
 	local up = G.killUpgradeFor(player)
 	if kind == "shark" then up = G.SEA_SHARK_KILL_UPGRADE end
+	if kind == "cookie" then up = G.COOKIE_BOSS_KILL_UPGRADE end
 	G.addDamage(player, up)
 	local screws = G.screwsPerKill(player)
 	G.addScrews(player, screws)
@@ -1745,6 +1810,9 @@ function G.buildGunModel(player)
 	local harpoon = G.makePart(model, "작살", Vector3.new(0.18, 0.18, 4.2), Vector3.new(0, 0, 0), Color3.fromRGB(90, 230, 255), Enum.Material.Neon, 1)
 	harpoon.Anchored = true
 	harpoon.CanCollide = false
+	local hammer = G.makePart(model, "캔디브레이커", Vector3.new(0.5, 1.9, 2.4), Vector3.new(0, 0, 0), Color3.fromRGB(255, 150, 200), Enum.Material.Neon, 1)
+	hammer.Anchored = true
+	hammer.CanCollide = false
 	local light = Instance.new("PointLight")
 	light.Brightness = 2
 	light.Range = 10
@@ -1752,7 +1820,7 @@ function G.buildGunModel(player)
 	light.Enabled = false
 	light.Parent = body
 	local bb, tl = G.makeBillboard(body, "1", 96, 46, 1.6, Color3.fromRGB(255, 240, 150), 26)
-	G.gunModels[player] = { model = model, body = body, barrel = barrel, grip = grip, harpoon = harpoon, label = tl, light = light }
+	G.gunModels[player] = { model = model, body = body, barrel = barrel, grip = grip, harpoon = harpoon, hammer = hammer, label = tl, light = light }
 	model.PrimaryPart = body
 	model.Parent = ch
 	G.updateGunModel(player)
@@ -1797,13 +1865,20 @@ function G.positionHarpoon(player)
 	local gun = G.gunModels[player]
 	local st = G.stats[player]
 	local head = G.getHead(player)
-	if not gun or not st or not head or not gun.harpoon then return end
-	local show = (st.weapon == "harpoon")
-	local want = 1
-	if show then want = 0 end
-	if gun.harpoon.Transparency ~= want then gun.harpoon.Transparency = want end
-	if show then
-		gun.harpoon.CFrame = head.CFrame * CFrame.new(0.9, -0.4, -2.0)
+	if not gun or not st or not head then return end
+	local showH = (st.weapon == "harpoon")
+	local wantH = 1
+	if showH then wantH = 0 end
+	if gun.harpoon then
+		if gun.harpoon.Transparency ~= wantH then gun.harpoon.Transparency = wantH end
+		if showH then gun.harpoon.CFrame = head.CFrame * CFrame.new(0.9, -0.4, -2.0) end
+	end
+	local showM = (st.weapon == "hammer")
+	local wantM = 1
+	if showM then wantM = 0 end
+	if gun.hammer then
+		if gun.hammer.Transparency ~= wantM then gun.hammer.Transparency = wantM end
+		if showM then gun.hammer.CFrame = head.CFrame * CFrame.new(0.9, -0.4, -2.0) end
 	end
 end
 
@@ -1995,11 +2070,19 @@ end
 function G.toggleWeapon(player)
 	local st = G.stats[player]
 	if not st then return end
-	if G.phase ~= "round" or G.roundMap ~= 4 then
-		G.message(player, "🔱 작살은 세계 4 바다 속에서만 쓸 수 있어요!")
+	if G.phase ~= "round" or (G.roundMap ~= 4 and G.roundMap ~= 10) then
+		G.message(player, "🔱 작살은 세계 4 바다 속, 🍬 캔디 브레이커는 세계 10 쿠키 미로에서만 쓸 수 있어요!")
 		return
 	end
-	if st.weapon == "harpoon" then
+	if G.roundMap == 10 then
+		if st.weapon == "hammer" then
+			st.weapon = "gun"
+			G.message(player, "🔫 숫자 총으로 바꿨어요! 쿠키 보스는 🍬 캔디 브레이커 망치로만 잡을 수 있어요!")
+		else
+			st.weapon = "hammer"
+			G.message(player, "🍬 캔디 브레이커 장착! 쿠키 보스를 망치로 때려 잡으세요!")
+		end
+	elseif st.weapon == "harpoon" then
 		st.weapon = "gun"
 		G.message(player, "🔫 숫자 총으로 바꿨어요!")
 	else
@@ -2016,8 +2099,11 @@ function G.doManualFire(player)
 	local now = time()
 	st.lastGunAt = 0
 	st.lastHarpoonAt = 0
+	st.lastHammerAt = 0
 	if st.weapon == "harpoon" then
 		G.tryHarpoonShot(player, now)
+	elseif st.weapon == "hammer" then
+		G.tryHammerShot(player, now)
 	else
 		G.tryGunShot(player, now)
 	end
@@ -2141,6 +2227,7 @@ function G.clearBots()
 		if shark.tail then shark.tail:Destroy() end
 	end
 	G.sharks = {}
+	G.clearCookieEntities()
 end
 
 function G.spawnBotsForMap(mapIndex)
@@ -2148,6 +2235,7 @@ function G.spawnBotsForMap(mapIndex)
 	local m = G.MAPS[mapIndex]
 	local count = G.BOT_COUNT
 	if mapIndex == 4 then count = G.SEA_DUMMY_BOTS end
+	if mapIndex == 10 then count = G.COOKIE_DUMMY_BOTS end
 	if mapIndex == 7 then count = 0 end   -- 🏆 리그 봇은 setupLeague 가 경기장마다 따로 소환
 	local spots = m.botSpots
 	for i = 1, count do
@@ -2159,6 +2247,9 @@ function G.spawnBotsForMap(mapIndex)
 		for i = 1, G.SEA_SHARK_COUNT do
 			G.spawnShark(i)
 		end
+	end
+	if mapIndex == 10 then
+		G.spawnCookieBosses()
 	end
 end
 
@@ -3745,7 +3836,626 @@ function G.tickFlat(now)
 end
 
 -- ═══════════════════════════════════════════════════════════════════════════
---  ㉝ 분위기(조명) — 로비 + 세계 1~9
+--  ㉜-5 세계 10 — 쿠키 미로 (🍪 보스 3명 · 🍬 캔디 브레이커 망치 · 🎁 보물 상자)
+--     · 8×8 방 미로 (통로 칸 포함 15×15 격자) — 벽은 초콜릿 블록
+--     · 보스 체력·공격력 = 상어와 동일(1×) · 마법사맛만 2배(2×)
+--     · 🍬 캔디 브레이커 망치로만 보스를 처치할 수 있어요!
+-- ═══════════════════════════════════════════════════════════════════════════
+function G.cookieRoomCenter(rx, rz)
+	local c = G.MAPS[10].center
+	local P = G.COOKIE_MAZE_PITCH
+	local R = G.COOKIE_MAZE_ROOMS
+	return Vector3.new(c.X + (2 * rx - R - 1) * P, c.Y, c.Z + (2 * rz - R - 1) * P)
+end
+
+function G.cookieRoomAt(x, z)
+	local c = G.MAPS[10].center
+	local P = G.COOKIE_MAZE_PITCH
+	local R = G.COOKIE_MAZE_ROOMS
+	local rx = math.floor(((x - c.X) / P + R + 1) / 2 + 0.5)
+	local rz = math.floor(((z - c.Z) / P + R + 1) / 2 + 0.5)
+	if rx &lt; 1 then rx = 1 end
+	if rx &gt; R then rx = R end
+	if rz &lt; 1 then rz = 1 end
+	if rz &gt; R then rz = R end
+	return rx, rz
+end
+
+function G.cookieBuildMaze()
+	local R = G.COOKIE_MAZE_ROOMS
+	local G2 = R * 2 - 1
+	local wall = {}
+	for gx = 1, G2 do
+		wall[gx] = {}
+		for gz = 1, G2 do wall[gx][gz] = true end
+	end
+	local passages = {}
+	for rx = 1, R do
+		passages[rx] = {}
+		for rz = 1, R do passages[rx][rz] = { false, false, false, false } end
+	end
+	local dirs = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
+	local opp = { 2, 1, 4, 3 }
+	local seed = G.COOKIE_MAZE_SEED
+	local function rnd(n)
+		seed = (seed * 75 + 74) % 65537
+		return math.floor(seed / 65537 * n) + 1
+	end
+	local visited = {}
+	for rx = 1, R do visited[rx] = {} end
+	local stack = { { 1, 1 } }
+	visited[1][1] = true
+	wall[1][1] = false
+	while #stack &gt; 0 do
+		local cur = stack[#stack]
+		local cx, cz = cur[1], cur[2]
+		local options = {}
+		for i = 1, 4 do
+			local nx = cx + dirs[i][1]
+			local nz = cz + dirs[i][2]
+			if nx &gt;= 1 and nx &lt;= R and nz &gt;= 1 and nz &lt;= R and not visited[nx][nz] then
+				options[#options + 1] = i
+			end
+		end
+		if #options == 0 then
+			table.remove(stack)
+		else
+			local i = options[rnd(#options)]
+			local dx, dz = dirs[i][1], dirs[i][2]
+			local nx, nz = cx + dx, cz + dz
+			wall[cx * 2 - 1][cz * 2 - 1] = false
+			wall[cx * 2 - 1 + dx][cz * 2 - 1 + dz] = false
+			wall[nx * 2 - 1][nz * 2 - 1] = false
+			passages[cx][cz][i] = true
+			passages[nx][nz][opp[i]] = true
+			visited[nx][nz] = true
+			stack[#stack + 1] = { nx, nz }
+		end
+	end
+	G.cookieWalls = wall
+	G.cookiePassages = passages
+	return wall, passages
+end
+
+function G.cookieWallAt(x, z)
+	local wall = G.cookieWalls
+	if not wall then return false end
+	local c = G.MAPS[10].center
+	local P = G.COOKIE_MAZE_PITCH
+	local R = G.COOKIE_MAZE_ROOMS
+	local G2 = R * 2 - 1
+	local gx = math.floor((x - c.X) / P + R + 0.5)
+	local gz = math.floor((z - c.Z) / P + R + 0.5)
+	if gx &lt; 1 or gx &gt; G2 or gz &lt; 1 or gz &gt; G2 then return true end
+	return wall[gx][gz] == true
+end
+
+function G.cookieLineClear(ax, az, bx, bz)
+	local dx, dz = bx - ax, bz - az
+	local dist = math.sqrt(dx * dx + dz * dz)
+	if dist &lt; 0.01 then return true end
+	local steps = math.ceil(dist / 3)
+	for i = 1, steps - 1 do
+		local t = i / steps
+		if G.cookieWallAt(ax + dx * t, az + dz * t) then return false end
+	end
+	return true
+end
+
+function G.cookieNextRoom(fromRx, fromRz, toRx, toRz)
+	if fromRx == toRx and fromRz == toRz then return nil end
+	local pass = G.cookiePassages
+	if not pass then return nil end
+	local dirs = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
+	local startKey = fromRx * 100 + fromRz
+	local goalKey = toRx * 100 + toRz
+	local prev = {}
+	local seen = { [startKey] = true }
+	local queue = { { fromRx, fromRz } }
+	local qi = 1
+	local found = false
+	while qi &lt;= #queue and not found do
+		local cur = queue[qi]
+		qi = qi + 1
+		local cx, cz = cur[1], cur[2]
+		for d = 1, 4 do
+			if pass[cx][cz][d] then
+				local nx = cx + dirs[d][1]
+				local nz = cz + dirs[d][2]
+				local k = nx * 100 + nz
+				if not seen[k] then
+					seen[k] = true
+					prev[k] = { cx, cz }
+					if k == goalKey then found = true end
+					queue[#queue + 1] = { nx, nz }
+				end
+			end
+		end
+	end
+	if not found then return nil end
+	local node = { toRx, toRz }
+	local k = goalKey
+	while prev[k] do
+		local p = prev[k]
+		if p[1] == fromRx and p[2] == fromRz then
+			return node[1], node[2]
+		end
+		node = p
+		k = p[1] * 100 + p[2]
+	end
+	return nil
+end
+
+function G.buildMapCookie()
+	local m = G.MAPS[10]
+	local c = m.center
+	local folder = Instance.new("Folder")
+	folder.Name = "NR_세계10_쿠키미로"
+	folder.Parent = G.mapFolder
+	local R = G.COOKIE_MAZE_ROOMS
+	local P = G.COOKIE_MAZE_PITCH
+	local G2 = R * 2 - 1
+	local wall = G.cookieBuildMaze()
+	local size = G.COOKIE_MAZE_FLOOR_SIZE
+	local th = G.COOKIE_MAZE_FLOOR_THICK
+	local topY = c.Y + th / 2
+
+	-- 쿠키 반죽 바닥 (170×170 · 두께 4)
+	G.makePart(folder, "미로바닥", Vector3.new(size, th, size), Vector3.new(c.X, c.Y, c.Z), Color3.fromRGB(246, 226, 188))
+	-- 통로·방 칸 바닥 타일 (밝은 크림색)
+	for gx = 1, G2 do
+		for gz = 1, G2 do
+			if not wall[gx][gz] then
+				local px = c.X + (gx - R) * P
+				local pz = c.Z + (gz - R) * P
+				local tile = G.makePart(folder, "미로바닥타일", Vector3.new(P - 1.2, 0.12, P - 1.2), Vector3.new(px, topY + 0.06, pz), Color3.fromRGB(255, 240, 210), Enum.Material.SmoothPlastic, 0.15)
+				tile.CanCollide = false
+			end
+		end
+	end
+	-- 초콜릿 벽 105칸 (높이 14 → 점프로 못 넘음 · CanCollide true)
+	for gx = 1, G2 do
+		for gz = 1, G2 do
+			if wall[gx][gz] then
+				local px = c.X + (gx - R) * P
+				local pz = c.Z + (gz - R) * P
+				local col = Color3.fromRGB(122, 76, 44)
+				if (gx + gz) % 2 == 0 then col = Color3.fromRGB(140, 90, 52) end
+				G.makePart(folder, "미로벽", Vector3.new(G.COOKIE_MAZE_WALL_SIZE, G.COOKIE_MAZE_WALL_HEIGHT, G.COOKIE_MAZE_WALL_SIZE), Vector3.new(px, topY + G.COOKIE_MAZE_WALL_HEIGHT / 2, pz), col, Enum.Material.SmoothPlastic)
+			end
+		end
+	end
+	-- 바깥 외곽벽 4면 (미로 밖으로 못 나가게)
+	local rim = R * P
+	local wh = G.COOKIE_MAZE_WALL_HEIGHT
+	local rimLen = rim * 2
+	G.makePart(folder, "미로외곽벽", Vector3.new(G.COOKIE_MAZE_WALL_SIZE, wh, rimLen), Vector3.new(c.X + rim, topY + wh / 2, c.Z), Color3.fromRGB(96, 58, 34))
+	G.makePart(folder, "미로외곽벽", Vector3.new(G.COOKIE_MAZE_WALL_SIZE, wh, rimLen), Vector3.new(c.X - rim, topY + wh / 2, c.Z), Color3.fromRGB(96, 58, 34))
+	G.makePart(folder, "미로외곽벽", Vector3.new(rimLen, wh, G.COOKIE_MAZE_WALL_SIZE), Vector3.new(c.X, topY + wh / 2, c.Z + rim), Color3.fromRGB(96, 58, 34))
+	G.makePart(folder, "미로외곽벽", Vector3.new(rimLen, wh, G.COOKIE_MAZE_WALL_SIZE), Vector3.new(c.X, topY + wh / 2, c.Z - rim), Color3.fromRGB(96, 58, 34))
+	-- 🎁 보물 상자 4개 (열면 체력 +50% · 25초 뒤 다시 열림)
+	G.cookieChests = {}
+	for i = 1, #G.COOKIE_CHEST_ROOMS do
+		local rm = G.COOKIE_CHEST_ROOMS[i]
+		local rc = G.cookieRoomCenter(rm[1], rm[2])
+		local pos = Vector3.new(rc.X, topY + 1.8, rc.Z)
+		local chest = G.makePart(folder, "보물상자", Vector3.new(4.2, 3.2, 3.2), pos, Color3.fromRGB(196, 126, 58))
+		local lid = G.makePart(folder, "보물상자뚜껑", Vector3.new(4.6, 0.8, 3.6), pos + Vector3.new(0, 1.9, 0), Color3.fromRGB(255, 205, 70), Enum.Material.Neon)
+		lid.CanCollide = false
+		local bb, tl = G.makeBillboard(lid, "🎁 체력 +" .. tostring(G.COOKIE_CHEST_HEAL_PCT) .. "%", 150, 34, 2.4, Color3.fromRGB(255, 240, 150), 16)
+		bb.Name = "보물상자간판"
+		G.cookieChests[#G.cookieChests + 1] = { part = chest, lid = lid, pos = pos, active = true, respawnAt = 0 }
+	end
+end
+
+function G.updateCookieBossLabel(boss)
+	if boss.label then
+		boss.label.Text = boss.emoji .. " " .. boss.name .. " · ❤️ " .. G.formatNumber(math.ceil(boss.hp)) .. "/" .. tostring(boss.maxHp)
+	end
+end
+
+function G.cookieBossPartsVisible(boss, visible)
+	local t = 1
+	if visible then t = 0 end
+	if boss.body then boss.body.Transparency = t end
+	if boss.head then boss.head.Transparency = t end
+	if boss.hat then boss.hat.Transparency = t end
+	if boss.weapon then boss.weapon.Transparency = t end
+end
+
+function G.positionCookieBoss(boss)
+	if boss.body then boss.body.Position = boss.pos end
+	if boss.head then boss.head.Position = boss.pos + Vector3.new(0, 2.6, 0) end
+	if boss.hat then boss.hat.Position = boss.pos + Vector3.new(0, 4.5, 0) end
+	if boss.weapon then
+		if boss.kind == "strawberry" then
+			boss.weapon.Position = boss.pos + Vector3.new(1.9, 0.9, -0.4)
+		else
+			boss.weapon.Position = boss.pos + Vector3.new(1.9, 0.6, -0.6)
+		end
+	end
+end
+
+function G.spawnCookieBoss(index)
+	local defs = {
+		{ kind = "brave", name = "용감한 쿠키", emoji = "🍪", hp = G.COOKIE_BOSS_HP, dmg = G.COOKIE_BOSS_DMG_PCT, body = Color3.fromRGB(156, 98, 55), head = Color3.fromRGB(186, 124, 74), trim = Color3.fromRGB(230, 60, 70) },
+		{ kind = "strawberry", name = "딸기맛 쿠키", emoji = "🍓", hp = G.COOKIE_BOSS_HP, dmg = G.COOKIE_BOSS_DMG_PCT, body = Color3.fromRGB(255, 130, 180), head = Color3.fromRGB(255, 160, 200), trim = Color3.fromRGB(255, 150, 40) },
+		{ kind = "wizard", name = "마법사맛 쿠키", emoji = "🧙", hp = G.COOKIE_BOSS_WIZARD_HP, dmg = G.COOKIE_BOSS_WIZARD_DMG_PCT, body = Color3.fromRGB(150, 150, 165), head = Color3.fromRGB(180, 180, 195), trim = Color3.fromRGB(80, 190, 255) },
+	}
+	local def = defs[index] or defs[1]
+	local c = G.MAPS[10].center
+	local rm = G.COOKIE_BOSS_SPAWNS[index] or G.COOKIE_BOSS_SPAWNS[1]
+	local rc = G.cookieRoomCenter(rm[1], rm[2])
+	local groundY = c.Y + G.COOKIE_MAZE_FLOOR_THICK / 2
+	local pos = Vector3.new(rc.X, groundY + 3.2, rc.Z)
+	local body = G.makePart(G.botFolder, "쿠키보스몸통", Vector3.new(3.2, 4.6, 2.4), pos, def.body)
+	body.Anchored = true
+	body.CanCollide = false
+	local head = G.makeBall(G.botFolder, "쿠키보스머리", 2.9, pos + Vector3.new(0, 2.6, 0), def.head)
+	local weapon = G.makePart(G.botFolder, "쿠키보스무기", Vector3.new(0.5, 4.2, 0.5), pos + Vector3.new(1.9, 0.6, -0.6), def.trim, Enum.Material.Neon)
+	weapon.CanCollide = false
+	if def.kind == "strawberry" then
+		weapon.Size = Vector3.new(2.6, 2.6, 1.4)
+		weapon.Shape = Enum.PartType.Ball
+	end
+	local hat = nil
+	if def.kind == "wizard" then
+		hat = G.makePart(G.botFolder, "마법사별모자", Vector3.new(3.0, 2.2, 3.0), pos + Vector3.new(0, 4.5, 0), Color3.fromRGB(70, 60, 120))
+		hat.CanCollide = false
+	end
+	local bb, tl = G.makeBillboard(body, "", 210, 38, 3.6, Color3.fromRGB(255, 235, 170), 18)
+	bb.Name = "쿠키보스이름표"
+	local boss = {
+		kind = def.kind, name = def.name, emoji = def.emoji, index = index,
+		alive = true, hp = def.hp, maxHp = def.hp, dmgPct = def.dmg,
+		roomX = rm[1], roomZ = rm[2], homeX = rm[1], homeZ = rm[2],
+		pos = pos, body = body, head = head, hat = hat, weapon = weapon, label = tl,
+		targetX = nil, targetZ = nil, nextAttackAt = 0, respawnAt = 0,
+	}
+	G.updateCookieBossLabel(boss)
+	G.cookieBosses[#G.cookieBosses + 1] = boss
+	return boss
+end
+
+function G.spawnCookieBosses()
+	G.cookieBosses = {}
+	for i = 1, G.COOKIE_BOSS_COUNT do
+		G.spawnCookieBoss(i)
+	end
+end
+
+function G.respawnCookieBoss(boss)
+	boss.alive = true
+	boss.hp = boss.maxHp
+	boss.roomX = boss.homeX
+	boss.roomZ = boss.homeZ
+	boss.targetX = nil
+	boss.targetZ = nil
+	boss.nextAttackAt = 0
+	local rc = G.cookieRoomCenter(boss.homeX, boss.homeZ)
+	local y = G.MAPS[10].center.Y + G.COOKIE_MAZE_FLOOR_THICK / 2 + 3.2
+	boss.pos = Vector3.new(rc.X, y, rc.Z)
+	G.cookieBossPartsVisible(boss, true)
+	G.positionCookieBoss(boss)
+	G.updateCookieBossLabel(boss)
+end
+
+function G.clearCookieEntities()
+	for i = 1, #G.cookieBosses do
+		local boss = G.cookieBosses[i]
+		if boss.body then boss.body:Destroy() end
+		if boss.head then boss.head:Destroy() end
+		if boss.hat then boss.hat:Destroy() end
+		if boss.weapon then boss.weapon:Destroy() end
+	end
+	G.cookieBosses = {}
+	for i = 1, #G.cookieHazards do
+		local h = G.cookieHazards[i]
+		if h.part then h.part:Destroy() end
+	end
+	G.cookieHazards = {}
+end
+
+function G.findCookieBossTarget(player, origin, dir, range, cosHalf)
+	local best = nil
+	local bestDist = range + 1
+	for i = 1, #G.cookieBosses do
+		local boss = G.cookieBosses[i]
+		if boss.alive then
+			local v = boss.pos - origin
+			local dist = v.Magnitude
+			if dist &gt; 0.5 and dist &lt;= range then
+				local dot = (v.X * dir.X + v.Y * dir.Y + v.Z * dir.Z) / dist
+				if dot &gt;= cosHalf and dist &lt; bestDist then
+					best = { kind = "cookie", boss = boss, dist = dist }
+					bestDist = dist
+				end
+			end
+		end
+	end
+	return best
+end
+
+function G.tryHammerShot(player, now)
+	local st = G.stats[player]
+	if not st then return false end
+	if G.phase ~= "round" or G.roundMap ~= 10 then return false end
+	if st.weapon ~= "hammer" then return false end
+	if now &lt; (st.lastHammerAt or 0) + G.HAMMER_INTERVAL then return false end
+	local root = G.getRoot(player)
+	local head = G.getHead(player)
+	if not root or not head then return false end
+	st.lastHammerAt = now
+	local origin = head.Position
+	local lv = head.CFrame.LookVector
+	local dir = Vector3.new(lv.X, lv.Y, lv.Z)
+	if dir.Magnitude &lt; 0.001 then dir = Vector3.new(0, 0, -1) end
+	dir = dir.Unit
+	local cosHalf = math.cos(math.rad(G.HAMMER_HALF_ANGLE_DEG))
+	local target = G.findCookieBossTarget(player, origin, dir, G.HAMMER_RANGE, cosHalf)
+	local candyColor = Color3.fromRGB(255, 150, 200)
+	st.shots = (st.shots or 0) + 1
+	if target then
+		G.spawnBeam(origin, target.boss.pos, candyColor)
+		G.damageCookieBoss(player, target.boss, G.HAMMER_DAMAGE)
+	else
+		G.spawnBeam(origin, origin + dir * (G.HAMMER_RANGE * 0.6), candyColor)
+	end
+	return true
+end
+
+function G.damageCookieBoss(killer, boss, dmg)
+	if not boss.alive then return end
+	boss.hp = boss.hp - dmg
+	if boss.hp &lt;= 0 then
+		boss.hp = 0
+		G.killCookieBoss(killer, boss)
+	else
+		G.updateCookieBossLabel(boss)
+	end
+end
+
+function G.killCookieBoss(killer, boss)
+	if not boss.alive then return end
+	boss.alive = false
+	boss.respawnAt = time() + G.COOKIE_BOSS_RESPAWN_SECONDS
+	G.cookieBossPartsVisible(boss, false)
+	if boss.label then boss.label.Text = "💨" end
+	if killer and G.stats[killer] then
+		G.rewardKill(killer, "cookie")
+		G.announce("🍪 " .. tostring(killer.Name) .. " 님이 " .. boss.name .. " 을(를) 🍬 캔디 브레이커 망치로 처치! 데미지 +" .. G.formatNumber(G.COOKIE_BOSS_KILL_UPGRADE) .. "!")
+	end
+end
+
+function G.cookieSpawnMagicWarning(now, x, z)
+	local c = G.MAPS[10].center
+	local y = c.Y + G.COOKIE_MAZE_FLOOR_THICK / 2 + 0.2
+	local ring = G.makeFlat(G.fxFolder, "캔디마법경고", G.COOKIE_WIZARD_RADIUS * 2, Vector3.new(x, y, z), Color3.fromRGB(70, 170, 255), Enum.Material.Neon, 0.35)
+	G.cookieHazards[#G.cookieHazards + 1] = { kind = "magic", part = ring, x = x, z = z, landAt = now + G.COOKIE_WIZARD_WARN, radius = G.COOKIE_WIZARD_RADIUS, pct = G.COOKIE_BOSS_WIZARD_DMG_PCT }
+end
+
+function G.cookieSpawnCandy(now, boss, targetX, targetZ)
+	local ball = G.makeBall(G.fxFolder, "알사탕", 2.2, boss.pos + Vector3.new(0, 1.4, 0), Color3.fromRGB(255, 150, 50), Enum.Material.Neon, 0.05)
+	G.cookieHazards[#G.cookieHazards + 1] = { kind = "candy", part = ball, fromX = boss.pos.X, fromZ = boss.pos.Z, x = targetX, z = targetZ, startAt = now, landAt = now + G.COOKIE_STRAWBERRY_FLIGHT, radius = G.COOKIE_STRAWBERRY_RADIUS, pct = G.COOKIE_BOSS_DMG_PCT }
+end
+
+function G.cookieBossAttack(boss, target, dist, now)
+	local root = G.getRoot(target)
+	if not root then return end
+	local px, pz = root.Position.X, root.Position.Z
+	if boss.kind == "brave" then
+		if dist &lt;= G.COOKIE_BRAVE_RANGE then
+			boss.nextAttackAt = now + G.COOKIE_BOSS_ATTACK_COOLDOWN
+			G.spawnBeam(boss.pos + Vector3.new(0, 2, 0), root.Position, Color3.fromRGB(230, 60, 70))
+			if G.damagePercent(target, boss.dmgPct, 0.4) then
+				G.message(target, "🍪 앗! 용감한 쿠키의 케인 막대기에 맞았어요! 체력 -" .. tostring(boss.dmgPct) .. "%")
+			end
+		end
+	elseif boss.kind == "strawberry" then
+		if dist &lt;= G.COOKIE_STRAWBERRY_RANGE and G.cookieLineClear(boss.pos.X, boss.pos.Z, px, pz) then
+			boss.nextAttackAt = now + G.COOKIE_BOSS_ATTACK_COOLDOWN
+			G.cookieSpawnCandy(now, boss, px, pz)
+		end
+	elseif boss.kind == "wizard" then
+		if dist &lt;= G.COOKIE_WIZARD_RANGE and G.cookieLineClear(boss.pos.X, boss.pos.Z, px, pz) then
+			boss.nextAttackAt = now + G.COOKIE_WIZARD_COOLDOWN
+			G.cookieSpawnMagicWarning(now, px, pz)
+		end
+	end
+end
+
+function G.tickCookieHazards(now)
+	local c = G.MAPS[10].center
+	local groundY = c.Y + G.COOKIE_MAZE_FLOOR_THICK / 2
+	local players = G.playersInGame()
+	for i = #G.cookieHazards, 1, -1 do
+		local h = G.cookieHazards[i]
+		if h.kind == "candy" then
+			local t = (now - h.startAt) / G.COOKIE_STRAWBERRY_FLIGHT
+			if t &gt; 1 then t = 1 end
+			if t &lt; 0 then t = 0 end
+			local px = h.fromX + (h.x - h.fromX) * t
+			local pz = h.fromZ + (h.z - h.fromZ) * t
+			local py = groundY + 1.6 + (1 - t) * 4.0
+			if h.part then h.part.Position = Vector3.new(px, py, pz) end
+			if now &gt;= h.landAt then
+				local splash = G.makeFlat(G.fxFolder, "알사탕착탄", h.radius * 2, Vector3.new(h.x, groundY + 0.25, h.z), Color3.fromRGB(255, 150, 50), Enum.Material.Neon, 0.4)
+				G.addFx(splash, 0.35)
+				for j = 1, #players do
+					local p = players[j]
+					local root = G.getRoot(p)
+					if root then
+						local dx = root.Position.X - h.x
+						local dz = root.Position.Z - h.z
+						if math.sqrt(dx * dx + dz * dz) &lt;= h.radius then
+							if G.damagePercent(p, h.pct, 0.4) then
+								G.message(p, "🍬 앗! 딸기맛 쿠키의 알사탕에 맞았어요! 체력 -" .. tostring(h.pct) .. "%")
+							end
+						end
+					end
+				end
+				if h.part then h.part:Destroy() end
+				table.remove(G.cookieHazards, i)
+			end
+		elseif now &gt;= h.landAt then
+			local burst = G.makeFlat(G.fxFolder, "캔디마법폭발", h.radius * 2, Vector3.new(h.x, groundY + 0.3, h.z), Color3.fromRGB(90, 190, 255), Enum.Material.Neon, 0.25)
+			G.addFx(burst, 0.45)
+			for j = 1, #players do
+				local p = players[j]
+				local root = G.getRoot(p)
+				if root then
+					local dx = root.Position.X - h.x
+					local dz = root.Position.Z - h.z
+					if math.sqrt(dx * dx + dz * dz) &lt;= h.radius then
+						if G.damagePercent(p, h.pct, 0.4) then
+							G.message(p, "🧙 앗! 마법사맛 쿠키의 캔디 마법에 맞았어요! 체력 -" .. tostring(h.pct) .. "%")
+						end
+					end
+				end
+			end
+			if h.part then h.part:Destroy() end
+			table.remove(G.cookieHazards, i)
+		end
+	end
+end
+
+function G.cookieStepBoss(boss, rc, speed)
+	local dx = rc.X - boss.pos.X
+	local dz = rc.Z - boss.pos.Z
+	local flat = math.sqrt(dx * dx + dz * dz)
+	local step = speed * G.TICK_STEP
+	if flat &lt;= step + 0.01 then
+		boss.roomX = boss.targetX
+		boss.roomZ = boss.targetZ
+		boss.targetX = nil
+		boss.targetZ = nil
+		boss.pos = Vector3.new(rc.X, boss.pos.Y, rc.Z)
+	else
+		boss.pos = Vector3.new(boss.pos.X + (dx / flat) * step, boss.pos.Y, boss.pos.Z + (dz / flat) * step)
+	end
+end
+
+function G.tickCookie(now)
+	if not G.cookieWalls then return end
+	local c = G.MAPS[10].center
+	local players = G.playersInGame()
+	local speed = G.COOKIE_BOSS_SPEED
+
+	-- 🎁 보물 상자: 닿으면 열려서 체력 +50% · 25초 뒤 다시 열림
+	for i = 1, #G.cookieChests do
+		local chest = G.cookieChests[i]
+		if not chest.active then
+			if now &gt;= chest.respawnAt then
+				chest.active = true
+				if chest.part then chest.part.Transparency = 0; chest.part.Position = chest.pos end
+				if chest.lid then chest.lid.Transparency = 0; chest.lid.Position = chest.pos + Vector3.new(0, 1.9, 0) end
+			end
+		else
+			for j = 1, #players do
+				local p = players[j]
+				local root = G.getRoot(p)
+				local hum = G.getHumanoid(p)
+				if root and hum and hum.Health &gt; 0 then
+					local dx = root.Position.X - chest.pos.X
+					local dz = root.Position.Z - chest.pos.Z
+					if math.sqrt(dx * dx + dz * dz) &lt;= G.COOKIE_CHEST_PICKUP_RANGE then
+						chest.active = false
+						chest.respawnAt = now + G.COOKIE_CHEST_RESPAWN
+						if chest.part then chest.part.Transparency = 1; chest.part.Position = chest.pos + Vector3.new(0, -50, 0) end
+						if chest.lid then chest.lid.Transparency = 1; chest.lid.Position = chest.pos + Vector3.new(0, -50, 0) end
+						G.healPercent(p, G.COOKIE_CHEST_HEAL_PCT)
+						G.message(p, "🎁 보물 상자 열림! 체력 +" .. tostring(G.COOKIE_CHEST_HEAL_PCT) .. "% 회복! (" .. tostring(G.COOKIE_CHEST_RESPAWN) .. "초 뒤 다시 열려요)")
+						break
+					end
+				end
+			end
+		end
+	end
+
+	-- 🍪 보스 3명: 미로를 돌아다니며 가장 가까운 플레이어를 추격·공격
+	for i = 1, #G.cookieBosses do
+		local boss = G.cookieBosses[i]
+		if not boss.alive then
+			if now &gt;= boss.respawnAt then G.respawnCookieBoss(boss) end
+		else
+			local target = nil
+			local best = 1e9
+			for j = 1, #players do
+				local p = players[j]
+				local root = G.getRoot(p)
+				local hum = G.getHumanoid(p)
+				if root and hum and hum.Health &gt; 0 then
+					local dx = root.Position.X - boss.pos.X
+					local dz = root.Position.Z - boss.pos.Z
+					local d = math.sqrt(dx * dx + dz * dz)
+					if d &lt; best then best = d; target = p end
+				end
+			end
+			local hasTarget = target ~= nil and best &lt;= G.COOKIE_BOSS_AGGRO_RANGE
+			if hasTarget then
+				local root = G.getRoot(target)
+				local prx, prz = G.cookieRoomAt(root.Position.X, root.Position.Z)
+				if prx == boss.roomX and prz == boss.roomZ then
+					-- 같은 방: 플레이어를 향해 추격 (방 안을 벗어나지 않게 제한)
+					local rc = G.cookieRoomCenter(boss.roomX, boss.roomZ)
+					local dx = root.Position.X - boss.pos.X
+					local dz = root.Position.Z - boss.pos.Z
+					local flat = math.sqrt(dx * dx + dz * dz)
+					if flat &gt; 0.01 then
+						local step = speed * G.TICK_STEP
+						if step &gt; flat then step = flat end
+						local nx = boss.pos.X + (dx / flat) * step
+						local nz = boss.pos.Z + (dz / flat) * step
+						local lim = G.COOKIE_MAZE_PITCH / 2 - 2
+						if nx &lt; rc.X - lim then nx = rc.X - lim end
+						if nx &gt; rc.X + lim then nx = rc.X + lim end
+						if nz &lt; rc.Z - lim then nz = rc.Z - lim end
+						if nz &gt; rc.Z + lim then nz = rc.Z + lim end
+						boss.pos = Vector3.new(nx, boss.pos.Y, nz)
+					end
+				else
+					-- 다른 방: BFS 길찾기 → 다음 방 중심까지 이동
+					local nx, nz = G.cookieNextRoom(boss.roomX, boss.roomZ, prx, prz)
+					if nx then boss.targetX = nx; boss.targetZ = nz end
+					if boss.targetX then
+						G.cookieStepBoss(boss, G.cookieRoomCenter(boss.targetX, boss.targetZ), speed)
+					end
+				end
+				if now &gt;= boss.nextAttackAt then
+					G.cookieBossAttack(boss, target, best, now)
+				end
+			else
+				-- 순찰: 연결된 이웃 방 중 하나로 계속 돌아다님
+				if not boss.targetX then
+					local pass = G.cookiePassages
+					local list = {}
+					if pass and pass[boss.roomX] and pass[boss.roomX][boss.roomZ] then
+						for d = 1, 4 do
+							if pass[boss.roomX][boss.roomZ][d] then list[#list + 1] = d end
+						end
+					end
+					if #list &gt; 0 then
+						local d = list[math.random(1, #list)]
+						local dirs = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
+						local tx = boss.roomX + dirs[d][1]
+						local tz = boss.roomZ + dirs[d][2]
+						if tx &gt;= 1 and tx &lt;= G.COOKIE_MAZE_ROOMS and tz &gt;= 1 and tz &lt;= G.COOKIE_MAZE_ROOMS then
+							boss.targetX = tx; boss.targetZ = tz
+						end
+					end
+				end
+				if boss.targetX then
+					G.cookieStepBoss(boss, G.cookieRoomCenter(boss.targetX, boss.targetZ), speed)
+				end
+			end
+			G.positionCookieBoss(boss)
+		end
+	end
+	G.tickCookieHazards(now)
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--  ㉝ 분위기(조명) — 로비 + 세계 1~10
 -- ═══════════════════════════════════════════════════════════════════════════
 G.ATMOSPHERES = {
 	-- [1] 로비 대기실
@@ -3768,6 +4478,8 @@ G.ATMOSPHERES = {
 	{ clock = 18.2, brightness = 2.2, ambient = Color3.fromRGB(150, 95, 70), outdoor = Color3.fromRGB(190, 120, 90), fog = Color3.fromRGB(200, 110, 70), fogStart = 60, fogEnd = 900, density = 0.3, atmo = Color3.fromRGB(220, 130, 80), haze = 0.3 },
 	-- [10] 세계 9 기본 평지 (맑은 한낮)
 	{ clock = 13, brightness = 3.2, ambient = Color3.fromRGB(170, 175, 165), outdoor = Color3.fromRGB(190, 195, 180), fog = Color3.fromRGB(200, 235, 255), fogStart = 300, fogEnd = 3000, density = 0.2, atmo = Color3.fromRGB(205, 235, 255), haze = 0 },
+	-- [11] 세계 10 쿠키 미로 (따뜻한 오븐 빛)
+	{ clock = 14, brightness = 3, ambient = Color3.fromRGB(175, 150, 130), outdoor = Color3.fromRGB(205, 175, 150), fog = Color3.fromRGB(255, 225, 190), fogStart = 160, fogEnd = 2000, density = 0.25, atmo = Color3.fromRGB(255, 220, 180), haze = 0.15 },
 }
 
 function G.applyAtmosphere(index)
@@ -3854,7 +4566,13 @@ function G.onPlayerAdded(player)
 		G.slotCounter = G.slotCounter + 1
 		G.stats[player] = G.newStats(G.slotCounter)
 		if G.phase == "round" then
-			G.stats[player].weapon = (G.roundMap == 4) and "harpoon" or "gun"
+			if G.roundMap == 4 then
+				G.stats[player].weapon = "harpoon"
+			elseif G.roundMap == 10 then
+				G.stats[player].weapon = "hammer"
+			else
+				G.stats[player].weapon = "gun"
+			end
 		end
 	end
 	pcall(G.setupLeaderstats, player)
@@ -3949,6 +4667,14 @@ function G.prepareMapRound(mapIndex, now)
 				t.part.CanCollide = true; t.part.Transparency = 0; t.part.Color = t.baseColor; t.part.Material = Enum.Material.SmoothPlastic
 			end
 		end
+	elseif mapIndex == 10 then
+		for i = 1, #G.cookieChests do
+			local chest = G.cookieChests[i]
+			chest.active = true
+			chest.respawnAt = 0
+			if chest.part then chest.part.Transparency = 0; chest.part.Position = chest.pos end
+			if chest.lid then chest.lid.Transparency = 0; chest.lid.Position = chest.pos + Vector3.new(0, 1.9, 0) end
+		end
 	end
 end
 
@@ -3969,11 +4695,18 @@ function G.startRound(mapIndex)
 		local p = players[i]
 		local st = G.stats[p]
 		if st then
-			st.weapon = (mapIndex == 4) and "harpoon" or "gun"
+			if mapIndex == 4 then
+				st.weapon = "harpoon"
+			elseif mapIndex == 10 then
+				st.weapon = "hammer"
+			else
+				st.weapon = "gun"
+			end
 			st.hazardInvulnUntil = 0
 			st.speedBoostUntil = 0
 			st.lastGunAt = 0
 			st.lastHarpoonAt = 0
+			st.lastHammerAt = 0
 			st.leagueOut = false
 			st.doubleJumpUsed = false
 			G.applyMaxHp(p, true)
@@ -4098,7 +4831,7 @@ function G.finishVote()
 end
 
 -- ═══════════════════════════════════════════════════════════════════════════
---  ㊱ 개발자 테스트 버튼 (혼자서도 9개 맵을 바로 확인!)
+--  ㊱ 개발자 테스트 버튼 (혼자서도 10개 맵을 바로 확인!)
 -- ═══════════════════════════════════════════════════════════════════════════
 function G.devStartRound()
 	G.startRound(G.roundMap)
@@ -4179,6 +4912,8 @@ function G.tickRound(now)
 		pcall(G.tickFalling, now)
 	elseif G.roundMap == 9 then
 		pcall(G.tickFlat, now)
+	elseif G.roundMap == 10 then
+		pcall(G.tickCookie, now)
 	end
 	pcall(G.tickSharks, now)
 	pcall(G.tickProjectiles, now)
@@ -4216,6 +4951,8 @@ function G.tickPlayers(now)
 			if G.phase == "round" and hum and hum.Health &gt; 0 and st.autoFire then
 				if st.weapon == "harpoon" then
 					pcall(G.tryHarpoonShot, p, now)
+				elseif st.weapon == "hammer" then
+					pcall(G.tryHammerShot, p, now)
 				else
 					pcall(G.tryGunShot, p, now)
 				end
@@ -4290,7 +5027,7 @@ function G.cleanupDefaultWorld()
 			end
 		end
 	end
-	print("🧹 기본 Baseplate·SpawnLocation 정리 완료: " .. tostring(removed) .. "개 제거 (Terrain · 우리 로비 · 9개 맵은 그대로!)")
+	print("🧹 기본 Baseplate·SpawnLocation 정리 완료: " .. tostring(removed) .. "개 제거 (Terrain · 우리 로비 · 10개 맵은 그대로!)")
 end
 
 function G.setRespawnTime()
@@ -4350,19 +5087,20 @@ function G.init()
 	local okLeague = G.safe("세계7", G.buildMapLeague)
 	local okFalling = G.safe("세계8", G.buildMapFalling)
 	local okFlat = G.safe("세계9", G.buildMapFlat)
-	if okLeague and okFalling and okFlat then print("✅ 5/6 세계 7~9 완료 — 🏆 리그 · 🍯 Falling down · 🟩 기본 평지") end
+	local okCookie = G.safe("세계10", G.buildMapCookie)
+	if okLeague and okFalling and okFlat and okCookie then print("✅ 5/6 세계 7~10 완료 — 🏆 리그 · 🍯 Falling down · 🟩 기본 평지 · 🍪 쿠키 미로") end
 
 	local ok6 = G.safe("시작", G.startRuntime)
 	if ok6 then print("✅ 6/6 기본 Baseplate·SpawnLocation 정리 + 플레이어 연결 + 메인 루프 완료") end
 
 	print(G.VERSION_READY_LOG)
-	if not (ok1 and okLake and okOrchard and okSpace and okSea and okVolcano and okGlacier and okLeague and okFalling and okFlat and ok6) then
+	if not (ok1 and okLake and okOrchard and okSpace and okSea and okVolcano and okGlacier and okLeague and okFalling and okFlat and okCookie and ok6) then
 		warn("[숫자라이벌 에러] 일부 단계에서 오류가 났어요 — Output 의 빨간 글씨를 확인하세요!")
 	end
 end
 
 G.init()</code></pre></div></section>
-<footer><b>POLPOL · 숫자 라이벌 (Number Rivals) v1.3</b><br>아드님의 아이디어로 만든 로블록스 게임 설계도 · 2026.12.28<br><a href="./hub.html">← 대표 허브로 돌아가기</a></footer>
+<footer><b>POLPOL · 숫자 라이벌 (Number Rivals) v1.4</b><br>아드님의 아이디어로 만든 로블록스 게임 설계도 · 2027.01.01<br><a href="./hub.html">← 대표 허브로 돌아가기</a></footer>
 </main>
 <script>
 (function () {
