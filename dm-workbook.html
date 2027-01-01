@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="드래곤 마스터즈 시리즈 전 32권 워크북 — 1차 1~11권 공개, 11권 165문제 영어 퀴즈, 핵심 단어장과 누적 점수">
+<title>🐉 드래곤 마스터즈 시리즈 워크북 · Dragon Masters Workbook #1~#32</title>
+<style>
+  :root{
+    --night:#0a0f24; --night-2:#0e142e; --night-3:#141c3c;
+    --moon:#fdf4d8; --gold:#e5ad55; --gold-2:#f3cd8b; --gold-deep:#b07c28;
+    --paper:#fdf8ec; --paper-2:#f8efdb; --line:#e6d6b4;
+    --ink:#2b2318; --ink-2:#6d5b41; --ink-3:#8d7a5d;
+    --green:#2f7d59; --green-bg:#e9f6ee; --radius:20px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; color:#f4e8cf; font-family:var(--sans); font-size:16px; line-height:1.5;
+    background:#0a0f24; padding-bottom:30px; -webkit-tap-highlight-color:transparent; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(1.7px 1.7px at 14% 9%, rgba(255,255,255,.85), transparent 60%),
+      radial-gradient(1.3px 1.3px at 27% 18%, rgba(255,246,220,.70), transparent 60%),
+      radial-gradient(1.9px 1.9px at 68% 11%, rgba(255,255,255,.80), transparent 60%),
+      radial-gradient(1.2px 1.2px at 86% 7%, rgba(255,246,220,.75), transparent 60%),
+      radial-gradient(1.2px 1.2px at 6% 34%, rgba(255,255,255,.50), transparent 60%),
+      radial-gradient(1.6px 1.6px at 33% 44%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(1.5px 1.5px at 78% 50%, rgba(255,246,220,.45), transparent 60%),
+      radial-gradient(1.2px 1.2px at 97% 62%, rgba(255,255,255,.40), transparent 60%),
+      radial-gradient(1.4px 1.4px at 46% 82%, rgba(255,246,220,.40), transparent 60%),
+      radial-gradient(900px 520px at 50% -12%, rgba(52,74,148,.40), transparent 70%),
+      radial-gradient(700px 420px at 92% 30%, rgba(96,68,150,.16), transparent 72%),
+      linear-gradient(180deg,#0a0f24 0%, #0b1128 42%, #080c1c 100%);
+  }
+  .hero{position:relative; z-index:1; overflow:hidden; padding:calc(34px + env(safe-area-inset-top)) 20px 46px; text-align:center; color:#fff;
+    background:radial-gradient(700px 320px at 50% 0%, rgba(229,173,85,.18), transparent 70%),
+               linear-gradient(180deg,#0c1229 0%, #0b1128 55%, rgba(10,15,36,0) 100%);}
+  .hero-inner{position:relative; z-index:2; max-width:820px; margin:0 auto;}
+  .kicker{display:inline-block; margin:0; padding:5px 12px; border-radius:99px; font-size:10px; font-weight:800;
+    letter-spacing:.18em; text-transform:uppercase; color:#f7e0b2; background:rgba(229,173,85,.16);
+    border:1px solid rgba(229,173,85,.45);}
+  h1{margin:13px 0 6px; font-family:var(--serif); font-size:clamp(26px,7.4vw,42px); line-height:1.14;
+    font-weight:700; letter-spacing:-.015em; color:#fffdf4; word-break:keep-all;
+    text-shadow:0 6px 26px rgba(0,0,0,.6);}
+  .hero-sub{margin:8px 0 0; font-size:13px; font-weight:600; color:#e4d0a6; word-break:keep-all;}
+  .hero-sub b{color:#fff3d6; font-weight:800;}
+  .hero-rule{display:block; width:70px; height:1px; margin:14px auto 0;
+    background:linear-gradient(90deg, transparent, rgba(229,173,85,.9), transparent);}
+  .wrap{position:relative; z-index:2; max-width:860px; margin:0 auto; padding:0 16px;}
+  .stats{position:relative; z-index:3; margin:-24px 0 16px; border-radius:22px; padding:16px 16px 14px;
+    background:radial-gradient(120% 120% at 100% 0%, rgba(229,173,85,.16), transparent 60%),
+               linear-gradient(160deg,#151d3d,#0d132b 70%);
+    border:1px solid rgba(229,173,85,.40);
+    box-shadow:0 16px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);}
+  .stats-top{display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap;}
+  .stats-num{font-family:var(--serif); font-size:38px; font-weight:700; line-height:1; color:#f8ddaa; letter-spacing:-.02em;
+    text-shadow:0 0 22px rgba(229,173,85,.35);}
+  .stats-num small{font-family:var(--sans); font-size:15px; font-weight:800; color:rgba(246,226,187,.7); margin-left:3px;}
+  .stats-label{font-size:12px; font-weight:800; color:#e4d0a6; padding-bottom:3px;}
+  .stats-right{margin-left:auto; text-align:right; padding-bottom:2px;}
+  .stats-pct{font-size:22px; font-weight:900; color:#f3cd8b; line-height:1;}
+  .stats-pct-label{font-size:10.5px; font-weight:800; color:rgba(246,226,187,.62);}
+  .bar{margin-top:12px; height:10px; border-radius:99px; background:rgba(255,255,255,.10); overflow:hidden;}
+  .bar-fill{height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#c9902f,#f3cd8b); transition:width .4s ease;}
+  .stats-line{margin:10px 0 0; display:flex; flex-wrap:wrap; gap:5px 14px; font-size:11.5px; font-weight:700; color:rgba(246,226,187,.68);}
+  .stats-line b{color:#fff0d3; font-weight:900;}
+  .legend{margin:9px 0 0; font-size:10.5px; line-height:1.6; color:rgba(246,226,187,.45);}
+  .legend b{color:rgba(246,226,187,.72);}
+  .tabs{display:flex; gap:7px; overflow-x:auto; padding:4px 0 12px; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{flex:0 0 auto; font:inherit; font-size:12px; font-weight:800; cursor:pointer;
+    padding:9px 13px; border-radius:99px; border:1px solid rgba(229,173,85,.26);
+    background:rgba(255,255,255,.05); color:#e8d6b3; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:5px; -webkit-appearance:none; appearance:none;}
+  .tab .dot{width:7px; height:7px; border-radius:50%; background:rgba(246,226,187,.35);}
+  .tab .cnt{font-size:10px; font-weight:900; opacity:.8;}
+  .tab[aria-selected="true"]{background:linear-gradient(145deg,#f4d196,#dda23f); border-color:#e8b45a; color:#3a2506;
+    box-shadow:0 6px 16px rgba(229,173,85,.25);}
+  .tab[aria-selected="true"] .dot{background:#7a4e0e;}
+  .era-head{display:flex; align-items:center; gap:8px; margin:14px 2px 9px; flex-wrap:wrap;}
+  .era-head h2{margin:0; font-size:14px; font-weight:900; color:#fff3d8; letter-spacing:-.01em;}
+  .era-tag{font-size:10px; font-weight:900; color:#3a2506; background:linear-gradient(145deg,#f4d196,#dda23f);
+    border-radius:99px; padding:3px 9px; white-space:nowrap;}
+  .era-sub{font-size:10.5px; color:rgba(246,226,187,.55); font-weight:700; margin-left:auto; white-space:nowrap;}
+  .grid{display:grid; grid-template-columns:1fr; gap:11px;}
+  @media (min-width:640px){ .grid{grid-template-columns:1fr 1fr;} }
+  .bk{position:relative; display:grid; grid-template-columns:92px 1fr; gap:0 13px; align-items:start;
+    background:linear-gradient(180deg,#fdf9ee,#f8efdb); border:1px solid var(--line); border-radius:18px;
+    padding:11px; color:var(--ink);
+    box-shadow:0 10px 24px rgba(0,0,0,.32), inset 0 1px 0 #fffdf6;}
+  .bk.done{border-color:#a9d8bd; background:linear-gradient(180deg,#fbfffc,#f6fbf7);}
+  .bk-thumb{grid-row:1 / span 2; width:92px; height:120px; border-radius:13px; overflow:hidden;
+    background:#141c3c; border:1px solid #e6d6b4; box-shadow:0 4px 10px rgba(60,40,10,.25);}
+  .bk-thumb img{display:block; width:100%; height:100%; object-fit:cover;}
+  .bk-main{min-width:0;}
+  .bk-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .bk-num{font-size:10.5px; font-weight:900; color:#fff; background:linear-gradient(145deg,#c9902f,#a9711f);
+    border-radius:6px; padding:1.5px 7px; letter-spacing:.02em; white-space:nowrap;}
+  .bk-era{font-size:10px; font-weight:800; color:#8a6620; background:#f7e7c4; border:1px solid #e8d29f;
+    border-radius:99px; padding:1px 7px; white-space:nowrap;}
+  .bk-title{margin:6px 0 0; font-family:var(--serif); font-size:16px; font-weight:700; letter-spacing:-.01em;
+    line-height:1.3; word-break:keep-all;}
+  .bk-title a{color:inherit; text-decoration:none;}
+  .bk-sub{margin:3px 0 0; font-size:11px; font-weight:700; color:var(--ink-2); line-height:1.45; word-break:keep-all;}
+  .bk-meta{display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;}
+  .bk-meta span{font-size:9.5px; font-weight:800; color:#63756b; background:#f2eee2; border:1px solid #e6dcc4;
+    border-radius:99px; padding:2px 6px;}
+  .state{grid-column:1 / -1; display:flex; align-items:center; gap:6px; margin-top:9px; padding-top:9px;
+    border-top:1px dashed #e4d5b5; font-size:11px; font-weight:800; flex-wrap:wrap;}
+  .badge-state{border-radius:99px; padding:3px 9px; white-space:nowrap;}
+  .badge-state.todo{color:#8a5b12; background:#fdf3de; border:1px solid #f2ddb2;}
+  .badge-state.done{color:#176c46; background:#e6f7ee; border:1px solid #bfe6d2;}
+  .badge-state.master{color:#5b4413; background:linear-gradient(145deg,#fbeecb,#f0d699); border:1px solid #e6c98a;}
+  .state .score{color:var(--ink-2); font-weight:800;}
+  .state .go{margin-left:auto; display:inline-flex; align-items:center; min-height:34px; padding:0 13px;
+    border-radius:99px; text-decoration:none; white-space:nowrap; font-size:11.5px; font-weight:900;
+    color:#3a2506; background:linear-gradient(145deg,#f6d79c,#dfa848); border:1px solid rgba(168,114,31,.45);
+    box-shadow:0 4px 10px rgba(180,120,40,.2);}
+  .state .go.retry{background:#eef6f1; color:#1f4a37; border-color:#c8e5d6; box-shadow:none;}
+  .reset-all{margin:24px 0 0; padding:16px 15px 15px; border-radius:20px;
+    background:linear-gradient(160deg,#141c3c,#0e1531); border:1px solid rgba(229,173,85,.28);}
+  .reset-all h2{margin:0 0 6px; font-size:14px; font-weight:900; color:#f6dcaa;}
+  .reset-all p{margin:0 0 12px; font-size:11.5px; line-height:1.65; color:rgba(246,226,187,.66);}
+  .reset-all p b{color:#f3d79b;}
+  .danger-btn{min-height:44px; padding:0 16px; border-radius:12px; font:inherit; font-size:12.5px; font-weight:800;
+    color:#ffd9cd; background:rgba(190,80,55,.22); border:1px solid rgba(210,110,80,.45); cursor:pointer;
+    -webkit-appearance:none; appearance:none;}
+  .danger-btn:active{transform:scale(.99);}
+
+  /* 기록 백업 · 불러오기 */
+  .backup{margin:22px 0 0; border-radius:20px; overflow:hidden;
+    background:linear-gradient(160deg,#141c3c,#0e1531); border:1px solid rgba(229,173,85,.28);}
+  .backup > summary{display:flex; align-items:center; gap:8px; padding:16px 16px; cursor:pointer; list-style:none;
+    font-size:14px; font-weight:900; color:#f6dcaa; -webkit-tap-highlight-color:transparent;}
+  .backup > summary::-webkit-details-marker{display:none;}
+  .backup > summary::after{content:"▾"; margin-left:auto; font-size:12px; color:rgba(246,226,187,.55); transition:transform .2s ease;}
+  .backup[open] > summary::after{transform:rotate(180deg);}
+  .backup-body{padding:0 15px 15px;}
+  .backup-guide{margin:0 0 12px; font-size:11.5px; line-height:1.65; color:rgba(246,226,187,.72); word-break:keep-all;}
+  .backup-area{display:block; width:100%; min-height:96px; margin-top:9px; padding:10px; border-radius:12px; resize:vertical;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; line-height:1.45;
+    color:#f4e8cf; background:rgba(255,255,255,.05); border:1px solid rgba(229,173,85,.30); -webkit-appearance:none; appearance:none;}
+  .backup-area::placeholder{color:rgba(246,226,187,.42);}
+  .backup-area:focus{outline:3px solid rgba(229,173,85,.22); outline-offset:1px; border-color:#e5ad55;}
+  .backup-row{display:flex; gap:8px; margin-top:9px; flex-wrap:wrap;}
+  .backup-btn{flex:1 1 auto; min-height:44px; padding:0 14px; border-radius:12px; font:inherit; font-size:12.5px; font-weight:800;
+    color:#f6dcaa; background:rgba(255,255,255,.06); border:1px solid rgba(229,173,85,.38); cursor:pointer;
+    -webkit-appearance:none; appearance:none;}
+  .backup-btn:active{transform:scale(.99);}
+  .backup-btn.primary{color:#3a2506; background:linear-gradient(145deg,#f6d79c,#dfa848); border-color:#e8b45a;
+    box-shadow:0 6px 16px rgba(229,173,85,.2);}
+  .backup-msg{margin:9px 0 0; min-height:16px; font-size:11.5px; font-weight:800; line-height:1.5; color:#f3d79b;}
+  .backup-msg.is-err{color:#ffb7a3;}
+  .backup-note{margin:8px 0 0; font-size:10.5px; line-height:1.6; color:rgba(246,226,187,.5);}
+  footer{position:relative; z-index:1; max-width:860px; margin:24px auto 0; padding:0 20px 30px; text-align:center;
+    font-size:11px; line-height:1.8; color:rgba(246,226,187,.42);}
+  footer b{color:rgba(246,226,187,.62); font-weight:700;}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,10px); opacity:0; pointer-events:none;
+    background:rgba(18,22,44,.95); color:#ffe9bd; font-size:12.5px; font-weight:700; padding:10px 16px;
+    border-radius:99px; border:1px solid rgba(229,173,85,.35); transition:opacity .2s ease, transform .2s ease;
+    z-index:60; max-width:calc(100vw - 32px); text-align:center; line-height:1.45;
+    box-shadow:0 10px 24px rgba(0,0,0,.4);}
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important;}}
+</style>
+<style id="polpol-solved-at-css">
+  .state .bp-time{display:inline-flex; align-items:center; gap:3px; font-size:10px; font-weight:800; line-height:1.3; white-space:nowrap; color:#5a4a2c; background:#f7edd6; border:1px solid #e6d3a7; border-radius:99px; padding:2.5px 7px;}
+  .state .bp-time.none{color:#8a7b60; background:#f3eee2; border-color:#e4dac4;}
+</style>
+
+<style id="dm-extra-css">
+  .top-nav{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0 0;}
+  .nav-pill{display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 14px;
+    border-radius:99px; text-decoration:none; white-space:nowrap;
+    font-size:12px; font-weight:800; color:#33240c;
+    background:linear-gradient(145deg,#f7e0b1,#e0a84f); border:1px solid rgba(255,240,205,.55);
+    box-shadow:0 6px 16px rgba(0,0,0,.20);}
+  .soon-grid{display:grid; grid-template-columns:1fr; gap:8px;}
+  @media (min-width:640px){ .soon-grid{grid-template-columns:1fr 1fr;} }
+  .soon{display:flex; align-items:center; gap:9px; padding:10px 12px; border-radius:14px; min-height:54px;
+    background:linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+    border:1px dashed rgba(229,173,85,.26); color:#efe0c2;}
+  .soon .sn{flex:0 0 auto; font-size:10px; font-weight:900; color:#3a2506;
+    background:linear-gradient(145deg,#f4d196,#dda23f); border-radius:6px; padding:2px 6px; letter-spacing:.02em;}
+  .soon .st{flex:1 1 auto; min-width:0; font-family:var(--serif); font-size:13.5px; font-weight:700;
+    line-height:1.3; color:#f0e3c8; word-break:keep-all;}
+  .soon .bs{flex:0 0 auto; font-size:10px; font-weight:800; color:rgba(246,226,187,.55);
+    background:rgba(255,255,255,.05); border:1px solid rgba(229,173,85,.20); border-radius:99px; padding:3px 8px; white-space:nowrap;}
+  .bk-thumb .ph{display:flex; width:100%; height:100%; align-items:center; justify-content:center; font-size:34px; background:#141c3c;}
+  .empty-note{margin:8px 2px 0; font-size:12px; font-weight:700; color:rgba(246,226,187,.55);}
+  footer a{color:#f3d79b; text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">Dragon Masters · Series Workbook</p>
+    <h1>🐉 드래곤 마스터즈 시리즈 워크북</h1>
+    <p class="hero-sub">전 32권 가운데 <b>1차 1~11권</b>이 공개됐어요. 지금 <b>11권 · 165문제</b>를 풀 수 있어요. 한 권당 <b>핵심 단어 10개 + 영어 퀴즈 15문제</b>.</p>
+    <span class="hero-rule" aria-hidden="true"></span>
+    <div class="top-nav">
+      <a class="nav-pill" href="./hub.html">🏠 대표 허브</a>
+      <a class="nav-pill" href="#backup">💾 기록 백업</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="stats" id="stats" aria-live="polite">
+    <div class="stats-top">
+      <span class="stats-num" id="doneNum">0<small>&nbsp;/ 11</small></span>
+      <span class="stats-label" id="doneLabel">푼 권수</span>
+      <div class="stats-right">
+        <div class="stats-pct" id="totalPct">0%</div>
+        <div class="stats-pct-label" id="pctLabel">전체 정답률</div>
+      </div>
+    </div>
+    <div class="bar" role="progressbar" aria-label="푼 권수" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="barFill"></div></div>
+    <p class="stats-line">
+      <span>푼 권수 <b id="totalDone">0</b> / 11권</span>
+      <span>총 점수 <b id="scoreSum">0</b> / <b id="scoreMax">165</b>점</span>
+      <span>도전한 책 <b id="triedCount">0</b>권 · 맞힌 문제 <b id="totalCorrect">0</b>개</span>
+    </p>
+    <p class="legend">퀴즈를 채점하면 <b>완료</b>로 표시되고 점수가 합산돼요(권당 15점 · 11권 165점). 다시 풀고 싶은 책은 그 책 퀴즈 페이지에서 <b>🔄 다시 풀기 (리셋)</b>을 누르면 돼요. 전 32권 책장 중 나머지 21권은 준비 중이에요.</p>
+  </section>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="책 목록 필터"></div>
+  <div id="list"></div>
+
+  <details class="backup" id="backup">
+    <summary>💾 기록 백업 · 불러오기</summary>
+    <div class="backup-body">
+      <p class="backup-guide">사파리 · 홈 화면 아이콘 · 앱 안 브라우저는 저장소가 달라요. 기록이 안 보이면 원래 풀던 곳에서 복사해 여기에 붙여 넣으세요!</p>
+      <div class="backup-row">
+        <button type="button" class="backup-btn primary" id="backupCopyBtn">📤 기록 복사하기</button>
+      </div>
+      <textarea class="backup-area" id="backupArea" rows="3" spellcheck="false" autocomplete="off" placeholder="여기에 백업 코드를 붙여넣으세요." aria-label="백업 코드 붙여넣기"></textarea>
+      <div class="backup-row">
+        <button type="button" class="backup-btn primary" id="backupRestoreBtn">📥 기록 불러오기</button>
+      </div>
+      <p class="backup-msg" id="backupMsg" role="status" aria-live="polite"></p>
+      <p class="backup-note">복사한 글은 메모나 카카오톡 '나에게 보내기'에 붙여 두면 안전해요. 불러오면 이 브라우저의 기록이 백업한 기록으로 바뀌어요.</p>
+    </div>
+  </details>
+
+  <section class="reset-all" aria-labelledby="resetTitle">
+    <h2 id="resetTitle">🧹 기록 관리</h2>
+    <p>각 권 퀴즈에서 <b>🔄 다시 풀기 (리셋)</b>을 누르면 그 책의 답안과 점수만 지워져요. 아래 버튼은 드래곤 마스터즈 11권 기록을 한 번에 지워요.</p>
+    <button type="button" class="danger-btn" id="resetAllBtn">전체 기록 초기화</button>
+  </section>
+</div>
+
+<footer>
+  <b>Dragon Masters #1~#32</b> · Tracey West · 드래곤 마스터즈 시리즈 워크북<br>
+  점수와 답안은 이 브라우저에 저장되고, 각 권 퀴즈 페이지와 이 워크북이 같은 기록을 함께 씁니다.<br>
+  <a href="./hub.html">🏠 대표 허브로</a>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./assets/polpol-sync.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var SCORES_KEY = "dm_quiz_scores_v1";
+  var STATE_KEY = "dm_quiz_state_v1";
+  var BOOKS = [{"num": 1, "id": "dm-01", "title": "Rise of the Earth Dragon", "ko": "대지의 드래곤, 일어서다", "live": true, "page": "dm-01.html", "img": "assets/dragon-masters/dm-01.jpg", "alt": "양파밭에서 초록 드래곤 스톤을 단 소년 드레이크가 갈색 대지 드래곤 웜과 다정하게 마주 보고, 멀리 언덕 위 성이 보이는 그림", "words": 10, "total": 15, "key": "ccacbaababbacbc"}, {"num": 2, "id": "dm-02", "title": "Saving the Sun Dragon", "ko": "태양 드래곤 구하기", "live": true, "page": "dm-02.html", "img": "assets/dragon-masters/dm-02.jpg", "alt": "사막 피라미드 앞에서 소녀 아나가 황금빛 태양 드래곤 케프리 곁에 앉아 있고, 소년 헤루와 은은한 달 드래곤이 곁을 지키는 그림", "words": 10, "total": 15, "key": "bcacbacbabbaacc"}, {"num": 3, "id": "dm-03", "title": "Secret of the Water Dragon", "ko": "물 드래곤의 비밀", "live": true, "page": "dm-03.html", "img": "assets/dragon-masters/dm-03.jpg", "alt": "동양식 궁궐 마당에서 파란 옷을 입은 소년 보와 푸른 물 드래곤 슈가 물안개를 뿜고, 붉은 마법 구슬이 떠다니는 그림", "words": 10, "total": 15, "key": "acbcacbcbacbbaa"}, {"num": 4, "id": "dm-04", "title": "Power of the Fire Dragon", "ko": "불 드래곤의 힘", "live": true, "page": "dm-04.html", "img": "assets/dragon-masters/dm-04.jpg", "alt": "축제 깃발이 걸린 성 마당에서 빨간 불 드래곤 불칸이 불꽃을 뿜고, 하늘에서는 검은 로브의 마법사가 머리 넷 달린 히드라를 타고 붉은 스톤을 들고 있는 그림", "words": 10, "total": 15, "key": "bcbbaccbaabcaac"}, {"num": 5, "id": "dm-05", "title": "Song of the Poison Dragon", "ko": "독 드래곤의 노래", "live": true, "page": "dm-05.html", "img": "assets/dragon-masters/dm-05.jpg", "alt": "성 안 홀에서 금발 곱슬머리 소녀 페트라가 초록빛 머리 넷 달린 독 드래곤 제라를 쓰다듬고, 드래곤들이 노래하듯 빛을 내뿜는 그림", "words": 10, "total": 15, "key": "cbcbbcaacabaacb"}, {"num": 6, "id": "dm-06", "title": "Flight of the Moon Dragon", "ko": "달 드래곤의 비행", "live": true, "page": "dm-06.html", "img": "assets/dragon-masters/dm-06.jpg", "alt": "사막의 일곱 드래곤 피라미드 앞에서 여섯 아이가 여섯 빛깔 드래곤과 함께 벽의 빛나는 표시를 만지는 그림", "words": 10, "total": 15, "key": "bcacbaabccacabb"}, {"num": 7, "id": "dm-07", "title": "Search for the Lightning Dragon", "ko": "번개 드래곤을 찾아서", "live": true, "page": "dm-07.html", "img": "assets/dragon-masters/dm-07.jpg", "alt": "바닷가 어촌에서 어부 소년 카를로스가 노란 번개 드래곤에게 손을 내밀고, 뒤편 물 드래곤과 태양 드래곤이 무지개를 그리는 그림", "words": 10, "total": 15, "key": "aacbbacbcacbbca"}, {"num": 8, "id": "dm-08", "title": "Roar of the Thunder Dragon", "ko": "천둥 드래곤의 포효", "live": true, "page": "dm-08.html", "img": "assets/dragon-masters/dm-08.jpg", "alt": "결혼 행진 중인 성 마당 위로 보라색 천둥 드래곤을 탄 여자가 폭풍을 일으키고, 빨간 불 드래곤이 불덩이를 쏘는 그림", "words": 10, "total": 15, "key": "abccbaccabaabbc"}, {"num": 9, "id": "dm-09", "title": "Chill of the Ice Dragon", "ko": "얼음 드래곤의 냉기", "live": true, "page": "dm-09.html", "img": "assets/dragon-masters/dm-09.jpg", "alt": "눈 덮인 북쪽 왕국 요새 앞에서 얼음 거인이 지팡이를 들고, 목에 수정을 건 얼음 드래곤과 불 드래곤, 대지 드래곤이 맞서는 그림", "words": 10, "total": 15, "key": "babbccbcaacacab"}, {"num": 10, "id": "dm-10", "title": "Waking the Rainbow Dragon", "ko": "무지개 드래곤 깨우기", "live": true, "page": "dm-10.html", "img": "assets/dragon-masters/dm-10.jpg", "alt": "동굴 거미줄에 갇힌 무지개빛 드래곤과 거대 거미, 동굴 밖에서 초록 스톤을 들고 부르는 소년 오비의 그림", "words": 10, "total": 15, "key": "bcbaccabccaabab"}, {"num": 11, "id": "dm-11", "title": "Shine of the Silver Dragon", "ko": "은빛 드래곤의 빛", "live": true, "page": "dm-11.html", "img": "assets/dragon-masters/dm-11.jpg", "alt": "언덕 위에서 은빛 날개로 붉은 마법을 튕겨 내는 은색 드래곤과 투석기 곁에 선 소녀 진, 아래로 세 드래곤 마스터가 다가가는 그림", "words": 10, "total": 15, "key": "bcbacacbbcaabac"}, {"num": 12, "id": "dm-12", "title": "Treasure of the Gold Dragon", "live": false}, {"num": 13, "id": "dm-13", "title": "Eye of the Earthquake Dragon", "live": false}, {"num": 14, "id": "dm-14", "title": "Land of the Spring Dragon", "live": false}, {"num": 15, "id": "dm-15", "title": "Future of the Time Dragon", "live": false}, {"num": 16, "id": "dm-16", "title": "Call of the Sound Dragon", "live": false}, {"num": 17, "id": "dm-17", "title": "Fortress of the Stone Dragon", "live": false}, {"num": 18, "id": "dm-18", "title": "Heat of the Lava Dragon", "live": false}, {"num": 19, "id": "dm-19", "title": "Wave of the Sea Dragon", "live": false}, {"num": 20, "id": "dm-20", "title": "Howl of the Wind Dragon", "live": false}, {"num": 21, "id": "dm-21", "title": "Bloom of the Flower Dragon", "live": false}, {"num": 22, "id": "dm-22", "title": "Guarding the Invisible Dragons", "live": false}, {"num": 23, "id": "dm-23", "title": "Curse of the Shadow Dragon", "live": false}, {"num": 24, "id": "dm-24", "title": "Dawn of the Light Dragon", "live": false}, {"num": 25, "id": "dm-25", "title": "Legend of the Star Dragon", "live": false}, {"num": 26, "id": "dm-26", "title": "Cave of the Crystal Dragon", "live": false}, {"num": 27, "id": "dm-27", "title": "Haunting of the Ghost Dragon", "live": false}, {"num": 28, "id": "dm-28", "title": "Night of the Dream Dragon", "live": false}, {"num": 29, "id": "dm-29", "title": "Magic of the Wizard Dragon", "live": false}, {"num": 30, "id": "dm-30", "title": "Vortex of the Chaos Dragon", "live": false}, {"num": 31, "id": "dm-31", "title": "Defending the Swamp Dragon", "live": false}, {"num": 32, "id": "dm-32", "title": "Heart of the Ruby Dragon", "live": false}];
+  var LIVE = BOOKS.filter(function (b) { return b.live; });
+  var LIVE_COUNT = LIVE.length;
+  var LIVE_MAX = 0;
+  for (var li = 0; li < LIVE.length; li++) { LIVE_MAX += LIVE[li].total; }
+  var TOTAL_BOOKS = BOOKS.length;
+  var FILTERS = [
+    { key: "all", label: "전체", count: BOOKS.length },
+    { key: "live", label: "풀 수 있는 책", count: LIVE_COUNT },
+    { key: "soon", label: "준비 중", count: BOOKS.length - LIVE_COUNT }
+  ];
+  var currentFilter = "all";
+  var toastTimer = null;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text !== undefined && text !== null) { e.textContent = text; }
+    return e;
+  }
+
+  /* ================= 푼 날짜·시간 표시 (한국 시간 기준) ================= */
+  function polpolPad2(n) { return n < 10 ? "0" + n : String(n); }
+  function polpolTimeParts(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) { return null; }
+    try {
+      var f = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+      var p = {};
+      f.formatToParts(d).forEach(function (x) { if (x.type !== "literal") { p[x.type] = x.value; } });
+      if (p.year && p.month && p.day && p.hour && p.minute) {
+        return { y: p.year, m: p.month, d: p.day, hh: (p.hour === "24" ? "00" : p.hour), mm: p.minute };
+      }
+    } catch (e) {}
+    return { y: String(d.getFullYear()), m: polpolPad2(d.getMonth() + 1), d: polpolPad2(d.getDate()), hh: polpolPad2(d.getHours()), mm: polpolPad2(d.getMinutes()) };
+  }
+  function polpolFull(iso) {
+    var p = polpolTimeParts(iso);
+    return p ? (p.y + "." + p.m + "." + p.d + " " + p.hh + ":" + p.mm) : "";
+  }
+  function polpolShort(iso) {
+    var p = polpolTimeParts(iso);
+    return p ? (p.m + "." + p.d + " " + p.hh + ":" + p.mm) : "";
+  }
+  function timeChip(rec) {
+    var iso = rec && typeof rec.updatedAt === "string" ? rec.updatedAt : "";
+    var full = polpolFull(iso);
+    var chip = el("span", "bp-time");
+    if (full) {
+      chip.textContent = "🕒 " + polpolShort(iso);
+      chip.setAttribute("title", "푼 날짜 · " + full + " (한국 시간)");
+    } else {
+      chip.textContent = "🕒 시간 기록 없음";
+      chip.classList.add("none");
+      chip.setAttribute("title", "예전 기록이라 푼 시간이 저장되어 있지 않아요");
+    }
+    return chip;
+  }
+
+  function readObj(key) {
+    var empty = { books: {} };
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (!raw) { return empty; }
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || !data.books || typeof data.books !== "object") { return empty; }
+      return data;
+    } catch (e) { return empty; }
+  }
+  function readScores() { return readObj(SCORES_KEY); }
+  function readStates() { return readObj(STATE_KEY); }
+
+  function countRight(ans, keyStr) {
+    var n = 0;
+    if (!ans || !keyStr) { return 0; }
+    for (var i = 0; i < ans.length && i < keyStr.length; i++) {
+      var v = ans[i];
+      if (typeof v === "number" && v >= 0 && v < 3 && v === (keyStr.charCodeAt(i) - 97)) { n++; }
+    }
+    return n;
+  }
+
+  function validRecord(rec) {
+    if (!rec || typeof rec !== "object") { return null; }
+    var c = Number(rec.correct), t = Number(rec.total);
+    if (!isFinite(c) || !isFinite(t) || t <= 0 || c < 0) { return null; }
+    return { correct: Math.max(0, Math.min(t, Math.round(c))), total: t,
+             updatedAt: typeof rec.updatedAt === "string" ? rec.updatedAt : "" };
+  }
+
+  function findRecord(scores, states, book) {
+    if (!book.live) { return null; }
+    var own = validRecord(scores[book.id]);
+    if (own) { return own; }
+    var st = states[book.id];
+    if (st && typeof st === "object" && st.graded && st.answers && st.answers.length === book.total && book.key) {
+      return { correct: countRight(st.answers, book.key), total: book.total,
+               updatedAt: typeof st.updatedAt === "string" ? st.updatedAt : "" };
+    }
+    return null;
+  }
+
+  function stateOf(rec, book) {
+    if (!rec) { return { kind: "todo", label: "도전!", correct: null, total: null, pct: 0 }; }
+    var c = Number(rec.correct), t = Number(rec.total);
+    if (!isFinite(c) || !isFinite(t) || t <= 0 || c < 0) { return { kind: "todo", label: "도전!", correct: null, total: null, pct: 0 }; }
+    var want = Number(book.total) || 15;
+    if (t !== want) { c = Math.round(c * want / t); t = want; }
+    c = Math.max(0, Math.min(t, c));
+    var pct = Math.round(c / t * 100);
+    if (pct === 100) { return { kind: "master", label: "완료 · 만점", correct: c, total: t, pct: pct }; }
+    return { kind: "done", label: "완료 ✓", correct: c, total: t, pct: pct };
+  }
+  function isDone(st) { return st.kind === "done" || st.kind === "master"; }
+
+  function toast(msg) {
+    var box = document.getElementById("toast");
+    if (!box) { return; }
+    box.textContent = msg;
+    box.classList.add("show");
+    if (toastTimer) { window.clearTimeout(toastTimer); }
+    toastTimer = window.setTimeout(function () { box.classList.remove("show"); }, 2400);
+  }
+
+  function buildLiveCard(book, rec) {
+    var st = stateOf(rec, book);
+    var card = el("article", "bk" + (isDone(st) ? " done" : ""));
+    card.setAttribute("data-book", book.id);
+    card.setAttribute("data-num", String(book.num));
+
+    var thumb = el("div", "bk-thumb");
+    var img = document.createElement("img");
+    img.src = "./" + book.img;
+    img.alt = book.alt || "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 900;
+    img.height = 1200;
+    thumb.appendChild(img);
+    card.appendChild(thumb);
+
+    var main = el("div", "bk-main");
+    var top = el("div", "bk-top");
+    top.appendChild(el("span", "bk-num", "#" + book.num));
+    top.appendChild(el("span", "bk-era", "1차 공개"));
+    top.appendChild(el("span", "bk-era", "단어 10 · 퀴즈 15"));
+    main.appendChild(top);
+
+    var h3 = el("h3", "bk-title");
+    var link = el("a", null, book.title);
+    link.setAttribute("href", "./" + book.page);
+    h3.appendChild(link);
+    main.appendChild(h3);
+    main.appendChild(el("p", "bk-sub", book.ko));
+
+    var meta = el("div", "bk-meta");
+    meta.appendChild(el("span", null, "핵심 단어 " + book.words + "개"));
+    meta.appendChild(el("span", null, "영어 퀴즈 " + book.total + "문제"));
+    meta.appendChild(el("span", null, st.correct !== null ? ("내 점수 " + st.correct + "/" + st.total) : "아직 안 풀었어요"));
+    main.appendChild(meta);
+    card.appendChild(main);
+
+    var state = el("div", "state");
+    state.appendChild(el("span", "badge-state " + st.kind, st.label));
+    if (st.correct !== null) {
+      state.appendChild(el("span", "score", st.correct + " / " + st.total + " · " + st.pct + "%"));
+      state.appendChild(timeChip(rec));
+    }
+    var go = el("a", "go" + (isDone(st) ? " retry" : ""), isDone(st) ? "다시 보기 →" : "퀴즈 풀기 →");
+    go.setAttribute("href", "./" + book.page);
+    state.appendChild(go);
+    card.appendChild(state);
+    return card;
+  }
+
+  function buildSoonCard(book) {
+    var card = el("article", "soon");
+    card.setAttribute("data-num", String(book.num));
+    card.appendChild(el("span", "sn", "#" + book.num));
+    card.appendChild(el("span", "st", book.title));
+    card.appendChild(el("span", "bs", "준비 중"));
+    return card;
+  }
+
+  function renderStats(scores, states) {
+    var doneCount = 0, tried = 0, correct = 0, triedTotal = 0, score = 0;
+    for (var i = 0; i < LIVE.length; i++) {
+      var b = LIVE[i];
+      var st = stateOf(findRecord(scores, states, b), b);
+      if (st.correct !== null) {
+        tried++;
+        correct += st.correct;
+        triedTotal += st.total;
+        score += st.correct;
+        if (isDone(st)) { doneCount++; }
+      }
+    }
+    document.getElementById("doneNum").innerHTML = doneCount + "<small>&nbsp;/ " + LIVE_COUNT + "</small>";
+    document.getElementById("totalPct").textContent = (triedTotal > 0 ? Math.round(correct / triedTotal * 100) : 0) + "%";
+    var donePct = Math.round(doneCount / LIVE_COUNT * 100);
+    var fill = document.getElementById("barFill");
+    fill.style.width = donePct + "%";
+    if (fill.parentNode && fill.parentNode.setAttribute) {
+      fill.parentNode.setAttribute("aria-valuenow", String(donePct));
+    }
+    document.getElementById("totalDone").textContent = String(doneCount);
+    document.getElementById("scoreSum").textContent = String(score);
+    document.getElementById("scoreMax").textContent = Number(LIVE_MAX).toLocaleString("en-US");
+    document.getElementById("triedCount").textContent = String(tried);
+    document.getElementById("totalCorrect").textContent = String(correct);
+  }
+
+  function renderTabs() {
+    var tabs = document.getElementById("tabs");
+    tabs.textContent = "";
+    for (var i = 0; i < FILTERS.length; i++) {
+      (function (f) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", f.key === currentFilter ? "true" : "false");
+        btn.setAttribute("data-filter", f.key);
+        btn.appendChild(el("span", "dot"));
+        btn.appendChild(document.createTextNode(f.label));
+        btn.appendChild(el("span", "cnt", String(f.count)));
+        btn.addEventListener("click", function () {
+          currentFilter = f.key;
+          render();
+        });
+        tabs.appendChild(btn);
+      })(FILTERS[i]);
+    }
+  }
+
+  function sectionHead(tag, title, sub) {
+    var head = el("div", "era-head");
+    head.appendChild(el("span", "era-tag", tag));
+    head.appendChild(el("h2", null, title));
+    if (sub) { head.appendChild(el("span", "era-sub", sub)); }
+    return head;
+  }
+
+  function render() {
+    var scores = readScores().books || {};
+    var states = readStates().books || {};
+    var list = document.getElementById("list");
+    list.textContent = "";
+
+    var liveShown = [], soonShown = [];
+    for (var i = 0; i < BOOKS.length; i++) {
+      var b = BOOKS[i];
+      if (currentFilter === "live" && !b.live) { continue; }
+      if (currentFilter === "soon" && b.live) { continue; }
+      if (b.live) { liveShown.push(b); } else { soonShown.push(b); }
+    }
+
+    if (liveShown.length) {
+      var doneN = 0;
+      for (var j = 0; j < liveShown.length; j++) {
+        if (isDone(stateOf(findRecord(scores, states, liveShown[j]), liveShown[j]))) { doneN++; }
+      }
+      list.appendChild(sectionHead("지금 풀 수 있어요", "1차 1~11권 공개 — 11권 · 165문제", doneN + " / " + liveShown.length + "권 완료"));
+      var grid = el("div", "grid");
+      for (var k = 0; k < liveShown.length; k++) {
+        grid.appendChild(buildLiveCard(liveShown[k], findRecord(scores, states, liveShown[k])));
+      }
+      list.appendChild(grid);
+    }
+
+    if (soonShown.length) {
+      list.appendChild(sectionHead("준비 중", "다음에 공개될 책", soonShown.length + "권"));
+      var sgrid = el("div", "soon-grid");
+      for (var m = 0; m < soonShown.length; m++) {
+        sgrid.appendChild(buildSoonCard(soonShown[m]));
+      }
+      list.appendChild(sgrid);
+    }
+
+    renderStats(scores, states);
+    renderTabs();
+  }
+
+  /* ================= 기록 백업 · 불러오기 ================= */
+  var BACKUP_PREFIX = "POLPOL_BACKUP:";
+  var BACKUP_SERIES = "dragon-masters";
+  var REC_FIELD = "books";
+  var STATE_FIELD = "books";
+  var COUNT_UNIT = "권";
+  var SCORE_UNIT = "점";
+
+  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
+
+  function readRaw(key) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function sanitizeScores(obj) {
+    if (!isObj(obj) || !isObj(obj[REC_FIELD])) { return null; }
+    var src = obj[REC_FIELD];
+    var out = {};
+    var n = 0;
+    for (var id in src) {
+      if (!Object.prototype.hasOwnProperty.call(src, id)) { continue; }
+      var r = src[id];
+      if (!isObj(r)) { continue; }
+      var c = Number(r.correct), t = Math.round(Number(r.total));
+      if (!isFinite(c) || !isFinite(t) || t < 1 || t > 1000 || c < 0) { continue; }
+      var clean = {};
+      if (typeof r.id === "string") { clean.id = r.id; }
+      if (isFinite(Number(r.volume))) { clean.volume = Number(r.volume); }
+      if (isFinite(Number(r.bookNum))) { clean.bookNum = Number(r.bookNum); }
+      if (typeof r.label === "string") { clean.label = r.label; }
+      if (typeof r.title === "string") { clean.title = r.title; }
+      clean.correct = Math.max(0, Math.min(t, Math.round(c)));
+      clean.total = t;
+      if (typeof r.updatedAt === "string") { clean.updatedAt = r.updatedAt; }
+      out[id] = clean;
+      n++;
+    }
+    if (!n) { return null; }
+    var res = {};
+    res[REC_FIELD] = out;
+    return res;
+  }
+
+  function sanitizeState(obj) {
+    if (!isObj(obj) || !isObj(obj[STATE_FIELD])) { return null; }
+    var src = obj[STATE_FIELD];
+    var out = {};
+    var n = 0;
+    for (var id in src) {
+      if (!Object.prototype.hasOwnProperty.call(src, id)) { continue; }
+      var s = src[id];
+      if (!isObj(s) || !s.answers || typeof s.answers.length !== "number" || s.answers.length > 200) { continue; }
+      var answers = [];
+      for (var i = 0; i < s.answers.length; i++) {
+        var v = s.answers[i];
+        answers.push(typeof v === "number" && Math.floor(v) === v && v >= 0 && v < 3 ? v : null);
+      }
+      var sc = (s.score === null || s.score === undefined) ? null : Number(s.score);
+      var clean = { answers: answers, graded: !!s.graded, score: (sc !== null && isFinite(sc)) ? sc : null };
+      if (isFinite(Number(s.bookNum))) { clean.bookNum = Number(s.bookNum); }
+      if (typeof s.title === "string") { clean.title = s.title; }
+      if (s.reset) { clean.reset = true; }
+      if (typeof s.updatedAt === "string") { clean.updatedAt = s.updatedAt; }
+      out[id] = clean;
+      n++;
+    }
+    if (!n) { return null; }
+    var res = {};
+    res[STATE_FIELD] = out;
+    return res;
+  }
+
+  function summarize(scores, state) {
+    var sMap = scores && isObj(scores[REC_FIELD]) ? scores[REC_FIELD] : {};
+    var stMap = state && isObj(state[STATE_FIELD]) ? state[STATE_FIELD] : {};
+    var count = 0, correct = 0, total = 0, answered = 0;
+    for (var i = 0; i < LIVE.length; i++) {
+      var b = LIVE[i];
+      var r = findRecord(sMap, stMap, b);
+      if (r) {
+        count++;
+        correct += Math.max(0, Math.min(r.total, r.correct));
+        total += r.total;
+      }
+      var s = stMap[b.id];
+      if (s && isObj(s) && s.answers && typeof s.answers.length === "number" && s.answers.length === b.total) {
+        for (var j = 0; j < s.answers.length; j++) {
+          if (s.answers[j] !== null && s.answers[j] !== undefined) { answered++; break; }
+        }
+      }
+    }
+    return { count: count, correct: correct, total: total, answered: answered };
+  }
+
+  function buildBackup() {
+    var payload = {
+      format: "POLPOL_BACKUP",
+      version: 1,
+      series: BACKUP_SERIES,
+      exportedAt: new Date().toISOString(),
+      scores: readRaw(SCORES_KEY),
+      state: readRaw(STATE_KEY)
+    };
+    return BACKUP_PREFIX + JSON.stringify(payload);
+  }
+
+  function backupMsg(text, isError) {
+    var box = document.getElementById("backupMsg");
+    if (!box) { return; }
+    box.textContent = text;
+    box.classList.toggle("is-err", !!isError);
+  }
+
+  function fallbackCopy(text) {
+    var area = document.getElementById("backupArea");
+    if (!area) { return; }
+    try {
+      area.value = text;
+      area.focus();
+      area.select();
+      area.setSelectionRange(0, text.length);
+      var done = document.execCommand && document.execCommand("copy");
+      backupMsg(done ? "복사했어요. 다른 브라우저에서 '📥 기록 불러오기'에 붙여 넣으세요." : "복사가 안 되면 글을 길게 눌러 직접 복사해 주세요.", !done);
+    } catch (e) {
+      backupMsg("복사가 안 되면 글을 길게 눌러 직접 복사해 주세요.", true);
+    }
+  }
+
+  function copyBackup() {
+    var area = document.getElementById("backupArea");
+    var current = summarize(readRaw(SCORES_KEY), readRaw(STATE_KEY));
+    if (!current.count && !current.answered) {
+      backupMsg("이 브라우저에는 아직 복사할 기록이 없어요. 기록이 있는 곳에서 복사해 주세요.", true);
+      return;
+    }
+    if (area) { area.value = ""; }
+    var text = buildBackup();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        backupMsg("복사했어요. 다른 브라우저에서 '📥 기록 불러오기'에 붙여 넣으세요.", false);
+      }, function () { fallbackCopy(text); });
+      return;
+    }
+    fallbackCopy(text);
+  }
+
+  function parseBackup(text) {
+    var raw = String(text || "").trim();
+    if (!raw) { return { error: "empty" }; }
+    if (raw.indexOf(BACKUP_PREFIX) === 0) { raw = raw.slice(BACKUP_PREFIX.length).trim(); }
+    var obj = null;
+    try { obj = JSON.parse(raw); } catch (e) { return { error: "parse" }; }
+    if (!isObj(obj) || obj.format !== "POLPOL_BACKUP") { return { error: "parse" }; }
+    if (obj.series !== BACKUP_SERIES) { return { error: "series", series: obj.series }; }
+    var scores = sanitizeScores(obj.scores);
+    var state = sanitizeState(obj.state);
+    if (!scores && !state) { return { error: "invalid" }; }
+    return { scores: scores, state: state };
+  }
+
+  function restoreBackup() {
+    var area = document.getElementById("backupArea");
+    var parsed = parseBackup(area ? area.value : "");
+    if (parsed.error === "empty") {
+      backupMsg("붙여 넣은 내용이 없어요. 원래 풀던 곳에서 복사한 백업 코드를 붙여 넣어 주세요.", true);
+      return;
+    }
+    if (parsed.error === "series") {
+      if (parsed.series === "history") { backupMsg("이 백업은 용선생 한국사 기록이에요. 용선생 한국사 워크북에서 불러와 주세요.", true); }
+      else if (parsed.series === "samgukji") { backupMsg("이 백업은 삼국지 기록이에요. 삼국지 워크북에서 불러와 주세요.", true); }
+      else if (parsed.series === "geronimo") { backupMsg("이 백업은 제로니모 스틸턴 기록이에요. 제로니모 워크북에서 불러와 주세요.", true); }
+      else { backupMsg("다른 워크북의 백업이에요. 드래곤 마스터즈 워크북에서 복사한 기록을 붙여 넣어 주세요.", true); }
+      return;
+    }
+    if (parsed.error) {
+      backupMsg("붙여 넣은 내용을 알아볼 수 없어요. '📤 기록 복사하기'로 복사한 글을 그대로 다시 붙여 넣어 주세요.", true);
+      return;
+    }
+
+    var current = summarize(readRaw(SCORES_KEY), readRaw(STATE_KEY));
+    if (current.count || current.answered) {
+      var okToOverwrite = window.confirm("이 브라우저에 이미 기록이 있어요. 불러온 기록으로 바꾸면 지금 기록은 덮어써져요. 계속할까요?");
+      if (!okToOverwrite) { backupMsg("그대로 두었어요.", false); return; }
+    }
+
+    try {
+      if (parsed.scores) { window.localStorage.setItem(SCORES_KEY, JSON.stringify(parsed.scores)); }
+      else { window.localStorage.removeItem(SCORES_KEY); }
+      if (parsed.state) { window.localStorage.setItem(STATE_KEY, JSON.stringify(parsed.state)); }
+      else { window.localStorage.removeItem(STATE_KEY); }
+    } catch (e) {
+      backupMsg("저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.", true);
+      return;
+    }
+
+    if (area) { area.value = ""; }
+    var got = summarize(parsed.scores, parsed.state);
+    var bits = [];
+    if (got.count) { bits.push(got.count + COUNT_UNIT + " · " + got.correct + "/" + got.total + SCORE_UNIT); }
+    if (got.answered) { bits.push("답안 " + got.answered + COUNT_UNIT); }
+    render();
+    backupMsg("기록을 불러왔어요 — " + bits.join(" · "), false);
+    toast("기록을 불러왔어요");
+  }
+
+  function init() {
+    render();
+
+    var copyBtn = document.getElementById("backupCopyBtn");
+    var restoreBtn = document.getElementById("backupRestoreBtn");
+    if (copyBtn) { copyBtn.addEventListener("click", copyBackup); }
+    if (restoreBtn) { restoreBtn.addEventListener("click", restoreBackup); }
+
+    var resetAllBtn = document.getElementById("resetAllBtn");
+    if (resetAllBtn) {
+      resetAllBtn.addEventListener("click", function () {
+        var ok = window.confirm("정말 드래곤 마스터즈 11권 전체 기록을 초기화할까요? 지운 답안과 점수는 되돌릴 수 없어요.");
+        if (!ok) { return; }
+        try {
+          window.localStorage.removeItem(SCORES_KEY);
+          window.localStorage.removeItem(STATE_KEY);
+        } catch (err) {}
+        render();
+        toast("전체 기록을 초기화했어요");
+      });
+    }
+
+    window.addEventListener("pageshow", render);
+    window.addEventListener("focus", render);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { render(); } });
+    window.addEventListener("storage", function (e) {
+      if (!e || e.key === SCORES_KEY || e.key === STATE_KEY || e.key === null) { render(); }
+    });
+  }
+
+  window.addEventListener("polpol-sync-updated", render);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
