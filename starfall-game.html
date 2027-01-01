@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-<title>별똥별 줍기 대작전 — 게임 설계도 v0.6.5 · POLPOL</title>
-<meta name="description" content="초4 아드님이 직접 떠올린 로블록스 게임 「별똥별 줍기 대작전」 설계도 v0.6.5 (20만 자 한도 해결: ModuleScript 4개 + Starfall_Main Script 1개 분할 배포 · 첫 스폰 하늘 63칸 ≈ 0.8초 · v0.6.4 함정 · 빠따 1초 히트박스 · 등급 공지/아우라 · 확률 통일 + 지역 최고 등급 컷 · 지역 최소 스폰 12→24 · 화석 드래곤 보스 아레나 · 속도 30%/큰 알 무게 · R8 꾸미기 · 로벅스 상품 4종 · 판매대/자연 특성) + v0.6 (파트 6) 통합 확장판 — 2027 새해 12일 연속 출석 체크(11일차 로벅스 에그 1개 · 12일차 보름달 토끼 💎×4.0 확정 + 👑 2027 출석왕), 보스 킬 카운트 마일스톤 8단계(1/5/10/25/50/100/250/500회), 보스 제단 과부하 소환(30분 자동 · 게이지 100% · 즉시 충전 75 로벅스 · !boss), 떠돌이 특별 상인 NPC & 로벅스 즉시 재입고 40 로벅스, 버닝 퀘스트 13종(로벅스 스킵), 외계인 지역 낚시터(확률표 8종), 인기 로벅스 게임패스 TOP 5, 3 로벅스 러닝머신 20단계 속도 부스트(×2~×1,000), 행운 2배 패스 399 로벅스(영원한 비밀 0.3%→2.0% 공개), 스타트 코드 v0.6.5(분할: Starfall_Part1~4 + Starfall_Main · 0.8초 하늘 스폰 착지: 하늘 63칸 ≈0.8초 → 내 베이스 펫 우리 바로 앞 · 폭 60·길이 78→180 지역 길 · 죽으면 그 자리 즉시 안착 · ┴ 망치 모양 맵), 업로드 체크리스트 — v0.5.2 규칙 100% 보존">
+<title>별똥별 줍기 대작전 — 게임 설계도 v0.6.6 · POLPOL</title>
+<meta name="description" content="초4 아드님이 직접 떠올린 로블록스 게임 「별똥별 줍기 대작전」 설계도 v0.6.6 (Studio 기본 바닥(Baseplate) 관련 루아 코드 전체 삭제 · 기본 바닥은 그대로 두고 ▶ Play → ┴ 맵 스폰 · 20만 자 한도 해결: ModuleScript 4개 + Starfall_Main Script 1개 분할 배포 · 첫 스폰 하늘 63칸 ≈ 0.8초 · v0.6.4 함정 · 빠따 1초 히트박스 · 등급 공지/아우라 · 확률 통일 + 지역 최고 등급 컷 · 지역 최소 스폰 12→24 · 화석 드래곤 보스 아레나 · 속도 30%/큰 알 무게 · R8 꾸미기 · 로벅스 상품 4종 · 판매대/자연 특성) + v0.6 (파트 6) 통합 확장판 — 2027 새해 12일 연속 출석 체크(11일차 로벅스 에그 1개 · 12일차 보름달 토끼 💎×4.0 확정 + 👑 2027 출석왕), 보스 킬 카운트 마일스톤 8단계(1/5/10/25/50/100/250/500회), 보스 제단 과부하 소환(30분 자동 · 게이지 100% · 즉시 충전 75 로벅스 · !boss), 떠돌이 특별 상인 NPC & 로벅스 즉시 재입고 40 로벅스, 버닝 퀘스트 13종(로벅스 스킵), 외계인 지역 낚시터(확률표 8종), 인기 로벅스 게임패스 TOP 5, 3 로벅스 러닝머신 20단계 속도 부스트(×2~×1,000), 행운 2배 패스 399 로벅스(영원한 비밀 0.3%→2.0% 공개), 스타트 코드 v0.6.6(Studio 기본 바닥(Baseplate) 루아 코드 전체 삭제 · 분할: Starfall_Part1~4 + Starfall_Main · 0.8초 하늘 스폰 착지: 하늘 63칸 ≈0.8초 → 내 베이스 펫 우리 바로 앞 · 폭 60·길이 78→180 지역 길 · 죽으면 그 자리 즉시 안착 · ┴ 망치 모양 맵), 업로드 체크리스트 — v0.5.2 규칙 100% 보존">
 <style>
   @font-face{font-family:'Galmuri11';font-style:normal;font-weight:400;font-display:swap;
     src:url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2') format('woff2');}
@@ -617,7 +617,7 @@
         <span class="brand"><span class="brand-tag" id="brandTag" aria-hidden="true"></span>STARFALL GAME DESIGN</span>
         <h1>별똥별 줍기 대작전</h1>
         <p class="lead">아드님이 직접 떠올린 게임 아이디어를<br>이제 <b>누구나 자기 베이스를 가진 한 판</b>으로 확장했어요!</p>
-        <span class="version-chip">🌠 v0.6.5 분할 배포(20만 자 한도 해결 · 첫 스폰 63칸 ≈ 0.8초 #13727 · ModuleScript 4개 + Starfall_Main Script 1개) + v0.6.4 통합 업데이트 — 🪤 함정 2개(30 로벅스마다 +1·최대 5·5초 스턴) · ⚾ 빠따 1초 히트박스 · 📣 영웅 다음 등급(전설 이상) 스폰 전체 공지 + 등급 이름표/아우라 · 🎲 알 확률 = 현질 로벅스 에그와 같은 공통 8등급 확률표(지역 최고 등급 컷: R1·R2 전설·신화까지 · R3·R4 디바인까지 · R5~R7 디바인+영원한 비밀) · 🪨 지역 최소 스폰 R1 12 → R7 24 · 🦖 보스 추격 제거 + 🦴 화석 → 우주 화석 드래곤(보스 아레나 · HP +500/명) · 🏃 한정 속도 미달 → 30% · 큰 알 무게 감속 · 🎄 R8 꾸미기 · 💰 로벅스 상품 4종 · 🧪 판매대 + 자연 특성 5종 + ✨ 우주 먼지화(0.5% · ×7.0) · 🐾 R7 영원한 비밀 130B · 🪂 v0.6.5 0.8초 하늘 스폰 착지 — 하늘 63칸에서 약 0.8초 만에 '톡' → 내 베이스 펫 우리 바로 앞(0.4초 강제 착지 제거 · 0.1초 보정 + 0.9초 안전 착지) · 🛣️ v0.6.3 지역 길 R1~R7 폭 60스터드 통일 · 길이 갈수록 길어짐(78→90→105→120→140→160→180 = 873) · 🚀 v0.6.2 스폰 강제 안착 — 첫 스폰은 하늘에서 '톡' → 내 베이스 펫 우리 바로 앞 · 죽으면 그 자리에 즉시 안착(정면 -Z) · Baseplate 정리(Terrain 제외) · 🔧 v0.6.1 ┴(거꾸로 T) 망치 모양 맵 · v0.6 (파트 6) · 📅 2027 새해 12일 연속 출석(11일차 💎 로벅스 에그 · 12일차 🐇 보름달 토끼 💎×4.0 확정) · 👹 보스 킬 마일스톤 8단계 · ⛩️ 보스 제단 과부하 소환 · 🐪 떠돌이 특별 상인 &amp; 즉시 재입고 · 🔥 버닝 퀘스트 13종 · 👽 외계인 지역 낚시터 · 🎟️ 게임패스 TOP 5 · 🏃 3 로벅스 20단계 부스트 · 🍀 행운 2배 패스 (v0.5.2 기능 100% 그대로!)</span>
+        <span class="version-chip">🧹 v0.6.6 — Studio 기본 바닥(Baseplate) 관련 루아 코드 전체 삭제(기본 바닥은 그대로 두고 ▶ Play → ┴ 맵 스폰!) + 🌠 v0.6.5 분할 배포(20만 자 한도 해결 · 첫 스폰 63칸 ≈ 0.8초 #13727 · ModuleScript 4개 + Starfall_Main Script 1개) + v0.6.4 통합 업데이트 — 🪤 함정 2개(30 로벅스마다 +1·최대 5·5초 스턴) · ⚾ 빠따 1초 히트박스 · 📣 영웅 다음 등급(전설 이상) 스폰 전체 공지 + 등급 이름표/아우라 · 🎲 알 확률 = 현질 로벅스 에그와 같은 공통 8등급 확률표(지역 최고 등급 컷: R1·R2 전설·신화까지 · R3·R4 디바인까지 · R5~R7 디바인+영원한 비밀) · 🪨 지역 최소 스폰 R1 12 → R7 24 · 🦖 보스 추격 제거 + 🦴 화석 → 우주 화석 드래곤(보스 아레나 · HP +500/명) · 🏃 한정 속도 미달 → 30% · 큰 알 무게 감속 · 🎄 R8 꾸미기 · 💰 로벅스 상품 4종 · 🧪 판매대 + 자연 특성 5종 + ✨ 우주 먼지화(0.5% · ×7.0) · 🐾 R7 영원한 비밀 130B · 🪂 v0.6.5 0.8초 하늘 스폰 착지 — 하늘 63칸에서 약 0.8초 만에 '톡' → 내 베이스 펫 우리 바로 앞(0.4초 강제 착지 제거 · 0.1초 보정 + 0.9초 안전 착지) · 🛣️ v0.6.3 지역 길 R1~R7 폭 60스터드 통일 · 길이 갈수록 길어짐(78→90→105→120→140→160→180 = 873) · 🚀 v0.6.2 스폰 강제 안착 — 첫 스폰은 하늘에서 '톡' → 내 베이스 펫 우리 바로 앞 · 죽으면 그 자리에 즉시 안착(정면 -Z) · 옛 SpawnLocation 정리(Terrain 제외 · v0.6.6: 기본 바닥 코드 전부 삭제) · 🔧 v0.6.1 ┴(거꾸로 T) 망치 모양 맵 · v0.6 (파트 6) · 📅 2027 새해 12일 연속 출석(11일차 💎 로벅스 에그 · 12일차 🐇 보름달 토끼 💎×4.0 확정) · 👹 보스 킬 마일스톤 8단계 · ⛩️ 보스 제단 과부하 소환 · 🐪 떠돌이 특별 상인 &amp; 즉시 재입고 · 🔥 버닝 퀘스트 13종 · 👽 외계인 지역 낚시터 · 🎟️ 게임패스 TOP 5 · 🏃 3 로벅스 20단계 부스트 · 🍀 행운 2배 패스 (v0.5.2 기능 100% 그대로!)</span>
         <div class="badge-row">
           <span class="theme-badge en" id="themeBadge" data-kind="occasion">MERRY XMAS</span>
           <span class="weather-badge" id="weatherBadge" hidden></span>
@@ -628,19 +628,20 @@
     <p class="date-line" id="dateLine">오늘은 2026년 12월 26일 토요일 · 크리스마스 다음 날!</p>
   </header>
 
+  <p class="note"><b>「별똥별 줍기 대작전」 v0.6.6 — Studio 기본 바닥(Baseplate) 관련 루아 코드를 전부 삭제!</b> — 아드님이 <b>「Baseplate와 Baseplate에 대한 모든 루아 코드를 삭제하고, 처음처럼 맵(거꾸로 T · ┴)이 스폰되게 해 주세요」</b>라고 했어요. 그래서 <b>기본 바닥을 지우기 · 줄이기 · 옮기기 · 투명하게 만들기 · 새로 만들기 · 이름으로 찾기</b> 같은 코드를 <b>하나도 없앴어요</b> — 코드(주석 포함) 안에 <code>Baseplate</code> 라는 글자가 <b>0개</b>예요! 이제 Studio 에서 <b>File → New → Baseplate</b> 로 새 게임을 열고 <b>아무것도 지우지 말고 그대로 ▶ Play</b> 하면 돼요. 기본 Baseplate 는 그대로 남고, 그 위에 우리 <b>┴(거꾸로 T · 망치) 모양 맵</b>(안전지대 400×196 + R1~R7 일직선 지역 길 + 내 베이스 7개 + 포탈 R8·R9·R10)이 그대로 만들어져요. 옛 SpawnLocation 정리·맵 좌표·스폰(하늘 63칸 ≈ 0.8초)·상수·확률·기능은 <b>v0.6.5 와 100% 같아요!</b></p>
   <p class="note"><b>「별똥별 줍기 대작전」 v0.6.5 — 20만 자 한도 해결 분할 배포 · 첫 스폰 63칸 ≈ 0.8초</b> — 아드님이 Script 1개에 통째로 붙여넣었더니 <b>Roblox Studio Script.Source 20만 자 한도(200,000자)를 2.4배 넘어서</b>(v0.6.4 통짜 = 약 48만 자 / 56만 바이트) 아무 일도 안 일어나고 기본 Baseplate 만 남았어요! 그래서 <b>ModuleScript 4개(Starfall_Part1~4) + 메인 Script 1개(Starfall_Main)</b>로 나눠 배포해요 — 각 파일 <b>15만 바이트 이하</b>라 100% 안전! 첫 스폰 하늘도 <b>63칸(≈0.8초)</b>, 안전 착지 <b>0.9초</b>로 바꿨어요(#13727 · √(2×63/196.2) = 0.801초). 기능·상수·확률은 v0.6.4 와 100% 그대로!</p>
   <p class="note"><b>「별똥별 줍기 대작전」 v0.6.4 — 함정 · 빠따 1초 히트박스 · 확률 통일 · 화석 드래곤 · 판매대/자연 특성</b> — 아드님이 남긴 <b>#13149~#13351</b> 요청을 모두 담았어요! 🪤 <b>함정</b>은 기본 <b>2개</b> · <b>30 로벅스마다 +1</b>(<b>최대 5개</b>) · <b>알(별똥별)을 들고 있는 다른 플레이어가 밟았을 때만</b> 발동(빈손은 그냥 통과!) → <b>5초 이동 불가(스턴)</b> + 들고 있던 <b>알이 그 자리에 떨어짐</b>(+1.5초 재피격 보호) · <b>🛡️ 함정 무적 패스 1,000 로벅스</b> · <span class="kbd">T</span> 키/버튼에 남은 개수 N/N 표시. ⚾ <b>빠따 1초 히트박스</b> — 휘두르는 전체 시간(<code>BAT_SWING_DURATION = 1.0초</code>) 동안 빠따 끝이 상대 몸에 조금이라도 닿으면 넉백 + 알 떨어짐(+1.5초 재피격 보호). 📣 <b>영웅(Epic) 다음 등급</b>(전설·신화·비밀·디바인·영원한 비밀)이 필드에 스폰되면 전체 공지 배너 「OOO 지역에 ◯◯◯이(가) 떴습니다!」 + 등급 이름표 Billboard + 등급 아우라. 🎲 <b>필드 알 확률 = 현질 뽑기 머신(로벅스 에그)과 똑같은 공통 8등급 확률표</b>(<code>G.EGG_GRADE_WEIGHTS</code> — 37.0·24.0·14.0·12.0·7.0·4.2·1.5·0.3%)를 <b>지역 최고 등급</b>으로 거른 뒤 100%로 재정규화! R1·R2 <b>전설·신화까지</b> · R3·R4 <b>디바인까지</b> · R5~R7 <b>디바인+영원한 비밀</b>. 🪨 <b>지역별 필드 별똥별 최소 스폰</b> R1 12 → R2 14 → R3 16 → R4 18 → R5 20 → R6 22 → R7 24 (포탈 R8·R9·R10 12개). 🦖 <b>보스 추격 제거</b> + 🦴 <b>화석</b>을 화석 제단에 바치면 <b>🦖 우주 화석 드래곤</b>(뼈 날개+보라 불꽃 · <b>보스 아레나</b> 결투장) 각성 · <b>보스 HP = 기본 + (인원-1) × 500</b>. 🏃 <b>지역 한정 속도 미달 → 원래 속도의 30%</b>(제한 150B · 내 속도 100B → 30B) · <b>큰 알일수록 무게 때문에 느려짐</b>(크기 배율 비례 · 큰 알은 가격도 더 비쌈!). 🎄 <b>R8 크리스마스 마을</b>에 거대 빛나는 트리·산타 썰매/루돌프·조명 가랜드·선물 더미 추가. 💰 <b>로벅스 상품 4종</b> — 🪤 황금 함정 스킨 <b>199</b> · 🦇 초강력 넉백 빠따 스킨 <b>249</b> · 🧲 자동 자석 30분 부스트 <b>75</b> · ✨ 전설/신화 스폰 확정권 <b>150</b> (자리표시 Product/Pass ID 0 · Studio 안전 테스트 모드 · 실제 Robux 결제 없음 · 확정권은 <b>전설~신화만</b> — 비밀·디바인·영원한 비밀 스폰 불가!). 🧪 <b>알·펫 판매대</b>(예상 판매가 실시간 미리보기 · 돌연변이 붙이면 얼마인지 표시) + <b>자연 랜덤 특성 5종</b>(회색 ×1.1 · 은 ×1.3 · 금 ×1.8 · 레인보우 ×2.5 · 우주 ×3.0) + <b>✨ 우주 먼지화 (0.5% · ×7.0)</b>. 🐾 <b>R7 블랙홀 최고 등급(영원한 비밀) 펫 가치 130B</b> (현질 영원한 우주룡 150B 보다 살짝 아래).</p>
   <p class="note"><b>「별똥별 줍기 대작전」 v0.6.3 — 하늘 스폰 착지(v0.6.5 #13727: 0.8초) &amp; 폭 60 일직선 길</b> — 아드님이 남긴 <b>「게임에 들어가자마자 1초 만에 별똥별 대작전 맵에 착지」</b> + <b>「맵을 갈수록 작아지게 하지 말고 넓이는 똑같이, 점점 길이만 더 길어지게」</b>(#12982)를 담았어요! <b>첫 스폰</b>은 내 베이스 <b>펫 우리(둥지 4개) 바로 앞</b>(바닥 위 Y 4) 위 <b>하늘 63칸</b>에서 출발해 Roblox 기본 중력(196.2)으로 <b>약 0.8초</b> 만에 자연 낙하로 <b>'톡'</b> 착지해요 — 0.1초에 하늘 이탈만 보정하고, 예전 0.4초 강제 착지는 없앴어요! 착지 직후 <b>0.9초</b>에 안전 착지(아직 허공일 때만!) + 토스트, 1.6초에 안전 마무리 검사! <b>죽고 다시 태어나면</b> 즉시 + 0.1초 + 0.4초 그 자리에 <b>정면(-Z · 일직선 지역 길)</b>으로 강제 안착해요. 그리고 <b>R1~R7 지역 길은 폭이 전부 60스터드로 똑같고</b>, <b>길이는 갈수록 길어져요</b> — R1 <b>78</b> → R2 <b>90</b> → R3 <b>105</b> → R4 <b>120</b> → R5 <b>140</b> → R6 <b>160</b> → R7 <b>180</b> (합계 <b>873스터드</b> · 예전 678 · 난간·장애물·별똥별 낙하 구역·간판·경계 기둥 모두 새 폭·길이로 자동 계산!). 스폰 발판(<code>SpawnLocation</code>)은 <code>Enabled = false</code> 로 꺼서 Roblox 기본 스폰이 하늘 출발을 덮어쓰지 않게 했어요. Output 맨 위에 <code>🚀 [별똥별] v0.6.4 스크립트 시작!</code> 이 찍혀요!</p>
-  <p class="note"><b>「별똥별 줍기 대작전」 v0.6.2 스폰 강제 안착</b> — 아드님이 #12762·#12773·#12784로 남긴 <b>「하늘에서 떨어져서 내 베이스(펫 우리) 바로 앞에 떨어지게」</b> + <b>「죽으면 내 펫 우리 바로 앞에 스폰되게」</b>를 담았어요! <b>첫 스폰</b>은 내 베이스 <b>펫 우리(둥지 4개) 바로 앞</b>(안전지대 안 · 바닥 위 Y 4) 위 <b>하늘 18칸</b>에서 <b>'톡'</b> 내려오고, <b>죽고 다시 태어나면</b> 즉시 + 0.1초 + 0.4초 그 자리에 <b>정면(-Z · 일직선 지역 길)</b>으로 <b>강제 안착</b>해요(속도 0 + <code>CFrame.lookAt</code>). 기본 <code>Baseplate</code>·옛 <code>SpawnLocation</code> 은 <code>Terrain</code>(지형)을 빼고 확실히 지우며, 이미 월드에 있던 플레이어도 즉시 안전한 곳으로 옮겨요. 이제 Output 맨 위에 <code>🚀 [별똥별] v0.6.2 스크립트 시작!</code> 이 찍혀요!</p>
-  <p class="note"><b>「별똥별 줍기 대작전」 v0.6.1 긴급 수정</b> — 아드님이 ▶ Play 했더니 <b>시작하자마자 맵 없이 허공으로 떨어지던 버그</b>를 고쳤어요! 원인은 <code>LUCK_MYTHIC_WEIGHTS</code> 검사 코드가 표 정의보다 먼저 실행돼 스크립트가 거기서 멈춘 것 + 맨 앞에서 기본 Baseplate 를 먼저 지워 버린 것. 이제 <b>┴(거꾸로 T · 망치) 모양 맵</b>(아래 가로로 넓은 <b>초록 잔디 안전지대 400×196</b> + 위쪽(-Z)으로 쭉 뻗은 <b>일직선 지역 길</b> · 뒤쪽 줄 <b>내 베이스 7개</b> 나란히 · 가운데 <b>스폰</b>이 길을 정면으로 바라봄 · 길 양쪽 난간)이고, <b>기본 Baseplate·옛 SpawnLocation 은 맵·스폰이 100% 만들어진 뒤에만</b> 지우며, 모든 보조 기능은 <code>pcall</code> 로 격리 + <b>Y &lt; -20 낙하 방지 텔레포트</b> + Output 5단계 로그(<code>✅ 1/5 바닥 완료</code> → <code>✅ 5/5</code>)가 찍혀요.</p>
-  <p class="note"><b>「별똥별 줍기 대작전」 v0.6 (파트 6)</b> — 12월 26일 아드님이 요청한 <b>📅 2027 새해 12일 연속 출석 체크 · 👹 보스 킬 카운트 마일스톤 · ⛩️ 보스 제단 과부하 소환 · 🐪 떠돌이 특별 상인 &amp; 로벅스 즉시 재입고 · 🔥 버닝 퀘스트 13종 · 👽 외계인 지역 낚시터 · 🎟️ 인기 로벅스 게임패스 TOP 5 · 🏃 3 로벅스 러닝머신 20단계 부스트 · 🍀 행운 2배 패스</b>를 통째로 담았어요! v0.5.2 규칙(<b>🛠️ local G = {} 테이블 패턴 · 🧹 기본 Baseplate·SpawnLocation 자동 제거 · 🐉 영원한 우주룡 0.3% / 🦊 별빛 여우 37.0% · v0.5.1 별똥별 크기 랜덤 · 러닝머신 1~8단계 · 🌅 해돋이 지역 &amp; 🌕 보름달 토끼 · 🎁 묶음 번들 · 💎 다이아몬드 특성</b>)은 <b>100% 그대로</b>예요. <b>한눈에 보기 → v0.6 (파트 6) → v0.5.2 → v0.4 대확장 → 규칙 설계표 → v0.3 → 크리스마스 → 합성 → 어드민 → 로벅스 → 스타트 코드 v0.6 → 로드맵</b> 순서!</p>
+  <p class="note"><b>「별똥별 줍기 대작전」 v0.6.2 스폰 강제 안착</b> — 아드님이 #12762·#12773·#12784로 남긴 <b>「하늘에서 떨어져서 내 베이스(펫 우리) 바로 앞에 떨어지게」</b> + <b>「죽으면 내 펫 우리 바로 앞에 스폰되게」</b>를 담았어요! <b>첫 스폰</b>은 내 베이스 <b>펫 우리(둥지 4개) 바로 앞</b>(안전지대 안 · 바닥 위 Y 4) 위 <b>하늘 18칸</b>에서 <b>'톡'</b> 내려오고, <b>죽고 다시 태어나면</b> 즉시 + 0.1초 + 0.4초 그 자리에 <b>정면(-Z · 일직선 지역 길)</b>으로 <b>강제 안착</b>해요(속도 0 + <code>CFrame.lookAt</code>). 옛 <code>SpawnLocation</code> 은 <code>Terrain</code>(지형)을 빼고 확실히 정리하며(⭐ v0.6.6: <code>Baseplate</code> 는 건드리지 않아요 — 그대로 남아요!), 이미 월드에 있던 플레이어도 즉시 안전한 곳으로 옮겨요. 이제 Output 맨 위에 <code>🚀 [별똥별] v0.6.2 스크립트 시작!</code> 이 찍혀요!</p>
+  <p class="note"><b>「별똥별 줍기 대작전」 v0.6.1 긴급 수정</b> — 아드님이 ▶ Play 했더니 <b>시작하자마자 맵 없이 허공으로 떨어지던 버그</b>를 고쳤어요! 원인은 <code>LUCK_MYTHIC_WEIGHTS</code> 검사 코드가 표 정의보다 먼저 실행돼 스크립트가 거기서 멈춘 것 + 맨 앞에서 기본 Baseplate 를 먼저 지워 버린 것. 이제 <b>┴(거꾸로 T · 망치) 모양 맵</b>(아래 가로로 넓은 <b>초록 잔디 안전지대 400×196</b> + 위쪽(-Z)으로 쭉 뻗은 <b>일직선 지역 길</b> · 뒤쪽 줄 <b>내 베이스 7개</b> 나란히 · 가운데 <b>스폰</b>이 길을 정면으로 바라봄 · 길 양쪽 난간)이고, <b>옛 SpawnLocation 은 맵·스폰이 100% 만들어진 뒤에만</b> 정리하며(⭐ v0.6.6: 기본 Baseplate 는 그대로!), 모든 보조 기능은 <code>pcall</code> 로 격리 + <b>Y &lt; -20 낙하 방지 텔레포트</b> + Output 5단계 로그(<code>✅ 1/5 바닥 완료</code> → <code>✅ 5/5</code>)가 찍혀요.</p>
+  <p class="note"><b>「별똥별 줍기 대작전」 v0.6 (파트 6)</b> — 12월 26일 아드님이 요청한 <b>📅 2027 새해 12일 연속 출석 체크 · 👹 보스 킬 카운트 마일스톤 · ⛩️ 보스 제단 과부하 소환 · 🐪 떠돌이 특별 상인 &amp; 로벅스 즉시 재입고 · 🔥 버닝 퀘스트 13종 · 👽 외계인 지역 낚시터 · 🎟️ 인기 로벅스 게임패스 TOP 5 · 🏃 3 로벅스 러닝머신 20단계 부스트 · 🍀 행운 2배 패스</b>를 통째로 담았어요! v0.5.2 규칙(<b>🛠️ local G = {} 테이블 패턴 · 🧹 옛 SpawnLocation 자동 정리(v0.6.6: 기본 Baseplate 코드 삭제) · 🐉 영원한 우주룡 0.3% / 🦊 별빛 여우 37.0% · v0.5.1 별똥별 크기 랜덤 · 러닝머신 1~8단계 · 🌅 해돋이 지역 &amp; 🌕 보름달 토끼 · 🎁 묶음 번들 · 💎 다이아몬드 특성</b>)은 <b>100% 그대로</b>예요. <b>한눈에 보기 → v0.6 (파트 6) → v0.5.2 → v0.4 대확장 → 규칙 설계표 → v0.3 → 크리스마스 → 합성 → 어드민 → 로벅스 → 스타트 코드 v0.6 → 로드맵</b> 순서!</p>
   <p class="note"><b>🎟️ v0.4.2 가격 수정 · 8대 우주 신수</b> — 로벅스 에그 <b>1개 80 로벅스</b> · <b>60알 한정 팩 3,000 로벅스</b>(알당 50, 37.5% 할인) · <b>100알 한정 팩 4,500 로벅스</b>(알당 45, 43.75% 할인) · 로벅스 에그 전용 <b>8대 우주 신수 8종</b>(🦊 별빛 여우 37.0% ~ 🐉 영원한 우주룡 0.3% · 확률 합계 100.0%) · 광장 <b>💖 기부함</b>(50·100·500·1,000·5,000·10,000 + 직접 입력) · <b>TOP 3 동상 · 💖 기부 최강자(4~10위) · 💰 돈 순위(코인 TOP 10)</b> · <b>로벅스는 언제나 플레이어 → 나(제작자) 방향으로만 들어와요!</b></p>
 
   <nav class="toc" aria-label="목차">
     <h2>목차 — 보고 싶은 곳을 눌러요</h2>
     <ol>
       <li><a href="#loop"><span class="n">FLOW</span><span>한눈에 보기 — 한 판 승리 루틴</span></a></li>
-      <li><a href="#v05"><span class="n">NEW</span><span>v0.5.2 — 긴급 실행 오류 수정 · Baseplate 자동 제거 · v0.5.1 &amp; v0.5 전체 통합판</span></a></li>
+      <li><a href="#v05"><span class="n">NEW</span><span>v0.5.2 — 긴급 실행 오류 수정 · v0.5.1 &amp; v0.5 전체 통합판 (v0.6.6: 기본 바닥 코드 삭제)</span></a></li>
       <li><a href="#v06"><span class="n">NEW</span><span>v0.6 (파트 6) — 새해 12일 출석 · 보스 제단·킬 마일스톤 · 떠돌이 상인 · 버닝 퀘스트 · 외계인 낚시터 · 게임패스 TOP 5</span></a></li>
       <li><a href="#v04"><span class="n">V04</span><span>v0.4 대확장 — 내 베이스·보스·트레일·로벅스 왕창</span></a></li>
       <li><a href="#rules"><span class="n">RULE</span><span>규칙 설계표 — 별똥별·지역 8곳·빠따·합성 숫자</span></a></li>
@@ -649,7 +650,7 @@
       <li><a href="#fusion"><span class="n bonus">FUSE</span><span>합성(Fusion) — 5/4/3/3/3개 → 한 등급 위</span></a></li>
       <li><a href="#admin"><span class="n tipn">ADMIN</span><span>어드민 어뷰즈 &amp; 토요일 17시 이벤트</span></a></li>
       <li><a href="#robux"><span class="n bonus">R$</span><span>🎟️ 로벅스 왕창 &amp; 상점 가격표</span></a></li>
-      <li><a href="#code"><span class="n">CODE</span><span>스타트 코드 v0.6.5 — 분할 버전(5개 순서대로 복사) 바로 올리기</span></a></li>
+      <li><a href="#code"><span class="n">CODE</span><span>스타트 코드 v0.6.6 — 기본 바닥 코드 삭제 · 분할 버전(5개 순서대로 복사) 바로 올리기</span></a></li>
       <li><a href="#roadmap"><span class="n bonus">PLAN</span><span>로드맵 &amp; 로블록스에 올리기 전 체크리스트</span></a></li>
     </ol>
   </nav>
@@ -702,14 +703,14 @@
       <span class="num bonus">V0.5.2<b>2</b></span>
       <div>
         <h2 id="v05-h">v0.5.2 — 긴급 실행 오류 수정 · + v0.5.1 &amp; v0.5 전체 통합판</h2>
-        <p>v0.5.2 긴급 수정: 🛠️ Studio 컴파일 오류(Luau local 200개 제한) 해결 · 🧹 기본 Baseplate·SpawnLocation 자동 제거 · 🐉 영원한 우주룡 0.3%(🦊 별빛 여우 37.0%) + v0.5.1: 별 크기 랜덤(×0.8~×2.8 · 보상 ×5.0까지!) · 러닝머신 1~8단계(+5/+35/+500/+1,000/+3,000/+5,000/+8,000/+10,000 · 7단계 비용표 10K~900T) · 🏃 바이옴별 전용 러닝머신 10대 · R6 5B · R7 10B · 즉시 업그레이드 패스</p>
+        <p>v0.5.2 긴급 수정: 🛠️ Studio 컴파일 오류(Luau local 200개 제한) 해결 · 🧹 옛 SpawnLocation 자동 정리(v0.6.6: 기본 Baseplate 코드 삭제 — 기본 바닥은 그대로!) · 🐉 영원한 우주룡 0.3%(🦊 별빛 여우 37.0%) + v0.5.1: 별 크기 랜덤(×0.8~×2.8 · 보상 ×5.0까지!) · 러닝머신 1~8단계(+5/+35/+500/+1,000/+3,000/+5,000/+8,000/+10,000 · 7단계 비용표 10K~900T) · 🏃 바이옴별 전용 러닝머신 10대 · R6 5B · R7 10B · 즉시 업그레이드 패스</p>
       </div>
     </div>
     <div class="step-body">
       <h3 id="v052">🚨 v0.5.2 긴급 수정 — Studio에서 한 줄도 실행되지 않던 컴파일 오류 해결 (#12020 · #12038 · #12071)</h3>
-      <div class="plan" role="table" aria-label="v0.5.2 긴급 수정 — Luau local 200개 제한 해결 · Baseplate·SpawnLocation 자동 제거 · 영원한 우주룡 0.3%">
+      <div class="plan" role="table" aria-label="v0.5.2 긴급 수정 — Luau local 200개 제한 해결 · 옛 SpawnLocation 자동 정리(v0.6.6 기본 바닥 코드 삭제) · 영원한 우주룡 0.3%">
         <div class="plan-row"><span class="plan-k">🛠️ 컴파일 오류 해결</span><span class="plan-v">맨 위 코드의 <b>local 521개</b> → <b>local G = {} 테이블 1개</b>의 <code>G.이름</code> 필드로 모았어요. Roblox Luau는 한 덩어리 안 local이 <b>200개</b>를 넘으면 컴파일을 거부해 코드가 <b>한 줄도 실행되지 않아요</b>. 이제 맨 위 local은 <b>G 하나</b>뿐! (함수 안 local은 가장 많은 곳이 63개 · 동시에 살아 있는 건 최대 27개 — 모두 150개 미만!)</span></div>
-        <div class="plan-row"><span class="plan-k">🧹 기본 Baseplate·SpawnLocation 자동 제거</span><span class="plan-v">스크립트 <b>맨 앞</b>에서 기본 템플릿의 넓은 땅(<code>Baseplate</code>)과 기본 스폰(<code>SpawnLocation</code>)을 자동으로 치워요 — 별빛 광장·내 베이스 7개·일자 길만 남아요!</span></div>
+        <div class="plan-row"><span class="plan-k">🧹 옛 SpawnLocation 자동 정리 (v0.6.6: 기본 바닥 코드 삭제)</span><span class="plan-v">스크립트 <b>맨 앞</b>에서 기본 템플릿의 옛 스폰(<code>SpawnLocation</code>)을 자동으로 치워요 — 별빛 광장·내 베이스 7개·일자 길만 남아요! <b>v0.6.6 부터는 Studio 기본 바닥(Baseplate)을 건드리는 코드가 하나도 없어요</b> (기본 바닥은 그대로 두고 ▶ Play!).</span></div>
         <div class="plan-row"><span class="plan-k">🐉 확률 미세 정정</span><span class="plan-v">영원한 우주룡 <b>0.5% → 0.3%</b>(weight 3) · 별빛 여우 <b>36.8% → 37.0%</b>(weight 370) — 합계 100.0% · weight 합계 1000 그대로!</span></div>
         <div class="plan-row"><span class="plan-k">✅ 기능·숫자</span><span class="plan-v">v0.5.1 기능·숫자는 <b>100% 그대로</b>예요 (별똥별 크기 랜덤 · 러닝머신 8단계 +10,000 · 밀키웨이 5B / 블랙홀 10B · 러닝 트레일·아우라 ×1.5~×5 / ×2~×40 · 즉시 업그레이드 패스 150 로벅스 · 8대 우주 신수 · 가격표 · 기부 7단계 · 안전지대 노란 선 · 테마 간판 · 번들 3단계 · 갤럭시/은하 제단 · 부착 확률표 · 다이아몬드 특성 · 밤 30초 · 해돋이/보름달 토끼 · 12/31 자정 어드민 어뷰즈).</span></div>
       </div>
@@ -836,7 +837,7 @@
       <div class="plan" role="table" aria-label="v0.6 친구 선물하기 &amp; 다른 사람에게 기부하기 — 코인 2배 249 · 로벅스 에그 80 · VIP 299 · 기부 코인 10% · 진짜 Robux 안전!"><div class="plan-row"><span class="plan-k">🎁 친구 선물하기</span><span class="plan-v">광장 남쪽 줄 <b>🎁 친구 선물</b> 진열대 3개 <span class="kbd">E</span> — 서버의 다른 친구에게 <b>💰 코인 2배 패스 · 💎 로벅스 에그 · 👑 VIP 패스</b>를 선물! 누를 때마다 다음 친구로 대상이 바뀌어요 (내 로벅스에서 차감 · 서버 공지 「OO님이 XX님에게 🎁 …을(를) 선물했습니다!」)</span></div><div class="plan-row"><span class="plan-k">💝 다른 사람에게 기부하기</span><span class="plan-v">광장 남쪽 줄 <b>💝 다른 사람에게 기부하기</b> 진열대 <span class="kbd">E</span> — 내 <b>게임 내 코인</b>의 10%(최소 100코인)를 서버의 다른 플레이어에게 기부! (받는 친구 코인 증가 + 서버 공지)</span></div><div class="plan-row"><span class="plan-k">💳 진짜 Robux 안전 장치</span><span class="plan-v">선물용 개발자 상품 ID 자리 <code>GIFT_PRODUCT_IDS = { coin2x = 0, robuxegg = 0, vip = 0 }</code> — <b>0 = 미설정(데모)</b>. 지금은 <b>게임 안 🎟️ 로벅스 데모 흐름</b>만 돌아가고, <b>진짜 Roblox 계정 Robux는 누구에게도 자동으로 빠져나가지 않아요</b> (결제 코드 없음 · 제작자 금고 방향만!).</span></div><div class="plan-row"><span class="plan-k">💰 코인 2배 패스 249 로벅스</span><span class="plan-v">이미 <b>인기 게임패스 TOP 5</b>에 있어요 (영구 · 💰 모든 코인 수익 ×2)! 선물 대상 목록에도 연결했어요.</span></div></div>
 
       <h3 id="v06check">⑧ v0.6에서 추가된 것 · 아직 안 된 것</h3>
-      <div class="chk"><div class="chk-item"><span class="ck">추가 ✓</span><span>🌠 v0.6.4 통합 — 🪤 함정(기본 2개 · 30 로벅스마다 +1 · 최대 5개 · 알 든 다른 플레이어만 발동 → 5초 스턴 + 알 떨어짐 + 1.5초 재피격 보호 · 🛡️ 함정 무적 패스 1,000 로벅스 · <span class="kbd">T</span> 키 · 남은 개수 N/N) · ⚾ 빠따 1초 히트박스(1.0초 · 넉백 + 알 떨어짐 + 1.5초 재피격 보호) · 📣 영웅 다음 등급(전설·신화·비밀·디바인·영원한 비밀) 스폰 전체 공지 배너 + 등급 이름표 Billboard + 등급 아우라 · 🎨 알 크기 ±10% 지터</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎲 v0.6.4 확률 통일 — 필드 알 확률 = 현질 뽑기 머신(로벅스 에그)과 같은 공통 8등급 확률표(370·240·140·120·70·42·15·3 / 1000) · 지역 최고 등급 컷 후 100% 재정규화: R1·R2 전설·신화까지(39.36·25.53·14.89·12.77·7.45) · R3·R4 디바인까지 · R5~R7 영원한 비밀까지 · 🪨 지역별 필드 최소 스폰 R1 12 → R2 14 → R3 16 → R4 18 → R5 20 → R6 22 → R7 24 (포탈 12)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🦖 v0.6.4 화석·보스 — 보스 자동 출현·추격 루프 OFF(알 주울 때 보스가 쫓아오지 않음) · 🦴 화석(수집 카운트 HUD) · 화석 제단에 5개 → 🦖 우주 화석 드래곤(뼈 날개 + 보라 불꽃 · 보스 아레나 결투장) · 보스 HP = baseHP + max(0, 인원-1) × 500</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 v0.6.4 속도/무게 — 한정 속도 미달 → 원래 속도의 70% 감속 → 30% 속도(제한 150B · 내 속도 100B → 30B) · 큰 알 무게 감속(크기 배율 비례 12%/단위 · 최대 70%) · 큰 알일수록 보상 ×0.8~×5.0</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎄 v0.6.4 R8 크리스마스 마을 꾸미기(거대 빛나는 트리 + 별 장식 · 산타 썰매/루돌프 · 조명 가랜드 · 선물 더미 · 눈 파티클) · 💰 로벅스 상품 4종(🪤 황금 함정 스킨 199 · 🦇 초강력 넉백 빠따 스킨 249 · 🧲 자동 자석 30분 75 · ✨ 전설/신화 스폰 확정권 150 — 전설~신화만! · Product/Pass ID 0 · Studio 안전 테스트 모드 · 실제 결제 없음)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🧪 v0.6.4 판매대·자연 특성 — 🧪 알·펫 판매대(예상 판매가 실시간 미리보기 · 돌연변이 붙이면 얼마인지) · 자연 랜덤 특성 5종(회색 ×1.1 · 은 ×1.3 · 금 ×1.8 · 레인보우 ×2.5 · 우주 ×3.0) + ✨ 우주 먼지화(0.5% · ×7.0) · 이름/배지 표시 · 🐾 R7 블랙홀 영원한 비밀 130B(현질 영원한 우주룡 150B)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>📅 2027 새해 12일 연속 출석 체크 — KST 자정 기준 하루 1회 · <code>attendanceDay</code> / <code>lastAttendanceDate</code> / <code>attendanceClaimed</code> · 1~10일차 보상표 그대로(7일차 칭호 새해 도전자) · <b>11일차 💎 로벅스 에그 1개 무료(80 로벅스 에그!)</b> · <b>12일차 그랜드 프라이즈 🐇 보름달 토끼(💎 다이아몬드 ×4.0 확정!) + 로벅스 에그 2개 + 즉시 부화권 1장 + 👑 2027 출석왕 + 금빛 새해 오라</b></span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>👹 보스 킬 카운트 마일스톤 — <code>bossKills</code> 누적 + 자동 보상 + 토스트/공지 · 1(코인 10,000+조각 5) / 5 / 10(보스 사냥꾼) / 25 / <b>50(💎 로벅스 에그 + 보스 슬레이어 빠따)</b> / <b>100(비밀 확정 펫 + 붉은 번개 보스 킬러 아우라 + 👑 보스 지배자)</b> / 250(코스믹 확정 팩) / <b>500(디바인 확정 팩 + 로벅스 에그 3개 + 보스 기념비 동상 + 금빛 닉네임)</b></span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>⛩️ 보스 제단 과부하 — <b>30분(1800초)마다 자동 등장</b> + 남은 시간 타이머 · 광장 남동쪽 「보스 제단」에 ✨ 별빛 조각 10 + 🌌 은하 먼지 3 + ⚡ 보스 코어 1 → 서버 공동 게이지 0→100% (1세트 +25%) · 100% 과부하 시 번개·사이렌·흔들림 + ⚡ 과부하 보스 즉시 각성(HP·코인·로벅스 ×2) · 즉시 충전 75 로벅스 · 어드민 <code>!boss</code> · <code>!altar</code> · <code>!merchant</code></span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🐪 떠돌이 특별 상인 — 24시간마다 1회 · 매일 다른 랜덤 시간(09:00~22:55 KST) · <b>4분(240초) 체류</b> · 반짝이는 마차+포탈 · 한정 7종(갤럭시/눈/다이아몬드 캡슐 · ⚡ 보스 코어 · 고농축 은하 먼지 · 한정 빠따 스킨 · 즉시 부화권) · <b>로벅스 즉시 재입고 40 로벅스(35~50)</b> · <b>🐪 즉시 소환 100 로벅스(서버 전체 4분 한정 오픈!)</b></span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🔥 버닝 퀘스트 13종 — 보스 제단 재료 · 과부하 소환 참여 · 보스 처치 · 떠돌이 상인 방문·구매 · 돌연변이 제작 · 연속 출석 · 외계인 낚시 · 보상(코인·조각·은하 먼지·캡슐·칭호 🔥 버닝 도전자) · <b>로벅스 스킵/가속 상품 자리</b>(15~60 로벅스)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>👽 외계인 지역(R10) 낚시터 — 광장 서쪽 외계인 포탈 · 연못 낚시터 + 낚시함 · 외계인 낚싯대(5,000코인) · 3초 캐스팅 미니게임 · 확률표 8종 합계 100.0%(별빛 물고기 40% · 외계 물고기 22% · 은하 먼지 15% · 희귀 별똥별 10% · 외계 펫 8% · 외계 대왕 문어 3% · UFO 물고기 1.5% · 은하수 고래신 0.5%)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎟️ 인기 로벅스 게임패스 TOP 5 — 🧲 자석 199 · 💰 코인 2배 249 · <b>🍀 행운 2배 399 로벅스(300~500 · 영원한 비밀 0.3% → 2.0% 공개 표기 · 합계 100.0%)</b> · 🎒 가방 무제한 149 · ⏩ 즉시 부화 299</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 3 로벅스 러닝머신 속도 부스트 20단계 — 1단계 3(×2) → 2단계 7(×4) → 3단계 9(×8) → 4단계 12(×16) → 5단계 20(×30) → 10단계 150(×120) → 15단계 520(×400) → 20단계 1,500(×1,000) · 현질 묶음 번들 3단계(5알 1,000 · 10알 1,800 · 30알 4,500)와 함께 정합성 유지</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🛡️ v0.5.2 규칙 100%% 보존 — 🐉 영원한 우주룡 0.3%%(weight 3) · 🦊 별빛 여우 37.0%%(weight 370) · 확률 합 100%% · <code>local G = {}</code> 테이블 패턴(최상위 local 1개) · 기본 Baseplate·SpawnLocation 자동 제거 · 버전 v0.6.4 · Output 「🌠 별똥별 줍기 대작전 v0.6.4 준비 완료!」 · 🪂 v0.6.5 0.8초 하늘 스폰 착지(하늘 +63 「톡」 ≈0.8초 · 0.1초 하늘 보정 + 0.9초 안전 착지 · 0.4초 강제 착지 제거 · 리스폰 즉시+0.1초+0.4초 · 정면 -Z) · 🛣️ v0.6.3 지역 길 R1~R7 폭 60 통일 · 길이 78→90→105→120→140→160→180(합계 873) · 스폰 발판 Enabled=false · 🚀 v0.6.2 스폰 강제 안착(첫 스폰 하늘 +18 「톡」 · 죽으면 내 베이스 펫 우리 바로 앞에 즉시+0.1초+0.4초 · 정면 -Z) · Baseplate 정리(Terrain 제외 · 기존 플레이어 즉시 이동) · 시작 로그 · 🔧 v0.6.1 ┴ 망치 모양 맵(안전지대 400×196 초록 잔디 + 일직선 지역 길 + 베이스 7개 뒤쪽 한 줄) · pcall 안전장치 · 낙하 방지</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>📊 HUD 5번째 줄 — 📅 출석 N/12 · ⛩️ 제단 게이지 % + ⏰ 자동 각성 타이머 · 🐪 상인 영업/다음 등장 · 👹 보스 N킬 · 칭호 · 게임패스 수 · leaderstats 에 「보스처치 · 보스코어 · 출석」 추가</span></div><div class="chk-item no"><span class="ck">다음에</span><span>Roblox Studio 실제 실행(▶ Play) — 파싱·수치 대조·페이지 일치만 검증했어요 (▶ Play에서 한 번 확인해 주세요!)</span></div><div class="chk-item no"><span class="ck">다음에</span><span>데이터 저장(DataStore)은 아직 없어요 — 나갔다 들어오면 출석·보스 킬·퀘스트 진행이 초기화돼요!</span></div><div class="chk-item no"><span class="ck">다음에</span><span>진짜 Roblox 계정 로벅스 지급은 불가 — 로벅스 에그·한정 펫·칭호 같은 게임 내 현질급 보상으로 구성했어요!</span></div><div class="chk-item no"><span class="ck">다음에</span><span>떠돌이 상인은 매일 다른 랜덤 시각(09:00~22:55 KST)에 4분만 등장해요 — 보고 싶으면 <b>100 로벅스 즉시 소환</b> 또는 어드민 <code>!merchant</code>!</span></div></div>
+      <div class="chk"><div class="chk-item"><span class="ck">추가 ✓</span><span>🧹 v0.6.6 기본 바닥(Baseplate) 코드 전체 삭제 — 기본 바닥을 지우기·줄이기·옮기기·투명하게·새로 만들기·이름으로 찾기 코드 0개(주석까지 0개!) · Studio File → New → Baseplate 그대로 두고 ▶ Play → ┴(거꾸로 T) 망치 모양 맵 스폰 · 옛 SpawnLocation 정리·맵·스폰·상수·확률·기능은 v0.6.5 와 100% 그대로</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🌠 v0.6.4 통합 — 🪤 함정(기본 2개 · 30 로벅스마다 +1 · 최대 5개 · 알 든 다른 플레이어만 발동 → 5초 스턴 + 알 떨어짐 + 1.5초 재피격 보호 · 🛡️ 함정 무적 패스 1,000 로벅스 · <span class="kbd">T</span> 키 · 남은 개수 N/N) · ⚾ 빠따 1초 히트박스(1.0초 · 넉백 + 알 떨어짐 + 1.5초 재피격 보호) · 📣 영웅 다음 등급(전설·신화·비밀·디바인·영원한 비밀) 스폰 전체 공지 배너 + 등급 이름표 Billboard + 등급 아우라 · 🎨 알 크기 ±10% 지터</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎲 v0.6.4 확률 통일 — 필드 알 확률 = 현질 뽑기 머신(로벅스 에그)과 같은 공통 8등급 확률표(370·240·140·120·70·42·15·3 / 1000) · 지역 최고 등급 컷 후 100% 재정규화: R1·R2 전설·신화까지(39.36·25.53·14.89·12.77·7.45) · R3·R4 디바인까지 · R5~R7 영원한 비밀까지 · 🪨 지역별 필드 최소 스폰 R1 12 → R2 14 → R3 16 → R4 18 → R5 20 → R6 22 → R7 24 (포탈 12)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🦖 v0.6.4 화석·보스 — 보스 자동 출현·추격 루프 OFF(알 주울 때 보스가 쫓아오지 않음) · 🦴 화석(수집 카운트 HUD) · 화석 제단에 5개 → 🦖 우주 화석 드래곤(뼈 날개 + 보라 불꽃 · 보스 아레나 결투장) · 보스 HP = baseHP + max(0, 인원-1) × 500</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 v0.6.4 속도/무게 — 한정 속도 미달 → 원래 속도의 70% 감속 → 30% 속도(제한 150B · 내 속도 100B → 30B) · 큰 알 무게 감속(크기 배율 비례 12%/단위 · 최대 70%) · 큰 알일수록 보상 ×0.8~×5.0</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎄 v0.6.4 R8 크리스마스 마을 꾸미기(거대 빛나는 트리 + 별 장식 · 산타 썰매/루돌프 · 조명 가랜드 · 선물 더미 · 눈 파티클) · 💰 로벅스 상품 4종(🪤 황금 함정 스킨 199 · 🦇 초강력 넉백 빠따 스킨 249 · 🧲 자동 자석 30분 75 · ✨ 전설/신화 스폰 확정권 150 — 전설~신화만! · Product/Pass ID 0 · Studio 안전 테스트 모드 · 실제 결제 없음)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🧪 v0.6.4 판매대·자연 특성 — 🧪 알·펫 판매대(예상 판매가 실시간 미리보기 · 돌연변이 붙이면 얼마인지) · 자연 랜덤 특성 5종(회색 ×1.1 · 은 ×1.3 · 금 ×1.8 · 레인보우 ×2.5 · 우주 ×3.0) + ✨ 우주 먼지화(0.5% · ×7.0) · 이름/배지 표시 · 🐾 R7 블랙홀 영원한 비밀 130B(현질 영원한 우주룡 150B)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>📅 2027 새해 12일 연속 출석 체크 — KST 자정 기준 하루 1회 · <code>attendanceDay</code> / <code>lastAttendanceDate</code> / <code>attendanceClaimed</code> · 1~10일차 보상표 그대로(7일차 칭호 새해 도전자) · <b>11일차 💎 로벅스 에그 1개 무료(80 로벅스 에그!)</b> · <b>12일차 그랜드 프라이즈 🐇 보름달 토끼(💎 다이아몬드 ×4.0 확정!) + 로벅스 에그 2개 + 즉시 부화권 1장 + 👑 2027 출석왕 + 금빛 새해 오라</b></span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>👹 보스 킬 카운트 마일스톤 — <code>bossKills</code> 누적 + 자동 보상 + 토스트/공지 · 1(코인 10,000+조각 5) / 5 / 10(보스 사냥꾼) / 25 / <b>50(💎 로벅스 에그 + 보스 슬레이어 빠따)</b> / <b>100(비밀 확정 펫 + 붉은 번개 보스 킬러 아우라 + 👑 보스 지배자)</b> / 250(코스믹 확정 팩) / <b>500(디바인 확정 팩 + 로벅스 에그 3개 + 보스 기념비 동상 + 금빛 닉네임)</b></span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>⛩️ 보스 제단 과부하 — <b>30분(1800초)마다 자동 등장</b> + 남은 시간 타이머 · 광장 남동쪽 「보스 제단」에 ✨ 별빛 조각 10 + 🌌 은하 먼지 3 + ⚡ 보스 코어 1 → 서버 공동 게이지 0→100% (1세트 +25%) · 100% 과부하 시 번개·사이렌·흔들림 + ⚡ 과부하 보스 즉시 각성(HP·코인·로벅스 ×2) · 즉시 충전 75 로벅스 · 어드민 <code>!boss</code> · <code>!altar</code> · <code>!merchant</code></span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🐪 떠돌이 특별 상인 — 24시간마다 1회 · 매일 다른 랜덤 시간(09:00~22:55 KST) · <b>4분(240초) 체류</b> · 반짝이는 마차+포탈 · 한정 7종(갤럭시/눈/다이아몬드 캡슐 · ⚡ 보스 코어 · 고농축 은하 먼지 · 한정 빠따 스킨 · 즉시 부화권) · <b>로벅스 즉시 재입고 40 로벅스(35~50)</b> · <b>🐪 즉시 소환 100 로벅스(서버 전체 4분 한정 오픈!)</b></span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🔥 버닝 퀘스트 13종 — 보스 제단 재료 · 과부하 소환 참여 · 보스 처치 · 떠돌이 상인 방문·구매 · 돌연변이 제작 · 연속 출석 · 외계인 낚시 · 보상(코인·조각·은하 먼지·캡슐·칭호 🔥 버닝 도전자) · <b>로벅스 스킵/가속 상품 자리</b>(15~60 로벅스)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>👽 외계인 지역(R10) 낚시터 — 광장 서쪽 외계인 포탈 · 연못 낚시터 + 낚시함 · 외계인 낚싯대(5,000코인) · 3초 캐스팅 미니게임 · 확률표 8종 합계 100.0%(별빛 물고기 40% · 외계 물고기 22% · 은하 먼지 15% · 희귀 별똥별 10% · 외계 펫 8% · 외계 대왕 문어 3% · UFO 물고기 1.5% · 은하수 고래신 0.5%)</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🎟️ 인기 로벅스 게임패스 TOP 5 — 🧲 자석 199 · 💰 코인 2배 249 · <b>🍀 행운 2배 399 로벅스(300~500 · 영원한 비밀 0.3% → 2.0% 공개 표기 · 합계 100.0%)</b> · 🎒 가방 무제한 149 · ⏩ 즉시 부화 299</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🏃 3 로벅스 러닝머신 속도 부스트 20단계 — 1단계 3(×2) → 2단계 7(×4) → 3단계 9(×8) → 4단계 12(×16) → 5단계 20(×30) → 10단계 150(×120) → 15단계 520(×400) → 20단계 1,500(×1,000) · 현질 묶음 번들 3단계(5알 1,000 · 10알 1,800 · 30알 4,500)와 함께 정합성 유지</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>🛡️ v0.5.2 규칙 100%% 보존 — 🐉 영원한 우주룡 0.3%%(weight 3) · 🦊 별빛 여우 37.0%%(weight 370) · 확률 합 100%% · <code>local G = {}</code> 테이블 패턴(최상위 local 1개) · 옛 SpawnLocation 자동 정리(v0.6.6: Studio 기본 바닥 코드 삭제 — 기본 바닥은 그대로!) · 버전 v0.6.6 · Output 「🌠 별똥별 줍기 대작전 v0.6.6 준비 완료!」 · 🪂 v0.6.5 0.8초 하늘 스폰 착지(하늘 +63 「톡」 ≈0.8초 · 0.1초 하늘 보정 + 0.9초 안전 착지 · 0.4초 강제 착지 제거 · 리스폰 즉시+0.1초+0.4초 · 정면 -Z) · 🛣️ v0.6.3 지역 길 R1~R7 폭 60 통일 · 길이 78→90→105→120→140→160→180(합계 873) · 스폰 발판 Enabled=false · 🚀 v0.6.2 스폰 강제 안착(첫 스폰 하늘 +18 「톡」 · 죽으면 내 베이스 펫 우리 바로 앞에 즉시+0.1초+0.4초 · 정면 -Z) · 옛 SpawnLocation 정리(Terrain 제외 · 기존 플레이어 즉시 이동 · v0.6.6 기본 바닥 코드 삭제) · 시작 로그 · 🔧 v0.6.1 ┴ 망치 모양 맵(안전지대 400×196 초록 잔디 + 일직선 지역 길 + 베이스 7개 뒤쪽 한 줄) · pcall 안전장치 · 낙하 방지</span></div><div class="chk-item"><span class="ck">추가 ✓</span><span>📊 HUD 5번째 줄 — 📅 출석 N/12 · ⛩️ 제단 게이지 % + ⏰ 자동 각성 타이머 · 🐪 상인 영업/다음 등장 · 👹 보스 N킬 · 칭호 · 게임패스 수 · leaderstats 에 「보스처치 · 보스코어 · 출석」 추가</span></div><div class="chk-item no"><span class="ck">다음에</span><span>Roblox Studio 실제 실행(▶ Play) — 파싱·수치 대조·페이지 일치만 검증했어요 (▶ Play에서 한 번 확인해 주세요!)</span></div><div class="chk-item no"><span class="ck">다음에</span><span>데이터 저장(DataStore)은 아직 없어요 — 나갔다 들어오면 출석·보스 킬·퀘스트 진행이 초기화돼요!</span></div><div class="chk-item no"><span class="ck">다음에</span><span>진짜 Roblox 계정 로벅스 지급은 불가 — 로벅스 에그·한정 펫·칭호 같은 게임 내 현질급 보상으로 구성했어요!</span></div><div class="chk-item no"><span class="ck">다음에</span><span>떠돌이 상인은 매일 다른 랜덤 시각(09:00~22:55 KST)에 4분만 등장해요 — 보고 싶으면 <b>100 로벅스 즉시 소환</b> 또는 어드민 <code>!merchant</code>!</span></div></div>
     </div>
   </section>
 
@@ -947,7 +948,7 @@
     <div class="step-body">
       <h3>① 일자 길 지도 — 별빛 광장에서 앞으로 쭉!</h3>
       <div class="plan" role="table" aria-label="일자 길 지도 — 지역 8곳의 길이·폭·장애물·색"><div class="plan-row"><span class="plan-k">전체</span><span class="plan-v">별빛 광장(<b>400×196</b>) + 내 베이스 7개(46×46) → 일자 길 <b>873 스터드</b>(R1~R7) · 🎄 R8 크리스마스 마을(80×80)은 <b>포탈</b>로! 별똥별은 지금 서 있는 지역의 길 위(높이 70)로 떨어져요.</span></div><div class="plan-row"><span class="plan-k">R1</span><span class="plan-v"><b>R1 별똥별 들판</b> — 일자 길 · 길이 <b>78</b> · 폭 <b>60</b> · 장애물 <b>3개</b> (바위)<br><span class="sw" style="background:#58B46E; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#8CDCAA; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 620 · 한정 없음 · 전용 팩 8종</span></div><div class="plan-row"><span class="plan-k">R2</span><span class="plan-v"><b>R2 달</b> — 일자 길 · 길이 <b>90</b> · 폭 <b>60</b> · 장애물 <b>5개</b> (크레이터 바위)<br><span class="sw" style="background:#BEC3D7; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#6E7DBE; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 560 · 한정 속도 20 · 전용 팩 8종</span></div><div class="plan-row"><span class="plan-k">R3</span><span class="plan-v"><b>R3 화성</b> — 일자 길 · 길이 <b>105</b> · 폭 <b>60</b> · 장애물 <b>7개</b> (운석)<br><span class="sw" style="background:#C86441; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#D7825F; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 520 · 한정 속도 50 · 전용 팩 8종</span></div><div class="plan-row"><span class="plan-k">R4</span><span class="plan-v"><b>R4 우주</b> — 일자 길 · 길이 <b>120</b> · 폭 <b>60</b> · 장애물 <b>9개</b> (유성 기둥)<br><span class="sw" style="background:#303A78; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#1E286E; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 480 · 한정 속도 150 · 전용 팩 16종</span></div><div class="plan-row"><span class="plan-k">R5</span><span class="plan-v"><b>R5 코스믹 대장</b> — 일자 길 · 길이 <b>140</b> · 폭 <b>60</b> · 장애물 <b>11개</b> (에너지 탑)<br><span class="sw" style="background:#6034A0; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#783CC8; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 440 · 한정 속도 350 · 전용 팩 16종</span></div><div class="plan-row"><span class="plan-k">R6</span><span class="plan-v"><b>R6 밀키웨이</b> — 일자 길 · 길이 <b>160</b> · 폭 <b>60</b> · 장애물 <b>13개</b> (별구름)<br><span class="sw" style="background:#9650AA; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#E682D2; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 400 · 한정 속도 5B · 전용 팩 16종</span></div><div class="plan-row"><span class="plan-k">R7</span><span class="plan-v"><b>R7 블랙홀</b> — 일자 길 · 길이 <b>180</b> · 폭 <b>60</b> · 장애물 <b>15개</b> (암흑 결정)<br><span class="sw" style="background:#1E1830; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#140E28; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 360 · 한정 속도 10B · 전용 팩 16종</span></div><div class="plan-row"><span class="plan-k">R8</span><span class="plan-v"><b>R8 크리스마스 마을</b> — 🎁 포탈 입장 (광장 북동쪽 선물 상자) · 길이 <b>70</b> · 폭 <b>70</b> · 장애물 <b>4개</b> (선물 상자)<br><span class="sw" style="background:#EBF2FF; display:inline-block; vertical-align:-2px"></span> 바닥색 · <span class="sw" style="background:#78AAE6; display:inline-block; vertical-align:-2px"></span> 하늘색 · 안개 끝 520 · 한정 속도 1K · 전용 팩 16종</span></div></div>
-      <div class="note small">기본 <code>Baseplate</code>는 코드가 지워요. 별빛 광장(96×96)과 <b>내 베이스 7개(46×46)</b>가 있고, 광장 앞쪽에서부터 일곱 지역 길이 차례로 이어져요. 장애물은 길 한쪽 가장자리에 붙어 있어서 반대쪽에 최소 <b>7 스터드</b> 통로가 남아요. 길 밖으로 떨어지면 바닥 아래에서 빠르게 리스폰!</div>
+      <div class="note small">Studio 기본 <code>Baseplate</code>는 v0.6.6 부터 코드가 <b>건드리지 않아요</b>(그대로 남아요!). 별빛 광장(96×96)과 <b>내 베이스 7개(46×46)</b>가 있고, 광장 앞쪽에서부터 일곱 지역 길이 차례로 이어져요. 장애물은 길 한쪽 가장자리에 붙어 있어서 반대쪽에 최소 <b>7 스터드</b> 통로가 남아요. 길 밖으로 떨어지면 바닥 아래에서 빠르게 리스폰!</div>
 
       <h3>② 🏃 러닝머신 — 위에서 뛰면 빨라지고 부화도 빨라져요!</h3>
       <div class="plan" role="table" aria-label="러닝머신 규칙 — 코인 업그레이드 · 러닝 트레일·아우라 (v0.5.1)"><div class="plan-row"><span class="plan-k">내 베이스 러닝머신</span><span class="plan-v"><b>베이스마다 러닝머신 판 1개</b>! 자기 베이스 판 위에서 움직이면 <b>10초마다 레벨 +1</b> (공짜!). 뛰는 동안 이동 속도 <b>+4</b> · 부화 속도 <b>×2</b>!</span></div><div class="plan-row"><span class="plan-k">코인으로도 업그레이드</span><span class="plan-v">광장 상점 <b>🏃 러닝머신 강화 (💰 코인)</b> — 비용표 <span class="price">10K → 10M → 50M → 1B → 20B → 1T → 900T</span> (0→1단계 첫 강화 10K 포함) · 최고 <b>8레벨</b> · 단계별 증가량 <b>+5 → +35 → +500 → +1,000 → +3,000 → +5,000 → +8,000 → +10,000</b> → speedPower 16 → 27.6K</span></div><div class="plan-row"><span class="plan-k">🏃 러닝 트레일·아우라</span><span class="plan-v">상점에서 사서 장착하면 <b>레벨이 오르는 속도</b>가 빨라져요! 트레일 배수 × 아우라 배수로 <b>곱해져요</b> — 최고 아이스 트레일 ×5.0 × 갤럭시 아우라 ×40.0 = <b>×200</b>! 뛰는 동안 궤적·아우라가 켜져서 "저 사람 고수다"! (아래 표)</span></div><div class="plan-row"><span class="plan-k">지역 한정 속도</span><span class="plan-v">speedPower(게임 스탯)가 그 지역 <b>한정 속도 이상</b>이면 → 실제 이동 = 로그 매핑 + 4 (최대 80). 못 미치면 → 그 지역 <b>못 미치면</b> 속도로 느려져요.</span></div><div class="plan-row"><span class="plan-k">예시</span><span class="plan-v">R1 들판(한정 0 · 제한 없음)은 <b>0단계부터 바로 통과</b>! R2 달(한정 20)은 <b>1단계(⚡21)</b>부터 OK, R3 화성(한정 50)은 <b>2단계(⚡56)</b>, R4·R5는 <b>3단계(⚡556)</b>, R8·R9(한정 1K)는 <b>4단계(⚡1,556)</b>부터 OK!</span></div><div class="plan-row"><span class="plan-k">도달 계산</span><span class="plan-v">R1 0단계·0코인 / R2 1단계·10,000코인 / R3 2단계·20,000코인 / R4 3단계·10,020,000코인 / R5 3단계·10,020,000코인 / R6 다음 확장 / R7 다음 확장 / R8 4단계·60,020,000코인</span></div><div class="plan-row"><span class="plan-k">운반</span><span class="plan-v">별똥별을 들면 <b>-4</b> (16 → 12와 같은 규칙).</span></div></div>
@@ -1106,14 +1107,14 @@
     <div class="step-head">
       <span class="num">CODE<b>10</b></span>
       <div>
-        <h2 id="code-h">스타트 코드 v0.6.5 — 20만 자 한도 해결! ModuleScript 4개 + 메인 Script 1개를 순서대로 복사하고 ▶ Play!</h2>
-        <p>v0.6.5 분할 버전 — <b>Starfall_Part1~4 (ModuleScript) + Starfall_Main (Script)</b> 5개를 순서대로 복사! 첫 스폰 하늘 <b>63칸 ≈ 0.8초</b> 착지 (#13727) · v0.6.4 기능 100% 그대로 — 🪤 함정 · ⚾ 빠따 1초 히트박스 · 🎲 확률 통일 · 🦖 화석 드래곤 · 🧪 판매대/자연 특성(✨ 우주 먼지화 0.5% ×7.0) + v0.6 (파트 6) · v0.5.2 규칙(local G = {} · Baseplate·SpawnLocation 자동 제거 · 영원한 우주룡 0.3%)</p>
+        <h2 id="code-h">스타트 코드 v0.6.6 — Studio 기본 바닥(Baseplate) 코드 전체 삭제! ModuleScript 4개 + 메인 Script 1개를 순서대로 복사하고 ▶ Play!</h2>
+        <p>v0.6.6 — <b>Studio 기본 바닥(Baseplate) 관련 루아 코드 0개</b>(지우기·줄이기·옮기기·투명하게·새로 만들기·이름으로 찾기 전부 삭제) → <b>기본 Baseplate 는 그대로 두고 그냥 ▶ Play</b>! <b>Starfall_Part1~4 (ModuleScript) + Starfall_Main (Script)</b> 5개를 순서대로 복사! 첫 스폰 하늘 <b>63칸 ≈ 0.8초</b> 착지 (#13727) · v0.6.4 기능 100% 그대로 — 🪤 함정 · ⚾ 빠따 1초 히트박스 · 🎲 확률 통일 · 🦖 화석 드래곤 · 🧪 판매대/자연 특성(✨ 우주 먼지화 0.5% ×7.0) + v0.6 (파트 6) · v0.5.2 규칙(local G = {} · 옛 SpawnLocation 자동 정리 · 영원한 우주룡 0.3%)</p>
       </div>
     </div>
     <div class="step-body">
       <div class="split-alert" role="note">
-        <p class="split-alert-t">⚠️ 로블록스 20만 자 제한 완벽 해결! <b>v0.6.5</b> 분할 버전 (5개 이하 버튼, 순서대로 복사만 하면 끝!)</p>
-        <p>Roblox Studio 는 Script 1개에 <b>20만 자(200,000자)를 넘게 붙여넣으면 아무 일도 안 일어나요</b> — 예전 통짜 코드는 <b>약 48만 자</b>라서 ▶ Play 해도 기본 Baseplate 만 남았어요! 이제 <b>ModuleScript 4개 + 메인 Script 1개</b>로 나눠서 각 파일을 <b>15만 바이트 이하</b>로 만들었어요. <b>기능·상수·확률(✨ 우주 먼지화 0.5% · ×7.0 포함)·맵·UI 는 100% 그대로</b>예요!</p>
+        <p class="split-alert-t">🧹 v0.6.6 — Studio 기본 바닥(Baseplate) 코드 전체 삭제! 기본 바닥은 그대로 두고 <b>▶ Play</b>만 누르면 ┴ 맵이 스폰돼요! (로블록스 20만 자 제한 해결 · <b>v0.6.5</b> 분할 버전 · 복사 버튼 5개)</p>
+        <p>Roblox Studio 는 Script 1개에 <b>20만 자(200,000자)를 넘게 붙여넣으면 아무 일도 안 일어나요</b> — 예전 통짜 코드는 <b>약 48만 자</b>라서 ▶ Play 해도 기본 Baseplate 만 남았어요! 이제 <b>ModuleScript 4개 + 메인 Script 1개</b>로 나눠서 각 파일을 <b>15만 바이트 이하</b>로 만들었어요. <b>v0.6.6 에서는 기본 바닥(Baseplate)을 건드리는 루아 코드를 전부 삭제</b>해서 — Studio 에서 <b>File → New → Baseplate</b> 로 새 게임을 열고 <b>아무것도 지우지 말고 그대로 ▶ Play</b> 하면 <b>┴(거꾸로 T · 망치) 모양 맵</b>이 그대로 스폰돼요! <b>기능·상수·확률(✨ 우주 먼지화 0.5% · ×7.0 포함)·맵·UI 는 100% 그대로</b>예요!</p>
         <pre class="split-tree" aria-label="ServerScriptService 안에 넣는 위치">ServerScriptService
  ├─ Starfall_Part1   (ModuleScript)
  ├─ Starfall_Part2   (ModuleScript)
@@ -1139,12 +1140,13 @@
 
       <h3>3. ▶ Play (F5) → 출력(Output) 창 확인!</h3>
       <ul class="how">
-        <li>맨 왼쪽 위 <b>▶ Play</b> (또는 <b>F5</b>)! 출력(Output) 창에 <b>🚀 [별똥별] v0.6.5 스크립트 시작!</b> → <b>✅ [별똥별] Starfall_Part1 (1/4) 준비 완료!</b> … → <b>「🌠 별똥별 줍기 대작전 v0.6.5 준비 완료!」</b> 뜨면 <b>성공!</b></li>
-        <li>이어서 <b>✅ 1/5 바닥 완료 · ✅ 2/5 안전지대 완료 · ✅ 3/5 지역 길 완료 · ✅ 4/5 안전지대 시설 완료 · ✅ 5/5 기본 Baseplate·옛 SpawnLocation 정리 완료</b> 로그가 차례대로 찍혀요. 빨간 오류가 없어야 해요!</li>
+        <li>맨 왼쪽 위 <b>▶ Play</b> (또는 <b>F5</b>)! 출력(Output) 창에 <b>🚀 [별똥별] v0.6.6 스크립트 시작!</b> → <b>✅ [별똥별] Starfall_Part1 (1/4) 준비 완료!</b> … → <b>「🌠 별똥별 줍기 대작전 v0.6.6 준비 완료!」</b> 뜨면 <b>성공!</b></li>
+        <li>이어서 <b>✅ 1/5 바닥 완료 · ✅ 2/5 안전지대 완료 · ✅ 3/5 지역 길 완료 · ✅ 4/5 안전지대 시설 완료 · ✅ 5/5 옛 기본 스폰 정리 완료</b> 로그가 차례대로 찍혀요. 빨간 오류가 없어야 해요! <b>Studio 기본 Baseplate 는 지우지 않고 그대로 남아요</b> — ┴ 맵이 그 위에 만들어져요!</li>
         <li>만약 빨간 글씨가 뜨면 <b>어느 Part(Starfall_Part 몇 번) 몇 번째 줄</b>인지 출력 창에 나와요. 이름이 정확한지, 코드를 다 붙여넣었는지 확인해요!</li>
+        <li><b>▶ Play 했는데도 기본 Baseplate 만 보인다면?</b> 출력(Output) 창의 <b>빨간 글씨</b>를 먼저 봐요 — 어느 <b>Starfall_Part 몇 번</b>이 문제인지 알려 줘요! ① 이름이 정확한지(<code>Starfall_Part1</code>~<code>Starfall_Part4</code> ModuleScript · <code>Starfall_Main</code> Script, 대소문자·밑줄까지 똑같이, 모두 <b>ServerScriptService</b> 안에) ② 5개 코드를 <b>끝까지 다</b> 붙여넣었는지 확인해요.</li>
       </ul>
 
-      <div class="split-parts"><div class="part-h" id="part-starfall-part1"><span class="step-num">1</span> <span class="step-name">Starfall_Part1</span> <span class="kind-chip">ModuleScript</span> <span class="size-chip">114,552자 · 144,870바이트 · 안전! ≤160KB</span></div><div class="codebox partbox" data-part="Starfall_Part1" data-kind="ModuleScript"><div class="codebar"><span class="file split-file"><span class="dot" aria-hidden="true"></span><span class="pname">Starfall_Part1</span><span class="pkind">ModuleScript</span><span class="psize">114,552자 · 144,870바이트 · 안전! ≤160KB</span></span><button type="button" class="copy-btn" data-label="1번 복사" aria-label="Starfall_Part1 코드 복사">1번 복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
+      <div class="split-parts"><div class="part-h" id="part-starfall-part1"><span class="step-num">1</span> <span class="step-name">Starfall_Part1</span> <span class="kind-chip">ModuleScript</span> <span class="size-chip">115,113자 · 146,045바이트 · 안전! ≤160KB</span></div><div class="codebox partbox" data-part="Starfall_Part1" data-kind="ModuleScript"><div class="codebar"><span class="file split-file"><span class="dot" aria-hidden="true"></span><span class="pname">Starfall_Part1</span><span class="pkind">ModuleScript</span><span class="psize">115,113자 · 146,045바이트 · 안전! ≤160KB</span></span><button type="button" class="copy-btn" data-label="1번 복사" aria-label="Starfall_Part1 코드 복사">1번 복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
 --  🌠 별똥별 줍기 대작전 · 스타트 코드 v0.6 (파트 6 통합 확장판 — v0.5.2 규칙 100% 보존)
 --  ServerScriptService 에 Script 1개를 만들고 통째로 붙여넣어요!
 --
@@ -1189,7 +1191,7 @@
 --     맨 위 코드 한 덩어리에 있던 최상위 local 521개를 맨 위의 local G = {} 테이블 1개로 모아
 --     G.이름 필드로 바꿨어요! (Luau는 한 함수/맨 위 코드 안 local 변수가 200개를 넘으면
 --     컴파일을 거부해서 코드가 한 줄도 실행되지 않아요. 이제 맨 위 local 은 G 하나뿐이라 안전!)
---   · 🧹 기본 템플릿의 넓은 땅(Baseplate)과 기본 스폰(SpawnLocation)을 스크립트 맨 앞에서 자동 제거 (#12038)
+--   · 🧹 Studio 기본 템플릿의 옛 스폰(SpawnLocation)만 자동 정리 (#12038 · v0.6.6 부터 Studio 기본 바닥은 손대지 않아요!)
 --   · 기능·숫자는 v0.5.1과 100% 같아요! (별똥별 크기 랜덤 · 러닝머신 5단계 +3,000 · 밀키웨이 5B / 블랙홀 10B · 즉시 업그레이드 패스 150 로벅스 …)
 -- ═══════════════════════════════════════════════════════════════
 
@@ -1198,7 +1200,7 @@
 --   떠돌이 특별 상인 &amp; 로벅스 즉시 재입고 · 버닝 퀘스트 13종 · 외계인 지역 낚시터 ·
 --   인기 로벅스 게임패스 TOP 5 · 3 로벅스 러닝머신 20단계 부스트 · 행운 2배 패스
 --   (v0.5.2 규칙 그대로: 영원한 우주룡 0.3% weight 3 · 별빛 여우 37.0% weight 370 · 확률 합 100% ·
---    local G = {} 테이블 패턴 · 기본 Baseplate·SpawnLocation 자동 제거 · Output 「🌠 별똥별 줍기 대작전 v0.6 준비 완료!」)
+--    local G = {} 테이블 패턴 · 옛 SpawnLocation 자동 정리(v0.6.6: Studio 기본 바닥 코드 삭제) · Output 「🌠 별똥별 줍기 대작전 v0.6 준비 완료!」)
 -- ═══════════════════════════════════════════════════════════════
 
 -- ═══════════════════════════════════════════════════════════════
@@ -1232,10 +1234,17 @@
 --   · 기능·상수·확률(✨ 우주 먼지화 0.5% · ×7.0 포함)·맵·UI 는 v0.6.4 와 100% 그대로!
 -- ═══════════════════════════════════════════════════════════════
 -- ═══════════════════════════════════════════════════════════════
---  🌠 별똥별 줍기 대작전 v0.6.5 · Starfall_Part1 (ModuleScript 1/4)
+--  🧹 v0.6.6 — Studio 기본 바닥(기본 땅)을 건드리는 루아 코드를 전부 삭제! (#15718)
+--   · 기본 바닥을 지우기 · 줄이기 · 옮기기 · 투명하게 만들기 · 새로 만들기 · 이름으로 찾기 → 전부 없음!
+--   · Studio 에서 File → New → 기본 바닥 템플릿으로 새 게임을 열고, 아무것도 지우지 말고 그대로 ▶ Play!
+--   · 우리 ┴(거꾸로 T · 망치) 모양 맵(안전지대 400×196 + R1~R7 일직선 지역 길 + 내 베이스 7개)이 그대로 스폰!
+--   · 옛 SpawnLocation 정리 · ┴ 맵 좌표 · 스폰(하늘 63칸 ≈ 0.8초) · 상수 · 확률 · 기능은 v0.6.5 와 100% 같아요!
+-- ═══════════════════════════════════════════════════════════════
+-- ═══════════════════════════════════════════════════════════════
+--  🌠 별똥별 줍기 대작전 v0.6.6 · Starfall_Part1 (ModuleScript 1/4)
 --  ServerScriptService 안에 이름을 정확히 「Starfall_Part1」 로 만든 ModuleScript 에 붙여넣어요.
 --  (맨 마지막 「Starfall_Main」 Script 가 이 모듈을 순서대로 불러와요 · 이름 틀리면 안 돼요!)
---  원본 v0.6.5 전체 스크립트의 92~2287 번째 줄 부분 · 기능·상수·확률은 100% 그대로!
+--  원본 v0.6.6 전체 스크립트의 99~2294 번째 줄 부분 · 기능·상수·확률은 100% 그대로!
 -- ═══════════════════════════════════════════════════════════════
 return function(G)
 G.NORMAL_SPEED = 16       -- 빈손 기본 속도 (= speedPower 0단계 · 실제 WalkSpeed)
@@ -2066,9 +2075,9 @@ G.Lighting = game:GetService("Lighting")
 G.RunService = game:GetService("RunService")
 G.TweenService = game:GetService("TweenService")
 
--- ── 🧹 v0.6.1 (긴급): 기본 Baseplate·옛 SpawnLocation 은 여기서 지우지 않아요! ──
+-- ── 🧹 v0.6.6: Studio 기본 바닥은 절대 건드리지 않아요! 옛 SpawnLocation 도 여기서는 지우지 않아요! ──
 --    예전(v0.5.2)은 맨 앞에서 먼저 지워서, 뒤에서 오류가 나면 맵 없이 허공으로 떨어졌어요.
---    이제는 우리 맵 + 새 SpawnLocation 이 100% 만들어진 뒤 buildWorld 5/5(cleanupDefaultWorld) 에서만 지워요!
+--    이제는 우리 맵 + 새 스폰 발판이 100% 만들어진 뒤 buildWorld 5/5(cleanupDefaultWorld) 에서 옛 SpawnLocation 만 정리해요!
 
 G.starFolder = Instance.new("Folder")
 G.starFolder.Name = "별똥별"
@@ -3434,11 +3443,11 @@ function G.buildXmasVillage()
 end
 
 -- ── 🌅 v0.5 R9 해돋이 지역 만들기 (2027 새해 한정 · 광장 남서쪽 해돋이 포탈로 입장 · 날짜 스위치로만 오픈!) ──
-end</code></pre></div><div class="part-h" id="part-starfall-part2"><span class="step-num">2</span> <span class="step-name">Starfall_Part2</span> <span class="kind-chip">ModuleScript</span> <span class="size-chip">124,501자 · 142,107바이트 · 안전! ≤160KB</span></div><div class="codebox partbox" data-part="Starfall_Part2" data-kind="ModuleScript"><div class="codebar"><span class="file split-file"><span class="dot" aria-hidden="true"></span><span class="pname">Starfall_Part2</span><span class="pkind">ModuleScript</span><span class="psize">124,501자 · 142,107바이트 · 안전! ≤160KB</span></span><button type="button" class="copy-btn" data-label="2번 복사" aria-label="Starfall_Part2 코드 복사">2번 복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
---  🌠 별똥별 줍기 대작전 v0.6.5 · Starfall_Part2 (ModuleScript 2/4)
+end</code></pre></div><div class="part-h" id="part-starfall-part2"><span class="step-num">2</span> <span class="step-name">Starfall_Part2</span> <span class="kind-chip">ModuleScript</span> <span class="size-chip">124,270자 · 141,967바이트 · 안전! ≤160KB</span></div><div class="codebox partbox" data-part="Starfall_Part2" data-kind="ModuleScript"><div class="codebar"><span class="file split-file"><span class="dot" aria-hidden="true"></span><span class="pname">Starfall_Part2</span><span class="pkind">ModuleScript</span><span class="psize">124,270자 · 141,967바이트 · 안전! ≤160KB</span></span><button type="button" class="copy-btn" data-label="2번 복사" aria-label="Starfall_Part2 코드 복사">2번 복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
+--  🌠 별똥별 줍기 대작전 v0.6.6 · Starfall_Part2 (ModuleScript 2/4)
 --  ServerScriptService 안에 이름을 정확히 「Starfall_Part2」 로 만든 ModuleScript 에 붙여넣어요.
 --  (맨 마지막 「Starfall_Main」 Script 가 이 모듈을 순서대로 불러와요 · 이름 틀리면 안 돼요!)
---  원본 v0.6.5 전체 스크립트의 2288~5378 번째 줄 부분 · 기능·상수·확률은 100% 그대로!
+--  원본 v0.6.6 전체 스크립트의 2295~5382 번째 줄 부분 · 기능·상수·확률은 100% 그대로!
 -- ═══════════════════════════════════════════════════════════════
 return function(G)
 function G.buildNewYearArea()
@@ -3574,28 +3583,25 @@ function G.forceLandCharacter(player, targetPos, fromSky)
 	return true
 end
 
--- ── 🧹 v0.6.1: 우리 맵·새 SpawnLocation 이 100% 만들어진 뒤에만 기본 템플릿(Baseplate · 옛 SpawnLocation)을 정리해요! ──
---    ⭐ v0.6.2: Terrain(지형)은 절대 건드리지 않고 일반 파트 Baseplate · 옛 SpawnLocation 만 확실히 지우고,
---    이미 월드에 있던 플레이어가 있으면 즉시 내 베이스 펫 우리 앞(없으면 SPAWN_SAFE_POS)으로 옮겨요!
+-- ── 🧹 v0.6.6: 우리 맵·새 스폰 발판이 100% 만들어진 뒤에만 Studio 기본 템플릿의 '옛 SpawnLocation'(우리 것이 아닌 것)만 정리해요! ──
+--    · Studio 기본 바닥(기본 땅)은 v0.6.6 부터 절대 건드리지 않아요 (지우기·줄이기·옮기기·투명하게 만들기·새로 만들기·이름으로 찾기 전부 없음!)
+--    · 이미 월드에 있던 플레이어가 있으면 즉시 내 베이스 펫 우리 앞(없으면 SPAWN_SAFE_POS)으로 옮겨요!
 function G.cleanupDefaultWorld()
 	local removed = 0
 	for _, obj in ipairs(G.Workspace:GetChildren()) do
-		if not obj:IsA("Terrain") then   -- 🧹 Terrain(지형)은 절대 지우지 않아요!
-			local isOldSpawn = obj:IsA("SpawnLocation") and obj ~= G.spawnPart
-			local isBaseplate = obj:IsA("BasePart") and (obj.Name == "Baseplate" or obj.Name == "Base Plate") and obj ~= G.safeZone and obj ~= G.spawnPart
-			if isOldSpawn or isBaseplate then
-				obj:Destroy()
-				removed = removed + 1
-			end
+		local isOldSpawn = obj:IsA("SpawnLocation") and obj ~= G.spawnPart
+		if isOldSpawn then
+			obj:Destroy()
+			removed = removed + 1
 		end
 	end
-	-- ⭐ v0.6.2: 기본 바닥을 지운 직후, 이미 월드에 있던 플레이어도 즉시 안전한 곳으로!
+	-- ⭐ v0.6.6: 옛 스폰을 정리한 직후, 이미 월드에 있던 플레이어도 즉시 안전한 곳으로!
 	for _, pl in ipairs(G.Players:GetPlayers()) do
 		local okMove, errMove = pcall(function()
 			G.forceLandCharacter(pl, G.spawnLandingPos(pl), false)
 		end)
 		if not okMove then
-			warn("[별똥별 에러] 기본 바닥 정리 후 플레이어 이동: " .. tostring(errMove))
+			warn("[별똥별 에러] 옛 스폰 정리 후 플레이어 이동: " .. tostring(errMove))
 		end
 	end
 	return removed
@@ -3604,8 +3610,8 @@ end
 -- ── 세계 만들기 v0.6.1 ┴(망치) 모양: 안전지대(망치 머리) · 내 베이스 7개 뒤쪽 한 줄 · 일직선 지역 길(손잡이) · 🎄 R8 · 🌅 R9 · 👽 R10 ──
 function G.buildWorld()
 	-- ⭐ v0.6.1 ┴(망치) 모양 맵 — 1/5: 안전지대(망치 머리) 바닥을 가장 먼저 100% 만든다!
-	--    ⚠️ 기본 Baseplate · 옛 SpawnLocation 은 맨 마지막(5/5 cleanupDefaultWorld)에 우리 맵·스폰이 다 만들어진 뒤에만 지워요!
-	--    (예전처럼 맨 앞에서 먼저 지우면, 뒤에서 오류가 나는 순간 맵 없이 허공으로 떨어져요!)
+	--    ⚠️ 옛 SpawnLocation 만 맨 마지막(5/5 cleanupDefaultWorld)에 우리 맵·스폰이 다 만들어진 뒤에만 정리해요!
+	--    (Studio 기본 바닥은 건드리지 않아요 · 예전처럼 맨 앞에서 먼저 지우면, 뒤에서 오류가 나는 순간 맵 없이 허공으로 떨어져요!)
 
 	-- ① ⭐ 안전지대(망치 머리) — 가로로 넓은 초록 잔디 직사각형 400×196 · 두께 2 · 두꺼운 노란 테두리 + 「안전지대」 큰 글씨!
 	G.safeZone = Instance.new("Part")
@@ -3964,10 +3970,10 @@ function G.buildWorld()
 	if not okPodium then warn("[별똥별 에러] 기부 동상: " .. tostring(errPodium)) end
 	print("✅ 4/5 안전지대 시설 완료 — 상점·출석·기부·포탈·게시판·기부 동상")
 
-	-- 🧹 5/5: 이제야 기본 Baseplate · 옛 SpawnLocation 을 지워요! (우리 맵·스폰이 100% 만들어진 뒤에만!)
+	-- 🧹 5/5: 이제야 옛 SpawnLocation 만 정리해요! (우리 맵·스폰이 100% 만들어진 뒤에만 · Studio 기본 바닥은 그대로!)
 	local okClean, errClean = pcall(G.cleanupDefaultWorld)
-	if not okClean then warn("[별똥별 에러] 기본 바닥 정리: " .. tostring(errClean)) end
-	print("✅ 5/5 기본 Baseplate·옛 SpawnLocation 정리 완료 — 우리 ┴ 맵·스폰은 그대로!")
+	if not okClean then warn("[별똥별 에러] 옛 스폰 정리: " .. tostring(errClean)) end
+	print("✅ 5/5 옛 기본 스폰 정리 완료 — 우리 ┴ 맵·스폰은 그대로!")
 end
 
 math.randomseed(20261225)
@@ -6532,11 +6538,11 @@ G.refreshDexPanel = function(player)
 	end
 end
 
-end</code></pre></div><div class="part-h" id="part-starfall-part3"><span class="step-num">3</span> <span class="step-name">Starfall_Part3</span> <span class="kind-chip">ModuleScript</span> <span class="size-chip">122,590자 · 141,627바이트 · 안전! ≤160KB</span></div><div class="codebox partbox" data-part="Starfall_Part3" data-kind="ModuleScript"><div class="codebar"><span class="file split-file"><span class="dot" aria-hidden="true"></span><span class="pname">Starfall_Part3</span><span class="pkind">ModuleScript</span><span class="psize">122,590자 · 141,627바이트 · 안전! ≤160KB</span></span><button type="button" class="copy-btn" data-label="3번 복사" aria-label="Starfall_Part3 코드 복사">3번 복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
---  🌠 별똥별 줍기 대작전 v0.6.5 · Starfall_Part3 (ModuleScript 3/4)
+end</code></pre></div><div class="part-h" id="part-starfall-part3"><span class="step-num">3</span> <span class="step-name">Starfall_Part3</span> <span class="kind-chip">ModuleScript</span> <span class="size-chip">122,610자 · 141,664바이트 · 안전! ≤160KB</span></div><div class="codebox partbox" data-part="Starfall_Part3" data-kind="ModuleScript"><div class="codebar"><span class="file split-file"><span class="dot" aria-hidden="true"></span><span class="pname">Starfall_Part3</span><span class="pkind">ModuleScript</span><span class="psize">122,610자 · 141,664바이트 · 안전! ≤160KB</span></span><button type="button" class="copy-btn" data-label="3번 복사" aria-label="Starfall_Part3 코드 복사">3번 복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
+--  🌠 별똥별 줍기 대작전 v0.6.6 · Starfall_Part3 (ModuleScript 3/4)
 --  ServerScriptService 안에 이름을 정확히 「Starfall_Part3」 로 만든 ModuleScript 에 붙여넣어요.
 --  (맨 마지막 「Starfall_Main」 Script 가 이 모듈을 순서대로 불러와요 · 이름 틀리면 안 돼요!)
---  원본 v0.6.5 전체 스크립트의 5379~8593 번째 줄 부분 · 기능·상수·확률은 100% 그대로!
+--  원본 v0.6.6 전체 스크립트의 5383~8597 번째 줄 부분 · 기능·상수·확률은 100% 그대로!
 -- ═══════════════════════════════════════════════════════════════
 return function(G)
 function G.buildDexGui(player)
@@ -9360,10 +9366,10 @@ end
 --    떠돌이 특별 상인 &amp; 로벅스 즉시 재입고 · 버닝 퀘스트 13종 · 외계인 지역 낚시터 ·
 --    인기 로벅스 게임패스 TOP 5 · 3 로벅스 러닝머신 20단계 부스트 · 행운 2배 패스
 --  (v0.5.2 규칙 100% 보존 — 영원한 우주룡 0.3% weight 3 · 별빛 여우 37.0% weight 370 ·
---   local G = {} 테이블 패턴 · Baseplate·SpawnLocation 자동 제거 · 확률 합계 100%)
+--   local G = {} 테이블 패턴 · 옛 SpawnLocation 자동 정리(v0.6.6: Studio 기본 바닥 코드 삭제) · 확률 합계 100%)
 -- ═══════════════════════════════════════════════════════════════
-G.VERSION = "v0.6.5"
-G.VERSION_READY_LOG = "🌠 별똥별 줍기 대작전 v0.6.5 준비 완료!"
+G.VERSION = "v0.6.6"
+G.VERSION_READY_LOG = "🌠 별똥별 줍기 대작전 v0.6.6 준비 완료!"
 
 -- ⑲-a ① 2027 새해 12일 연속 출석 체크 (#12275 · #12280) — KST 자정 기준 하루 1회
 --        ★ 진짜 Roblox 계정 로벅스는 스크립트로 공짜 지급 불가 → 게임 안 재화(🎟️ 로벅스)와
@@ -9754,11 +9760,11 @@ function G.c6OpenRobuxEgg(player, count, free)
 	return true
 end
 
-end</code></pre></div><div class="part-h" id="part-starfall-part4"><span class="step-num">4</span> <span class="step-name">Starfall_Part4</span> <span class="kind-chip">ModuleScript</span> <span class="size-chip">123,979자 · 142,424바이트 · 안전! ≤160KB</span></div><div class="codebox partbox" data-part="Starfall_Part4" data-kind="ModuleScript"><div class="codebar"><span class="file split-file"><span class="dot" aria-hidden="true"></span><span class="pname">Starfall_Part4</span><span class="pkind">ModuleScript</span><span class="psize">123,979자 · 142,424바이트 · 안전! ≤160KB</span></span><button type="button" class="copy-btn" data-label="4번 복사" aria-label="Starfall_Part4 코드 복사">4번 복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
---  🌠 별똥별 줍기 대작전 v0.6.5 · Starfall_Part4 (ModuleScript 4/4)
+end</code></pre></div><div class="part-h" id="part-starfall-part4"><span class="step-num">4</span> <span class="step-name">Starfall_Part4</span> <span class="kind-chip">ModuleScript</span> <span class="size-chip">123,999자 · 142,461바이트 · 안전! ≤160KB</span></div><div class="codebox partbox" data-part="Starfall_Part4" data-kind="ModuleScript"><div class="codebar"><span class="file split-file"><span class="dot" aria-hidden="true"></span><span class="pname">Starfall_Part4</span><span class="pkind">ModuleScript</span><span class="psize">123,999자 · 142,461바이트 · 안전! ≤160KB</span></span><button type="button" class="copy-btn" data-label="4번 복사" aria-label="Starfall_Part4 코드 복사">4번 복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
+--  🌠 별똥별 줍기 대작전 v0.6.6 · Starfall_Part4 (ModuleScript 4/4)
 --  ServerScriptService 안에 이름을 정확히 「Starfall_Part4」 로 만든 ModuleScript 에 붙여넣어요.
 --  (맨 마지막 「Starfall_Main」 Script 가 이 모듈을 순서대로 불러와요 · 이름 틀리면 안 돼요!)
---  원본 v0.6.5 전체 스크립트의 8594~11765 번째 줄 부분 · 기능·상수·확률은 100% 그대로!
+--  원본 v0.6.6 전체 스크립트의 8598~11769 번째 줄 부분 · 기능·상수·확률은 100% 그대로!
 -- ═══════════════════════════════════════════════════════════════
 return function(G)
 function G.c6BoostGrant(player, kind, mult, seconds)
@@ -12930,16 +12936,16 @@ do
 	if not okT2 then warn("[별똥별 에러] applyWorldMood: " .. tostring(errT2)) end
 end
 
-print("🌠 별똥별 줍기 대작전 v0.6.5 준비 완료! — ┴ 망치 모양 맵 · 안전지대 " .. G.SAFE_ZONE_SIZE.X .. "×" .. G.SAFE_ZONE_SIZE.Z .. " · 내 베이스 " .. G.BASE_COUNT .. "개 · 지역 " .. #G.REGIONS .. "곳 + 🌅 해돋이(R9) + 👽 외계인 지역(R10 · 낚시터 " .. #G.FISH_TABLE .. "종) · 도감 " .. G.dexTotal() .. "칸 · 최대 " .. G.MAX_PLAYERS .. "명 · 🌠 v0.6.4: 🪤 함정 2개(30 로벅스마다 +1 · 최대 5 · 5초 스턴 + 알 떨어짐 · 무적 패스 1000 로벅스) · ⚾ 빠따 1초 히트박스(1.0초 · 넉백 + 알 떨어짐 · 1.5초 재피격 보호) · 📣 영웅 다음 등급(전설 이상) 스폰 전체 공지 + 등급 이름표/아우라 · 🎲 알 확률 = 현질 로벅스 에그와 같은 공통 8등급 확률표(지역 최고 등급 컷: R1·R2 신화까지 · R3·R4 디바인까지 · R5~R8 영원한 비밀) · 🪨 지역 최소 스폰 R1 12 → R7 24(포탈 12) · 🦖 보스 추격 OFF + 🦴 화석 5개 → 🦖 우주 화석 드래곤(보스 아레나 · HP +500/명) · 🏃 한정 속도 미달 → 원래의 30% · 큰 알 무게 감속 · 🎄 R8 꾸미기 · 💰 로벅스 상품 4종(🪤199 · 🦇249 · 🧲75 · ✨150 — 전설~신화만) · 🧪 판매대 + 자연 특성 5종 + ✨ 우주 먼지화(0.5% ×7.0) · 🐾 R7 영원한 비밀 130B · 🪂 v0.6.5: 0.8초 하늘 스폰 착지(하늘 +63 → 약 0.8초 만에 내 베이스 펫 우리 바로 앞 · 0.1초 하늘 보정 + 0.9초 안전 착지 · 리스폰 즉시+0.1+0.4초) · 🛣️ v0.6.3: 지역 길 R1~R7 폭 60스터드 통일 · 길이 갈수록 길어짐(78→90→105→120→140→160→180 = 873스터드) · 🚀 v0.6.2: 스폰 강제 안착(첫 스폰 하늘에서 톡 → 내 베이스 펫 우리 바로 앞 · 죽으면 그 자리에 즉시+0.1초+0.4초) · 🌠 v0.6: 📅 2027 새해 " .. G.ATTENDANCE_DAYS .. "일 연속 출석(11일차 💎 로벅스 에그 1 · 12일차 🐇 보름달 토끼 💎×4.0 확정 + 👑 2027 출석왕) · 👹 보스 킬 마일스톤 " .. #G.BOSS_KILL_MILESTONES .. "단계(1/5/10/25/50/100/250/500) · ⛩️ " .. G.BOSS_ALTAR_NAME .. " 과부하(게이지 " .. G.BOSS_ALTAR_GAUGE_MAX .. "% · 재료 세트별 +" .. G.BOSS_ALTAR_GAUGE_PER_SET .. "% = ✨" .. G.BOSS_ALTAR_SHARDS_NEED .. " + 🌌" .. G.BOSS_ALTAR_DUST_NEED .. " + ⚡" .. G.BOSS_ALTAR_CORE_NEED .. " · " .. math.floor(G.BOSS_AUTO_INTERVAL / 60) .. "분 자동 · 즉시 충전 " .. G.BOSS_ALTAR_INSTANT_CHARGE_ROBUX .. " 로벅스 · !boss/!altar) · 🐪 " .. G.MERCHANT_NAME .. "(24시간마다 1회 · 매일 다른 랜덤 시간·" .. math.floor(G.MERCHANT_STAY_SECONDS / 60) .. "분 체류 · " .. #G.MERCHANT_ITEMS .. "종 · 🔄 즉시 재입고 " .. G.MERCHANT_RESTOCK_ROBUX .. " 로벅스 · 즉시 소환 " .. G.MERCHANT_SUMMON_ROBUX .. " 로벅스) · ⚡ 30분 서버 버프 3종(각 " .. G.SERVER_BUFF_PRICE_ROBUX .. " 로벅스) · 🏃 바이옴 러닝머신 " .. #G.BIOME_TREADMILL_NAMES .. "대 · 🔥 버닝 퀘스트 " .. #G.BURNING_QUESTS .. "종 · 🎟️ 게임패스 TOP " .. #G.GAMEPASSES .. "(🍀 행운 2배 " .. G.LUCK_PASS_PRICE .. " 로벅스 → 영원한 비밀 0.3% → " .. G.LUCK_SECRET_CHANCE .. "%) · 🏃 3 로벅스 러닝머신 부스트 " .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. "단계(1단계 " .. G.ROBUX_SPEED_BOOST_COSTS[1] .. " 로벅스 ×" .. G.ROBUX_SPEED_BOOST_MULTS[1] .. " → " .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. "단계 " .. G.ROBUX_SPEED_BOOST_COSTS[G.ROBUX_SPEED_BOOST_MAX_LEVEL] .. " 로벅스 ×" .. G.ROBUX_SPEED_BOOST_MULTS[G.ROBUX_SPEED_BOOST_MAX_LEVEL] .. ") · v0.5.2 규칙 그대로: local G = {} · Baseplate·SpawnLocation 자동 제거 · 🐉 영원한 우주룡 0.3%(weight 3) · 🦊 별빛 여우 37.0%(weight 370)")
+print("🌠 별똥별 줍기 대작전 v0.6.6 준비 완료! — ┴ 망치 모양 맵 · 안전지대 " .. G.SAFE_ZONE_SIZE.X .. "×" .. G.SAFE_ZONE_SIZE.Z .. " · 내 베이스 " .. G.BASE_COUNT .. "개 · 지역 " .. #G.REGIONS .. "곳 + 🌅 해돋이(R9) + 👽 외계인 지역(R10 · 낚시터 " .. #G.FISH_TABLE .. "종) · 도감 " .. G.dexTotal() .. "칸 · 최대 " .. G.MAX_PLAYERS .. "명 · 🌠 v0.6.4: 🪤 함정 2개(30 로벅스마다 +1 · 최대 5 · 5초 스턴 + 알 떨어짐 · 무적 패스 1000 로벅스) · ⚾ 빠따 1초 히트박스(1.0초 · 넉백 + 알 떨어짐 · 1.5초 재피격 보호) · 📣 영웅 다음 등급(전설 이상) 스폰 전체 공지 + 등급 이름표/아우라 · 🎲 알 확률 = 현질 로벅스 에그와 같은 공통 8등급 확률표(지역 최고 등급 컷: R1·R2 신화까지 · R3·R4 디바인까지 · R5~R8 영원한 비밀) · 🪨 지역 최소 스폰 R1 12 → R7 24(포탈 12) · 🦖 보스 추격 OFF + 🦴 화석 5개 → 🦖 우주 화석 드래곤(보스 아레나 · HP +500/명) · 🏃 한정 속도 미달 → 원래의 30% · 큰 알 무게 감속 · 🎄 R8 꾸미기 · 💰 로벅스 상품 4종(🪤199 · 🦇249 · 🧲75 · ✨150 — 전설~신화만) · 🧪 판매대 + 자연 특성 5종 + ✨ 우주 먼지화(0.5% ×7.0) · 🐾 R7 영원한 비밀 130B · 🪂 v0.6.5: 0.8초 하늘 스폰 착지(하늘 +63 → 약 0.8초 만에 내 베이스 펫 우리 바로 앞 · 0.1초 하늘 보정 + 0.9초 안전 착지 · 리스폰 즉시+0.1+0.4초) · 🛣️ v0.6.3: 지역 길 R1~R7 폭 60스터드 통일 · 길이 갈수록 길어짐(78→90→105→120→140→160→180 = 873스터드) · 🚀 v0.6.2: 스폰 강제 안착(첫 스폰 하늘에서 톡 → 내 베이스 펫 우리 바로 앞 · 죽으면 그 자리에 즉시+0.1초+0.4초) · 🌠 v0.6: 📅 2027 새해 " .. G.ATTENDANCE_DAYS .. "일 연속 출석(11일차 💎 로벅스 에그 1 · 12일차 🐇 보름달 토끼 💎×4.0 확정 + 👑 2027 출석왕) · 👹 보스 킬 마일스톤 " .. #G.BOSS_KILL_MILESTONES .. "단계(1/5/10/25/50/100/250/500) · ⛩️ " .. G.BOSS_ALTAR_NAME .. " 과부하(게이지 " .. G.BOSS_ALTAR_GAUGE_MAX .. "% · 재료 세트별 +" .. G.BOSS_ALTAR_GAUGE_PER_SET .. "% = ✨" .. G.BOSS_ALTAR_SHARDS_NEED .. " + 🌌" .. G.BOSS_ALTAR_DUST_NEED .. " + ⚡" .. G.BOSS_ALTAR_CORE_NEED .. " · " .. math.floor(G.BOSS_AUTO_INTERVAL / 60) .. "분 자동 · 즉시 충전 " .. G.BOSS_ALTAR_INSTANT_CHARGE_ROBUX .. " 로벅스 · !boss/!altar) · 🐪 " .. G.MERCHANT_NAME .. "(24시간마다 1회 · 매일 다른 랜덤 시간·" .. math.floor(G.MERCHANT_STAY_SECONDS / 60) .. "분 체류 · " .. #G.MERCHANT_ITEMS .. "종 · 🔄 즉시 재입고 " .. G.MERCHANT_RESTOCK_ROBUX .. " 로벅스 · 즉시 소환 " .. G.MERCHANT_SUMMON_ROBUX .. " 로벅스) · ⚡ 30분 서버 버프 3종(각 " .. G.SERVER_BUFF_PRICE_ROBUX .. " 로벅스) · 🏃 바이옴 러닝머신 " .. #G.BIOME_TREADMILL_NAMES .. "대 · 🔥 버닝 퀘스트 " .. #G.BURNING_QUESTS .. "종 · 🎟️ 게임패스 TOP " .. #G.GAMEPASSES .. "(🍀 행운 2배 " .. G.LUCK_PASS_PRICE .. " 로벅스 → 영원한 비밀 0.3% → " .. G.LUCK_SECRET_CHANCE .. "%) · 🏃 3 로벅스 러닝머신 부스트 " .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. "단계(1단계 " .. G.ROBUX_SPEED_BOOST_COSTS[1] .. " 로벅스 ×" .. G.ROBUX_SPEED_BOOST_MULTS[1] .. " → " .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. "단계 " .. G.ROBUX_SPEED_BOOST_COSTS[G.ROBUX_SPEED_BOOST_MAX_LEVEL] .. " 로벅스 ×" .. G.ROBUX_SPEED_BOOST_MULTS[G.ROBUX_SPEED_BOOST_MAX_LEVEL] .. ") · v0.5.2 규칙 그대로: local G = {} · 옛 SpawnLocation 자동 정리(v0.6.6: Studio 기본 바닥 코드 삭제) · 🐉 영원한 우주룡 0.3%(weight 3) · 🦊 별빛 여우 37.0%(weight 370)")
 print("🌅 새해 이벤트: NEW_YEAR_EVENT_ENABLED = " .. tostring(G.NEW_YEAR_EVENT_ENABLED) .. " (true 로 바꾸면 2027-01-01 00:00 ~ 2027-01-02 00:00 KST 에만 해돋이 지역·새해 돌연변이·보름달 토끼 오픈 · 새해 돌연변이는 번들 제외!)")
 end</code></pre></div><div class="part-h" id="part-starfall-main"><span class="step-em">▶</span> <span class="step-name">Starfall_Main</span> <span class="kind-chip script">Script</span> <span class="size-chip">1,853자 · 2,667바이트 · 안전! ≤160KB</span></div><div class="codebox partbox" data-part="Starfall_Main" data-kind="Script"><div class="codebar"><span class="file split-file"><span class="dot" aria-hidden="true"></span><span class="pname">Starfall_Main</span><span class="pkind">Script</span><span class="psize">1,853자 · 2,667바이트 · 안전! ≤160KB</span></span><button type="button" class="copy-btn" data-label="메인 실행 스크립트 복사" aria-label="Starfall_Main 코드 복사">메인 실행 스크립트 복사</button></div><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
---  🌠 별똥별 줍기 대작전 v0.6.5 · Starfall_Main (Script)
+--  🌠 별똥별 줍기 대작전 v0.6.6 · Starfall_Main (Script)
 --  ServerScriptService 안에 이름을 정확히 「Starfall_Main」 로 만든 Script 에 붙여넣고 ▶ Play!
 --  같은 ServerScriptService 안의 Starfall_Part1 ~ Starfall_Part4 (ModuleScript) 를
 --  순서대로 require 해서 G(공유 테이블) 하나에 모든 상수·함수·월드를 조립해요.
 --  ※ Part1~Part4 가 없거나 이름이 다르면 Output(출력) 창에 어느 파일이 문제인지 알려줘요!
 -- ═══════════════════════════════════════════════════════════════
-print("🚀 [별똥별] v0.6.5 스크립트 시작!")
+print("🚀 [별똥별] v0.6.6 스크립트 시작!")
 
 local G = {}
 
@@ -12979,7 +12985,7 @@ do
 			break
 		end
 	end
-end</code></pre></div></div><details class="orig-details"><summary>참고용 원본(20만 자 초과 — 스튜디오 붙여넣기 불가) — 펼쳐 보기</summary><p style="margin:6px 0 0">v0.6.5 통짜 원본은 <b>484,153자 / 568,098바이트</b>라서 Roblox Studio 20만 자 한도를 넘어 붙여넣을 수 없어요. 위 <b>Starfall_Part1~4 + Starfall_Main</b> 5개를 순서대로 복사해 주세요!</p><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
+end</code></pre></div></div><details class="orig-details"><summary>참고용 원본(20만 자 초과 — 스튜디오 붙여넣기 불가) — 펼쳐 보기</summary><p style="margin:6px 0 0">v0.6.6 통짜 원본은 <b>484,523자 / 569,207바이트</b>라서 Roblox Studio 20만 자 한도를 넘어 붙여넣을 수 없어요. 위 <b>Starfall_Part1~4 + Starfall_Main</b> 5개를 순서대로 복사해 주세요!</p><pre class="code" tabindex="0"><code>-- ═══════════════════════════════════════════════════════════════
 --  🌠 별똥별 줍기 대작전 · 스타트 코드 v0.6 (파트 6 통합 확장판 — v0.5.2 규칙 100% 보존)
 --  ServerScriptService 에 Script 1개를 만들고 통째로 붙여넣어요!
 --
@@ -13024,7 +13030,7 @@ end</code></pre></div></div><details class="orig-details"><summary>참고용 원
 --     맨 위 코드 한 덩어리에 있던 최상위 local 521개를 맨 위의 local G = {} 테이블 1개로 모아
 --     G.이름 필드로 바꿨어요! (Luau는 한 함수/맨 위 코드 안 local 변수가 200개를 넘으면
 --     컴파일을 거부해서 코드가 한 줄도 실행되지 않아요. 이제 맨 위 local 은 G 하나뿐이라 안전!)
---   · 🧹 기본 템플릿의 넓은 땅(Baseplate)과 기본 스폰(SpawnLocation)을 스크립트 맨 앞에서 자동 제거 (#12038)
+--   · 🧹 Studio 기본 템플릿의 옛 스폰(SpawnLocation)만 자동 정리 (#12038 · v0.6.6 부터 Studio 기본 바닥은 손대지 않아요!)
 --   · 기능·숫자는 v0.5.1과 100% 같아요! (별똥별 크기 랜덤 · 러닝머신 5단계 +3,000 · 밀키웨이 5B / 블랙홀 10B · 즉시 업그레이드 패스 150 로벅스 …)
 -- ═══════════════════════════════════════════════════════════════
 
@@ -13033,7 +13039,7 @@ end</code></pre></div></div><details class="orig-details"><summary>참고용 원
 --   떠돌이 특별 상인 &amp; 로벅스 즉시 재입고 · 버닝 퀘스트 13종 · 외계인 지역 낚시터 ·
 --   인기 로벅스 게임패스 TOP 5 · 3 로벅스 러닝머신 20단계 부스트 · 행운 2배 패스
 --   (v0.5.2 규칙 그대로: 영원한 우주룡 0.3% weight 3 · 별빛 여우 37.0% weight 370 · 확률 합 100% ·
---    local G = {} 테이블 패턴 · 기본 Baseplate·SpawnLocation 자동 제거 · Output 「🌠 별똥별 줍기 대작전 v0.6 준비 완료!」)
+--    local G = {} 테이블 패턴 · 옛 SpawnLocation 자동 정리(v0.6.6: Studio 기본 바닥 코드 삭제) · Output 「🌠 별똥별 줍기 대작전 v0.6 준비 완료!」)
 -- ═══════════════════════════════════════════════════════════════
 
 -- ═══════════════════════════════════════════════════════════════
@@ -13066,7 +13072,14 @@ end</code></pre></div></div><details class="orig-details"><summary>참고용 원
 --   · 🪂 첫 스폰 하늘 높이 63칸 (기본 중력 196.2 → √(2×63/196.2) ≈ 0.801초 만에 '톡' 착지!) · 안전 착지 0.9초
 --   · 기능·상수·확률(✨ 우주 먼지화 0.5% · ×7.0 포함)·맵·UI 는 v0.6.4 와 100% 그대로!
 -- ═══════════════════════════════════════════════════════════════
-print("🚀 [별똥별] v0.6.5 스크립트 시작!")   -- ⭐ v0.6.5: Output 맨 위에 이 줄이 보이면 스크립트가 시작된 거예요! (빨간 글씨가 뜨면 바로 알 수 있게)
+-- ═══════════════════════════════════════════════════════════════
+--  🧹 v0.6.6 — Studio 기본 바닥(기본 땅)을 건드리는 루아 코드를 전부 삭제! (#15718)
+--   · 기본 바닥을 지우기 · 줄이기 · 옮기기 · 투명하게 만들기 · 새로 만들기 · 이름으로 찾기 → 전부 없음!
+--   · Studio 에서 File → New → 기본 바닥 템플릿으로 새 게임을 열고, 아무것도 지우지 말고 그대로 ▶ Play!
+--   · 우리 ┴(거꾸로 T · 망치) 모양 맵(안전지대 400×196 + R1~R7 일직선 지역 길 + 내 베이스 7개)이 그대로 스폰!
+--   · 옛 SpawnLocation 정리 · ┴ 맵 좌표 · 스폰(하늘 63칸 ≈ 0.8초) · 상수 · 확률 · 기능은 v0.6.5 와 100% 같아요!
+-- ═══════════════════════════════════════════════════════════════
+print("🚀 [별똥별] v0.6.6 스크립트 시작!")   -- ⭐ v0.6.6: Output 맨 위에 이 줄이 보이면 스크립트가 시작된 거예요! (빨간 글씨가 뜨면 바로 알 수 있게)
 local G = {}   -- ⭐ v0.5.2: 맨 위 코드의 모든 상수·상태·함수를 이 테이블 필드(G.이름)로 모았어요! Luau 최상위 local 200개 제한 해결
 
 -- ① 설계표 숫자 — 여기만 바꾸면 게임이 바뀌어요
@@ -13898,9 +13911,9 @@ G.Lighting = game:GetService("Lighting")
 G.RunService = game:GetService("RunService")
 G.TweenService = game:GetService("TweenService")
 
--- ── 🧹 v0.6.1 (긴급): 기본 Baseplate·옛 SpawnLocation 은 여기서 지우지 않아요! ──
+-- ── 🧹 v0.6.6: Studio 기본 바닥은 절대 건드리지 않아요! 옛 SpawnLocation 도 여기서는 지우지 않아요! ──
 --    예전(v0.5.2)은 맨 앞에서 먼저 지워서, 뒤에서 오류가 나면 맵 없이 허공으로 떨어졌어요.
---    이제는 우리 맵 + 새 SpawnLocation 이 100% 만들어진 뒤 buildWorld 5/5(cleanupDefaultWorld) 에서만 지워요!
+--    이제는 우리 맵 + 새 스폰 발판이 100% 만들어진 뒤 buildWorld 5/5(cleanupDefaultWorld) 에서 옛 SpawnLocation 만 정리해요!
 
 G.starFolder = Instance.new("Folder")
 G.starFolder.Name = "별똥별"
@@ -15399,28 +15412,25 @@ function G.forceLandCharacter(player, targetPos, fromSky)
 	return true
 end
 
--- ── 🧹 v0.6.1: 우리 맵·새 SpawnLocation 이 100% 만들어진 뒤에만 기본 템플릿(Baseplate · 옛 SpawnLocation)을 정리해요! ──
---    ⭐ v0.6.2: Terrain(지형)은 절대 건드리지 않고 일반 파트 Baseplate · 옛 SpawnLocation 만 확실히 지우고,
---    이미 월드에 있던 플레이어가 있으면 즉시 내 베이스 펫 우리 앞(없으면 SPAWN_SAFE_POS)으로 옮겨요!
+-- ── 🧹 v0.6.6: 우리 맵·새 스폰 발판이 100% 만들어진 뒤에만 Studio 기본 템플릿의 '옛 SpawnLocation'(우리 것이 아닌 것)만 정리해요! ──
+--    · Studio 기본 바닥(기본 땅)은 v0.6.6 부터 절대 건드리지 않아요 (지우기·줄이기·옮기기·투명하게 만들기·새로 만들기·이름으로 찾기 전부 없음!)
+--    · 이미 월드에 있던 플레이어가 있으면 즉시 내 베이스 펫 우리 앞(없으면 SPAWN_SAFE_POS)으로 옮겨요!
 function G.cleanupDefaultWorld()
 	local removed = 0
 	for _, obj in ipairs(G.Workspace:GetChildren()) do
-		if not obj:IsA("Terrain") then   -- 🧹 Terrain(지형)은 절대 지우지 않아요!
-			local isOldSpawn = obj:IsA("SpawnLocation") and obj ~= G.spawnPart
-			local isBaseplate = obj:IsA("BasePart") and (obj.Name == "Baseplate" or obj.Name == "Base Plate") and obj ~= G.safeZone and obj ~= G.spawnPart
-			if isOldSpawn or isBaseplate then
-				obj:Destroy()
-				removed = removed + 1
-			end
+		local isOldSpawn = obj:IsA("SpawnLocation") and obj ~= G.spawnPart
+		if isOldSpawn then
+			obj:Destroy()
+			removed = removed + 1
 		end
 	end
-	-- ⭐ v0.6.2: 기본 바닥을 지운 직후, 이미 월드에 있던 플레이어도 즉시 안전한 곳으로!
+	-- ⭐ v0.6.6: 옛 스폰을 정리한 직후, 이미 월드에 있던 플레이어도 즉시 안전한 곳으로!
 	for _, pl in ipairs(G.Players:GetPlayers()) do
 		local okMove, errMove = pcall(function()
 			G.forceLandCharacter(pl, G.spawnLandingPos(pl), false)
 		end)
 		if not okMove then
-			warn("[별똥별 에러] 기본 바닥 정리 후 플레이어 이동: " .. tostring(errMove))
+			warn("[별똥별 에러] 옛 스폰 정리 후 플레이어 이동: " .. tostring(errMove))
 		end
 	end
 	return removed
@@ -15429,8 +15439,8 @@ end
 -- ── 세계 만들기 v0.6.1 ┴(망치) 모양: 안전지대(망치 머리) · 내 베이스 7개 뒤쪽 한 줄 · 일직선 지역 길(손잡이) · 🎄 R8 · 🌅 R9 · 👽 R10 ──
 function G.buildWorld()
 	-- ⭐ v0.6.1 ┴(망치) 모양 맵 — 1/5: 안전지대(망치 머리) 바닥을 가장 먼저 100% 만든다!
-	--    ⚠️ 기본 Baseplate · 옛 SpawnLocation 은 맨 마지막(5/5 cleanupDefaultWorld)에 우리 맵·스폰이 다 만들어진 뒤에만 지워요!
-	--    (예전처럼 맨 앞에서 먼저 지우면, 뒤에서 오류가 나는 순간 맵 없이 허공으로 떨어져요!)
+	--    ⚠️ 옛 SpawnLocation 만 맨 마지막(5/5 cleanupDefaultWorld)에 우리 맵·스폰이 다 만들어진 뒤에만 정리해요!
+	--    (Studio 기본 바닥은 건드리지 않아요 · 예전처럼 맨 앞에서 먼저 지우면, 뒤에서 오류가 나는 순간 맵 없이 허공으로 떨어져요!)
 
 	-- ① ⭐ 안전지대(망치 머리) — 가로로 넓은 초록 잔디 직사각형 400×196 · 두께 2 · 두꺼운 노란 테두리 + 「안전지대」 큰 글씨!
 	G.safeZone = Instance.new("Part")
@@ -15789,10 +15799,10 @@ function G.buildWorld()
 	if not okPodium then warn("[별똥별 에러] 기부 동상: " .. tostring(errPodium)) end
 	print("✅ 4/5 안전지대 시설 완료 — 상점·출석·기부·포탈·게시판·기부 동상")
 
-	-- 🧹 5/5: 이제야 기본 Baseplate · 옛 SpawnLocation 을 지워요! (우리 맵·스폰이 100% 만들어진 뒤에만!)
+	-- 🧹 5/5: 이제야 옛 SpawnLocation 만 정리해요! (우리 맵·스폰이 100% 만들어진 뒤에만 · Studio 기본 바닥은 그대로!)
 	local okClean, errClean = pcall(G.cleanupDefaultWorld)
-	if not okClean then warn("[별똥별 에러] 기본 바닥 정리: " .. tostring(errClean)) end
-	print("✅ 5/5 기본 Baseplate·옛 SpawnLocation 정리 완료 — 우리 ┴ 맵·스폰은 그대로!")
+	if not okClean then warn("[별똥별 에러] 옛 스폰 정리: " .. tostring(errClean)) end
+	print("✅ 5/5 옛 기본 스폰 정리 완료 — 우리 ┴ 맵·스폰은 그대로!")
 end
 
 math.randomseed(20261225)
@@ -21178,10 +21188,10 @@ end
 --    떠돌이 특별 상인 &amp; 로벅스 즉시 재입고 · 버닝 퀘스트 13종 · 외계인 지역 낚시터 ·
 --    인기 로벅스 게임패스 TOP 5 · 3 로벅스 러닝머신 20단계 부스트 · 행운 2배 패스
 --  (v0.5.2 규칙 100% 보존 — 영원한 우주룡 0.3% weight 3 · 별빛 여우 37.0% weight 370 ·
---   local G = {} 테이블 패턴 · Baseplate·SpawnLocation 자동 제거 · 확률 합계 100%)
+--   local G = {} 테이블 패턴 · 옛 SpawnLocation 자동 정리(v0.6.6: Studio 기본 바닥 코드 삭제) · 확률 합계 100%)
 -- ═══════════════════════════════════════════════════════════════
-G.VERSION = "v0.6.5"
-G.VERSION_READY_LOG = "🌠 별똥별 줍기 대작전 v0.6.5 준비 완료!"
+G.VERSION = "v0.6.6"
+G.VERSION_READY_LOG = "🌠 별똥별 줍기 대작전 v0.6.6 준비 완료!"
 
 -- ⑲-a ① 2027 새해 12일 연속 출석 체크 (#12275 · #12280) — KST 자정 기준 하루 1회
 --        ★ 진짜 Roblox 계정 로벅스는 스크립트로 공짜 지급 불가 → 게임 안 재화(🎟️ 로벅스)와
@@ -24741,14 +24751,14 @@ do
 	if not okT2 then warn("[별똥별 에러] applyWorldMood: " .. tostring(errT2)) end
 end
 
-print("🌠 별똥별 줍기 대작전 v0.6.5 준비 완료! — ┴ 망치 모양 맵 · 안전지대 " .. G.SAFE_ZONE_SIZE.X .. "×" .. G.SAFE_ZONE_SIZE.Z .. " · 내 베이스 " .. G.BASE_COUNT .. "개 · 지역 " .. #G.REGIONS .. "곳 + 🌅 해돋이(R9) + 👽 외계인 지역(R10 · 낚시터 " .. #G.FISH_TABLE .. "종) · 도감 " .. G.dexTotal() .. "칸 · 최대 " .. G.MAX_PLAYERS .. "명 · 🌠 v0.6.4: 🪤 함정 2개(30 로벅스마다 +1 · 최대 5 · 5초 스턴 + 알 떨어짐 · 무적 패스 1000 로벅스) · ⚾ 빠따 1초 히트박스(1.0초 · 넉백 + 알 떨어짐 · 1.5초 재피격 보호) · 📣 영웅 다음 등급(전설 이상) 스폰 전체 공지 + 등급 이름표/아우라 · 🎲 알 확률 = 현질 로벅스 에그와 같은 공통 8등급 확률표(지역 최고 등급 컷: R1·R2 신화까지 · R3·R4 디바인까지 · R5~R8 영원한 비밀) · 🪨 지역 최소 스폰 R1 12 → R7 24(포탈 12) · 🦖 보스 추격 OFF + 🦴 화석 5개 → 🦖 우주 화석 드래곤(보스 아레나 · HP +500/명) · 🏃 한정 속도 미달 → 원래의 30% · 큰 알 무게 감속 · 🎄 R8 꾸미기 · 💰 로벅스 상품 4종(🪤199 · 🦇249 · 🧲75 · ✨150 — 전설~신화만) · 🧪 판매대 + 자연 특성 5종 + ✨ 우주 먼지화(0.5% ×7.0) · 🐾 R7 영원한 비밀 130B · 🪂 v0.6.5: 0.8초 하늘 스폰 착지(하늘 +63 → 약 0.8초 만에 내 베이스 펫 우리 바로 앞 · 0.1초 하늘 보정 + 0.9초 안전 착지 · 리스폰 즉시+0.1+0.4초) · 🛣️ v0.6.3: 지역 길 R1~R7 폭 60스터드 통일 · 길이 갈수록 길어짐(78→90→105→120→140→160→180 = 873스터드) · 🚀 v0.6.2: 스폰 강제 안착(첫 스폰 하늘에서 톡 → 내 베이스 펫 우리 바로 앞 · 죽으면 그 자리에 즉시+0.1초+0.4초) · 🌠 v0.6: 📅 2027 새해 " .. G.ATTENDANCE_DAYS .. "일 연속 출석(11일차 💎 로벅스 에그 1 · 12일차 🐇 보름달 토끼 💎×4.0 확정 + 👑 2027 출석왕) · 👹 보스 킬 마일스톤 " .. #G.BOSS_KILL_MILESTONES .. "단계(1/5/10/25/50/100/250/500) · ⛩️ " .. G.BOSS_ALTAR_NAME .. " 과부하(게이지 " .. G.BOSS_ALTAR_GAUGE_MAX .. "% · 재료 세트별 +" .. G.BOSS_ALTAR_GAUGE_PER_SET .. "% = ✨" .. G.BOSS_ALTAR_SHARDS_NEED .. " + 🌌" .. G.BOSS_ALTAR_DUST_NEED .. " + ⚡" .. G.BOSS_ALTAR_CORE_NEED .. " · " .. math.floor(G.BOSS_AUTO_INTERVAL / 60) .. "분 자동 · 즉시 충전 " .. G.BOSS_ALTAR_INSTANT_CHARGE_ROBUX .. " 로벅스 · !boss/!altar) · 🐪 " .. G.MERCHANT_NAME .. "(24시간마다 1회 · 매일 다른 랜덤 시간·" .. math.floor(G.MERCHANT_STAY_SECONDS / 60) .. "분 체류 · " .. #G.MERCHANT_ITEMS .. "종 · 🔄 즉시 재입고 " .. G.MERCHANT_RESTOCK_ROBUX .. " 로벅스 · 즉시 소환 " .. G.MERCHANT_SUMMON_ROBUX .. " 로벅스) · ⚡ 30분 서버 버프 3종(각 " .. G.SERVER_BUFF_PRICE_ROBUX .. " 로벅스) · 🏃 바이옴 러닝머신 " .. #G.BIOME_TREADMILL_NAMES .. "대 · 🔥 버닝 퀘스트 " .. #G.BURNING_QUESTS .. "종 · 🎟️ 게임패스 TOP " .. #G.GAMEPASSES .. "(🍀 행운 2배 " .. G.LUCK_PASS_PRICE .. " 로벅스 → 영원한 비밀 0.3% → " .. G.LUCK_SECRET_CHANCE .. "%) · 🏃 3 로벅스 러닝머신 부스트 " .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. "단계(1단계 " .. G.ROBUX_SPEED_BOOST_COSTS[1] .. " 로벅스 ×" .. G.ROBUX_SPEED_BOOST_MULTS[1] .. " → " .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. "단계 " .. G.ROBUX_SPEED_BOOST_COSTS[G.ROBUX_SPEED_BOOST_MAX_LEVEL] .. " 로벅스 ×" .. G.ROBUX_SPEED_BOOST_MULTS[G.ROBUX_SPEED_BOOST_MAX_LEVEL] .. ") · v0.5.2 규칙 그대로: local G = {} · Baseplate·SpawnLocation 자동 제거 · 🐉 영원한 우주룡 0.3%(weight 3) · 🦊 별빛 여우 37.0%(weight 370)")
+print("🌠 별똥별 줍기 대작전 v0.6.6 준비 완료! — ┴ 망치 모양 맵 · 안전지대 " .. G.SAFE_ZONE_SIZE.X .. "×" .. G.SAFE_ZONE_SIZE.Z .. " · 내 베이스 " .. G.BASE_COUNT .. "개 · 지역 " .. #G.REGIONS .. "곳 + 🌅 해돋이(R9) + 👽 외계인 지역(R10 · 낚시터 " .. #G.FISH_TABLE .. "종) · 도감 " .. G.dexTotal() .. "칸 · 최대 " .. G.MAX_PLAYERS .. "명 · 🌠 v0.6.4: 🪤 함정 2개(30 로벅스마다 +1 · 최대 5 · 5초 스턴 + 알 떨어짐 · 무적 패스 1000 로벅스) · ⚾ 빠따 1초 히트박스(1.0초 · 넉백 + 알 떨어짐 · 1.5초 재피격 보호) · 📣 영웅 다음 등급(전설 이상) 스폰 전체 공지 + 등급 이름표/아우라 · 🎲 알 확률 = 현질 로벅스 에그와 같은 공통 8등급 확률표(지역 최고 등급 컷: R1·R2 신화까지 · R3·R4 디바인까지 · R5~R8 영원한 비밀) · 🪨 지역 최소 스폰 R1 12 → R7 24(포탈 12) · 🦖 보스 추격 OFF + 🦴 화석 5개 → 🦖 우주 화석 드래곤(보스 아레나 · HP +500/명) · 🏃 한정 속도 미달 → 원래의 30% · 큰 알 무게 감속 · 🎄 R8 꾸미기 · 💰 로벅스 상품 4종(🪤199 · 🦇249 · 🧲75 · ✨150 — 전설~신화만) · 🧪 판매대 + 자연 특성 5종 + ✨ 우주 먼지화(0.5% ×7.0) · 🐾 R7 영원한 비밀 130B · 🪂 v0.6.5: 0.8초 하늘 스폰 착지(하늘 +63 → 약 0.8초 만에 내 베이스 펫 우리 바로 앞 · 0.1초 하늘 보정 + 0.9초 안전 착지 · 리스폰 즉시+0.1+0.4초) · 🛣️ v0.6.3: 지역 길 R1~R7 폭 60스터드 통일 · 길이 갈수록 길어짐(78→90→105→120→140→160→180 = 873스터드) · 🚀 v0.6.2: 스폰 강제 안착(첫 스폰 하늘에서 톡 → 내 베이스 펫 우리 바로 앞 · 죽으면 그 자리에 즉시+0.1초+0.4초) · 🌠 v0.6: 📅 2027 새해 " .. G.ATTENDANCE_DAYS .. "일 연속 출석(11일차 💎 로벅스 에그 1 · 12일차 🐇 보름달 토끼 💎×4.0 확정 + 👑 2027 출석왕) · 👹 보스 킬 마일스톤 " .. #G.BOSS_KILL_MILESTONES .. "단계(1/5/10/25/50/100/250/500) · ⛩️ " .. G.BOSS_ALTAR_NAME .. " 과부하(게이지 " .. G.BOSS_ALTAR_GAUGE_MAX .. "% · 재료 세트별 +" .. G.BOSS_ALTAR_GAUGE_PER_SET .. "% = ✨" .. G.BOSS_ALTAR_SHARDS_NEED .. " + 🌌" .. G.BOSS_ALTAR_DUST_NEED .. " + ⚡" .. G.BOSS_ALTAR_CORE_NEED .. " · " .. math.floor(G.BOSS_AUTO_INTERVAL / 60) .. "분 자동 · 즉시 충전 " .. G.BOSS_ALTAR_INSTANT_CHARGE_ROBUX .. " 로벅스 · !boss/!altar) · 🐪 " .. G.MERCHANT_NAME .. "(24시간마다 1회 · 매일 다른 랜덤 시간·" .. math.floor(G.MERCHANT_STAY_SECONDS / 60) .. "분 체류 · " .. #G.MERCHANT_ITEMS .. "종 · 🔄 즉시 재입고 " .. G.MERCHANT_RESTOCK_ROBUX .. " 로벅스 · 즉시 소환 " .. G.MERCHANT_SUMMON_ROBUX .. " 로벅스) · ⚡ 30분 서버 버프 3종(각 " .. G.SERVER_BUFF_PRICE_ROBUX .. " 로벅스) · 🏃 바이옴 러닝머신 " .. #G.BIOME_TREADMILL_NAMES .. "대 · 🔥 버닝 퀘스트 " .. #G.BURNING_QUESTS .. "종 · 🎟️ 게임패스 TOP " .. #G.GAMEPASSES .. "(🍀 행운 2배 " .. G.LUCK_PASS_PRICE .. " 로벅스 → 영원한 비밀 0.3% → " .. G.LUCK_SECRET_CHANCE .. "%) · 🏃 3 로벅스 러닝머신 부스트 " .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. "단계(1단계 " .. G.ROBUX_SPEED_BOOST_COSTS[1] .. " 로벅스 ×" .. G.ROBUX_SPEED_BOOST_MULTS[1] .. " → " .. G.ROBUX_SPEED_BOOST_MAX_LEVEL .. "단계 " .. G.ROBUX_SPEED_BOOST_COSTS[G.ROBUX_SPEED_BOOST_MAX_LEVEL] .. " 로벅스 ×" .. G.ROBUX_SPEED_BOOST_MULTS[G.ROBUX_SPEED_BOOST_MAX_LEVEL] .. ") · v0.5.2 규칙 그대로: local G = {} · 옛 SpawnLocation 자동 정리(v0.6.6: Studio 기본 바닥 코드 삭제) · 🐉 영원한 우주룡 0.3%(weight 3) · 🦊 별빛 여우 37.0%(weight 370)")
 print("🌅 새해 이벤트: NEW_YEAR_EVENT_ENABLED = " .. tostring(G.NEW_YEAR_EVENT_ENABLED) .. " (true 로 바꾸면 2027-01-01 00:00 ~ 2027-01-02 00:00 KST 에만 해돋이 지역·새해 돌연변이·보름달 토끼 오픈 · 새해 돌연변이는 번들 제외!)")</code></pre></details>
 
       <div class="note small"><b>코드가 길면</b> 코드 칸을 손가락으로 좌우로 밀어서 볼 수 있어요. 숫자를 바꾸고 싶으면 <b>Starfall_Part1</b> 맨 위 <b>상수</b>만 고치면 돼요 (예: <code>NORMAL_SPEED</code> · <code>MAX_PLAYERS</code> · <code>BOSS_HIT_DAMAGE</code> · <code>ADMIN_ABUSE_START_EPOCH</code> · <code>MUSIC_SOUND_ID</code>).</div>
       <div class="note small"><b>v0.6.5 (#13727) 첫 스폰 낙하 시간</b> — 하늘 높이 <b>63스터드</b>에서 Roblox 기본 중력(196.2)으로 <b>약 0.80초</b> 만에 '톡' 착지! 0.1초 하늘 보정 → <b>0.9초</b> 안전 착지 확인 → 1.6초 안전 마무리 검사! <code>G.SPAWN_SKY_HEIGHT = 63</code> · <code>G.SPAWN_FORCE_DELAYS = {{ 0, 0.1, 0.9 }}</code> (v0.6.5 #13727: 63칸 ≈ 0.8초 · 0.9초 안전 착지)</div>
-      <div class="warn"><b>실제 Roblox Studio 실행은 아직 확인하지 못했어요</b> — 구문 파싱(luaparser), 모든 상수·표 대조, 분할 모듈 require 흐름 mock 실행 테스트, 페이지 코드 상자 바이트 일치까지만 검증했어요. ▶ Play 했을 때 출력 창에 빨간 오류가 뜨면 알려 주세요!</div>
+      <div class="warn"><b>v0.6.6 검증</b> — 루아 코드 안 <code>Baseplate</code> 글자 <b>0개</b>(주석 포함) · luaparser 구문 검사 · 모든 상수·표 대조 · 분할 모듈 require mock 실행(기본 Baseplate 는 그대로 남고 ┴ 맵 파트 600개 이상이 만들어지는 것까지 확인!) · 페이지 코드 상자 글자 수 일치까지 검증했어요. 실제 Roblox Studio <b>▶ Play</b> 는 아직 확인하지 못했어요 — 출력 창에 빨간 오류가 뜨면 알려 주세요!</div>
 
-      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>📦 v0.6.5 (20만 자 한도 해결 분할 배포): <b>ServerScriptService</b> 안에 <b>Starfall_Part1~4 (ModuleScript) + Starfall_Main (Script)</b> 5개 → 순서대로 복사 → ▶ Play! 출력 창에 <b>🚀 [별똥별] v0.6.5 스크립트 시작!</b> → <b>✅ [별똥별] Starfall_Part1 ~ Part4 (4/4) 준비 완료!</b> → <b>「🌠 별똥별 줍기 대작전 v0.6.5 준비 완료!」</b> · 각 파일 15만 바이트 이하(안전!) · 🪂 첫 스폰 하늘 <b>63칸 ≈ 0.8초</b> 착지 <code>G.SPAWN_SKY_HEIGHT = 63</code> · <code>G.SPAWN_FORCE_DELAYS = { 0, 0.1, 0.9 }</code></li><li>🌠 v0.6.4: 🪤 함정 2개(30 로벅스마다 +1·최대 5·5초 스턴+알 떨어짐·무적 패스 1,000 로벅스) · ⚾ 빠따 1.0초 히트박스(넉백+알 떨어짐·1.5초 재피격 보호) · 📣 영웅 다음 등급(전설 이상) 스폰 전체 공지 + 등급 이름표/아우라 · 🎲 알 확률 = 현질 로벅스 에그와 같은 공통 8등급 확률표(지역 최고 등급 컷 후 100% 재정규화)</li><li>🪨 v0.6.4: 지역별 필드 별똥별 최소 스폰 R1 12 → R2 14 → R3 16 → R4 18 → R5 20 → R6 22 → R7 24 (포탈 R8·R9·R10 12) · 최고 등급 제한 R1·R2 전설·신화까지 · R3·R4 디바인까지 · R5~R7 디바인+영원한 비밀 · 🦖 보스 추격/자동 출현 제거 + 🦴 화석 5개 → 🦖 우주 화석 드래곤(보스 아레나 · HP +500/명) · HUD 5번째 줄 🦴 화석 카운트</li><li>🏃 v0.6.4: 한정 속도 미달 → 원래 속도의 30% · 큰 알 무게 감속(크기 비율 ×12% · 최대 70%) · 🎄 R8 크리스마스 마을 꾸미기(거대 트리·산타 썰매/루돌프·조명 가랜드·선물 더미) · 💰 로벅스 상품 4종(🪤199·🦇249·🧲75·✨150 — 전설~신화만 · Product/Pass ID 0 · Studio 안전 테스트 모드) · 🧪 알·펫 판매대(예상 판매가 미리보기) + 자연 랜덤 특성 5종(회색 ×1.1·은 ×1.3·금 ×1.8·레인보우 ×2.5·우주 ×3.0) + ✨ 우주 먼지화(0.5% · ×7.0) · 🐾 R7 블랙홀 영원한 비밀 130B</li><li>🪂 v0.6.5 (0.8초 하늘 스폰 착지): 첫 스폰은 내 베이스 <b>펫 우리(둥지 4개) 바로 앞</b> 위 <b>하늘 63칸</b>에서 출발 → 기본 중력(196.2)으로 <b>약 0.8초</b> 만에 <b>톡</b> 착지! 0.1초에 하늘 이탈만 보정하고(자연 낙하 그대로) 예전 0.4초 강제 착지는 제거 → <b>0.9초</b>에 안전 착지(아직 허공일 때만 · 토스트) → 1.6초 안전 마무리 · <b>죽고 다시 태어나면</b> 즉시 + 0.1초 + 0.4초 그 자리에 <b>정면(-Z)</b> · 스폰 발판 <code>SpawnLocation.Enabled = false</code> · <code>G.SPAWN_SKY_HEIGHT = 63</code> · <code>G.SPAWN_FORCE_DELAYS = { 0, 0.1, 0.9 }</code> · Output 맨 위 <code>🚀 [별똥별] v0.6.4 스크립트 시작!</code></li><li>🛣️ v0.6.3 (지역 길): R1~R7 길 <b>폭이 전부 60스터드</b>로 똑같고, <b>길이는 갈수록 길어져요</b> — R1 <b>78</b> → R2 <b>90</b> → R3 <b>105</b> → R4 <b>120</b> → R5 <b>140</b> → R6 <b>160</b> → R7 <b>180</b> (합계 <b>873스터드</b> · 예전 678) · 양쪽 난간 · 장애물 · 별똥별 낙하 구역 · 간판 · 경계 기둥 · 바이옴 러닝머신 모두 새 폭·길이로 자동 계산 · R8~R10 포탈 지역은 그대로!</li><li>🚀 v0.6.2 (스폰 강제 안착): 첫 스폰은 내 베이스 <b>펫 우리(둥지 4개) 바로 앞</b> 위 <b>하늘 18칸</b>에서 <b>톡</b> 내려오고, <b>죽고 다시 태어나면</b> 즉시 + 0.1초 + 0.4초 <b>그 자리</b>에 <b>정면(-Z)</b>으로 강제 안착(속도 0 + <code>CFrame.lookAt</code>) · 내 베이스가 없으면 <code>G.SPAWN_SAFE_POS</code> · 기본 Baseplate·옛 SpawnLocation 은 <code>Terrain</code> 빼고 정리 + 이미 월드에 있던 플레이어도 즉시 이동 · Output 맨 위 <code>🚀 [별똥별] v0.6.2 스크립트 시작!</code></li><li>🔧 v0.6.1 (긴급 수정): ┴(거꾸로 T · 망치) 모양 맵 — 아래 가로로 넓은 <b>초록 잔디 안전지대 400×196</b>(두께 2 · 두꺼운 노란 테두리) + 위쪽(-Z) <b>일직선 지역 길 R1~R7</b>(손잡이 · 양쪽 난간) · <b>내 베이스 7개</b>가 안전지대 뒤쪽 줄에 나란히 · 가운데 <b>스폰(SpawnLocation)</b>이 지역 길을 정면으로 바라봄 · <b>기본 Baseplate·옛 SpawnLocation 은 맵이 100% 만들어진 뒤에만 제거</b> · 보조 기능 pcall 격리 · <b>Y &lt; -20 낙하 방지 텔레포트</b> · Output 5단계 로그!</li><li>🚨 v0.6 버그 원인: <code>LUCK_MYTHIC_WEIGHTS</code> 검사(assert)가 표 정의보다 먼저 실행돼 스크립트가 중간에 멈춤(nil 오류) → HUD·시설이 하나도 안 생기고, 맨 앞에서 Baseplate 를 먼저 지워 허공으로 떨어졌어요. v0.6.1 에서 둘 다 고쳤어요!</li><li>🌠 v0.6 (파트 6): 📅 2027 새해 12일 연속 출석(KST 자정 하루 1회 · 11일차 💎 로벅스 에그 1개 무료 · 12일차 🐇 보름달 토끼 💎×4.0 확정 + 로벅스 에그 2 + 즉시 부화권 + 👑 2027 출석왕 + 금빛 새해 오라) · 👹 보스 킬 마일스톤 8단계(1/5/10/25/50/100/250/500회 · 50회 보스 슬레이어 빠따 · 100회 비밀 확정 펫 + 보스 킬러 아우라 + 👑 보스 지배자 · 500회 디바인 확정 팩 + 로벅스 에그 3 + 보스 기념비 동상)</li><li>⛩️ v0.6: 「보스 제단」 — ✨ 별빛 조각 10 + 🌌 은하 먼지 3 + ⚡ 보스 코어 1 → 서버 공동 게이지 +25% (100% 과부하 → 번개·사이렌·흔들림 + ⚡ 과부하 보스 즉시 각성 · 30분 자동 타이머 · 즉시 충전 75 로벅스 · 어드민 !boss · !altar) · 🐪 떠돌이 특별 상인(24시간마다 1회 · 매일 다른 랜덤 시간 · 4분 체류 · 한정 7종 · 🔄 즉시 재입고 40 로벅스 · 🐪 즉시 소환 100 로벅스 서버 전체 · !merchant) · 🔥 버닝 퀘스트 13종(로벅스 스킵)</li><li>👽 v0.6: 외계인 지역(R10) — 광장 서쪽 👽 외계인 포탈 → 외계인 지역 & 🎣 낚시터 · 외계인 낚싯대 5,000코인 → 3초 뒤 입질 · 확률표 8종 합계 100.0%(별빛 물고기 40% · 외계 물고기 22% · 은하 먼지 15% · 희귀 별똥별 10% · 외계 펫 8% · 외계 대왕 문어 3% · UFO 물고기 1.5% · 은하수 고래신 0.5%)</li><li>🎟️ v0.6: 인기 로벅스 게임패스 TOP 5(🧲 자석 199 · 💰 코인 2배 249 · 🍀 행운 2배 399 로벅스 → 영원한 비밀 0.3%→2.0% 공개 확률표 · 🎒 가방 무제한 149 · ⏩ 즉시 부화 299) · 🏃 3 로벅스 러닝머신 속도 부스트 20단계(1단계 3 로벅스 ×2 → 10단계 150 ×120 → 15단계 520 ×400 → 20단계 1,500 로벅스 ×1,000) · HUD 5번째 줄(출석·제단·상인·보스 킬·칭호) · leaderstats 보스처치·보스코어·출석 추가</li><li>🛡️ v0.5.2 규칙 100% 그대로 — local G = {} 테이블 패턴(최상위 local 1개 · 함수별 local 150개 미만) · 🧹 기본 Baseplate·SpawnLocation 자동 제거 · 🐉 영원한 우주룡 0.3%(weight 3) · 🦊 별빛 여우 37.0%(weight 370) · 확률 합 100% · 버전 v0.6.5 Output 「🌠 별똥별 줍기 대작전 v0.6.5 준비 완료!」</li><li>🛠️ v0.5.2: Studio 컴파일 오류 해결 — 맨 위 <b>local 521개 → local G = {} 테이블 1개</b>(Luau local 200개 제한) · 🧹 스크립트 맨 앞에서 기본 <b>Baseplate·SpawnLocation 자동 제거</b> · 🐉 영원한 우주룡 <b>0.3%</b>(🦊 별빛 여우 <b>37.0%</b>) · 기본 스폰은 스크립트가 (0, 0.5, 0)에 새로 만들어요!</li><li>Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.5.2 준비 완료!」</b> 가 보이고 빨간 오류가 없어요. 기본 Baseplate는 사라지고 <b>안전지대(400×196 · 넓은 직사각형 + 긴 노란색 선 + 「안전지대」 큰 글씨)</b>·<b>내 베이스 7개</b>·<b>테마 지역 8곳</b>·<b>🌅 해돋이 지역</b>이 생겨요.</li><li>📏 v0.5.1: 별똥별이 떨어질 때마다 <b>크기 등급이 랜덤</b>(작음 ×0.8 · 보통 ×1.0 · 큼 ×1.45 · 초대형 ×2.0 · 🌠 <b>거대 ×2.8 · 보상 ×5.0</b>) — 머리 위 <b>「🌠 거대 별똥별! 보상 ×5.0」 이름표</b> + 토스트 강조! <b>영원한 비밀(영원한 우주룡) 150B</b>·펫 가치는 그대로!</li><li>🏃 v0.6: 러닝머신 1~8단계 <b>+5 → +35 → +500 → +1,000 → +3,000 → +5,000 → +8,000 → +10,000</b> (8단계 최종 상한 · ⚡27.6K) · 코인 강화 비용표 <b>10K → 10M → 50M → 1B → 20B → 1T → 900T</b> · 🏃 바이옴별 전용 러닝머신 10대(R1~R10) — HUD·한정 판정은 <b>speedPower</b>(K/M/B 표시), 실제 이동 <b>WalkSpeed는 16~80 안전 캡</b>! R1 0(제한 없음) · R2 20 · R3 50 · R4 150 · R5 350 · R6 밀키웨이 <b>5B</b> · R7 블랙홀 <b>10B</b> · R8·R9 1K!</li><li>🏃 v0.5.1: 러닝 트레일·아우라가 <b>곱하기 배수</b>로 — 트레일 ×1.5/×2/×3/×5 · 아우라 ×2/×5/×30/×40 → 최고 <b>×200</b>! 로벅스 상점에 <b>⚡ 즉시 업그레이드 패스(150 로벅스)</b> — 코인이 부족해도 러닝머신 8단계 + 트레일·아우라 4종 최고 단계까지 한 번에!</li><li>첫 스폰이 <b>내 베이스</b>로 가요! 둥지 4개·러닝머신이 보이고, 내려오면 안전지대(별빛 광장)에 상점·도감·🎁 포탈·🌅 해돋이 포탈이 있어요.</li><li>길로 나가면 <b>지역별 테마 간판/바닥</b>(별똥별 지역 · 달 지역 · 화성 지역 …)과 <b>그 지역 테마 별똥별</b>이 직접 떨어져요. 내 베이스로 가져오면 <b>내 둥지</b>에서 부활 → <b>그 지역 전용 펫</b>! (로벅스 +25)</li><li>지역에 들어가면 <b>보스</b>가 나타나요 — ⚾ 빠따(<span class="kbd">E</span>)로 때려 잡으면 <b>전용 팩</b>이 내 둥지로! (코스믹 대장·밀키웨이·블랙홀 보스는 <b>✨ 은하 먼지 5개</b>도 떨어뜨려요)</li><li>광장 북동쪽 <b>🎁 선물 상자 포탈</b> → <b>R8 크리스마스 마을</b>! 광장 남서쪽 <b>🌅 해돋이 포탈</b> → <b>R9 해돋이 지역</b> (새해 이벤트 열렸을 때만 — NEW_YEAR_EVENT_ENABLED 날짜 스위치)!</li><li>광장 남쪽 줄 <b>🎁 묶음 번들</b>(5알 1,000 · 10알 1,800 · 30알 4,500 로벅스) → 비밀 등급(50B급) 확정 펫 1마리 · 별똥별 조각 50 · 로벅스 에그 5/10/30 · 한정 돌연변이 캡슐(눈·별똥별·갤럭시·💎 · 100% 확정 부착 · <b>새해 돌연변이는 제외!</b>)</li><li>코스믹 대장·밀키웨이·블랙홀에서 <b>밤 피버 = 🌌 보라 별빛 조각</b> · <b>지역 보스 = ✨ 은하 먼지</b> → 밀키웨이 옆 <b>🌌 은하 제단</b>(<span class="kbd">E</span>)에서 <b>보라조각 15 + 은하먼지 5 → 갤럭시 돌연변이 캡슐(×3.2 · 붙을 확률 50%)</b>!</li><li>돌연변이는 부활할 때 <b>부착 확률</b>로 붙어요 — 별똥별 돌연변이 <b>10%</b> · 눈 <b>25%</b> · 갤럭시 <b>50%</b> · <b>💎 다이아몬드(로열) ×4.0 = 100% 확정</b> · 번들 캡슐 <b>100% 확정</b>! 💎이 붙으면 <b>금빛 왕관 + 다이아몬드 결정 회전 아우라</b>!</li><li>HUD 왼쪽 위 <b>4줄</b> + 상태 4줄(<b>어드민 이벤트·🎆 새해 카운트다운 남은 시간</b> 포함)이 뜨고, 4번째 줄에 🌌 보라조각 · ✨ 은하먼지 · 🧧 복주머니가 보여요. 도감은 <b>128칸</b>(🌕 보름달 토끼 추가)!</li><li>광장 서쪽 <b>💖 기부함</b>에서 <span class="kbd">E</span> → 기부 화면(1~6번 <b>50·100·500·1,000·5,000·10,000 로벅스</b> · 7번 <b>직접 입력</b>)! <b>TOP 3 동상</b>·<b>💖 기부 최강자 게시판</b>·<b>💰 돈 많이 버는 사람 순위</b> 실시간 반영 · <b>로벅스 에그 80 · 60알 3,000 · 100알 4,500 로벅스</b>!</li><li><b>🎆 특별 새해 카운트다운 어드민 어뷰즈</b> — 2026-12-31 23:59:50 KST 카운트다운 10→1초 → <b>2027-01-01 00:00:00 KST 딱 자정</b>에 어드민 어뷰즈 + 새해 업데이트(해돋이 지역·새해 돌연변이·보름달 토끼)가 동시에 열려요! (평소 매주 토요일 17:00 일정은 그대로)</li></ul></div>
+      <div class="ok"><p class="ok-t">이렇게 되면 성공!</p><ul><li>🧹 v0.6.6 Studio 기본 바닥(Baseplate) 루아 코드 전체 삭제: 기본 바닥을 <b>지우기·줄이기·옮기기·투명하게 만들기·새로 만들기·이름으로 찾기</b> 전부 없음(루아 코드 안 Baseplate 0개!) → Studio 에서 <b>File → New → Baseplate</b> 그대로 두고 <b>▶ Play</b> 하면 ┴(거꾸로 T · 망치) 모양 맵이 스폰! 출력 창에 <b>🚀 [별똥별] v0.6.6 스크립트 시작!</b> → <b>✅ [별똥별] Starfall_Part1 ~ Part4 (4/4) 준비 완료!</b> → <b>「🌠 별똥별 줍기 대작전 v0.6.6 준비 완료!」</b> · ✅ 5/5 옛 기본 스폰 정리 완료 · 기본 Baseplate 는 그대로 남아요! · 옛 SpawnLocation 정리·맵·스폰·상수·확률·기능은 v0.6.5 와 100% 그대로</li><li>📦 v0.6.5 (20만 자 한도 해결 분할 배포): <b>ServerScriptService</b> 안에 <b>Starfall_Part1~4 (ModuleScript) + Starfall_Main (Script)</b> 5개 → 순서대로 복사 → ▶ Play! 출력 창에 <b>🚀 [별똥별] v0.6.5 스크립트 시작!</b> → <b>✅ [별똥별] Starfall_Part1 ~ Part4 (4/4) 준비 완료!</b> → <b>「🌠 별똥별 줍기 대작전 v0.6.5 준비 완료!」</b> · 각 파일 15만 바이트 이하(안전!) · 🪂 첫 스폰 하늘 <b>63칸 ≈ 0.8초</b> 착지 <code>G.SPAWN_SKY_HEIGHT = 63</code> · <code>G.SPAWN_FORCE_DELAYS = { 0, 0.1, 0.9 }</code></li><li>🌠 v0.6.4: 🪤 함정 2개(30 로벅스마다 +1·최대 5·5초 스턴+알 떨어짐·무적 패스 1,000 로벅스) · ⚾ 빠따 1.0초 히트박스(넉백+알 떨어짐·1.5초 재피격 보호) · 📣 영웅 다음 등급(전설 이상) 스폰 전체 공지 + 등급 이름표/아우라 · 🎲 알 확률 = 현질 로벅스 에그와 같은 공통 8등급 확률표(지역 최고 등급 컷 후 100% 재정규화)</li><li>🪨 v0.6.4: 지역별 필드 별똥별 최소 스폰 R1 12 → R2 14 → R3 16 → R4 18 → R5 20 → R6 22 → R7 24 (포탈 R8·R9·R10 12) · 최고 등급 제한 R1·R2 전설·신화까지 · R3·R4 디바인까지 · R5~R7 디바인+영원한 비밀 · 🦖 보스 추격/자동 출현 제거 + 🦴 화석 5개 → 🦖 우주 화석 드래곤(보스 아레나 · HP +500/명) · HUD 5번째 줄 🦴 화석 카운트</li><li>🏃 v0.6.4: 한정 속도 미달 → 원래 속도의 30% · 큰 알 무게 감속(크기 비율 ×12% · 최대 70%) · 🎄 R8 크리스마스 마을 꾸미기(거대 트리·산타 썰매/루돌프·조명 가랜드·선물 더미) · 💰 로벅스 상품 4종(🪤199·🦇249·🧲75·✨150 — 전설~신화만 · Product/Pass ID 0 · Studio 안전 테스트 모드) · 🧪 알·펫 판매대(예상 판매가 미리보기) + 자연 랜덤 특성 5종(회색 ×1.1·은 ×1.3·금 ×1.8·레인보우 ×2.5·우주 ×3.0) + ✨ 우주 먼지화(0.5% · ×7.0) · 🐾 R7 블랙홀 영원한 비밀 130B</li><li>🪂 v0.6.5 (0.8초 하늘 스폰 착지): 첫 스폰은 내 베이스 <b>펫 우리(둥지 4개) 바로 앞</b> 위 <b>하늘 63칸</b>에서 출발 → 기본 중력(196.2)으로 <b>약 0.8초</b> 만에 <b>톡</b> 착지! 0.1초에 하늘 이탈만 보정하고(자연 낙하 그대로) 예전 0.4초 강제 착지는 제거 → <b>0.9초</b>에 안전 착지(아직 허공일 때만 · 토스트) → 1.6초 안전 마무리 · <b>죽고 다시 태어나면</b> 즉시 + 0.1초 + 0.4초 그 자리에 <b>정면(-Z)</b> · 스폰 발판 <code>SpawnLocation.Enabled = false</code> · <code>G.SPAWN_SKY_HEIGHT = 63</code> · <code>G.SPAWN_FORCE_DELAYS = { 0, 0.1, 0.9 }</code> · Output 맨 위 <code>🚀 [별똥별] v0.6.4 스크립트 시작!</code></li><li>🛣️ v0.6.3 (지역 길): R1~R7 길 <b>폭이 전부 60스터드</b>로 똑같고, <b>길이는 갈수록 길어져요</b> — R1 <b>78</b> → R2 <b>90</b> → R3 <b>105</b> → R4 <b>120</b> → R5 <b>140</b> → R6 <b>160</b> → R7 <b>180</b> (합계 <b>873스터드</b> · 예전 678) · 양쪽 난간 · 장애물 · 별똥별 낙하 구역 · 간판 · 경계 기둥 · 바이옴 러닝머신 모두 새 폭·길이로 자동 계산 · R8~R10 포탈 지역은 그대로!</li><li>🚀 v0.6.2 (스폰 강제 안착): 첫 스폰은 내 베이스 <b>펫 우리(둥지 4개) 바로 앞</b> 위 <b>하늘 18칸</b>에서 <b>톡</b> 내려오고, <b>죽고 다시 태어나면</b> 즉시 + 0.1초 + 0.4초 <b>그 자리</b>에 <b>정면(-Z)</b>으로 강제 안착(속도 0 + <code>CFrame.lookAt</code>) · 내 베이스가 없으면 <code>G.SPAWN_SAFE_POS</code> · 옛 SpawnLocation 은 <code>Terrain</code> 빼고 정리(v0.6.6: 기본 Baseplate 는 그대로!) + 이미 월드에 있던 플레이어도 즉시 이동 · Output 맨 위 <code>🚀 [별똥별] v0.6.2 스크립트 시작!</code></li><li>🔧 v0.6.1 (긴급 수정): ┴(거꾸로 T · 망치) 모양 맵 — 아래 가로로 넓은 <b>초록 잔디 안전지대 400×196</b>(두께 2 · 두꺼운 노란 테두리) + 위쪽(-Z) <b>일직선 지역 길 R1~R7</b>(손잡이 · 양쪽 난간) · <b>내 베이스 7개</b>가 안전지대 뒤쪽 줄에 나란히 · 가운데 <b>스폰(SpawnLocation)</b>이 지역 길을 정면으로 바라봄 · <b>옛 SpawnLocation 은 맵이 100% 만들어진 뒤에만 정리 (v0.6.6: 기본 Baseplate 는 그대로!)</b> · 보조 기능 pcall 격리 · <b>Y &lt; -20 낙하 방지 텔레포트</b> · Output 5단계 로그!</li><li>🚨 v0.6 버그 원인: <code>LUCK_MYTHIC_WEIGHTS</code> 검사(assert)가 표 정의보다 먼저 실행돼 스크립트가 중간에 멈춤(nil 오류) → HUD·시설이 하나도 안 생기고, 맨 앞에서 Baseplate 를 먼저 지워 허공으로 떨어졌어요. v0.6.1 에서 둘 다 고쳤어요!</li><li>🌠 v0.6 (파트 6): 📅 2027 새해 12일 연속 출석(KST 자정 하루 1회 · 11일차 💎 로벅스 에그 1개 무료 · 12일차 🐇 보름달 토끼 💎×4.0 확정 + 로벅스 에그 2 + 즉시 부화권 + 👑 2027 출석왕 + 금빛 새해 오라) · 👹 보스 킬 마일스톤 8단계(1/5/10/25/50/100/250/500회 · 50회 보스 슬레이어 빠따 · 100회 비밀 확정 펫 + 보스 킬러 아우라 + 👑 보스 지배자 · 500회 디바인 확정 팩 + 로벅스 에그 3 + 보스 기념비 동상)</li><li>⛩️ v0.6: 「보스 제단」 — ✨ 별빛 조각 10 + 🌌 은하 먼지 3 + ⚡ 보스 코어 1 → 서버 공동 게이지 +25% (100% 과부하 → 번개·사이렌·흔들림 + ⚡ 과부하 보스 즉시 각성 · 30분 자동 타이머 · 즉시 충전 75 로벅스 · 어드민 !boss · !altar) · 🐪 떠돌이 특별 상인(24시간마다 1회 · 매일 다른 랜덤 시간 · 4분 체류 · 한정 7종 · 🔄 즉시 재입고 40 로벅스 · 🐪 즉시 소환 100 로벅스 서버 전체 · !merchant) · 🔥 버닝 퀘스트 13종(로벅스 스킵)</li><li>👽 v0.6: 외계인 지역(R10) — 광장 서쪽 👽 외계인 포탈 → 외계인 지역 & 🎣 낚시터 · 외계인 낚싯대 5,000코인 → 3초 뒤 입질 · 확률표 8종 합계 100.0%(별빛 물고기 40% · 외계 물고기 22% · 은하 먼지 15% · 희귀 별똥별 10% · 외계 펫 8% · 외계 대왕 문어 3% · UFO 물고기 1.5% · 은하수 고래신 0.5%)</li><li>🎟️ v0.6: 인기 로벅스 게임패스 TOP 5(🧲 자석 199 · 💰 코인 2배 249 · 🍀 행운 2배 399 로벅스 → 영원한 비밀 0.3%→2.0% 공개 확률표 · 🎒 가방 무제한 149 · ⏩ 즉시 부화 299) · 🏃 3 로벅스 러닝머신 속도 부스트 20단계(1단계 3 로벅스 ×2 → 10단계 150 ×120 → 15단계 520 ×400 → 20단계 1,500 로벅스 ×1,000) · HUD 5번째 줄(출석·제단·상인·보스 킬·칭호) · leaderstats 보스처치·보스코어·출석 추가</li><li>🛡️ v0.5.2 규칙 100% 그대로 — local G = {} 테이블 패턴(최상위 local 1개 · 함수별 local 150개 미만) · 🧹 옛 SpawnLocation 자동 정리 (v0.6.6: 기본 Baseplate 코드 삭제 — 기본 바닥은 그대로!) · 🐉 영원한 우주룡 0.3%(weight 3) · 🦊 별빛 여우 37.0%(weight 370) · 확률 합 100% · 버전 v0.6.6 Output 「🌠 별똥별 줍기 대작전 v0.6.6 준비 완료!」</li><li>🛠️ v0.5.2: Studio 컴파일 오류 해결 — 맨 위 <b>local 521개 → local G = {} 테이블 1개</b>(Luau local 200개 제한) · 🧹 스크립트 맨 앞에서 옛 <b>SpawnLocation 자동 정리</b> (v0.6.6: 기본 <b>Baseplate</b> 코드 삭제 — 기본 바닥은 그대로!) · 🐉 영원한 우주룡 <b>0.3%</b>(🦊 별빛 여우 <b>37.0%</b>) · 기본 스폰은 스크립트가 (0, 0.5, 0)에 새로 만들어요!</li><li>Output 창에 <b>「🌠 별똥별 줍기 대작전 v0.5.2 준비 완료!」</b> 가 보이고 빨간 오류가 없어요. 기본 Baseplate 는 그대로 남고(v0.6.6: 코드가 건드리지 않아요!) <b>안전지대(400×196 · 넓은 직사각형 + 긴 노란색 선 + 「안전지대」 큰 글씨)</b>·<b>내 베이스 7개</b>·<b>테마 지역 8곳</b>·<b>🌅 해돋이 지역</b>이 생겨요.</li><li>📏 v0.5.1: 별똥별이 떨어질 때마다 <b>크기 등급이 랜덤</b>(작음 ×0.8 · 보통 ×1.0 · 큼 ×1.45 · 초대형 ×2.0 · 🌠 <b>거대 ×2.8 · 보상 ×5.0</b>) — 머리 위 <b>「🌠 거대 별똥별! 보상 ×5.0」 이름표</b> + 토스트 강조! <b>영원한 비밀(영원한 우주룡) 150B</b>·펫 가치는 그대로!</li><li>🏃 v0.6: 러닝머신 1~8단계 <b>+5 → +35 → +500 → +1,000 → +3,000 → +5,000 → +8,000 → +10,000</b> (8단계 최종 상한 · ⚡27.6K) · 코인 강화 비용표 <b>10K → 10M → 50M → 1B → 20B → 1T → 900T</b> · 🏃 바이옴별 전용 러닝머신 10대(R1~R10) — HUD·한정 판정은 <b>speedPower</b>(K/M/B 표시), 실제 이동 <b>WalkSpeed는 16~80 안전 캡</b>! R1 0(제한 없음) · R2 20 · R3 50 · R4 150 · R5 350 · R6 밀키웨이 <b>5B</b> · R7 블랙홀 <b>10B</b> · R8·R9 1K!</li><li>🏃 v0.5.1: 러닝 트레일·아우라가 <b>곱하기 배수</b>로 — 트레일 ×1.5/×2/×3/×5 · 아우라 ×2/×5/×30/×40 → 최고 <b>×200</b>! 로벅스 상점에 <b>⚡ 즉시 업그레이드 패스(150 로벅스)</b> — 코인이 부족해도 러닝머신 8단계 + 트레일·아우라 4종 최고 단계까지 한 번에!</li><li>첫 스폰이 <b>내 베이스</b>로 가요! 둥지 4개·러닝머신이 보이고, 내려오면 안전지대(별빛 광장)에 상점·도감·🎁 포탈·🌅 해돋이 포탈이 있어요.</li><li>길로 나가면 <b>지역별 테마 간판/바닥</b>(별똥별 지역 · 달 지역 · 화성 지역 …)과 <b>그 지역 테마 별똥별</b>이 직접 떨어져요. 내 베이스로 가져오면 <b>내 둥지</b>에서 부활 → <b>그 지역 전용 펫</b>! (로벅스 +25)</li><li>지역에 들어가면 <b>보스</b>가 나타나요 — ⚾ 빠따(<span class="kbd">E</span>)로 때려 잡으면 <b>전용 팩</b>이 내 둥지로! (코스믹 대장·밀키웨이·블랙홀 보스는 <b>✨ 은하 먼지 5개</b>도 떨어뜨려요)</li><li>광장 북동쪽 <b>🎁 선물 상자 포탈</b> → <b>R8 크리스마스 마을</b>! 광장 남서쪽 <b>🌅 해돋이 포탈</b> → <b>R9 해돋이 지역</b> (새해 이벤트 열렸을 때만 — NEW_YEAR_EVENT_ENABLED 날짜 스위치)!</li><li>광장 남쪽 줄 <b>🎁 묶음 번들</b>(5알 1,000 · 10알 1,800 · 30알 4,500 로벅스) → 비밀 등급(50B급) 확정 펫 1마리 · 별똥별 조각 50 · 로벅스 에그 5/10/30 · 한정 돌연변이 캡슐(눈·별똥별·갤럭시·💎 · 100% 확정 부착 · <b>새해 돌연변이는 제외!</b>)</li><li>코스믹 대장·밀키웨이·블랙홀에서 <b>밤 피버 = 🌌 보라 별빛 조각</b> · <b>지역 보스 = ✨ 은하 먼지</b> → 밀키웨이 옆 <b>🌌 은하 제단</b>(<span class="kbd">E</span>)에서 <b>보라조각 15 + 은하먼지 5 → 갤럭시 돌연변이 캡슐(×3.2 · 붙을 확률 50%)</b>!</li><li>돌연변이는 부활할 때 <b>부착 확률</b>로 붙어요 — 별똥별 돌연변이 <b>10%</b> · 눈 <b>25%</b> · 갤럭시 <b>50%</b> · <b>💎 다이아몬드(로열) ×4.0 = 100% 확정</b> · 번들 캡슐 <b>100% 확정</b>! 💎이 붙으면 <b>금빛 왕관 + 다이아몬드 결정 회전 아우라</b>!</li><li>HUD 왼쪽 위 <b>4줄</b> + 상태 4줄(<b>어드민 이벤트·🎆 새해 카운트다운 남은 시간</b> 포함)이 뜨고, 4번째 줄에 🌌 보라조각 · ✨ 은하먼지 · 🧧 복주머니가 보여요. 도감은 <b>128칸</b>(🌕 보름달 토끼 추가)!</li><li>광장 서쪽 <b>💖 기부함</b>에서 <span class="kbd">E</span> → 기부 화면(1~6번 <b>50·100·500·1,000·5,000·10,000 로벅스</b> · 7번 <b>직접 입력</b>)! <b>TOP 3 동상</b>·<b>💖 기부 최강자 게시판</b>·<b>💰 돈 많이 버는 사람 순위</b> 실시간 반영 · <b>로벅스 에그 80 · 60알 3,000 · 100알 4,500 로벅스</b>!</li><li><b>🎆 특별 새해 카운트다운 어드민 어뷰즈</b> — 2026-12-31 23:59:50 KST 카운트다운 10→1초 → <b>2027-01-01 00:00:00 KST 딱 자정</b>에 어드민 어뷰즈 + 새해 업데이트(해돋이 지역·새해 돌연변이·보름달 토끼)가 동시에 열려요! (평소 매주 토요일 17:00 일정은 그대로)</li></ul></div>
 
       <h3>이 스타트 코드에 들어 있는 것</h3>
       <ul class="bullet">
@@ -24804,7 +24814,7 @@ print("🌅 새해 이벤트: NEW_YEAR_EVENT_ENABLED = " .. tostring(G.NEW_YEAR_
       <h3>v0.5.2 다음에 할 만한 것</h3>
       <div class="road now">
         <span class="road-num">STEP<b>1</b></span>
-        <div class="road-body"><p class="road-t">v0.5.2 — Studio 컴파일 오류 해결(G 테이블) · 기본 Baseplate·SpawnLocation 자동 제거 · 영원한 우주룡 0.3% <span class="ver">v0.5.2</span><span class="road-tag">지금!</span></p><p class="road-p">🛠️ 맨 위 local 521개 → G 테이블 1개 · 🧹 Baseplate·SpawnLocation 자동 제거 · 🐉 영원한 우주룡 0.3%(🦊 별빛 여우 37.0%) · v0.5.1 기능 전부 그대로 — 별똥별 크기 랜덤(작음 ×0.8 ~ 🌠 거대 ×2.8 · 보상 ×5.0 · 2% · 이름표) · 러닝머신 1~8단계(+5/+35/+500/+1,000/+3,000/+5,000/+8,000/+10,000 · 비용표 10K~900T) · 바이옴별 전용 러닝머신 10대 · speedPower 16~27.6K · 실제 이동 16~80 안전 캡 · R6 밀키웨이 5B · R7 블랙홀 10B · 러닝 트레일·아우라 곱하기 배수(최고 ×200) · ⚡ 즉시 업그레이드 패스(150 로벅스)!</p></div>
+        <div class="road-body"><p class="road-t">v0.6.6 — Studio 기본 바닥(Baseplate) 루아 코드 전체 삭제 · 기본 바닥은 그대로 두고 ▶ Play → ┴ 맵 스폰! <span class="ver">v0.6.6</span><span class="road-tag">지금!</span></p><p class="road-p">🧹 기본 바닥(Baseplate)을 지우기·줄이기·옮기기·투명하게·새로 만들기·이름으로 찾기 코드 0개(주석 포함) · 기본 Baseplate 는 그대로! · v0.5.2: 🛠️ 맨 위 local 521개 → G 테이블 1개 · 🧹 옛 SpawnLocation 자동 정리 · 🐉 영원한 우주룡 0.3%(🦊 별빛 여우 37.0%) · v0.5.1 기능 전부 그대로 — 별똥별 크기 랜덤(작음 ×0.8 ~ 🌠 거대 ×2.8 · 보상 ×5.0 · 2% · 이름표) · 러닝머신 1~8단계(+5/+35/+500/+1,000/+3,000/+5,000/+8,000/+10,000 · 비용표 10K~900T) · 바이옴별 전용 러닝머신 10대 · speedPower 16~27.6K · 실제 이동 16~80 안전 캡 · R6 밀키웨이 5B · R7 블랙홀 10B · 러닝 트레일·아우라 곱하기 배수(최고 ×200) · ⚡ 즉시 업그레이드 패스(150 로벅스)!</p></div>
       </div>
       <div class="road">
         <span class="road-num">STEP<b>2</b></span>
@@ -24821,7 +24831,7 @@ print("🌅 새해 이벤트: NEW_YEAR_EVENT_ENABLED = " .. tostring(G.NEW_YEAR_
 
       <h3>로블록스에 올리기 전 체크리스트</h3>
       <div class="plan" role="table" aria-label="로블록스 업로드 전 체크리스트">
-        <div class="plan-row"><span class="plan-k">1 · 붙여넣기</span><span class="plan-v">Studio → <span class="ui">File</span> → <span class="ui">New</span> → <span class="ui">Baseplate</span> → <span class="ui">ServerScriptService</span>에 <b>ModuleScript 4개(Starfall_Part1~4) + Script 1개(Starfall_Main)</b> → 위 <b>1~4번 복사 · 메인 실행 스크립트 복사</b> 버튼으로 순서대로 붙여넣기 → <b>▶ Play</b>. 출력(Output) 창에 <b>「🌠 별똥별 줍기 대작전 v0.6.5 준비 완료!」</b>가 보이고 빨간 오류가 없어야 해요.</span></div>
+        <div class="plan-row"><span class="plan-k">1 · 붙여넣기</span><span class="plan-v">Studio → <span class="ui">File</span> → <span class="ui">New</span> → <span class="ui">Baseplate</span> → <span class="ui">ServerScriptService</span>에 <b>ModuleScript 4개(Starfall_Part1~4) + Script 1개(Starfall_Main)</b> → 위 <b>1~4번 복사 · 메인 실행 스크립트 복사</b> 버튼으로 순서대로 붙여넣기 → <b>▶ Play</b>. 출력(Output) 창에 <b>「🌠 별똥별 줍기 대작전 v0.6.6 준비 완료!」</b>가 보이고 빨간 오류가 없어야 해요. <b>Studio 기본 Baseplate 는 지우지 않고 그대로 둬요</b>(v0.6.6: 코드가 건드리지 않아요!).</span></div>
         <div class="plan-row"><span class="plan-k">2 · 최대 인원</span><span class="plan-v"><span class="ui">Home</span> → <span class="ui">Game Settings</span> → <span class="ui">Players</span> → <b>Max Players = 7</b>. (코드도 7명을 넘으면 안내하고 나가게 해요!)</span></div>
         <div class="plan-row"><span class="plan-k">3 · DataStore</span><span class="plan-v">v0.4 코드는 <b>DataStore를 쓰지 않아요</b> — Studio 테스트에서 API Services를 켤 필요가 없어요.</span></div>
         <div class="plan-row"><span class="plan-k">4 · 음악</span><span class="plan-v">원하는 배경음악이 있으면 Studio → <span class="ui">Toolbox</span> → <span class="ui">Audio</span>에서 골라 AudioId를 코드 맨 위 <code>MUSIC_SOUND_ID</code>에 붙여넣어요. (비워 둬도 게임은 정상 동작!)</span></div>
@@ -24837,7 +24847,7 @@ print("🌅 새해 이벤트: NEW_YEAR_EVENT_ENABLED = " .. tostring(G.NEW_YEAR_
   </section>
 
   <a class="back big" href="./roblox-guide.html">← 로블록스 가이드로</a>
-  <p class="foot">POLPOL · polpol-dot.github.io/POLPOL · 별똥별 줍기 대작전 게임 설계도 v0.6.5 (20만 자 한도 해결 분할 배포 · 첫 스폰 63칸 ≈ 0.8초) · v0.6.4 (함정 · 빠따 1초 히트박스 · 확률 통일 · 화석 드래곤 · 판매대/자연 특성) · v0.6 (파트 6) 통합 확장판</p>
+  <p class="foot">POLPOL · polpol-dot.github.io/POLPOL · 별똥별 줍기 대작전 게임 설계도 v0.6.6 (Studio 기본 바닥(Baseplate) 루아 코드 전체 삭제 · 20만 자 한도 해결 분할 배포 · 첫 스폰 63칸 ≈ 0.8초) · v0.6.4 (함정 · 빠따 1초 히트박스 · 확률 통일 · 화석 드래곤 · 판매대/자연 특성) · v0.6 (파트 6) 통합 확장판</p>
 
 </main>
 <script>
